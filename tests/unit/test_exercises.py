@@ -226,3 +226,19 @@ def test_extending_respects_the_lifetime_limit(user):
         study.extend(lab, 720)
     assert lab.expires_at == ceiling
     assert study.extend(lab, 720) is False
+
+
+def test_the_status_reports_the_time_left_and_keep_working_restores_it(auth_client, user):
+    attempt = start(user)
+    LabEnvironment.objects.update(last_activity_at=timezone.now() - dt.timedelta(minutes=57))
+    left = auth_client.get(reverse("exercises:status", args=[attempt.pk])).json()["idle_seconds_left"]
+    assert 0 < left <= 180  # under the five minutes at which the workspace warns
+    data = auth_client.post(reverse("exercises:control", args=[attempt.pk, "extend"])).json()
+    assert data["idle_seconds_left"] > 3500
+    assert labs.stop_idle() == 0
+
+
+def test_the_lab_page_links_to_the_exercise(auth_client, user):
+    attempt = start(user)
+    body = auth_client.get(reverse("labs:home")).content.decode()
+    assert reverse("exercises:workspace", args=[attempt.pk]) in body

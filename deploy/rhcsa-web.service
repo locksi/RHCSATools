@@ -11,7 +11,7 @@ SupplementaryGroups=rhcsa-clients
 WorkingDirectory=/opt/rhcsa
 EnvironmentFile=/etc/rhcsa/env
 # One worker: the login throttle lives in process memory.
-ExecStart=/opt/rhcsa/.venv/bin/uvicorn config.asgi:application --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1
+ExecStart=/opt/rhcsa/.venv/bin/uvicorn config.asgi:application --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --ws-max-size 65536
 Restart=on-failure
 NoNewPrivileges=true
 PrivateTmp=true

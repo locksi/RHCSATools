@@ -42,6 +42,7 @@ class Exercise:
     verify: tuple[tuple[str, str], ...] = field(repr=False, default=())  # (what, shell test run as root)
     diagram: dict = field(default_factory=dict)
     example: str = ""  # a worked example with other names and values, offered in guided mode
+    manuals: tuple[str, ...] = ()  # manual pages worth reading, listed in guided mode
 
 
 def complete_solution(reference) -> str:

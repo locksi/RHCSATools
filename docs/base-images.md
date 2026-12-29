@@ -24,11 +24,32 @@ sudo labd-admin image register /var/tmp/AlmaLinux-10-GenericCloud.qcow2 --id alm
 For RHEL use `--distro rhel --id rhel-10`. Set `--version` to the real minor version. Then delete the copy
 in `/var/tmp`.
 
-## Add the packages exercises need (do this for cloud images)
+## Add the packages exercises need: `tools/prepare_image.py`
 
-The stock AlmaLinux 10.3 GenericCloud image does **not** contain `lvm2`, `autofs` or `flatpak`, and
-`firewalld` is not running. Labs have no network, so they cannot be installed inside a lab. Add them to a
-copy of the image before registering it (**not yet run**; verify the published checksum first, because
+Lab machines have no network, so everything an exercise uses must already be in the image. The stock
+AlmaLinux 10.3 GenericCloud image lacks `lvm2`, `vim`, `nano`, `acl`, `firewalld`, `autofs` and `flatpak`.
+The script boots a throwaway builder VM from an overlay of your download (the original is not written),
+installs the packages, removes machine identity and writes a new image with a package list:
+
+```bash
+python3 tools/prepare_image.py AlmaLinux-10-GenericCloud.qcow2 alma10-rhcsa.qcow2
+```
+
+It needs `qemu-img`, QEMU, `xorriso` and, for the builder VM only, internet access. Then register the
+result **with its package list**, so the application can refuse an exercise the image cannot run:
+
+```bash
+sudo labd-admin image register alma10-rhcsa.qcow2 --id alma-10-rhcsa --distro almalinux --version 10.3 --packages alma10-rhcsa.qcow2.packages
+```
+
+Run on 2026-12-29 with AlmaLinux 10.3 (20261207) under software emulation: 521 packages, output
+SHA-256 `fe91ffa0…5993b38`. A rebuild installs whatever the repositories hold that day, so yours will
+differ. Not run with RHEL: the builder would need a registered system or a local repository
+(`--repo-base`).
+
+## Alternative: `virt-customize`
+
+**Not yet run.** Add packages to a copy of the image before registering it ( verify the published checksum first, because
 this changes the file, and leave `--sha256` off when registering the result):
 
 ```bash
@@ -36,7 +57,7 @@ sudo dnf install guestfs-tools
 ```
 
 ```bash
-sudo virt-customize -a /var/tmp/AlmaLinux-10-GenericCloud.qcow2 --install lvm2,firewalld,autofs,flatpak --run-command 'systemctl enable firewalld' --selinux-relabel
+sudo virt-customize -a /var/tmp/AlmaLinux-10-GenericCloud.qcow2 --install lvm2,acl,vim-enhanced,nano,parted,man-pages,firewalld,autofs,flatpak --run-command 'systemctl enable firewalld' --selinux-relabel
 ```
 
 For RHEL, `virt-customize` also needs a registered system to reach the repositories (see

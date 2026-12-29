@@ -24,6 +24,21 @@ remote hosts.
 
 Additive: existing 1A rows keep defaults. No curriculum or learner data changes.
 
+## Added in 1C (`labs.0003`, `exercises.0001`, `terminal.0001`)
+
+| Table | Holds | Key constraints |
+|---|---|---|
+| `LabEnvironment.setup` | The exercise starting state, reapplied on reset | |
+| `exercises.Attempt` | Learner, family, level, scenario, seed, mode, status, title and requirements snapshot, skills, objective codes, lab (nullable), environment, distribution, setup state, resets, hint level, solution viewed, prediction, active seconds, start and end | one open attempt per user |
+| `exercises.HintUse` | Which help was opened, when (level 0 is the concept) | unique per attempt and level |
+| `exercises.Reflection` | Recall answer and self rating | one per attempt and question |
+| `exercises.StudyInterval`, `StudyClock` | Active study intervals; the credit watermark that prevents double counting | one clock per user |
+| `terminal.TerminalTicket` | Hashed single-use ticket | unique hash |
+| `terminal.TerminalSession` | Open and closed connections and why they closed; no content | |
+
+Attempt states: started, in progress, abandoned, submitted for grading (unused until 1D), completed
+without verification, infrastructure failure. There is no passed or failed state yet.
+
 # Full design (proposed)
 
 ## Curriculum and content

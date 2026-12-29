@@ -24,6 +24,10 @@ entries are expectations to check, and only RHEL results count as RHEL validatio
 | Present | `sshd` active, `nfs-utils`, `tuned`, `chrony`, `man-db`, `vim-minimal` |
 | Missing | `lvm2`, `autofs`, `flatpak`; `firewalld` not running. See [base-images](base-images.md) |
 
+With `tools/prepare_image.py` the same image gained, among others: `lvm2` 2.03.41, `xfsprogs` 6.16.0,
+`sudo` 1.9.17, `vim-enhanced` 9.1, `nano` 8.1, `man-db` 2.12.0, `acl` 2.4.0, `firewalld` 2.4.3. The complete
+list is written next to the image (`.packages`) and stored with it at registration.
+
 The RHEL 10 columns above remain unverified.
 
 Every lab shows its distribution and version. Images are labelled `target` or `compatible-development`

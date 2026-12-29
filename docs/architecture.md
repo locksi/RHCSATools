@@ -1,5 +1,34 @@
 # Architecture
 
+## Added in Milestone 1C: terminal and exercises
+
+```mermaid
+flowchart LR
+  X[Browser: xterm.js] -->|HTTPS: ticket| D[Django views]
+  X <-->|WSS /ws/terminal/| W[ASGI terminal app]
+  D --> P[(PostgreSQL)]
+  W -->|authorize, recheck every second| P
+  W <-->|Unix socket: console verb, then raw bytes| L[labd console hub]
+  L <-->|virDomainOpenConsole| G[guest: ttyS0, hvc0, hvc1]
+  L -->|virtio-serial channel: size, setup status| A[guest agent]
+```
+
+- **Terminals are consoles, not network logins.** The serial console (`ttyS0`) plus two virtio consoles
+  (`hvc0`, `hvc1`) work with no guest network, through boot, emergency mode and reboots. SSH over vsock
+  was considered for extra tabs: it needs `/dev/vhost-vsock` (absent in the build environment) and a
+  running guest network stack, so consoles were chosen. There is no SSH from the host into guests.
+- **labd** keeps one stream per console with the last 64 KiB of output, so a refresh or reconnect shows the
+  screen again. One client is attached at a time; a newer one takes over.
+- **WebSockets** are a plain ASGI application beside Django. Django Channels was not needed: there is no
+  fan-out, only one browser to one console.
+- **Exercises** (`apps/exercises`) are Python generators: family, level, scenario and seed give the same
+  problem every time. The starting state is a declarative description (accounts, files, volumes) that labd
+  validates and renders into the guest's first-boot script; the application never sends commands.
+  Reference solutions stay on the server, for tests now and grading later.
+- **Attempts** keep their own record, independent of the lab, so reset and destroy lose no history.
+- **Study time** is reported by the browser only for activity in a visible tab, and credited at most once
+  per moment however many tabs report.
+
 ## Built in Milestone 1B
 
 ```mermaid

@@ -41,6 +41,19 @@ python3 -m venv .venv
 
 Open <http://127.0.0.1:8000/>, then set your exam date and availability under Settings.
 
+`runserver` does not serve WebSockets. That does not matter with simulated labs, which have no terminal.
+
+### Development with real machines
+
+On a machine with libvirt and a registered [prepared image](base-images.md), run the lab service and serve
+the app with Uvicorn so that terminals work:
+
+```bash
+DJANGO_SETTINGS_MODULE=config.settings.development RHCSA_PROVIDER=libvirt .venv/bin/uvicorn config.asgi:application --host 127.0.0.1 --port 8000
+```
+
+The lab service socket and token are taken from `RHCSA_LABD_SOCKET` and `RHCSA_LABD_TOKEN_FILE`.
+
 ## Fedora, production mode
 
 One machine runs the web application, the worker, labd and the virtual machines.
@@ -187,4 +200,9 @@ sudo firewall-cmd --reload
 ## Updating
 
 Pull, reinstall requirements, then run `migrate`, `import_curriculum` and `collectstatic`, and run `sudo ./deploy/install-labd.sh`,
-and restart `rhcsa-web` and `rhcsa-worker`. Back up first with `pg_dump rhcsa`. Automated backup and restore is Milestone 9.
+and restart `rhcsa-web` and `rhcsa-worker`.
+
+**Updating to 1C:** the requirements add `websockets`; `migrate` adds the terminal and exercise tables;
+copy the new `rhcsa-web.service` and `nginx.conf` (terminals need the `/ws/` block); rerun
+`install-labd.sh`; and register a [prepared image](base-images.md). Labs created before the update have no
+extra consoles or guest agent: end them and create new ones. Back up first with `pg_dump rhcsa`. Automated backup and restore is Milestone 9.

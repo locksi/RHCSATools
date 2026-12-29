@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+### Added (Milestone 1C)
+- Browser terminal (xterm.js): serial and two virtio consoles per machine over an authenticated WebSocket,
+  one-time tickets, revocation, limits, reconnection with screen recovery, resize, settings, full screen.
+- Practice exercises: file permissions and LVM, three levels, randomised scenarios, prepared inside the
+  guest from a validated description; reference solutions verified on real guests.
+- Guided, independent and free practice modes; five-level hints; recall checkpoints; conceptual permission
+  and storage diagrams; attempt history.
+- Practice workspace with resizable and collapsible panels, focus mode and a mobile layout.
+- Study time from real activity; idle warning, "keep working" and breaks.
+- `tools/prepare_image.py` to build a lab image with the packages exercises need.
+
+### Changed
+- Dashboard: recommended next action first, real study hours, coverage table folded away.
+- Knowledge map wraps to the screen width and sizes to its content.
+- Guests gain two virtio consoles and an agent channel; recreate labs made before this version.
+- SQLite (development and tests) waits for locks instead of failing.
+- New dependency: `websockets`.
+
 ### Added (Milestone 1B)
 - `labd` lab service and `LibvirtProvider`: registered base images, overlays, isolated per-lab networks,
   first-boot setup, checkpoints, reset, destroy and orphan cleanup.

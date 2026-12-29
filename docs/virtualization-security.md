@@ -32,7 +32,8 @@ be expressed.
 
 **First boot.** labd writes a NoCloud seed ISO setting the host name, address, `/etc/hosts` and a random
 per-lab password (stored hashed in the seed; the application keeps it to show you). The learner reaches
-a machine only with `virsh console` on the lab host until the browser terminal exists (1C).
+a machine through the browser terminal (below) or `virsh console` on the lab host. The same first boot
+installs the small guest agent and, for exercises, prepares the starting state.
 
 **Checkpoints and reset.**
 
@@ -48,11 +49,27 @@ Multi-disk checkpoints are all-or-nothing per VM: copies are staged, then swappe
 swaps could leave a mixture; restore again, or reset. There are no memory snapshots. Labs with several
 VMs are checkpointed VM by VM while all are off.
 
+**Terminal (1C).**
+
+| Threat | Control |
+|---|---|
+| Another site opening a terminal with your cookie | `Origin` must match the host and the host must be allowed; a ticket is also required |
+| Stolen or replayed ticket | Random, stored hashed, valid 30 s, single use, bound to the user and the browser session, sent in the first message (never in a URL) |
+| Another learner's machine | Ownership checked when the ticket is issued, when it is spent and about every second while connected |
+| Access outliving its reason | Closed on sign-out, lab destroy, reset, restore, stop, expiry, machine replacement, account disabled, takeover, and after 4 hours |
+| Floods | Six sessions per user, 40 tickets a minute, message size and rate limits, `--ws-max-size` in the service |
+| Hostile guest output | Only rendered by xterm.js; no clipboard add-on, link activation disabled; the page keeps `script-src 'self'` and allows styles by nonce on that page only |
+| Recording secrets | Input, output and tickets are never logged or stored; the console backlog is in labd's memory only |
+| Host shell | None: bytes go to a guest console or nowhere. The guest agent understands `resize` and `status` only, and its replies are parsed strictly |
+
+Remaining: the console password of each disposable lab is stored so it can be shown to its owner; anyone
+with the learner's web session has the learner's terminals; output is in labd's memory until the lab ends.
+
 **Failure and cleanup.** A failed build is destroyed. The worker removes labs that expired, powers off
-idle ones (idle means no action in the application: console use is not seen), and destroys tagged objects
+idle ones (terminal input and activity in the workspace count as use), and destroys tagged objects
 that no lab owns. Cleanup acts only on objects carrying this instance's metadata.
 
-# Later design (terminal and grading, not built)
+# Later design (grading, not built)
 
 Parts below are the Milestone 0 proposal. Where they differ from the section above (utility VM, host
 firewall rules, Kickstart golden image), the section above describes what exists.

@@ -24,8 +24,8 @@ Approved 2026-12-29; sequence revised the same day with the 1B instructions.
 | 0 Design | Design documents, curriculum data | Done |
 | 1A Foundation | Django app, curriculum, knowledge map, settings, readiness checks | Approved |
 | 1B Virtualization infrastructure | labd, libvirt provider, jobs, topologies A and B, checkpoints, isolation, Fedora package | Implemented, awaiting real host validation |
-| 1C Browser terminal and practical exercises | Console and shell tabs; first exercises | Next |
-| 1D Automated grading and attempts | Fact collection, checks, reboot verification, evidence | Planned |
+| 1C Browser terminal and practical exercises | Console terminals; permissions and LVM exercises; attempts, hints, study time | Implemented, awaiting review |
+| 1D Automated grading | Fact collection, checks, reboot verification, evidence | Next |
 | 2 Core learning and exercise engine | Templates, variations, challenge and diagnostic | Planned |
 | 3 Adaptive learning and spaced repetition | Mastery, reviews, mistake journal, planner | Planned |
 | 4 Practical exercise library | Templates across categories; topologies C and D | Planned |

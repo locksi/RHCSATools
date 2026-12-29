@@ -22,6 +22,10 @@ journalctl -u rhcsa-worker -n 100 --no-pager
 | "Permission denied" opening a disk | SELinux label: `sudo restorecon -R /var/lib/rhcsa-labd`; check `sudo ausearch -m avc -ts recent` |
 | Operations stay "Queued" | The worker is not running: `systemctl status rhcsa-worker` |
 | "did not reach a login prompt" | Image has no serial console or cloud-init; test with `sudo virsh console <name>` while the job runs |
+| Terminal stays "connecting" or closes at once | Uvicorn (not `runserver`) must serve the app; behind Nginx the `/ws/` block is needed; the address in the browser must be in `RHCSA_ALLOWED_HOSTS` |
+| Terminal is blank | Press Enter: the login prompt was printed before you connected |
+| Window size wrong inside the guest | The guest agent: `systemctl status rhcsa-lab-agent` in the lab |
+| "cannot run the exercise: the command ... is not installed" | The base image lacks packages: build a [prepared image](base-images.md) |
 | "Not enough free memory" | Close other programs or choose the Low resource profile |
 | "host limit" errors | Ceilings in `/etc/rhcsa/labd.toml`; restart labd after editing |
 

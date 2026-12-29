@@ -85,6 +85,7 @@ def generate(level: int, scenario: str, seed: int) -> Exercise:
         family=KEY, level=level, scenario_key=scenario, seed=seed, reference=tuple(reference), hints=hints,
         difficulty={1: "Foundation", 2: "Intermediate", 3: "Challenging"}[level], concept=CONCEPT,
         prompts=PROMPTS, template="storage", example=EXAMPLE,
+        manuals=("lsblk(8)", "lvm(8)", "vgextend(8)", "lvextend(8)", "xfs_growfs(8)", "resize2fs(8)", "fstab(5)"),
         requires=("sudo", "pvcreate", "vgcreate", "lvcreate", "mkfs.xfs", "mkfs.ext4", "parted", "findmnt"),
         packages=("lvm2", "xfsprogs", "e2fsprogs", "util-linux", "parted", "sudo"), **parts)
 

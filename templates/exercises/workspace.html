@@ -96,6 +96,10 @@
       {% if exercise %}
         <details open><summary>Concept diagram</summary>{% include "exercises/_diagram.html" %}</details>
         <details{% if show_concept %} open{% endif %}><summary>Explanation</summary>{% include "exercises/_concept.html" %}</details>
+        <details><summary>Documentation</summary>
+          <p class="small">The exam gives you the manual pages inside the machine, and no internet. Find things with <code>man -k word</code>.</p>
+          {% if guided %}<p class="small muted">Worth reading for this exercise:</p><p class="chips">{% for page in exercise.manuals %}<span class="tag">man {{ page }}</span>{% endfor %}</p>{% endif %}
+        </details>
         <details><summary>Recall checkpoints</summary>{% include "exercises/_prompts.html" %}</details>
         <details><summary>Grading feedback</summary><p class="muted">Automated grading arrives in a later version. Until then nothing is marked right or wrong, and no attempt counts as mastery.</p></details>
       {% else %}<p class="muted">Use <code>man</code> and <code>--help</code> inside the machine.</p>{% endif %}

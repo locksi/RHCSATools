@@ -95,6 +95,7 @@ def generate(level: int, scenario: str, seed: int) -> Exercise:
         family=KEY, level=level, scenario_key=scenario, seed=seed, reference=tuple(reference), hints=hints,
         difficulty={1: "Foundation", 2: "Intermediate", 3: "Challenging"}[level], skills=SKILLS[level],
         prediction=PREDICTIONS[level], concept=CONCEPT, prompts=PROMPTS, template="single", example=EXAMPLE,
+        manuals=("chmod(1)", "chown(1)", "stat(1)", "namei(1)", "path_resolution(7)", "usermod(8)"),
         requires=("sudo", "useradd", "runuser", "stat"), packages=("sudo", "shadow-utils", "coreutils"),
         diagram={"kind": "permissions", "path": parts.pop("shown_path"), "users": parts.pop("shown_users")},
         **parts)

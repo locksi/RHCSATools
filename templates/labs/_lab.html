@@ -18,6 +18,7 @@
     <p class="small">User <code>student</code> or <code>root</code>, password <code>{{ lab.login_password }}</code>. Leave a console with Ctrl+].</p>
     {% for name in console_names %}<p><code>sudo virsh console {{ name }}</code></p>{% endfor %}</details>
   {% endif %}
+  {% if exercise and exercise.lab_id == lab.id %}<p>This machine belongs to your exercise <strong>{{ exercise.title }}</strong>. <a class="btn btn-primary" href="{% url 'exercises:workspace' exercise.pk %}">{% icon "play" %}Open the workspace</a></p>{% endif %}
   <div class="actions">
     {% if "start" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'start' %}">{% csrf_token %}<button class="btn btn-primary">{% icon "play" %}Start</button></form>{% endif %}
     {% if "resume" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'resume' %}">{% csrf_token %}<button class="btn btn-primary">{% icon "play" %}Resume</button></form>{% endif %}

@@ -2,6 +2,18 @@
 
 All thresholds are configurable instructional defaults, not validated predictors of passing.
 
+## Built in 1C
+
+- Three modes: **guided** (concept and worked example first), **independent** (problem first, help only on
+  request) and **free practice** (no objectives). Guided attempts are never recorded as unaided.
+- Five hint levels, opened in order; the complete solution needs confirmation. Assistance is summarised as
+  no help, some help (hints 1 and 2, the concept, or guided mode), substantial help (3 and 4) or solution
+  viewed. After substantial help, take a fresh variation.
+- Recall checkpoints: answer first, then see the model answer and a rubric, and rate yourself. The first
+  answer stands. No keyword matching, no AI service.
+- Two families, three levels each, two scenarios per level with randomised names and sizes.
+- Nothing is graded: no attempt counts toward proficiency or mastery.
+
 ## 1. Methodology mapped to mechanics
 
 | Principle | Where it acts in the software |

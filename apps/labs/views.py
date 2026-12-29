@@ -6,6 +6,8 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET, require_POST
 
+from apps.exercises.services import open_attempt
+
 from . import readiness, services
 from .models import HostReadinessReport, LabEnvironment, LabJob, LabPolicy, VirtualMachine
 from .profiles import PROFILES
@@ -39,6 +41,7 @@ def _lab_context(request):
         "template": TEMPLATES.get(lab.profile_key) if lab else None,
         "console_names": [f"rhl-{lab.id.hex}-{m.name}" for m in machines] if lab else [],
         "worker_needed": bool(job and job.is_active and not settings.RHCSA_JOBS_INLINE),
+        "exercise": open_attempt(request.user) if lab else None,
     }
 
 
