@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.curriculum",
     "apps.labs",
+    "apps.terminal",
+    "apps.exercises",
     "apps.analytics",
 ]
 
@@ -125,6 +127,11 @@ RHCSA_LAB_LIMITS = {
 }
 # Background jobs. Inline runs them inside the request (development and tests only).
 RHCSA_JOBS_INLINE = False
+RHCSA_TERMINAL = {
+    "ticket_seconds": 30, "tickets_per_minute": 40, "auth_seconds": 10, "session_seconds": 4 * 3600,
+    "sessions_per_user": 6, "recheck_seconds": 1.0, "message_bytes": 32 * 1024,
+    "input_bytes_per_second": 16 * 1024, "input_burst_bytes": 64 * 1024, "messages_per_second": 200,
+}
 RHCSA_JOB_HEARTBEAT_SECONDS = 10
 RHCSA_JOB_STALE_SECONDS = 90
 RHCSA_WORKER_POLL_SECONDS = 1

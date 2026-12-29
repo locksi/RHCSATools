@@ -1,0 +1,35 @@
+{% load ui %}{% with d=exercise.diagram %}
+<p class="badge badge-info">Conceptual model · not read from your machine</p>
+{% if d.kind == "permissions" %}
+  <div class="pmodel" data-users="{{ d.users|join:',' }}">
+    <p class="small muted">Every object on the way is checked. Type in what you observe (or propose), pick who is asking, and see which class applies.</p>
+    <div class="pmodel-rows">
+      {% for path in d.path %}
+      <fieldset class="pmodel-row" data-path="{{ path }}" data-kind="{% if forloop.last and d.path|length > 1 %}file{% else %}dir{% endif %}">
+        <legend class="mono">{{ path }}</legend>
+        <label>owner <input data-f="owner" autocomplete="off" spellcheck="false" aria-label="Owner of {{ path }}"></label>
+        <label>group <input data-f="group" autocomplete="off" spellcheck="false" aria-label="Group of {{ path }}"></label>
+        <label>octal <input data-f="mode" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Octal mode of {{ path }}"></label>
+        <output data-f="symbolic" class="mono"></output>
+      </fieldset>
+      {% endfor %}
+    </div>
+    <div class="fields">
+      <div><label for="who">Who is asking</label><select id="who" data-f="who">{% for user in d.users %}<option>{{ user }}</option>{% endfor %}</select></div>
+      <div><label for="groups">Their groups</label><input id="groups" data-f="groups" placeholder="comma separated" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div class="pmodel-result" data-f="result" role="status">Fill in the modes to see effective access.</div>
+  </div>
+{% elif d.kind == "lvm" %}
+  <div class="stackmap">
+    <p class="small muted">The starting layout defined by the exercise. Select a layer to see what it is.</p>
+    <button type="button" class="layer" data-explain="A directory where a file system's contents appear. Persistence is configured separately from mounting."><span>Mount point</span><span class="blocks">{% for v in d.volumes %}<span class="block mono">{{ v.mount }}</span>{% empty %}<span class="block is-empty">none yet</span>{% endfor %}</span></button>
+    <button type="button" class="layer" data-explain="Written onto a block device. It records its own size, which does not follow the device automatically."><span>File system</span><span class="blocks">{% for v in d.volumes %}<span class="block">{{ v.fs }}: size ?</span>{% empty %}<span class="block is-empty">none yet</span>{% endfor %}</span></button>
+    <button type="button" class="layer" data-explain="A block device made of extents taken from one volume group. It can be enlarged while in use."><span>Logical volume</span><span class="blocks">{% for v in d.volumes %}<span class="block mono">{{ v.name }} · {% if v.size_gib %}{{ v.size_gib }} GiB{% else %}size ?{% endif %}</span>{% empty %}<span class="block is-empty">none yet</span>{% endfor %}</span></button>
+    <button type="button" class="layer" data-explain="A pool of extents from one or more physical volumes. Free extents are what you can still allocate."><span>Volume group</span><span class="blocks">{% for g in d.groups %}<span class="block mono">{{ g.name }} on {{ g.disks|join:" + " }}</span>{% empty %}<span class="block is-empty">none yet</span>{% endfor %}</span></button>
+    <button type="button" class="layer" data-explain="A disk or partition labelled for LVM."><span>Physical volume</span><span class="blocks">{% for g in d.groups %}{% for disk in g.disks %}<span class="block mono">{{ disk }}</span>{% endfor %}{% empty %}<span class="block is-empty">none yet</span>{% endfor %}</span></button>
+    <button type="button" class="layer" data-explain="The virtual disks of your machine. Partitions are optional below a physical volume. Check which device is which before writing."><span>Disks</span><span class="blocks">{% for disk in d.disks %}<span class="block mono">{{ disk.name }} · {{ disk.size_gib }} GiB</span>{% endfor %}<span class="block">system disk (leave alone)</span></span></button>
+    <p class="layer-explain" role="status"></p>
+  </div>
+{% endif %}
+{% endwith %}

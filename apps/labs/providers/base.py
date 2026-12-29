@@ -45,6 +45,7 @@ class BaseImage:
     size_gib: int = 0
     sha256: str = ""
     registered_at: str = ""
+    packages: tuple[str, ...] = ()  # "name version" lines recorded when the image was prepared
 
 
 @dataclass(frozen=True)
@@ -78,6 +79,7 @@ class VMSpec:
     interfaces: tuple[InterfaceSpec, ...] = (InterfaceSpec("nic0"),)
     login_password: str = field(default="", repr=False)  # for this disposable machine only
     peers: tuple[str, ...] = ()  # names of all machines in the lab, for /etc/hosts
+    setup: dict = field(default_factory=dict)  # declarative exercise starting state, validated by labd
 
 
 @dataclass(frozen=True)
@@ -206,6 +208,17 @@ class VirtualizationProvider(ABC):
 
     @abstractmethod
     def connection_info(self, ref: VMRef) -> list[ConnectionInfo]: ...
+
+    def open_console(self, ref: VMRef, port: str):
+        """A connected socket carrying the machine's console bytes."""
+        raise CapabilityNotSupported("There is no terminal for this kind of lab")
+
+    def console_resize(self, ref: VMRef, port: str, rows: int, cols: int) -> None:
+        raise CapabilityNotSupported("There is no terminal for this kind of lab")
+
+    def setup_status(self, ref: VMRef) -> tuple[str, str]:
+        """("ok"|"pending"|"running"|"missing"|"failed", detail)."""
+        return "ok", ""
 
     @abstractmethod
     def resource_usage(self, ref: VMRef) -> ResourceUsage: ...

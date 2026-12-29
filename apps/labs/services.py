@@ -105,7 +105,7 @@ def _finish(job):
     return job
 
 
-def create_lab(user, template_key, *, start=False):
+def create_lab(user, template_key, *, start=False, setup=None, image=None):
     template = TEMPLATES.get(template_key)
     if template is None or not template.enabled:
         raise LabError("Unknown lab type.")
@@ -114,7 +114,7 @@ def create_lab(user, template_key, *, start=False):
     if not readiness.ready:
         raise LabError(readiness.summary)
     try:
-        image = choose_image(provider)
+        image = image or choose_image(provider)
     except ProviderError as exc:
         raise LabError(str(exc)) from exc
     check_limits(template, image)
@@ -122,7 +122,7 @@ def create_lab(user, template_key, *, start=False):
     try:
         with transaction.atomic():
             lab = LabEnvironment.objects.create(
-                owner=user, profile_key=template.key, provider=provider.name,
+                owner=user, profile_key=template.key, provider=provider.name, setup=setup or {},
                 host=settings.RHCSA_DEFAULT_HOST,
                 environment_type=EnvironmentType.SIMULATED if provider.is_simulated
                 else EnvironmentType.LIBVIRT,
@@ -139,7 +139,7 @@ def create_lab(user, template_key, *, start=False):
     return lab
 
 
-def perform(user, lab_id, action):
+def perform(user, lab_id, action, params=None):
     """Request one lifecycle action on a lab the user owns.
 
     Raises LabEnvironment.DoesNotExist for someone else's lab.
@@ -157,7 +157,7 @@ def perform(user, lab_id, action):
                 raise LabError("There is no checkpoint to restore.")
             lab.last_activity_at = timezone.now()
             lab.save(update_fields=["last_activity_at"])
-            job = jobs.enqueue(lab, action)
+            job = jobs.enqueue(lab, action, params)
     except IntegrityError:
         raise LabError("An operation is already running on this lab.") from None
     _finish(job)

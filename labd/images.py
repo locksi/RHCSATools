@@ -48,6 +48,11 @@ def qcow2_info(path: Path) -> dict:
     return info
 
 
+def _manifest(path: Path | None) -> list[str]:
+    """One "name version" line per installed package."""
+    return [line.strip() for line in path.read_text().splitlines() if line.strip()] if path else []
+
+
 class Registry:
     def __init__(self, state_dir: Path, kind: str = "images"):
         self.kind = kind
@@ -110,7 +115,7 @@ class Registry:
             "registered_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
             "compatibility": COMPATIBILITY.get((distro, version.split(".")[0]), "mechanics-only"),
             "validation": "registered", "boot_verified_at": "",
-            "packages": packages.read_text().split() if packages else [], "notes": notes[:500],
+            "packages": _manifest(packages), "notes": notes[:500],
         }
         self._write(record)
         return record

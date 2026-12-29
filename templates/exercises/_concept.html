@@ -1,0 +1,11 @@
+<div id="concept" class="stack">
+  {% if error %}<p class="field-error" role="alert">{{ error }}</p>{% endif %}
+  {% if show_concept %}
+    <p class="prose">{{ exercise.concept }}</p>
+    {% if guided and exercise.example %}<details><summary>Worked example (different names and values)</summary><pre class="solution">{{ exercise.example }}</pre></details>{% endif %}
+  {% else %}
+    <p class="muted small">The mechanism behind this exercise. Asking for it is recorded as help.</p>
+    <form method="post" action="{% url 'exercises:help' attempt.pk 'concept' %}" hx-post="{% url 'exercises:help' attempt.pk 'concept' %}" hx-target="#concept" hx-swap="outerHTML">{% csrf_token %}
+      <button class="btn" type="submit" id="concept-button"{% if not open %} disabled{% endif %}>{% load ui %}{% icon "book-open" %}Explain the concept</button></form>
+  {% endif %}
+</div>

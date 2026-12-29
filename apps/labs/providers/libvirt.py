@@ -5,9 +5,10 @@ which for a remote host is forwarded over SSH. This module never imports libvirt
 """
 import time
 
-from labd.client import call
+from labd.client import call, open_console
 from labd.config import read_token
 from labd.errors import LabdError
+from labd.guest import PORTS
 
 from .base import (
     BaseImage,
@@ -89,7 +90,8 @@ class LibvirtProvider(VirtualizationProvider):
             os_major=int(r["version"].split(".")[0]) if r["version"].split(".")[0].isdigit() else 0,
             distro=r["distro"], version=r["version"], compatibility=r["compatibility"],
             validation=r["validation"], arch=r["arch"], size_gib=r["virtual_size_gib"],
-            sha256=r["sha256"], registered_at=r["registered_at"]) for r in self._call("list_images", timeout=15)]
+            sha256=r["sha256"], registered_at=r["registered_at"],
+            packages=tuple(r.get("packages", ()))) for r in self._call("list_images", timeout=15)]
 
     def create_network(self, lab_id):
         self._call("create_network", lab=lab_id)
@@ -104,7 +106,7 @@ class LibvirtProvider(VirtualizationProvider):
         return self._vm("create_vm", spec.ref, image=spec.image_id, vcpus=spec.vcpus, memory_mib=spec.memory_mib,
                         disks=[{"name": d.name, "size_gib": d.size_gib} for d in spec.disks],
                         interfaces=len(spec.interfaces), password=spec.login_password,
-                        peers=list(spec.peers or (spec.ref.name,)))
+                        peers=list(spec.peers or (spec.ref.name,)), setup=spec.setup)
 
     def start_vm(self, ref):
         return self._vm("start_vm", ref)
@@ -152,7 +154,21 @@ class LibvirtProvider(VirtualizationProvider):
         self._call("destroy_vm", lab=ref.lab_id, vm=ref.name)
 
     def connection_info(self, ref) -> list[ConnectionInfo]:
-        return []  # the terminal is Milestone 1C
+        return [ConnectionInfo("console", port) for port in PORTS]
+
+    def open_console(self, ref, port):
+        try:
+            return open_console(self.socket_path, read_token(self.token_file), self.instance,
+                                lab=ref.lab_id, vm=ref.name, port=port)
+        except LabdError as exc:
+            raise ProviderRejected(exc.message) from None
+
+    def console_resize(self, ref, port, rows, cols):
+        self._call("console_resize", timeout=8, lab=ref.lab_id, vm=ref.name, port=port, rows=rows, cols=cols)
+
+    def setup_status(self, ref):
+        result = self._call("setup_status", timeout=12, lab=ref.lab_id, vm=ref.name)
+        return result["state"], result["detail"]
 
     def resource_usage(self, ref):
         info = self.inspect_vm(ref)

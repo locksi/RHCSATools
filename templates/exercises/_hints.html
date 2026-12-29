@@ -1,0 +1,19 @@
+{% load ui %}<div id="hints" class="stack">
+  {% if error %}<p class="field-error" role="alert">{{ error }}</p>{% endif %}
+  <p class="muted small">Help used so far: <strong>{{ attempt.assistance }}</strong>. {% if not guided %}Try on your own first; each hint is recorded.{% endif %}</p>
+  <ol class="hints">
+    {% for hint in hints %}
+    <li class="{% if hint.open %}is-open{% endif %}">
+      <span class="hint-name">{% if hint.level == 1 %}1 · Direction{% elif hint.level == 2 %}2 · Where to look{% elif hint.level == 3 %}3 · Command or file{% elif hint.level == 4 %}4 · Partial syntax{% else %}5 · Complete solution{% endif %}</span>
+      {% if hint.open %}
+        {% if hint.solution %}<pre class="solution">{{ hint.text }}</pre><p class="small">This attempt is now assisted. Try a fresh variation to show you can do it on your own.</p>{% else %}<p>{{ hint.text }}</p>{% endif %}
+      {% elif hint.next and open %}
+        <form method="post" action="{% url 'exercises:help' attempt.pk 'hint' %}" hx-post="{% url 'exercises:help' attempt.pk 'hint' %}" hx-target="#hints" hx-swap="outerHTML"{% if hint.solution %} hx-confirm="Show the complete solution? This attempt will be recorded as solved with the answer in view."{% endif %}>{% csrf_token %}
+          <input type="hidden" name="level" value="{{ hint.level }}">
+          {% if hint.solution %}<input type="hidden" name="confirm" value="yes">{% endif %}
+          <button class="btn hint-button" type="submit">{% if hint.solution %}Show the solution{% else %}Show this hint{% endif %}</button></form>
+      {% else %}<span class="muted small">{% icon "lock" %}Locked</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</div>

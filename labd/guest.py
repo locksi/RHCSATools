@@ -1,0 +1,199 @@
+"""What is put inside a lab machine: a small agent and the exercise's starting state.
+
+The application never sends commands. It sends a description (users, directories,
+files, volumes) which is validated here field by field and rendered into a fixed
+script. No value can add a command: names and paths match strict patterns and file
+contents travel base64-encoded.
+"""
+import base64
+import re
+
+from .errors import LabdError
+
+CHANNEL = "org.rhcsa.lab.0"
+ACCOUNT = re.compile(r"[a-z][a-z0-9_-]{0,30}\Z")
+PATH = re.compile(r"/(srv|data|mnt|opt/lab|var/lab)(/[a-z0-9][a-z0-9._-]{0,40}){1,5}\Z")
+MODE = re.compile(r"[0-7]{3,4}\Z")
+COMMAND = re.compile(r"[a-z][a-z0-9._-]{0,30}\Z")
+RESERVED = {"root", "student", "wheel", "sudo", "bin", "daemon", "adm", "mail", "sshd", "nobody", "users"}
+MAX_CONTENT = 4000
+PORTS = {"serial": "ttyS0", "tab1": "hvc0", "tab2": "hvc1"}
+
+AGENT = r"""#!/usr/bin/bash
+# Answers the lab host: terminal window size and exercise setup status. Nothing else.
+port=/dev/virtio-ports/__CHANNEL__
+while :; do
+  if [ -e "$port" ] && exec 3<>"$port"; then
+    while IFS=' ' read -r cmd tty rows cols <&3; do
+      case "$cmd" in
+        resize) [[ $tty =~ ^(ttyS0|hvc0|hvc1)$ && $rows =~ ^[0-9]{1,3}$ && $cols =~ ^[0-9]{1,3}$ ]] &&
+          stty -F "/dev/$tty" rows "$rows" cols "$cols" ;;
+        status) printf 'status %s\n' "$(cat /var/lib/rhcsa-lab/setup 2>/dev/null || echo pending)" >&3 ;;
+      esac
+    done
+    exec 3>&-
+  fi
+  sleep 0.5
+done
+""".replace("__CHANNEL__", CHANNEL)
+
+UNIT = """[Unit]
+Description=Lab terminal size and setup status
+
+[Service]
+ExecStart=/usr/bin/bash /usr/local/lib/rhcsa-lab/agent.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+"""
+
+BOOT = """#!/usr/bin/bash
+mkdir -p /var/lib/rhcsa-lab
+systemctl daemon-reload
+systemctl enable --now rhcsa-lab-agent.service serial-getty@hvc0.service serial-getty@hvc1.service
+bash /usr/local/lib/rhcsa-lab/setup.sh
+touch /etc/cloud/cloud-init.disabled
+"""
+
+
+def _bad(what):
+    raise LabdError("invalid", f"Invalid exercise setup: {what}")
+
+
+def _match(pattern, value, what):
+    if not isinstance(value, str) or not pattern.match(value) or ".." in value:
+        _bad(what)
+    return value
+
+
+def _account(value, what, allow_root=False):
+    _match(ACCOUNT, value, what)
+    if value in RESERVED and not (allow_root and value == "root"):
+        _bad(f"{what} is reserved")
+    return value
+
+
+def _keys(item, required, optional=()):
+    if not isinstance(item, dict) or not set(required) <= set(item) <= set(required) | set(optional):
+        _bad("unexpected or missing field")
+    return item
+
+
+def _list(spec, key, limit=12):
+    value = spec.get(key, [])
+    if not isinstance(value, list) or len(value) > limit:
+        _bad(key)
+    return value
+
+
+def _number(value, low, high, what):
+    if not isinstance(value, int) or isinstance(value, bool) or not low <= value <= high:
+        _bad(what)
+    return value
+
+
+def setup_script(spec: dict, disks: list[str]) -> str:
+    """Render a validated description into the script that prepares the machine."""
+    if not isinstance(spec, dict) or not set(spec) <= {"requires", "groups", "users", "dirs", "files", "volumes"}:
+        _bad("unknown section")
+    lines = []
+    for command in _list(spec, "requires", 30):
+        _match(COMMAND, command, "required command")
+        lines.append(f"command -v {command} >/dev/null || {{ status missing {command}; exit 0; }}")
+    for group in _list(spec, "groups"):
+        lines.append(f"groupadd {_account(group, 'group name')}")
+    for user in _list(spec, "users"):
+        _keys(user, ("name",), ("groups",))
+        groups = [_account(g, "group name") for g in _list(user, "groups")]
+        extra = f" -G {','.join(groups)}" if groups else ""
+        lines.append(f"useradd -m{extra} {_account(user['name'], 'user name')}")
+    for kind in ("dirs", "files"):
+        for item in _list(spec, kind):
+            _keys(item, ("path", "owner", "group", "mode"), ("content",) if kind == "files" else ())
+            path = _match(PATH, item["path"], "path")
+            owner = _account(item["owner"], "owner", allow_root=True)
+            group = _account(item["group"], "group", allow_root=True)
+            mode = _match(MODE, item["mode"], "mode")
+            if kind == "dirs":
+                lines.append(f"mkdir -p {path}")
+            else:
+                content = item.get("content", "")
+                if not isinstance(content, str) or len(content) > MAX_CONTENT:
+                    _bad("file content")
+                encoded = base64.b64encode(content.encode()).decode()
+                lines.append(f"mkdir -p {path.rsplit('/', 1)[0]}")
+                lines.append(f"printf %s '{encoded}' | base64 -d > {path}")
+            lines.append(f"chown {owner}:{group} {path}")
+            lines.append(f"chmod {int(mode, 8):05o} {path}")
+    lines += _volumes(spec.get("volumes", {}), disks)
+    body = "\n".join(lines)
+    return f"""#!/usr/bin/bash
+set -Eeuo pipefail
+mkdir -p /var/lib/rhcsa-lab
+status() {{ echo "$*" > /var/lib/rhcsa-lab/setup; }}
+trap 'status failed at step $LINENO' ERR
+status running
+{body}
+sync
+status ok
+"""
+
+
+def _volumes(spec, disks):
+    if not isinstance(spec, dict) or not set(spec) <= {"groups", "volumes", "extend"}:
+        _bad("volumes")
+    lines = []
+    for group in _list(spec, "groups", 4):
+        _keys(group, ("name", "disks"))
+        name = _account(group["name"], "volume group name")
+        devices = []
+        for disk in _list(group, "disks", 4):
+            if disk not in disks:
+                _bad("volume group uses a disk the machine does not have")
+            devices.append(f"/dev/disk/by-id/virtio-{disk}")
+        if not devices:
+            _bad("a volume group needs a disk")
+        lines.append(f"pvcreate -q {' '.join(devices)}")
+        lines.append(f"vgcreate -q {name} {' '.join(devices)}")
+    for volume in _list(spec, "volumes", 6):
+        _keys(volume, ("group", "name", "size_mib", "fs", "mount", "persist"))
+        group = _account(volume["group"], "volume group name")
+        name = _account(volume["name"], "volume name")
+        size = _number(volume["size_mib"], 32, 20000, "volume size")
+        fs = volume["fs"]
+        if fs not in ("xfs", "ext4"):
+            _bad("file system")
+        mount = _match(PATH, volume["mount"], "mount point")
+        device = f"/dev/{group}/{name}"
+        lines.append(f"lvcreate -q -y -W y -n {name} -L {size}M {group}")
+        lines.append(f"mkfs.{fs} -q {device}")
+        lines.append(f"mkdir -p {mount}")
+        if volume["persist"]:
+            lines.append(f"echo \"UUID=$(blkid -s UUID -o value {device}) {mount} {fs} defaults 0 0\" >> /etc/fstab")
+            lines.append("systemctl daemon-reload")
+        lines.append(f"mount {device} {mount}")
+        lines.append(f"echo 'Exercise data: keep me.' > {mount}/important.txt")
+    for extension in _list(spec, "extend", 4):
+        _keys(extension, ("group", "name", "add_mib"))
+        group = _account(extension["group"], "volume group name")
+        name = _account(extension["name"], "volume name")
+        add = _number(extension["add_mib"], 32, 20000, "extension size")
+        lines.append(f"lvextend -q -L +{add}M /dev/{group}/{name}")
+    return lines
+
+
+# Serial and virtio consoles default to a monochrome terminal type.
+PROFILE = """case "$(tty 2>/dev/null)" in /dev/ttyS0|/dev/hvc*) export TERM=xterm-256color ;; esac
+"""
+
+
+def cloud_init_files(spec: dict, disks: list[str]) -> list[dict]:
+    def entry(path, content, mode="0644"):
+        return {"path": path, "permissions": mode, "content": content}
+
+    return [entry("/usr/local/lib/rhcsa-lab/agent.sh", AGENT, "0755"),
+            entry("/usr/local/lib/rhcsa-lab/setup.sh", setup_script(spec, disks), "0700"),
+            entry("/usr/local/lib/rhcsa-lab/boot.sh", BOOT, "0700"),
+            entry("/etc/systemd/system/rhcsa-lab-agent.service", UNIT),
+            entry("/etc/profile.d/rhcsa-terminal.sh", PROFILE)]

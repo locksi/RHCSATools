@@ -6,6 +6,7 @@ NAV = [
     ("today", "Today's Session", "play", "analytics:today"),
     ("path", "Learning Path", "route", "curriculum:browser"),
     ("map", "Knowledge Map", "waypoints", "curriculum:map"),
+    ("exercises", "Exercises", "target", "exercises:catalogue"),
     ("lab", "Practice Lab", "square-terminal", "labs:home"),
     ("visual", "Visual Explorer", "eye", "core:visual"),
     ("challenges", "Challenges", "puzzle", "core:challenges"),

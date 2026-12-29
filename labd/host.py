@@ -175,6 +175,46 @@ class LibvirtHost:
                 found.append(group)
         return found[0], found[1]
 
+    def open_console(self, name: str, device: str | None) -> "LibvirtStream":
+        """A live stream to one console. device None is the serial console."""
+        if libvirt is None:
+            raise LabdError("unavailable", "python3-libvirt is not installed")
+        conn = stream = None
+        try:
+            conn = libvirt.open(self.uri)
+            domain = conn.lookupByName(name)
+            stream = conn.newStream(libvirt.VIR_STREAM_NONBLOCK)
+            domain.openConsole(device, stream, libvirt.VIR_DOMAIN_CONSOLE_FORCE)
+        except libvirt.libvirtError as exc:
+            if conn is not None:
+                conn.close()
+            raise LabdError("conflict", f"Console not available: {exc.get_error_message()}"[:300]) from None
+        return LibvirtStream(conn, stream)
+
+    def channel_request(self, name: str, channel: str, line: str, expect_reply: bool,
+                        seconds: float = 3.0) -> str:
+        """Send one line to the guest agent. Returns its one-line reply, or "" if none came."""
+        with self._conn() as conn:
+            domain = self._domain(conn, name)
+            stream = conn.newStream(libvirt.VIR_STREAM_NONBLOCK)
+            domain.openChannel(channel, stream, libvirt.VIR_DOMAIN_CHANNEL_FORCE)
+            reply = b""
+            deadline = time.monotonic() + seconds
+            try:
+                stream.send(line.encode() + b"\n")
+                while expect_reply and b"\n" not in reply and time.monotonic() < deadline:
+                    chunk = stream.recv(1024)
+                    if chunk == -2 or not chunk:
+                        time.sleep(0.05)
+                        continue
+                    reply = (reply + chunk)[-1024:]
+                if not expect_reply:
+                    time.sleep(0.1)  # let the line leave before the stream is torn down
+            finally:
+                with contextlib.suppress(libvirt.libvirtError):
+                    stream.abort()
+        return reply.split(b"\n", 1)[0].decode(errors="replace") if b"\n" in reply else ""
+
     def console_probe(self, name: str, seconds: float = 4.0) -> bool:
         """Is there a login prompt on the serial console? Never takes over a console in use."""
         with self._conn() as conn:
@@ -198,3 +238,40 @@ class LibvirtHost:
                 with contextlib.suppress(libvirt.libvirtError):
                     stream.abort()
         return b"login:" in seen
+
+
+class LibvirtStream:
+    """read() gives bytes, b"" when there is nothing yet, or None once the console has gone."""
+
+    def __init__(self, conn, stream):
+        self.conn, self.stream = conn, stream
+        self._lock = threading.Lock()
+
+    def read(self):
+        with self._lock:
+            try:
+                chunk = self.stream.recv(4096)
+            except libvirt.libvirtError:
+                return None
+        if chunk == -2:
+            return b""
+        return chunk or None
+
+    def write(self, data: bytes):
+        deadline = time.monotonic() + 5
+        while data and time.monotonic() < deadline:
+            with self._lock:
+                try:
+                    sent = self.stream.send(data)
+                except libvirt.libvirtError:
+                    return
+            if sent == -2 or sent == 0:
+                time.sleep(0.01)
+                continue
+            data = data[sent:]
+
+    def close(self):
+        with self._lock, contextlib.suppress(libvirt.libvirtError):
+            self.stream.abort()
+        with contextlib.suppress(libvirt.libvirtError):
+            self.conn.close()

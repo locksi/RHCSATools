@@ -4,6 +4,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
+from .guest import cloud_init_files
 from .images import run
 from .xmlgen import SUBNET, mac_address
 
@@ -15,7 +16,8 @@ def address(index: int) -> str:
 
 
 def documents(lab: str, vm: str, hostname: str, password_hash: str, interfaces: int, index: int,
-              peers: list[str], generation: str) -> dict[str, str]:
+              peers: list[str], generation: str, setup: dict | None = None,
+              disks: list[str] | None = None) -> dict[str, str]:
     """JSON is valid YAML, which avoids a YAML dependency and any quoting mistakes."""
     hosts = "".join(f"{address(i)} {peer}.lab.example {peer}\n" for i, peer in enumerate(peers))
     user_data = {
@@ -27,9 +29,10 @@ def documents(lab: str, vm: str, hostname: str, password_hash: str, interfaces: 
         "disable_root": False,
         "package_update": False,
         "package_upgrade": False,
-        "write_files": [{"path": "/etc/hosts", "append": True, "content": hosts}],
+        "write_files": [{"path": "/etc/hosts", "append": True, "content": hosts},
+                        *cloud_init_files(setup or {}, disks or [])],
         # Run once, then get out of the way of anything the learner changes.
-        "runcmd": [["touch", "/etc/cloud/cloud-init.disabled"]],
+        "runcmd": [["bash", "/usr/local/lib/rhcsa-lab/boot.sh"]],
     }
     ethernets = {}
     for number in range(interfaces):

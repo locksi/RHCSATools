@@ -1,0 +1,96 @@
+/* The practice workspace. The terminal gets whatever the side panels leave. */
+.main:has(.workspace) .content { max-width: none; padding: 12px 16px; gap: 0; height: calc(100dvh - 59px); }
+.main:has(.env-banner):has(.workspace) .content { height: calc(100dvh - 96px); }
+.workspace { display: flex; flex-direction: column; gap: 10px; min-height: 0; flex: 1; --left: 320px; --right: 320px; }
+.ws-top, .ws-bottom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ws-top form, .ws-bottom form { margin: 0; }
+.ws-title { flex: 1; min-width: 200px; }
+.ws-title h1 { font-size: 1.15rem; }
+.spacer { flex: 1; }
+.ws-notice { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--warn-bg); color: var(--warn); border-radius: 9px; padding: 8px 12px; }
+.ws-tabs { display: none; }
+.ws-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--left) 8px minmax(0, 1fr) 8px var(--right); }
+.ws-pane { min-width: 0; min-height: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; }
+.ws-left, .ws-right { position: relative; }
+.ws-scroll { overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.ws-scroll h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
+.ws-scroll ul { margin: 0; padding-left: 18px; }
+.ws-scroll summary { cursor: pointer; font-weight: 650; margin-bottom: 8px; }
+.ws-collapse { position: absolute; top: 4px; right: 4px; z-index: 2; }
+.ws-right .ws-collapse { transform: scaleX(-1); }
+.ws-pane.is-collapsed > .ws-scroll { display: none; }
+.workspace.left-collapsed { --left: 46px !important; }
+.workspace.right-collapsed { --right: 46px !important; }
+.ws-splitter { cursor: col-resize; touch-action: none; border-radius: 4px; }
+.ws-splitter:hover, .ws-splitter:focus-visible { background: var(--border-strong); }
+.checklist { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 6px; }
+.checklist label { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: .92rem; margin: 0; }
+.checklist input { flex: none; margin-top: 2px; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--border-strong); white-space: pre-wrap; }
+.prose { white-space: pre-line; }
+.solution { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-2); border-radius: 8px; padding: 10px; margin: 0; font-family: var(--mono); font-size: .8rem; }
+.hints { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 8px; }
+.hints li { border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.hints li.is-open { border-color: var(--info); }
+.hints form { margin: 0; }
+.hint-name { font-weight: 600; font-size: .85rem; }
+.checkpoint { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* Terminal */
+.ws-center { padding: 8px; gap: 6px; }
+.term-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.term-bar select { width: auto; min-height: 34px; }
+.term-tabs { display: flex; gap: 2px; }
+.term-tab { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.term-tab[aria-selected="true"] { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+.term-settings { position: relative; }
+.term-settings summary { list-style: none; }
+.term-settings summary::-webkit-details-marker { display: none; }
+.term-settings .menu { position: absolute; right: 0; top: 42px; z-index: 10; width: 250px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
+.term-login { color: var(--muted); }
+.term-screens { position: relative; flex: 1; min-height: 240px; border-radius: 8px; overflow: hidden; background: #0a0e18; }
+.term-screen { position: absolute; inset: 0; padding: 6px; }
+.term-screen .xterm { height: 100%; }
+.term-overlay { position: absolute; inset: auto 12px 12px 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--warn); border-radius: 10px; padding: 10px 14px; z-index: 5; }
+.term-empty { flex: 1; justify-content: center; }
+.ws-center:fullscreen { background: var(--bg); border: 0; border-radius: 0; }
+
+/* Focus mode: only the problem and the terminal. */
+.focus-mode .sidebar, .focus-mode .topbar, .focus-mode .env-banner { display: none; }
+.focus-mode .main { margin-left: 0; }
+.focus-mode .main:has(.workspace) .content, .focus-mode .main:has(.env-banner):has(.workspace) .content { height: 100dvh; }
+.focus-mode .workspace.workspace { --right: 46px; }
+.focus-mode .ws-right > .ws-scroll, .focus-mode .ws-bottom { display: none; }
+
+/* Conceptual models */
+.pmodel, .stackmap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+.pmodel-rows { display: flex; flex-direction: column; gap: 8px; }
+.pmodel-row { border: 1px solid var(--border); border-radius: 8px; margin: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr 70px; gap: 6px; }
+.pmodel-row legend { font-size: .76rem; overflow-wrap: anywhere; }
+.pmodel-row label { font-size: .72rem; font-weight: 500; margin: 0; color: var(--muted); }
+.pmodel-row input { min-height: 30px; padding: 3px 6px; }
+.pmodel-row output { grid-column: 1 / -1; font-size: .78rem; color: var(--muted); }
+.pmodel-result { border-radius: 8px; padding: 8px 10px; background: var(--surface-2); font-size: .88rem; white-space: pre-line; }
+.layer { display: grid; grid-template-columns: 82px 1fr; gap: 8px; align-items: center; text-align: left; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; background: transparent; color: var(--text); font: inherit; font-size: .8rem; cursor: pointer; }
+.layer[aria-pressed="true"] { border-color: var(--info); background: var(--info-bg); }
+.layer > span:first-child { font-weight: 600; }
+.blocks { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.block { border: 1px solid var(--border-strong); border-radius: 6px; padding: 2px 6px; overflow-wrap: anywhere; }
+.block.is-empty { border-style: dashed; color: var(--muted); }
+.layer-explain { font-size: .85rem; }
+
+@media (max-width: 1200px) { .workspace { --left: 270px; --right: 260px; } }
+@media (max-width: 960px) {
+  .main:has(.workspace) .content, .main:has(.env-banner):has(.workspace) .content { height: auto; padding: 10px; }
+  .ws-tabs { display: flex; gap: 6px; }
+  .ws-tabs .btn { flex: 1; }
+  .ws-tabs .btn[aria-pressed="true"] { background: var(--info-bg); color: var(--info); border-color: var(--info); }
+  .ws-grid { display: block; }
+  .ws-splitter, .ws-collapse { display: none; }
+  .ws-pane { display: none; }
+  .ws-grid[data-show="left"] .ws-left, .ws-grid[data-show="center"] .ws-center, .ws-grid[data-show="right"] .ws-right { display: flex; }
+  .ws-pane.is-collapsed > .ws-scroll { display: flex; }
+  .ws-center { height: 68dvh; }
+}

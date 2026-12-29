@@ -1,0 +1,9 @@
+<div id="prediction" class="stack">
+  {% if attempt.prediction %}<p class="small muted">Your prediction</p><blockquote>{{ attempt.prediction }}</blockquote>
+  {% elif open %}
+  <form class="stack-form" method="post" action="{% url 'exercises:help' attempt.pk 'predict' %}" hx-post="{% url 'exercises:help' attempt.pk 'predict' %}" hx-target="#prediction" hx-swap="outerHTML">{% csrf_token %}
+    <label for="prediction-text">{{ exercise.prediction }} <span class="muted">(optional)</span></label>
+    <textarea id="prediction-text" name="prediction" rows="3" maxlength="2000"></textarea>
+    <button class="btn" type="submit">Record prediction</button></form>
+  {% endif %}
+</div>

@@ -203,3 +203,25 @@ def test_a_simulated_lab_is_never_run_on_the_real_provider(user, settings, labd)
     settings.RHCSA_PROVIDER = "libvirt"
     services.perform(user, lab.id, "start")
     assert lab.is_simulated and not labd.host.domains
+
+
+def test_an_exercise_waits_for_the_guest_to_confirm_its_setup(user, real_lab_settings):
+    from apps.exercises import services as exercises
+
+    attempt = exercises.start(user, "independent", "lvm", 2)
+    assert attempt.setup_state == "ready" and attempt.environment_type == "libvirt"
+    assert [line for _, line in real_lab_settings.host.channel_lines] == ["status"]
+
+
+@pytest.mark.parametrize("reply,message", [("status missing lvcreate", "lvcreate"),
+                                           ("status failed at step 4", "could not be prepared")])
+def test_a_failed_setup_is_an_infrastructure_failure_not_an_attempt(user, real_lab_settings, reply, message):
+    from apps.exercises import services as exercises
+    from apps.exercises.models import Attempt
+
+    real_lab_settings.host.setup = reply
+    with pytest.raises(exercises.ExerciseError, match=message):
+        exercises.start(user, "independent", "lvm", 1)
+    attempt = Attempt.objects.get()
+    assert attempt.status == Attempt.Status.INFRASTRUCTURE and attempt.setup_state == "failed"
+    assert not real_lab_settings.host.domains

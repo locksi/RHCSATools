@@ -22,6 +22,8 @@ SAMPLE_ARGS = {
     "labs:action": ["00000000-0000-0000-0000-000000000000", "start"],
     "labs:cancel_job": ["00000000-0000-0000-0000-000000000000"],
     "labs:retry_job": ["00000000-0000-0000-0000-000000000000"],
+    "exercises:workspace": [1], "exercises:status": [1],
+    "exercises:help": [1, "hint"], "exercises:control": [1, "reset"],
 }
 
 

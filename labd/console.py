@@ -1,0 +1,116 @@
+"""One open stream per machine console, shared safely.
+
+The hub keeps the stream and recent output so a browser can reconnect without losing
+the screen. Only one client is attached at a time; attaching disconnects the previous one.
+Nothing typed or printed is logged or written to disk.
+"""
+import contextlib
+import socket
+import threading
+import time
+
+BACKLOG = 64 * 1024
+
+
+class Session:
+    def __init__(self, stream, on_close):
+        self.stream = stream
+        self.backlog = bytearray()
+        self.client = None
+        self.closed = False
+        self._lock = threading.Lock()
+        self._on_close = on_close
+        threading.Thread(target=self._read, daemon=True).start()
+
+    def _read(self):
+        idle = 0.01
+        while not self.closed:
+            data = self.stream.read()
+            if data is None:
+                break
+            if not data:
+                idle = min(idle * 1.5, 0.05)
+                time.sleep(idle)
+                continue
+            idle = 0.01
+            with self._lock:
+                self.backlog += data
+                del self.backlog[:-BACKLOG]
+                self._send(data)
+        self.close()
+
+    def _send(self, data):
+        if self.client is None:
+            return
+        try:
+            self.client.sendall(data)
+        except OSError:
+            self._drop()
+
+    def _drop(self):
+        if self.client is not None:
+            with contextlib.suppress(OSError):
+                self.client.shutdown(socket.SHUT_RDWR)
+            self.client = None
+
+    def attach(self, client):
+        with self._lock:
+            self._drop()
+            self.client = client
+            if self.backlog:
+                self._send(bytes(self.backlog))
+
+    def detach(self, client):
+        with self._lock:
+            if self.client is client:
+                self.client = None
+
+    def write(self, client, data: bytes):
+        if self.client is client and not self.closed:
+            self.stream.write(data)
+
+    def clear(self):
+        with self._lock:
+            self.backlog.clear()
+
+    def close(self):
+        with self._lock:
+            if self.closed:
+                return
+            self.closed = True
+            self._drop()
+        with contextlib.suppress(Exception):
+            self.stream.close()
+        self._on_close()
+
+
+class Hub:
+    def __init__(self):
+        self._sessions: dict[tuple, Session] = {}
+        self._lock = threading.RLock()
+
+    def get(self, key):
+        return self._sessions.get(key)
+
+    def open(self, key, opener) -> Session:
+        with self._lock:
+            session = self._sessions.get(key)
+            if session is None or session.closed:
+                session = self._sessions[key] = Session(opener(), lambda: self._forget(key))
+            return session
+
+    def _forget(self, key):
+        with self._lock:
+            if key in self._sessions and self._sessions[key].closed:
+                del self._sessions[key]
+
+    def _matching(self, instance, lab):
+        return [s for k, s in list(self._sessions.items()) if k[:2] == (instance, lab)]
+
+    def close_lab(self, instance, lab):
+        for session in self._matching(instance, lab):
+            session.close()
+
+    def clear_lab(self, instance, lab):
+        for session in self._matching(instance, lab):
+            session.clear()

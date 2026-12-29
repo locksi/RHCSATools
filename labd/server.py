@@ -25,9 +25,14 @@ logger = logging.getLogger("labd")
 class Handler(socketserver.StreamRequestHandler):
     timeout = 30
 
+    console = None
+
     def handle(self):
         try:
-            response = {"ok": True, "result": self._serve()}
+            result = self._serve()
+            if self.console is not None:
+                return self._relay()
+            response = {"ok": True, "result": result}
         except LabdError as exc:
             response = {"ok": False, "error": {"code": exc.code, "message": exc.message}}
         except Exception:
@@ -58,9 +63,32 @@ class Handler(socketserver.StreamRequestHandler):
         if version != PROTOCOL:
             raise LabdError("invalid", "Protocol version mismatch: update labd and the application together")
         result = dispatch(server.service, verb, instance, args)
-        if verb not in {"readiness", "capacity", "list_images", "list_labs", "inspect_vm", "boot_ready"}:
+        if verb == "console":
+            self.console, result = result, None
+        if verb not in {"readiness", "capacity", "list_images", "list_labs", "inspect_vm", "boot_ready",
+                        "setup_status", "console_resize"}:
             logger.info("%s %s %s %s", instance, verb, args.get("lab", ""), args.get("vm", ""))  # never secrets
         return result
+
+    def _relay(self):
+        """After the reply line, the connection is the console: raw bytes both ways."""
+        connection, session = self.connection, self.console
+        connection.settimeout(10)
+        connection.sendall(b'{"ok": true, "result": null}\n')
+        session.attach(connection)
+        try:
+            while not session.closed:
+                try:
+                    data = connection.recv(4096)
+                except TimeoutError:
+                    continue
+                if not data:
+                    break
+                session.write(connection, data)
+        except OSError:
+            pass
+        finally:
+            session.detach(connection)
 
 
 class Server(socketserver.ThreadingUnixStreamServer):

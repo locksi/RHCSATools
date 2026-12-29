@@ -1,0 +1,121 @@
+{% extends "base.html" %}{% load static ui %}
+{% block title %}{{ attempt.title }}{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'vendor/xterm.css' %}">
+  <link rel="stylesheet" href="{% static 'css/workspace.css' %}">
+  <script src="{% static 'vendor/xterm.js' %}" defer></script>
+  <script src="{% static 'vendor/xterm-addon-fit.js' %}" defer></script>
+  <script src="{% static 'js/workspace.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="workspace" id="workspace" data-attempt="{{ attempt.pk }}" data-nonce="{{ nonce }}" data-open="{{ open|yesno:'1,0' }}"
+     data-lab="{{ lab.pk|default:'' }}" data-status-url="{% url 'exercises:status' attempt.pk %}" data-study-url="{% url 'exercises:study' %}"
+     data-ticket-url="{% url 'terminal:ticket' %}" data-extend-url="{% url 'exercises:control' attempt.pk 'extend' %}"
+     data-terminal="{{ terminal_available|yesno:'1,0' }}" data-seconds="{{ attempt.active_seconds }}">
+
+  <div class="ws-top" role="toolbar" aria-label="Exercise">
+    <div class="ws-title"><h1>{{ attempt.title }}</h1>
+      <p class="muted small">{{ attempt.get_mode_display }}{% if attempt.difficulty %} · {{ attempt.difficulty }}{% endif %}</p></div>
+    <span class="badge" title="Active study time recorded for this attempt">{% icon "clock" %}<span class="sr-only">Active time</span><span id="ws-timer">{{ attempt.active_seconds|duration }}</span></span>
+    <span class="badge" id="ws-machine">{% if lab %}Machine: {{ lab.get_status_display|lower }}{% else %}No machine{% endif %}</span>
+    <span class="badge" id="ws-connection" role="status">{% if terminal_available %}Terminal: connecting{% else %}No terminal{% endif %}</span>
+    <button class="btn" type="button" id="ws-focus" aria-pressed="false">{% icon "eye" %}Focus</button>
+    {% if open and lab %}<form method="post" action="{% url 'exercises:control' attempt.pk 'save' %}">{% csrf_token %}<button class="btn" type="submit">{% icon "save" %}Save and exit</button></form>
+    {% else %}<a class="btn" href="{% url 'exercises:catalogue' %}">All exercises</a>{% endif %}
+  </div>
+
+  <div class="ws-notice" id="ws-idle" hidden role="alert">
+    <span></span>
+    <button class="btn btn-primary" type="button" data-do="extend">Keep working</button>
+  </div>
+  {% if not open %}<div class="ws-notice" role="status"><span><strong>{{ attempt.get_status_display }}.</strong> {{ attempt.setup_detail }} Nothing was graded.</span></div>{% endif %}
+
+  <div class="ws-tabs" role="group" aria-label="Show panel">
+    <button class="btn" type="button" data-pane="left" aria-pressed="false">Exercise</button>
+    <button class="btn" type="button" data-pane="center" aria-pressed="true">Terminal</button>
+    <button class="btn" type="button" data-pane="right" aria-pressed="false">Help</button>
+  </div>
+
+  <div class="ws-grid" data-show="center">
+    <aside class="ws-pane ws-left" aria-label="Exercise" data-study="reading">
+      <button class="btn btn-icon ws-collapse" type="button" data-collapse="left" aria-expanded="true" aria-label="Hide the exercise panel">{% icon "panel-left" %}</button>
+      <div class="ws-scroll" tabindex="0">
+      {% if exercise %}
+        <section><h2>Scenario</h2><p>{{ exercise.scenario }}</p></section>
+        <section><h2>Requirements</h2>
+          <ul class="checklist">{% for item in exercise.requirements %}<li><label><input type="checkbox" data-check="{{ forloop.counter }}"><span>{{ item }}</span></label></li>{% endfor %}</ul>
+          <p class="help">Your own checklist. Ticking a box does not grade anything.</p></section>
+        <section><h2>Constraints</h2><ul>{% for item in exercise.constraints %}<li>{{ item }}</li>{% endfor %}</ul></section>
+        <section><h2>You will practise</h2><ul class="muted small">{% for item in exercise.learning %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% if attempt.objectives %}<p class="small muted">Exam objectives: {% for code in attempt.objectives %}<span class="tag">{{ code }}</span> {% endfor %}</p>{% endif %}</section>
+        <section>{% include "exercises/_prediction.html" %}</section>
+        <section><h2>Hints</h2>{% include "exercises/_hints.html" %}</section>
+      {% else %}
+        <section><h2>Free practice</h2><p>No objectives. Experiment, break things, and reset when you like. Checkpoints are on the <a href="{% url 'labs:home' %}">lab page</a> (the machine must be powered off).</p></section>
+      {% endif %}
+      </div>
+    </aside>
+    <div class="ws-splitter" role="separator" aria-orientation="vertical" aria-label="Resize the exercise panel" tabindex="0" data-split="left"></div>
+
+    <section class="ws-pane ws-center" aria-label="Terminal" data-study="terminal">
+      <div class="term-bar">
+        {% if machines %}<label class="sr-only" for="term-machine">Machine</label>
+        <select id="term-machine">{% for m in machines %}<option value="{{ m.name }}">{{ m.name }}</option>{% endfor %}</select>{% endif %}
+        <div class="term-tabs" role="tablist" aria-label="Terminals">
+          {% for port, label in ports %}<button type="button" role="tab" class="term-tab" data-port="{{ port }}" id="tab-{{ port }}" aria-controls="screen-{{ port }}" aria-selected="{{ forloop.first|yesno:'true,false' }}">{{ label }}</button>{% endfor %}
+        </div>
+        <span class="spacer"></span>
+        <details class="term-settings"><summary class="btn btn-icon" aria-label="Terminal settings">{% icon "settings" %}</summary>
+          <div class="menu">
+            <label for="set-font">Font size</label><input id="set-font" type="number" min="10" max="28" value="14">
+            <label for="set-scheme">Colours</label><select id="set-scheme"><option value="match">Match the page</option><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option></select>
+            <label for="set-scroll">Scrollback lines</label><select id="set-scroll"><option>1000</option><option selected>5000</option><option>20000</option></select>
+            <p class="help">Ctrl+Shift+C copies the selection, Ctrl+Shift+V pastes. Ctrl+Alt+E leaves the terminal with the keyboard. Your browser keeps Ctrl+W and Ctrl+T for itself except in full screen.</p>
+          </div></details>
+        <button class="btn btn-icon" type="button" id="term-reconnect" aria-label="Reconnect the terminal">{% icon "refresh-cw" %}</button>
+        <button class="btn btn-icon" type="button" id="term-full" aria-label="Full screen terminal">{% icon "maximize" %}</button>
+      </div>
+      {% if terminal_available %}
+        {% if lab.login_password %}<p class="term-login small">Log in as <code>student</code>, password <code id="term-password">{{ lab.login_password }}</code> (this disposable machine only). If the screen is blank, press Enter.</p>{% endif %}
+        <div class="term-screens">
+          {% for port, label in ports %}<div class="term-screen" id="screen-{{ port }}" role="tabpanel" aria-labelledby="tab-{{ port }}"{% if not forloop.first %} hidden{% endif %}></div>{% endfor %}
+          <div class="term-overlay" id="term-overlay" hidden><p></p><button class="btn btn-primary" type="button" data-do="reconnect">Reconnect</button></div>
+        </div>
+      {% else %}
+        <div class="empty term-empty"><strong>No terminal here.</strong>
+          <span>{% if lab %}This lab is simulated: no Linux machine exists, so no terminal is shown. Run the app with a lab host for a real one.{% else %}The machine for this attempt no longer exists.{% endif %}</span></div>
+      {% endif %}
+      <p class="muted small" id="ws-progress" role="status"></p>
+      {% if open and lab and lab.status == "stopped" %}<form method="post" action="{% url 'exercises:control' attempt.pk 'start' %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% icon "power" %}Power the machine on</button></form>{% endif %}
+    </section>
+    <div class="ws-splitter" role="separator" aria-orientation="vertical" aria-label="Resize the help panel" tabindex="0" data-split="right"></div>
+
+    <aside class="ws-pane ws-right" aria-label="Help and diagrams" data-study="review">
+      <button class="btn btn-icon ws-collapse" type="button" data-collapse="right" aria-expanded="true" aria-label="Hide the help panel">{% icon "panel-left" %}</button>
+      <div class="ws-scroll" tabindex="0">
+      {% if exercise %}
+        <details open><summary>Concept diagram</summary>{% include "exercises/_diagram.html" %}</details>
+        <details{% if show_concept %} open{% endif %}><summary>Explanation</summary>{% include "exercises/_concept.html" %}</details>
+        <details><summary>Recall checkpoints</summary>{% include "exercises/_prompts.html" %}</details>
+        <details><summary>Grading feedback</summary><p class="muted">Automated grading arrives in a later version. Until then nothing is marked right or wrong, and no attempt counts as mastery.</p></details>
+      {% else %}<p class="muted">Use <code>man</code> and <code>--help</code> inside the machine.</p>{% endif %}
+      </div>
+    </aside>
+  </div>
+
+  <div class="ws-bottom" role="toolbar" aria-label="Attempt actions">
+    {% if exercise %}
+      {% if open %}<button class="btn" type="button" data-do="hint">{% icon "info" %}Request hint</button>
+      <button class="btn" type="button" data-do="concept">{% icon "book-open" %}Explain concept</button>{% endif %}
+      <form method="post" action="{% url 'exercises:control' attempt.pk 'retry' %}" data-confirm="Start this problem again on a new machine? The current machine is destroyed.">{% csrf_token %}<button class="btn" type="submit">{% icon "rotate-ccw" %}Retry</button></form>
+      <form method="post" action="{% url 'exercises:control' attempt.pk 'variation' %}" data-confirm="Start a different version of this exercise? The current machine is destroyed.">{% csrf_token %}<button class="btn" type="submit">{% icon "repeat" %}Fresh variation</button></form>
+    {% endif %}
+    {% if open %}
+      {% if lab %}<form method="post" action="{% url 'exercises:control' attempt.pk 'reset' %}" data-confirm="Rebuild the machine from the clean image? Everything you changed is lost.">{% csrf_token %}<button class="btn" type="submit">{% icon "undo-2" %}Reset environment</button></form>{% endif %}
+      <span class="spacer"></span>
+      {% if exercise %}<form method="post" action="{% url 'exercises:control' attempt.pk 'finish' %}" data-confirm="End the exercise as finished? It is not graded, and the machine is destroyed.">{% csrf_token %}<button class="btn" type="submit">{% icon "circle-check" %}I have finished (not graded)</button></form>{% endif %}
+      <form method="post" action="{% url 'exercises:control' attempt.pk 'abandon' %}" data-confirm="End the exercise? The machine is destroyed.">{% csrf_token %}<button class="btn btn-danger" type="submit">{% icon "circle-x" %}End exercise</button></form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

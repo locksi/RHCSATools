@@ -7,6 +7,8 @@ no other kind of interface.
 import hashlib
 import xml.etree.ElementTree as ET
 
+from .guest import CHANNEL
+
 NS = "urn:rhcsa-lab:1"
 ET.register_namespace("rhl", NS)
 PREFIX = "rhl-"
@@ -127,6 +129,13 @@ def domain(*, instance: str, lab: str, vm: str, kvm: bool, vcpus: int, memory_mi
     _sub(serial, "target", port="0")
     console = _sub(devices, "console", type="pty")
     _sub(console, "target", type="serial", port="0")
+    # Extra terminals and the resize/status channel are virtio devices, not network connections.
+    for port, alias in enumerate(("ua-tab1", "ua-tab2"), start=1):
+        extra = _sub(devices, "console", type="pty")
+        _sub(extra, "target", type="virtio", port=str(port))
+        _sub(extra, "alias", name=alias)
+    channel = _sub(devices, "channel", type="unix")
+    _sub(channel, "target", type="virtio", name=CHANNEL)
     rng = _sub(devices, "rng", model="virtio")
     _sub(rng, "backend", "/dev/urandom", model="random")
     video = _sub(devices, "video")

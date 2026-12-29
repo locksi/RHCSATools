@@ -1,12 +1,14 @@
 """The verbs labd offers. Arguments are validated; objects are found only by instance and lab id."""
 import json
 import os
+import re
 import shutil
 import threading
 from pathlib import Path
 
-from . import seed, validate, xmlgen
+from . import guest, seed, validate, xmlgen
 from .config import Config
+from .console import Hub
 from .errors import LabdError
 from .images import GIB, Registry, run
 
@@ -22,6 +24,7 @@ class Service:
         self.media = Registry(self.state, "media")
         self.labs = self.state / "labs"
         self._lock = threading.RLock()  # one mutating operation at a time: simple and enough for one host
+        self.consoles = Hub()
 
     def prepare(self):
         for directory in (self.state, self.labs):
@@ -135,7 +138,7 @@ class Service:
             self.host.ensure_network(xmlgen.network_name(lab), xmlgen.network(instance, lab))
 
     def create_vm(self, instance, lab, vm, image, vcpus, memory_mib, disks, interfaces, password,
-                  peers=None, media=""):
+                  peers=None, media="", setup=None):
         limits = self.config.limits
         validate.name(vm, "machine name")
         validate.integer(vcpus, 1, limits.max_vcpus, "vCPUs")
@@ -154,6 +157,7 @@ class Service:
         if len({d["name"] for d in wanted} | {SYSTEM_DISK}) != len(wanted) + 1:
             raise LabdError("invalid", "Disk names must be unique and not 'root'")
         peers = [validate.name(p, "peer") for p in (peers or [vm])]
+        guest.setup_script(setup or {}, [d["name"] for d in wanted])  # reject a bad setup before building
         image_record = self.images.verify(validate.image_id(image))
         media_path = str(self.media.path(self.media.verify(media)["id"])) if media else ""
 
@@ -171,7 +175,7 @@ class Service:
             record["vms"][vm] = machine
             self._save(record)
             try:
-                self._build(instance, lab, vm, machine, password, peers, index)
+                self._build(instance, lab, vm, machine, password, peers, index, setup or {})
             except Exception:
                 self._destroy_machine(record, vm)
                 raise
@@ -189,7 +193,7 @@ class Service:
         if shutil.disk_usage(self.state).free // GIB < limits.min_free_disk_gib:
             raise LabdError("limit", "The host is low on disk space")
 
-    def _build(self, instance, lab, vm, machine, password, peers, index):
+    def _build(self, instance, lab, vm, machine, password, peers, index, setup):
         system = self._disk_path(lab, vm, SYSTEM_DISK)
         run(["qemu-img", "create", "-q", "-f", "qcow2", "-F", "qcow2",
              "-b", str(self.images.path(machine["image_id"])), str(system)])
@@ -202,7 +206,8 @@ class Service:
             os.chmod(path, 0o600)
         iso = self._directory(lab) / f"{vm}-seed.iso"
         seed.build_iso(iso, seed.documents(lab, vm, vm, seed.hash_password(password), machine["interfaces"],
-                                           index, peers, os.urandom(4).hex()))
+                                           index, peers, os.urandom(4).hex(), setup,
+                                           [d["name"] for d in machine["disks"]]))
         cdroms = [str(iso)] + ([machine["media"]] if machine["media"] else [])
         self.host.ensure_network(xmlgen.network_name(lab), xmlgen.network(instance, lab))
         self.host.define_domain(xmlgen.domain(
@@ -219,6 +224,10 @@ class Service:
             if state != target:  # repeating a request is harmless
                 if state not in allowed:
                     raise LabdError("conflict", f"Cannot do that while the machine is {state}")
+                if verb == "reboot":
+                    self.consoles.clear_lab(instance, lab)  # so the old login prompt is not mistaken for ready
+                elif verb in {"create", "destroy"}:
+                    self.consoles.close_lab(instance, lab)
                 self.host.action(name, verb)
             return self._info(lab, vm, machine)
 
@@ -260,10 +269,48 @@ class Service:
 
     def boot_ready(self, instance, lab, vm):
         _, machine = self._machine(instance, lab, vm)
-        ready = self.host.console_probe(xmlgen.domain_name(lab, vm))
+        watched = self.consoles.get((instance, lab, vm, "serial"))
+        if watched is not None and not watched.closed:  # someone is watching it boot: do not take it over
+            ready = b"login:" in bytes(watched.backlog)
+        else:
+            ready = self.host.console_probe(xmlgen.domain_name(lab, vm))
         if ready:
             self.images.mark_boot_verified(machine["image_id"])
         return ready
+
+    # --- terminals -----------------------------------------------------------
+
+    def console(self, instance, lab, vm, port):
+        """The shared session for one console; the server relays bytes to and from it."""
+        self._machine(instance, lab, vm)
+        if port not in guest.PORTS:
+            raise LabdError("invalid", "Unknown terminal")
+        name = xmlgen.domain_name(lab, vm)
+        if self.host.state(name) not in {"running", "paused"}:
+            raise LabdError("conflict", "The machine is not running")
+        device = None if port == "serial" else f"ua-{port}"
+        return self.consoles.open((instance, lab, vm, port), lambda: self.host.open_console(name, device))
+
+    def console_resize(self, instance, lab, vm, port, rows, cols):
+        self._machine(instance, lab, vm)
+        if port not in guest.PORTS:
+            raise LabdError("invalid", "Unknown terminal")
+        validate.integer(rows, 5, 300, "Rows")
+        validate.integer(cols, 20, 500, "Columns")
+        self.host.channel_request(xmlgen.domain_name(lab, vm), guest.CHANNEL,
+                                  f"resize {guest.PORTS[port]} {rows} {cols}", expect_reply=False)
+
+    def setup_status(self, instance, lab, vm):
+        """How far the guest got with its starting state: ok, running, pending, failed or missing."""
+        self._machine(instance, lab, vm)
+        reply = self.host.channel_request(xmlgen.domain_name(lab, vm), guest.CHANNEL, "status",
+                                          expect_reply=True)
+        words = reply.split()
+        if len(words) < 2 or words[0] != "status" or words[1] not in {"ok", "running", "failed", "missing"}:
+            return {"state": "pending", "detail": ""}
+        # The guest is not trusted: keep only a short, plain description.
+        detail = re.sub(r"[^A-Za-z0-9 ._-]", "", " ".join(words[2:]))[:80]
+        return {"state": words[1], "detail": detail}
 
     # --- devices -------------------------------------------------------------
 
@@ -367,6 +414,7 @@ class Service:
 
     def _destroy_machine(self, record, vm):
         lab = record["lab"]
+        self.consoles.close_lab(record["instance"], lab)
         self.host.remove_domain(xmlgen.domain_name(lab, vm))
         directory = self._directory(lab)
         for path in [*directory.glob(f"{vm}-*"), *directory.glob(f"checkpoints/*/{vm}-*")]:
@@ -393,6 +441,7 @@ class Service:
             path = directory / "lab.json"
             if path.exists() and json.loads(path.read_text())["instance"] != instance:
                 return  # another instance's lab: not ours to touch
+            self.consoles.close_lab(instance, lab)
             domains, networks = self.host.tagged()
             for name, tag in domains:
                 if tag["instance"] == instance and tag["lab"] == lab:
@@ -409,11 +458,13 @@ VERBS = {
     "readiness": ((), ()), "capacity": ((), ()), "list_images": ((), ()), "list_labs": ((), ()),
     "validate_image": (("image",), ()), "create_network": (("lab",), ()), "destroy_lab": (("lab",), ()),
     "create_vm": (("lab", "vm", "image", "vcpus", "memory_mib", "disks", "interfaces", "password"),
-                  ("peers", "media")),
+                  ("peers", "media", "setup")),
     **{verb: (("lab", "vm"), ()) for verb in (
         "start_vm", "shutdown_vm", "force_off_vm", "restart_vm", "pause_vm", "resume_vm", "inspect_vm",
         "boot_ready", "attach_interface", "destroy_vm")},
     "attach_disk": (("lab", "vm", "name", "size_gib"), ()),
+    "setup_status": (("lab", "vm"), ()), "console": (("lab", "vm", "port"), ()),
+    "console_resize": (("lab", "vm", "port", "rows", "cols"), ()),
     "create_checkpoint": (("lab", "vm", "name"), ()), "restore_checkpoint": (("lab", "vm", "name"), ()),
 }
 

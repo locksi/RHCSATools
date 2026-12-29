@@ -219,7 +219,8 @@ def _build(lab, provider, context):
         info = provider.create_vm(VMSpec(
             ref=_ref(lab, machine), image_id=lab.image_id, vcpus=machine.vcpus,
             memory_mib=machine.memory_mib, disks=disks, peers=names, login_password=lab.login_password,
-            interfaces=tuple(InterfaceSpec(f"nic{n}") for n in range(item.interfaces))))
+            interfaces=tuple(InterfaceSpec(f"nic{n}") for n in range(item.interfaces)),
+            setup=lab.setup if number == 1 else {}))
         machine.state = info.state.value
         machine.address = info.interfaces[0].address if info.interfaces else ""
         machine.save(update_fields=["state", "address"])
@@ -235,6 +236,27 @@ def _start(lab, provider, context):
             info = provider.start_vm(ref)
         _record_state(machine, info)
     _wait_for_boot(provider, lab, machines, context)
+    if lab.setup:
+        _wait_for_setup(provider, lab, machines[0], context)
+
+
+def _wait_for_setup(provider, lab, machine, context):
+    """An exercise is offered only once the guest confirms its starting state exists."""
+    deadline = min(context.deadline, time.monotonic() + settings.RHCSA_BOOT_TIMEOUT_SECONDS)
+    context.step("Preparing the exercise inside the machine")
+    while True:
+        state, detail = provider.setup_status(_ref(lab, machine))
+        if state == "ok":
+            return
+        if state == "missing":
+            raise ProviderRejected(f"This base image cannot run the exercise: the command '{detail}' is "
+                                   "not installed. Register a prepared image (see the base image guide).")
+        if state == "failed":
+            raise ProviderRejected(f"The exercise could not be prepared ({detail or 'unknown step'}).")
+        if time.monotonic() > deadline:
+            raise ProviderRejected("The exercise was not ready in time.")
+        time.sleep(settings.RHCSA_BOOT_POLL_SECONDS)
+        context.check()
 
 
 def _apply(lab, job, provider, context):

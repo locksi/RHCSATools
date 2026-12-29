@@ -10,6 +10,9 @@ class FakeHost:
         self.fail_on = set()
         self.boots = True
         self.available_mib = 16000
+        self.consoles = []  # fake streams: they echo, they are not shells
+        self.setup = "status ok"
+        self.channel_lines = []
 
     def _maybe_fail(self, what):
         if what in self.fail_on:
@@ -57,3 +60,33 @@ class FakeHost:
 
     def console_probe(self, name, seconds=4.0):
         return self.boots
+
+    def open_console(self, name, device):
+        stream = FakeStream()
+        self.consoles.append((name, device, stream))
+        return stream
+
+    def channel_request(self, name, channel, line, expect_reply, seconds=3.0):
+        self.channel_lines.append((name, line))
+        return self.setup if expect_reply else ""
+
+
+class FakeStream:
+    """Echoes what is written. It exists to test plumbing, never to stand in for Linux."""
+
+    def __init__(self):
+        self.pending = [b"fake console\r\n"]
+        self.written = b""
+        self.closed = False
+
+    def read(self):
+        if self.closed:
+            return None
+        return self.pending.pop(0) if self.pending else b""
+
+    def write(self, data):
+        self.written += data
+        self.pending.append(data)
+
+    def close(self):
+        self.closed = True

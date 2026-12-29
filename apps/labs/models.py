@@ -35,6 +35,7 @@ class LabEnvironment(models.Model):
     distro_version = models.CharField(max_length=20, blank=True)
     emulated = models.BooleanField(default=False)
     login_password = models.CharField(max_length=64, blank=True)  # disposable, isolated machine only
+    setup = models.JSONField(default=dict, blank=True)  # exercise starting state, re-applied on reset
     last_error = models.CharField(max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField()

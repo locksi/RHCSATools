@@ -29,3 +29,31 @@ def call(socket_path: str, token: str, instance: str, verb: str, timeout: float 
         error = response.get("error", {})
         raise LabdError(error.get("code", "failed"), error.get("message", "labd error"))
     return response.get("result")
+
+
+def open_console(socket_path: str, token: str, instance: str, **args) -> socket.socket:
+    """Like call("console"), but the connection stays open and becomes the console byte stream."""
+    request = {"v": PROTOCOL, "token": token, "instance": instance, "verb": "console", "args": args}
+    connection = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        connection.settimeout(20)
+        connection.connect(socket_path)
+        connection.sendall(json.dumps(request).encode() + b"\n")
+        line = b""
+        while not line.endswith(b"\n") and len(line) < 4096:  # byte by byte: console output follows at once
+            byte = connection.recv(1)
+            if not byte:
+                break
+            line += byte
+        response = json.loads(line)
+        if not response.get("ok"):
+            error = response.get("error", {})
+            raise LabdError(error.get("code", "failed"), error.get("message", "labd error"))
+    except (OSError, ValueError):
+        connection.close()
+        raise LabdError("unavailable", "Cannot open the console") from None
+    except LabdError:
+        connection.close()
+        raise
+    connection.settimeout(None)
+    return connection

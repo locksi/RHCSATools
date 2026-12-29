@@ -1,0 +1,26 @@
+<div id="prompts" class="stack">
+  {% if error %}<p class="field-error" role="alert">{{ error }}</p>{% endif %}
+  <p class="muted small">Answer from memory, then compare. You rate yourself; nothing is scored by keywords.</p>
+  {% for prompt, reflection in prompts %}
+  <section class="checkpoint">
+    <h3>{{ prompt.question }}</h3>
+    {% if reflection %}
+      <blockquote>{{ reflection.response }}</blockquote>
+      <p class="small muted">Model answer</p><p>{{ prompt.model_answer }}</p>
+      <ul class="small">{% for item in prompt.rubric %}<li>{{ item }}?</li>{% endfor %}</ul>
+      {% if reflection.self_rating %}<p class="small">Your rating: <strong>{{ reflection.get_self_rating_display }}</strong></p>
+      {% else %}
+      <form class="actions" method="post" action="{% url 'exercises:help' attempt.pk 'rate' %}" hx-post="{% url 'exercises:help' attempt.pk 'rate' %}" hx-target="#prompts" hx-swap="outerHTML">{% csrf_token %}
+        <input type="hidden" name="key" value="{{ prompt.key }}">
+        {% for value, label in ratings %}<button class="btn" type="submit" name="rating" value="{{ value }}">{{ label }}</button>{% endfor %}</form>
+      {% endif %}
+    {% else %}
+      <form class="stack-form" method="post" action="{% url 'exercises:help' attempt.pk 'answer' %}" hx-post="{% url 'exercises:help' attempt.pk 'answer' %}" hx-target="#prompts" hx-swap="outerHTML">{% csrf_token %}
+        <input type="hidden" name="key" value="{{ prompt.key }}">
+        <label class="sr-only" for="answer-{{ prompt.key }}">Your answer</label>
+        <textarea id="answer-{{ prompt.key }}" name="response" rows="3" minlength="10" maxlength="2000" required></textarea>
+        <button class="btn" type="submit">Submit and compare</button></form>
+    {% endif %}
+  </section>
+  {% empty %}<p class="muted">Free practice has no checkpoints.</p>{% endfor %}
+</div>
