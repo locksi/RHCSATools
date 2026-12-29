@@ -155,7 +155,17 @@ report to `integration-results/`. See [troubleshooting.md](troubleshooting.md).
 
 ### 6. Web server
 
-For Nginx, create a certificate for your host name, copy [deploy/nginx.conf](../deploy/nginx.conf) to
+A self-signed certificate for use on this machine (your browser will warn once):
+
+```bash
+sudo openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj /CN=rhcsa.home.arpa -addext subjectAltName=DNS:rhcsa.home.arpa -keyout /etc/pki/tls/private/rhcsa.key -out /etc/pki/tls/certs/rhcsa.crt
+```
+
+```bash
+echo '127.0.0.1 rhcsa.home.arpa' | sudo tee -a /etc/hosts
+```
+
+For Nginx, create a certificate for your host name (or use the one above), copy [deploy/nginx.conf](../deploy/nginx.conf) to
 `/etc/nginx/conf.d/rhcsa.conf`, allow Nginx to connect to the app, and open the port to your own network only:
 
 ```bash
