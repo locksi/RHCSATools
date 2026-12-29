@@ -264,6 +264,8 @@ def test_the_whole_path_with_a_real_guest(browser, server, real_provider, user, 
     server.append(Server(port).start())
     connected(page)
     term.run("echo back=$MARK", "back=1337")
+    # After editors and pagers, neither a refresh nor a reconnect may type anything by itself.
+    assert "command not found" not in term.screen(), term.screen()
 
     step("another learner cannot reach this lab")
     intruder = sign_in(browser, url, "someone")

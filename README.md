@@ -2,9 +2,10 @@
 
 A self-hosted application that plans, delivers, grades and schedules RHCSA (EX200) practice.
 
-**Current state: Milestone 1B, implemented and awaiting validation on a real KVM host.** Disposable lab
-VMs can be created, checkpointed, reset and destroyed from the web page; there is **no browser terminal
-or grading yet**. Without a lab host, labs are simulated and labelled so. See [progress](docs/progress.md).
+**Current state: Milestone 1C.** Practise permissions and LVM problems in a browser terminal on a
+disposable VM. **Nothing is graded yet.** It has run on real AlmaLinux guests only under software
+emulation; KVM and Fedora validation is outstanding. Without a lab host, labs are simulated, labelled so,
+and have no terminal. See [progress](docs/progress.md).
 
 ![Dashboard](docs/screenshots/dashboard-dark.jpg)
 

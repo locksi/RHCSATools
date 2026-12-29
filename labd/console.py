@@ -5,11 +5,19 @@ the screen. Only one client is attached at a time; attaching disconnects the pre
 Nothing typed or printed is logged or written to disk.
 """
 import contextlib
+import re
 import socket
 import threading
 import time
 
 BACKLOG = 64 * 1024
+# Sequences that make a terminal answer (device and status reports, mode, colour and
+# capability queries). The answer arrives as keyboard input, so replaying an old query
+# would type junk into whatever is running now.
+QUERIES = re.compile(
+    rb"\x1b\[[<>=?]?[0-9;]*c|\x1b\[\??[0-9;]*n|\x1b\[\??[0-9;]*\$p|\x1b\[>[0-9]*q"
+    rb"|\x1b\[(?:1[1-9]|2[01])(?:;[0-9]*)*t|\x1b\[\?u|\x1bZ"
+    rb"|\x1b\][0-9]+;(?:[0-9]+;)?\?(?:;\?)*(?:\x07|\x1b\\)|\x1bP[$+]q[^\x1b]{0,200}\x1b\\")
 
 
 class Session:
@@ -58,7 +66,7 @@ class Session:
             self._drop()
             self.client = client
             if self.backlog:
-                self._send(bytes(self.backlog))
+                self._send(QUERIES.sub(b"", bytes(self.backlog)))
 
     def detach(self, client):
         with self._lock:

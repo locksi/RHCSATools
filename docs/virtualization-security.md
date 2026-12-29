@@ -58,6 +58,7 @@ VMs are checkpointed VM by VM while all are off.
 | Another learner's machine | Ownership checked when the ticket is issued, when it is spent and about every second while connected |
 | Access outliving its reason | Closed on sign-out, lab destroy, reset, restore, stop, expiry, machine replacement, account disabled, takeover, and after 4 hours |
 | Floods | Six sessions per user, 40 tickets a minute, message size and rate limits, `--ws-max-size` in the service |
+| Old output replayed on reconnect | Sequences that would make the terminal reply are removed from the replayed history |
 | Hostile guest output | Only rendered by xterm.js; no clipboard add-on, link activation disabled; the page keeps `script-src 'self'` and allows styles by nonce on that page only |
 | Recording secrets | Input, output and tickets are never logged or stored; the console backlog is in labd's memory only |
 | Host shell | None: bytes go to a guest console or nowhere. The guest agent understands `resize` and `status` only, and its replies are parsed strictly |

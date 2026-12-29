@@ -45,11 +45,59 @@ It runs everything except the browser and virtualization tests.
 
 On the Fedora host, after [installation](deployment.md): `sudo ./tools/virtualization_test.sh`.
 
+The 1C guest tests need a [prepared image](base-images.md); the browser one also needs PostgreSQL:
+
+```bash
+RHCSA_VIRT_TESTS=1 RHCSA_VIRT_IMAGE_FILE=/path/to/alma10-rhcsa.qcow2 RHCSA_VIRT_IMAGE_DISTRO=almalinux RHCSA_VIRT_IMAGE_VERSION=10.3 .venv/bin/python -m pytest tests/virtualization -s
+```
+
 Without an installed labd (as root, throwaway service):
 
 ```bash
 RHCSA_VIRT_TESTS=1 RHCSA_VIRT_IMAGE_FILE=/path/to/image.qcow2 .venv/bin/python -m pytest tests/virtualization -s
 ```
+
+## Results for 1C, 2026-12-29 (Ubuntu 24.04 container, software emulation, no KVM)
+
+| Layer | What it is | Result |
+|---|---|---|
+| Full suite on SQLite: unit, simulated, browser | No real machines | 363 passed, 19 skipped (PostgreSQL-only and opt-in real VM) |
+| Unit, simulated and integration on PostgreSQL 16 | No real machines | 343 passed |
+| Terminal protocol and labd console | Real labd, fake hypervisor that echoes | in the suite above |
+| Workspace in Chromium on Uvicorn | Simulated provider, or the echoing fake | in the suite above |
+| Reference solutions, all 12 scenarios (seed 7) | **Real AlmaLinux 10.3 guests**, emulated | 12 passed in 27 min: each unsolved at the start and solved by its reference |
+| Browser to guest, end to end | Chromium, Django, WebSocket, labd, libvirt, **real AlmaLinux 10.3**, PostgreSQL | passed (below) |
+| 1B libvirt lifecycle and isolation, rerun on the prepared image | Real libvirt, emulated | 2 passed |
+| Fedora, KVM, SELinux on the host, systemd units, Nginx | | **not run** |
+| RHEL 10 | | **not run** |
+
+The browser-to-guest test creates the lab from the web page and then: logs in on the serial console;
+checks the guest's `stty size` follows the browser; colour, history, tab completion; Ctrl+C, Ctrl+Z, Ctrl+D;
+`vim`, `nano`, `less`, `man`, `top`; `sudo` and `passwd` prompts without echo; full screen; a second tab on
+`hvc0`; page refresh; web server restart and reconnection; refusal of another learner; guest reboot
+watched from the console; checkpoint, change and restore; reset; destroy, with open terminals losing access.
+PostgreSQL reported two sessions still open while the test database was being removed; no leak was seen
+when checking connections with a terminal open, closed, or across a server restart.
+
+Reference solutions were run as root over the console. They show each exercise can be solved and that its
+starting state does not already satisfy it. They are not a grader.
+
+### Faults found by real guests and browsers, and fixed
+
+| Fault | Effect | Fix |
+|---|---|---|
+| Guest agent reopened the virtio port per command | Window size changes were lost | Keep the port open; the host waits for `ok` |
+| Stock cloud image lacks `vim` and `acl` | Editors missing; image preparation failed | `tools/prepare_image.py` installs them |
+| Replayed history contained terminal queries from `vim` and pagers | After reconnecting, answers were typed into the shell and run as commands | labd removes queries from replayed history; the end-to-end test checks for it |
+| SQLite table locks while a terminal polled | An action failed at random in development | Writers wait; tests use a file database |
+
+The replay fault passed the first successful end-to-end run; it was found by looking at the screenshot.
+
+### Test changes in 1C
+
+Added to the view list test: sample arguments for the new exercise URLs. The other-learner step of the
+new end-to-end test read a token from the 404 page and crashed; it now asks from a page that has one and
+still requires refusal. No earlier expectation was relaxed.
 
 ## Results for 1B, 2026-12-29 (Ubuntu 24.04 container, libvirt 10.0, QEMU 8.2)
 
@@ -101,7 +149,9 @@ off, checkpoint, restore, twice, destroy) succeeded: libvirt returned disk owner
 
 ## Not tested
 
-- KVM, Fedora, SELinux, systemd units, the installer, Nginx.
+- KVM, Fedora, SELinux, systemd units, the installer, Nginx (including its WebSocket block).
 - RHEL guests. The installation-media Kickstart. The `virt-customize` package step.
+- Copy and paste through the system clipboard, emergency mode and boot interruption from the browser.
+- Real touch devices.
 - A separate KVM host; several hosts.
 - Python 3.12 for the application; browsers other than Chromium; screen readers.

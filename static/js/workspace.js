@@ -202,7 +202,10 @@
   }
 
   function status(state, text) {
-    connectionBadge.textContent = `Terminal: ${text}`;
+    // The full reason is shown over the terminal; the toolbar only needs the state.
+    const short = state !== "closed" ? text : text.includes("Reconnecting") ? "reconnecting" : "disconnected";
+    connectionBadge.textContent = `Terminal: ${short}`;
+    connectionBadge.title = text;
     connectionBadge.className = `badge badge-${{ connected: "ok", connecting: "info", closed: "warn" }[state]}`;
     connectionBadge.dataset.state = state;
     if (overlay) {
