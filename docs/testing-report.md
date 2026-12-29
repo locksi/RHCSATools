@@ -62,7 +62,7 @@ RHCSA_VIRT_TESTS=1 RHCSA_VIRT_IMAGE_FILE=/path/to/image.qcow2 .venv/bin/python -
 | Kind | What ran | Result |
 |---|---|---|
 | Unit and simulated | `pytest` on SQLite, including grading rules, service flows with real labd and a fake hypervisor, and replay of recorded guest evidence | 436 passed, 32 skipped (virtualization); on PostgreSQL 440 passed, 28 skipped |
-| Real guest, grading | `test_grading_real.py`: all 12 scenarios on AlmaLinux 10.3 | 11 tests passed in 47 min; the two affected by a later fix re-run |
+| Real guest, grading | `test_grading_real.py`: all 12 scenarios on AlmaLinux 10.3 | 12 tests passed in 47 min; the two affected by a later fix re-run |
 | Real guest, browser | `test_browser_grading.py` on PostgreSQL | Passed: submit, feedback, correction, resubmission, temporary mount detected by reboot, made persistent, passed; journal, dashboard, phone width |
 | Real guest, 1C regression | `test_browser_terminal.py` and `test_exercises_real.py`, rerun after the changes | Passed (1 and 12 tests) |
 | Real guest, 1B infrastructure | `test_real_host.py`, rerun because labd changed | 2 passed |
