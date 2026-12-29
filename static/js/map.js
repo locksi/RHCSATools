@@ -116,7 +116,7 @@
 
   function build() {
     if (view.mode === "overview") {
-      const columns = Math.min(3, Math.max(1, Math.floor(container.clientWidth / 340)));
+      const columns = container.clientWidth >= 700 ? 3 : container.clientWidth >= 480 ? 2 : 1;
       const links = new Map();
       for (const e of data.edges) {
         const [a, b] = [byId.get(e.source).category, byId.get(e.target).category];

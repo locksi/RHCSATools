@@ -6,6 +6,7 @@
 .ws-top form, .ws-bottom form { margin: 0; }
 .ws-title { flex: 1; min-width: 200px; }
 .ws-title h1 { font-size: 1.15rem; }
+.ws-bottom .btn { padding-inline: 10px; font-size: .86rem; gap: 6px; }
 .spacer { flex: 1; }
 .ws-notice { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--warn-bg); color: var(--warn); border-radius: 9px; padding: 8px 12px; }
 .ws-tabs { display: none; }
@@ -40,10 +41,11 @@ blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--border-s
 
 /* Terminal */
 .ws-center { padding: 8px; gap: 6px; }
-.term-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.term-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.term-bar .btn-icon { width: 34px; min-width: 34px; }
 .term-bar select { width: auto; min-height: 34px; }
 .term-tabs { display: flex; gap: 2px; }
-.term-tab { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.term-tab { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .term-tab[aria-selected="true"] { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
 .term-settings { position: relative; }
 .term-settings summary { list-style: none; }
