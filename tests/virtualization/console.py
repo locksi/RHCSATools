@@ -38,7 +38,7 @@ class Console:
                 return found
             if select.select([self.master], [], [], 1)[0]:
                 try:
-                    self.buffer += ANSI.sub(b"", os.read(self.master, 4096))
+                    self.buffer = ANSI.sub(b"", self.buffer + os.read(self.master, 4096))
                 except OSError:
                     raise AssertionError("The console closed") from None
         raise AssertionError(f"Timed out waiting for {pattern!r}. Last output: {self.buffer[-600:]!r}")
@@ -57,7 +57,7 @@ class Console:
                 self.expect("assword:", 30)
                 self.send(password + "\r")
                 if self.expect(r"(# |Login incorrect)", 90).group(1) == b"# ":
-                    self.run("stty -echo cols 250; export LANG=C PAGER=cat")
+                    self.run("stty -echo cols 250; unalias -a; export LANG=C PAGER=cat")
                     return
             except AssertionError:
                 pass
@@ -76,7 +76,7 @@ class Console:
             if time.monotonic() > deadline:
                 raise AssertionError(f"Command did not finish: {command}")
             if select.select([self.master], [], [], 1)[0]:
-                self.buffer += ANSI.sub(b"", os.read(self.master, 4096))
+                self.buffer = ANSI.sub(b"", self.buffer + os.read(self.master, 4096))
         output = self.buffer[:found.start()].decode(errors="replace").replace("\r", "")
         self.buffer = self.buffer[found.end():]
         return int(found.group(1)), output.strip()

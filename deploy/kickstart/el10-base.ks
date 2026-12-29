@@ -15,7 +15,7 @@ clearpart --all --initlabel --drives=vda
 part biosboot --fstype=biosboot --size=1
 part /boot --fstype=xfs --size=1024
 part / --fstype=xfs --size=1 --grow
-services --enabled=sshd,NetworkManager,qemu-guest-agent
+services --enabled=sshd,firewalld,NetworkManager,qemu-guest-agent
 poweroff
 
 %packages
@@ -23,6 +23,10 @@ poweroff
 cloud-init
 cloud-utils-growpart
 qemu-guest-agent
+lvm2
+firewalld
+autofs
+flatpak
 %end
 
 %post

@@ -69,6 +69,8 @@ def act(client, lab, action, expected):
 def console_for(lab, machine="server"):
     console = Console(URI, xmlgen.domain_name(str(lab.id), machine))
     console.login("root", lab.login_password, timeout=900)
+    # The login prompt can appear while first-boot setup is still printing on this console.
+    console.run("cloud-init status --wait", timeout=600)
     return console
 
 
@@ -101,9 +103,9 @@ def test_storage_lab_lifecycle(client, user, real_provider):
     console = console_for(lab)
     try:
         step("5-6: virtual hardware")
-        _, disks = console.run("lsblk -dnbo SERIAL,SIZE,TYPE | grep disk")
+        _, disks = console.run("udevadm settle; lsblk -dnbo SERIAL,SIZE,TYPE | grep disk")
         sizes = {line.split()[0]: int(line.split()[1]) for line in disks.splitlines() if len(line.split()) == 3}
-        assert sizes["disk1"] == 10 * 1024**3 and sizes["disk2"] == 5 * 1024**3, disks
+        assert sizes.get("disk1") == 10 * 1024**3 and sizes.get("disk2") == 5 * 1024**3, repr(disks)
         assert console.run("nproc")[1] == str(lab.machines.get().vcpus)
         assert console.run("hostname -s")[1] == "server"
         assert console.run("id student")[0] == 0

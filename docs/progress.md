@@ -6,8 +6,8 @@
 
 | Status | Items |
 |---|---|
-| **Implemented and tested** | Everything from 1A; job queue and worker; lab limits and resource profiles; ownership; topology templates A and B; labd protocol and lifecycle (fake hypervisor, and real libvirt under emulation, see [testing](testing-report.md)); non-locking skill map with focus, category, overview and list views |
-| **Implemented, awaiting integration testing** | KVM; Fedora installer, systemd units, SELinux labels; AlmaLinux 10 and RHEL 10 images; `tools/virtualization_test.sh`; installation-media Kickstart; Nginx |
+| **Implemented and tested** | Everything from 1A; job queue and worker; lab limits and resource profiles; ownership; topology templates A and B; labd protocol and lifecycle (fake hypervisor, and real libvirt under emulation with Ubuntu and AlmaLinux 10.3 guests, see [testing](testing-report.md)); non-locking skill map with focus, category, overview and list views |
+| **Implemented, awaiting integration testing** | KVM; Fedora installer, systemd units, SELinux labels; RHEL 10 images; adding exercise packages to images; `tools/virtualization_test.sh`; installation-media Kickstart; Nginx |
 | **Partially implemented** | Today's session (no adaptive plan); installation-media repositories (registration only, not attached to labs); remote and multiple hosts (configuration only) |
 | **Planned** | Browser terminal, exercises, grading, evidence, mastery, reviews, mistakes, visualizers, mock exams, analytics; topologies C and D (schema only) |
 | **Blocked** | Real-host validation: needs your Fedora machine |
@@ -19,7 +19,8 @@ Screenshots are in [screenshots/](screenshots/).
 ### Limitations
 
 - No browser terminal or grading. A running lab is used with `sudo virsh console` on the lab host.
-- Not validated on KVM, Fedora, SELinux, AlmaLinux or RHEL.
+- Not validated on KVM, Fedora, host SELinux or RHEL.
+- The stock AlmaLinux cloud image lacks `lvm2`: add it to the image before storage practice.
 - Idle detection sees only application actions, so a lab in console use can be powered off.
 - Checkpoints are full copies of a powered-off VM's disks: simple and slow-growing, not live snapshots.
 - Images are labelled by what you state at registration.
@@ -29,7 +30,7 @@ Screenshots are in [screenshots/](screenshots/).
 
 1. `deploy/install-labd.sh` completes on your Fedora release; labd starts under its sandbox.
 2. SELinux permits QEMU to open labd's images; no AVC denials.
-3. A registered AlmaLinux 10 or RHEL 10 image boots, takes its first-boot settings and reaches a login.
+3. A registered AlmaLinux 10 (with packages added) or RHEL 10 image boots, takes its first-boot settings and reaches a login.
 4. `sudo ./tools/virtualization_test.sh` passes with KVM.
 5. A lab started from the web page under the systemd worker.
 

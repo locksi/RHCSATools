@@ -14,5 +14,17 @@ entries are expectations to check, and only RHEL results count as RHEL validatio
 | Package versions and defaults | Reference | Rebuild of the same sources, timing and patches can differ | Re-run task certification on RHEL | No |
 | Cloud image layout | Single XFS root partition, not the installer's LVM root | Similar | Unlike a DVD install; LVM tasks use the extra disks | No |
 
+## Observed on AlmaLinux 10.3 GenericCloud (20261207), 2026-12-29, emulated CPU
+
+| Item | Observed |
+|---|---|
+| Identity | `ID="almalinux"`, `VERSION_ID="10.3"` |
+| SELinux | Enforcing |
+| Disk layout | GPT: BIOS boot, `/boot/efi` (vfat), `/boot` and `/` (xfs). No LVM, no swap |
+| Present | `sshd` active, `nfs-utils`, `tuned`, `chrony`, `man-db`, `vim-minimal` |
+| Missing | `lvm2`, `autofs`, `flatpak`; `firewalld` not running. See [base-images](base-images.md) |
+
+The RHEL 10 columns above remain unverified.
+
 Every lab shows its distribution and version. Images are labelled `target` or `compatible-development`
 from what was stated at registration: labd does not inspect the image to confirm it.

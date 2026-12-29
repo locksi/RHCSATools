@@ -24,6 +24,24 @@ sudo labd-admin image register /var/tmp/AlmaLinux-10-GenericCloud.qcow2 --id alm
 For RHEL use `--distro rhel --id rhel-10`. Set `--version` to the real minor version. Then delete the copy
 in `/var/tmp`.
 
+## Add the packages exercises need (do this for cloud images)
+
+The stock AlmaLinux 10.3 GenericCloud image does **not** contain `lvm2`, `autofs` or `flatpak`, and
+`firewalld` is not running. Labs have no network, so they cannot be installed inside a lab. Add them to a
+copy of the image before registering it (**not yet run**; verify the published checksum first, because
+this changes the file, and leave `--sha256` off when registering the result):
+
+```bash
+sudo dnf install guestfs-tools
+```
+
+```bash
+sudo virt-customize -a /var/tmp/AlmaLinux-10-GenericCloud.qcow2 --install lvm2,firewalld,autofs,flatpak --run-command 'systemctl enable firewalld' --selinux-relabel
+```
+
+For RHEL, `virt-customize` also needs a registered system to reach the repositories (see
+`--sm-credentials` in its manual); keep credentials out of files and shell history.
+
 ## Option B: build from installation media
 
 Not yet run. From the DVD ISO, on the host:

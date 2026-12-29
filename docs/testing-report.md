@@ -62,7 +62,12 @@ RHCSA_VIRT_TESTS=1 RHCSA_VIRT_IMAGE_FILE=/path/to/image.qcow2 .venv/bin/python -
 | `ruff check .`; `python tools/curriculum.py --check` | clean; 62 objectives, 97 skills |
 | Upgrade of a 1A SQLite database with an existing lab | migrated; pages load |
 
-The guest was an Ubuntu 24.04 minimal cloud image **under software emulation**. This exercises libvirt,
+Both real-libvirt tests also **passed together on an AlmaLinux 10.3 GenericCloud guest** (SHA-256 checked
+against the published value; 11 minutes 18 seconds). Two earlier AlmaLinux runs
+failed to read the disk list: a fault in the test's console reader, which did not strip a colour code split
+between two reads. Fixed; the disks were correct.
+
+The guests were AlmaLinux 10.3 and an Ubuntu 24.04 minimal cloud image, **under software emulation**. This exercises libvirt,
 qcow2, seed configuration and networking for real. It says nothing about KVM speed, Fedora, SELinux,
 the systemd sandbox or Enterprise Linux guests.
 
@@ -97,6 +102,6 @@ off, checkpoint, restore, twice, destroy) succeeded: libvirt returned disk owner
 ## Not tested
 
 - KVM, Fedora, SELinux, systemd units, the installer, Nginx.
-- AlmaLinux or RHEL guests. The installation-media Kickstart.
+- RHEL guests. The installation-media Kickstart. The `virt-customize` package step.
 - A separate KVM host; several hosts.
 - Python 3.12 for the application; browsers other than Chromium; screen readers.
