@@ -10,9 +10,8 @@ from apps.accounts.services import (
     todays_minutes,
     weeks_until_exam_hours,
 )
-from apps.core.states import SkillState
 from apps.curriculum.models import ExaminationObjective
-from apps.curriculum.services import active_version, learning_path, skill_states
+from apps.curriculum.services import active_version, learning_path, recommended_skills, skill_states
 from apps.labs.services import current_lab
 
 
@@ -28,7 +27,7 @@ def _curriculum_summary():
         "skill_count": len(path),
         "categories": version.categories.prefetch_related("objectives"),
         "path": [(skill, states[skill.pk]) for skill in path[:5]],
-        "ready_count": sum(state != SkillState.PREREQUISITE_REQUIRED for state in states.values()),
+        "suggested": next(iter(recommended_skills(version, states=states)), None),
     }
 
 

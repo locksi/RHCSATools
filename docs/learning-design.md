@@ -63,7 +63,6 @@ Evaluated in this order; the first match wins.
 
 | State | Rule |
 |---|---|
-| Prerequisite required | A direct prerequisite has never reached Independent |
 | Needs remediation | Critical misconception open, or 2 of the last 3 unhinted retrievals failed |
 | Review due | Was Independent or better and the due date has passed |
 | Mastered | All gates met |
@@ -79,6 +78,12 @@ A prerequisite is met at Independent, Awaiting retention check, Mastered or Revi
 
 The skill page shows every gate as met or unmet, and names the next action.
 A single failed review shortens the interval; it does not remove mastery by itself.
+
+### Non-linear learning (1B)
+
+Nothing is locked. Prerequisites only order recommendations (this replaces any "unlock" wording below).
+Any skill can be opened and practised in a free lab. Challenging a skill, prerequisite checks and the
+diagnostic need grading; skipping ahead awards nothing. Only graded evidence changes a skill's state.
 
 ## 4. Review scheduler
 
@@ -123,7 +128,7 @@ plan(minutes, today):
   if last 5 new-skill attempts < 40% success:  move 10% from new to weakness, lower difficulty
   recall   <- due reviews by priority
   weakness <- recurring mistakes, then Needs remediation, then weak prerequisites of the next new skill
-  new      <- unlocked skill with the most dependants, preferring a category already open
+  new      <- skill with met prerequisites and the most dependants, preferring a category already open
   mixed    <- Independent-state skills, no two adjacent from one family
   reflect  <- calibration summary and one teach-back prompt
   fit items using each template's measured median duration

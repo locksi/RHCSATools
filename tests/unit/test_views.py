@@ -20,6 +20,8 @@ SAMPLE_ARGS = {
     "curriculum:objective": ["ET-01"], "curriculum:skill": ["shell.syntax"],
     "accounts:delete_qualification": [1],
     "labs:action": ["00000000-0000-0000-0000-000000000000", "start"],
+    "labs:cancel_job": ["00000000-0000-0000-0000-000000000000"],
+    "labs:retry_job": ["00000000-0000-0000-0000-000000000000"],
 }
 
 
@@ -106,3 +108,21 @@ def test_today_clamps_the_session_length(auth_client, curriculum, value, shown):
 def test_planned_sections_say_so(auth_client):
     for section in PLANNED:
         assert b"Not built yet" in auth_client.get(reverse(f"core:{section}")).content
+
+
+def test_learner_pages_do_not_mention_milestones(auth_client, curriculum):
+    pages = [reverse(item[3]) for item in NAV] + [reverse("curriculum:skill", args=["fs.grow"]),
+                                                  reverse("labs:platform")]
+    for url in pages:
+        assert "Milestone" not in auth_client.get(url).content.decode(), url
+
+
+def test_roadmap_references_show_in_development(auth_client, settings):
+    settings.RHCSA_SHOW_ROADMAP = True
+    assert "Milestone" in auth_client.get(reverse("core:exams")).content.decode()
+
+
+def test_skill_names_are_primary_and_nothing_is_locked(auth_client, curriculum):
+    body = auth_client.get(reverse("curriculum:skill", args=["fs.grow"])).content.decode()
+    assert "Grow the XFS or ext4 file system" in body and "Prerequisite required" not in body
+    assert "never lock a skill" in body and "Free practice lab" in body

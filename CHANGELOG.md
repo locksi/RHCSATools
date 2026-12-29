@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Added (Milestone 1B)
+- `labd` lab service and `LibvirtProvider`: registered base images, overlays, isolated per-lab networks,
+  first-boot setup, checkpoints, reset, destroy and orphan cleanup.
+- Database-backed lab jobs and `manage.py lab_worker`; resource profiles; lab topology templates.
+- Platform page, job progress, retry and cancel.
+- Fedora installer, units, one-command real-host test, report sanitizer, image and troubleshooting guides.
+
+### Changed
+- Skills are never locked; prerequisites only guide recommendations.
+- Knowledge map redesigned (focus, category, overview, list; full screen).
+- Dashboard separates study time, completion, proficiency, mastery, retention and readiness.
+- Storage lab has two spare disks (10 and 5 GiB).
+- The cleanup timer is replaced by the worker's sweep; `cleanup_labs` remains.
+
+
 ### Added (Milestone 1A)
 - Django 5.2 application: authentication, learner profile, settings, dashboard, today's session layout.
 - Curriculum import, browser, objective and skill pages, interactive prerequisite map.

@@ -1,24 +1,61 @@
-# Virtualization, grading and security (proposed)
+# Virtualization, grading and security
 
-Items marked **verify** are untested assumptions to settle in the lab spike.
-
-## Provider interface
-
-`apps/labs/providers/base.py` is the only thing the rest of the application knows about virtualization.
+## Implemented in Milestone 1B
 
 | Provider | State |
 |---|---|
-| `DevelopmentProvider` | Implemented. Tracks lifecycle only; refuses terminals and grading facts; refused outside development and test |
-| `LibvirtProvider` | Interface only. Every operation reports unavailable until labd exists (Milestone 1B) |
-| `ProxmoxProvider` | Not started. A future subclass; learning and grading code would not change |
+| `LibvirtProvider` + `labd` | Implemented. Lifecycle exercised on real libvirt with software emulation; **awaiting KVM, Fedora, SELinux and RHEL validation** |
+| `DevelopmentProvider` | Simulation, labelled as such; refused outside development and test |
+| Proxmox | Not started |
 
-Machines are addressed by lab and name, disks by size only. No call accepts a host path, block device,
-XML or shell text, so a lab cannot be pointed at a physical disk.
+**The interface is narrow.** labd accepts one JSON request per connection with a protocol version, a
+token and one of a fixed set of verbs with exactly the expected arguments. No verb takes a path, device,
+XML or command. There is no network listener. An instance name scopes every object, so two installations
+(or the tests) cannot touch each other's labs.
 
-**Deployments.** Same machine: Django reaches labd on a local Unix socket. Separate KVM host: the same
-socket is forwarded over SSH by a restricted key, so labd never listens on the network and Django never
-gets a libvirt connection. Several hosts: one socket per host, plus a host record on each lab
-(not modelled yet).
+**Permission model.** The web application and worker run as `rhcsa`; they can reach the socket (group
+`rhcsa-clients`) and nothing else. labd runs as `rhcsa-labd` in group `libvirt`. Membership of that group
+with the system libvirt connection is effectively root on the host: a bug in labd is a host-level bug.
+That is why it is small, separate and sandboxed by systemd. Anyone who can read the token and reach the
+socket can create and destroy labs, but cannot name host files or other machines.
+
+**Isolation.** Each lab has its own libvirt network with no `<forward>` and no `<ip>`: no route out, and
+the host has no address on the bridge, so there is nothing of the host to connect to. There is no DHCP;
+addresses are set at first boot (10.66.0.11 upward). Labs are separate layer 2 segments. No host
+directory, device or USB passthrough is configured. No lab has internet access, and no option to enable
+it exists. Remaining exposure: QEMU or kernel escape (keep the host patched and SELinux enforcing), and
+IPv6 link-local on the host bridge (checked by the isolation test).
+
+**Disks.** A base image is copied in at registration, made read-only and checksummed; images with a
+backing or data file are refused. Each VM has a qcow2 overlay and new extra disks. No physical disk can
+be expressed.
+
+**First boot.** labd writes a NoCloud seed ISO setting the host name, address, `/etc/hosts` and a random
+per-lab password (stored hashed in the seed; the application keeps it to show you). The learner reaches
+a machine only with `virsh console` on the lab host until the browser terminal exists (1C).
+
+**Checkpoints and reset.**
+
+| State | What it is now |
+|---|---|
+| Clean base | The read-only registered image |
+| Initial exercise state | Fresh overlays and empty disks; "Fresh attempt" rebuilds them |
+| Learner checkpoint | Copies of **all** of a powered-off VM's disks, restored together |
+| Current | The overlays |
+| Completed | Not defined until exercises and grading exist |
+
+Multi-disk checkpoints are all-or-nothing per VM: copies are staged, then swapped in. A crash between
+swaps could leave a mixture; restore again, or reset. There are no memory snapshots. Labs with several
+VMs are checkpointed VM by VM while all are off.
+
+**Failure and cleanup.** A failed build is destroyed. The worker removes labs that expired, powers off
+idle ones (idle means no action in the application: console use is not seen), and destroys tagged objects
+that no lab owns. Cleanup acts only on objects carrying this instance's metadata.
+
+# Later design (terminal and grading, not built)
+
+Parts below are the Milestone 0 proposal. Where they differ from the section above (utility VM, host
+firewall rules, Kickstart golden image), the section above describes what exists.
 
 ## Lab topology
 
@@ -38,15 +75,6 @@ flowchart TB
   Red Hat CDN, different repository names, possible package differences. Graders are certified on RHEL.
 - "Install from the Red Hat CDN" cannot be done on an isolated network. It gets an opt-in lab profile with
   outbound access, where you type your own subscription credentials into the VM. The app never stores them.
-
-## Lifecycle
-
-| Action | Implementation |
-|---|---|
-| Start, pause, resume, restart, end | libvirt operations through labd |
-| Reset / fresh attempt | Destroy overlays and recreate from golden image, then rerun setup |
-| Checkpoint / restore | Offline disk checkpoints first; live memory snapshots later (**verify** with UEFI) |
-| Limits | One lab active by default, 2 VMs, memory and disk quotas, idle suspend after 30 minutes |
 
 ## Browser terminal
 

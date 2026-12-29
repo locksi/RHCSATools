@@ -2,8 +2,9 @@
 
 A self-hosted application that plans, delivers, grades and schedules RHCSA (EX200) practice.
 
-**Current state: Milestone 1A.** The web application runs; there are **no real virtual machines, terminal
-or grading yet**. See [progress](docs/progress.md).
+**Current state: Milestone 1B, implemented and awaiting validation on a real KVM host.** Disposable lab
+VMs can be created, checkpointed, reset and destroyed from the web page; there is **no browser terminal
+or grading yet**. Without a lab host, labs are simulated and labelled so. See [progress](docs/progress.md).
 
 ![Dashboard](docs/screenshots/dashboard-dark.jpg)
 
@@ -51,6 +52,8 @@ Everything else in these documents is a design proposal.
 | [Roadmap, requirements, risks](docs/roadmap.md) | Milestones and status |
 | [Architecture](docs/architecture.md) | What is built and what is proposed |
 | [Deployment](docs/deployment.md) | Installation |
+| [Base images](docs/base-images.md), [compatibility](docs/compatibility.md) | Image preparation; RHEL 10 and AlmaLinux 10 |
+| [Troubleshooting](docs/troubleshooting.md) | Lab host faults and cleanup |
 | [Testing](docs/testing-report.md) | How to test, results, integration package |
 | [Progress](docs/progress.md) | Status by area, next milestone, decisions |
 | [Curriculum coverage](docs/curriculum-coverage.md) | Official objectives, skills, prerequisites |
@@ -61,6 +64,6 @@ Everything else in these documents is a design proposal.
 
 ## Repository layout
 
-`apps/` Django apps · `config/` settings per environment · `templates/`, `static/` interface ·
+`apps/` Django apps · `labd/` lab service · `config/` settings per environment · `templates/`, `static/` interface ·
 `curriculum/` versioned data · `tools/` readiness, curriculum and integration scripts · `deploy/`
 systemd and Nginx · `tests/` unit, integration and browser tests

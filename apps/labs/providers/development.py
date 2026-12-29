@@ -24,7 +24,8 @@ from .base import (
 )
 
 IMAGE = BaseImage(id="simulated-el10", label="Simulated machine (not an operating system)",
-                  os_family="none", os_major=10)
+                  os_family="none", os_major=10, distro="simulated", compatibility="simulated",
+                  validation="registered")
 _MEMORY: dict = {}
 
 
@@ -81,6 +82,23 @@ class DevelopmentProvider(VirtualizationProvider):
 
     def list_base_images(self):
         return [IMAGE]
+
+    def host_capacity(self):
+        return None
+
+    def create_network(self, lab_id):
+        pass  # there is nothing to connect
+
+    def destroy_lab(self, lab_id):
+        machines = self._load()
+        keep = {k: v for k, v in machines.items() if not k.startswith(f"{lab_id}/")}
+        if len(keep) != len(machines):
+            machines.clear()
+            machines.update(keep)
+            self._save(machines)
+
+    def list_labs(self):
+        return sorted({key.split("/")[0] for key in self._load()})
 
     def create_vm(self, spec: VMSpec):
         if spec.image_id != IMAGE.id:

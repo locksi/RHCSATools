@@ -1,5 +1,38 @@
 # Architecture
 
+## Built in Milestone 1B
+
+```mermaid
+flowchart TB
+  B[Browser: htmx, vanilla JS, Cytoscape] --> N[Nginx, TLS] --> U[Uvicorn: Django 5.2]
+  U -->|queue a LabJob, return at once| P[(PostgreSQL)]
+  W[lab_worker process] -->|claim, heartbeat, retry, sweep| P
+  W --> I{VirtualizationProvider}
+  U -->|read-only status calls| I
+  I --> D[DevelopmentProvider: simulated, dev and test only]
+  I --> C[LibvirtProvider]
+  C -->|JSON over Unix socket: token, fixed verbs| L[labd, own user, no web code]
+  L --> V[libvirt / QEMU / KVM]
+  V --> M[lab VMs on a per-lab network with no forwarding and no host address]
+  L --> F[(read-only base images, per-lab overlays, checkpoints, seed ISOs)]
+```
+
+| Part | Responsibility | Privilege |
+|---|---|---|
+| Django web | Ownership, limits, queueing, display | No libvirt access, no root |
+| `manage.py lab_worker` | Runs jobs outside requests; boot waiting; expiry, idle and orphan sweeps | Same as web |
+| `labd/` | The only code that talks to libvirt. Standard library plus `python3-libvirt` | `libvirt` group (root-equivalent) |
+
+Jobs are rows in the database (no Redis or Celery). States: queued, running, completed, failed, timed out,
+cancelled. A partial unique constraint allows one active job per lab, so double clicks and refreshes do
+not create duplicates. A worker that dies leaves a stale heartbeat; another worker requeues or fails the
+job and removes half-built machines.
+
+A separate KVM host, several hosts and Proxmox are provided for, not built: hosts are named entries in
+`RHCSA_HOSTS`, each lab records its host, and the application depends only on
+`apps/labs/providers/base.py`. A remote host would be reached by forwarding labd's socket over SSH; this
+has not been tested.
+
 ## Built in Milestone 1A
 
 ```mermaid

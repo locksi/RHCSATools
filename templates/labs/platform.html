@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Lab platform{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'labs:home' %}">Practice lab</a>{% icon "chevron-right" %}<span>Platform</span></nav>
+<div class="page-head"><div><h1>Lab platform</h1><p>The virtualization host, its images and your resource limits.</p></div>
+  <div class="actions"><a class="btn" href="{% url 'labs:host' %}">{% icon "hard-drive" %}Host readiness</a></div></div>
+<div class="grid">
+  <section class="card span-6"><div class="card-head"><h2>{% icon "server" %}Virtualization host</h2>
+    <span class="badge {% if simulated %}badge-warn{% elif readiness.ready %}badge-ok{% else %}badge-bad{% endif %}">{% if simulated %}Simulated{% elif readiness.ready %}Ready{% else %}Unavailable{% endif %}</span></div>
+    <p>{{ readiness.summary }}</p>
+    {% if problem %}<p class="small">{{ problem }}</p>{% endif %}
+    {% if readiness.items %}<ul class="rows">{% for item in readiness.items %}<li><span class="grow">{{ item.title }}<div class="muted small">{{ item.detail }}</div></span><span class="badge {% if item.status == 'pass' %}badge-ok{% elif item.status == 'warn' %}badge-warn{% else %}badge-bad{% endif %}">{{ item.status|capfirst }}</span></li>{% endfor %}</ul>{% endif %}
+  </section>
+  <section class="card span-6"><div class="card-head"><h2>{% icon "chart-line" %}Utilization</h2></div>
+    {% if capacity %}<p class="small">Host: {{ capacity.cpus }} CPUs · {{ capacity.memory_available_mib }} of {{ capacity.memory_mib }} MiB free · {{ capacity.storage_free_gib }} of {{ capacity.storage_total_gib }} GiB disk free · {% if capacity.virtualization == "kvm" %}KVM{% else %}software emulation (very slow){% endif %}</p>
+    {% else %}<p class="muted small">No real host to measure.</p>{% endif %}
+    <ul class="rows">{% for name, used, maximum, unit in usage %}<li><span class="grow">{{ name }}<div class="muted small">{{ used }} of {{ maximum }} {{ unit }} allocated</div></span><progress max="{{ maximum }}" value="{{ used }}" aria-label="{{ name }} allocated">{{ used }}</progress></li>{% endfor %}</ul>
+  </section>
+
+  <section class="card span-12"><h2>{% icon "save" %}Base images</h2>
+    {% if images %}<div class="table-wrap"><table class="stack"><thead><tr><th>Image</th><th>Distribution</th><th>Use</th><th>Validation</th><th>Disk</th><th>Checksum</th></tr></thead><tbody>
+      {% for i in images %}<tr><td data-label="Image" class="mono">{{ i.id }}</td><td data-label="Distribution">{{ i.distro }} {{ i.version }} ({{ i.arch }})</td>
+        <td data-label="Use">{% if i.compatibility == "target" %}<span class="badge badge-ok">Exam target</span>{% elif i.compatibility == "compatible-development" %}<span class="badge badge-info">Compatible, not RHEL</span>{% elif i.compatibility == "simulated" %}<span class="badge badge-warn">Simulated</span>{% else %}<span class="badge badge-warn">Mechanics testing only</span>{% endif %}</td>
+        <td data-label="Validation">{% if i.validation == "boot-verified" %}Booted{% elif i.validation == "checksum-mismatch" %}<span class="badge badge-bad">Checksum mismatch</span>{% else %}Registered{% endif %}</td>
+        <td data-label="Disk">{% if i.size_gib %}{{ i.size_gib }} GiB{% else %}–{% endif %}</td><td data-label="Checksum" class="mono small">{{ i.sha256|slice:":12"|default:"–" }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty"><strong>No base image</strong><span>Register one on the lab host; see the installation guide.</span></div>{% endif %}
+  </section>
+
+  <section class="card span-12"><h2>{% icon "waypoints" %}Lab templates</h2>
+    <div class="table-wrap"><table class="stack"><thead><tr><th>Template</th><th>Machines</th><th>Needs</th><th>Used for</th><th>Status</th></tr></thead><tbody>
+      {% for t, need in templates %}<tr><td data-label="Template">{{ t.letter }}: {{ t.title }}</td><td data-label="Machines">{% for m in t.machines %}<span class="tag">{{ m.name }}</span> {% endfor %}</td><td data-label="Needs">{{ need.vcpus }} vCPU · {{ need.memory_mib }} MiB · {{ need.storage_gib }} GiB</td><td data-label="Used for">{{ t.used_for }}</td><td data-label="Status">{% if t.enabled %}<span class="badge badge-ok">Available</span>{% else %}<span class="badge">Not yet available</span>{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+
+  <section class="card span-6"><h2>{% icon "server" %}Active machines</h2>
+    <ul class="rows">{% for m in machines %}<li><span class="grow mono">{{ m.name }}<div class="muted small">{{ m.lab.environment_label }}</div></span><span class="badge">{{ m.state|capfirst }}</span></li>{% empty %}<li class="muted">None</li>{% endfor %}</ul>
+  </section>
+  <section class="card span-6"><h2>{% icon "settings" %}Resources</h2>
+    <form method="post" action="{% url 'labs:policy' %}" class="stack-form">{% csrf_token %}
+      <label for="profile">Resource profile</label><select id="profile" name="profile">{% for key, p in profiles.items %}<option value="{{ key }}"{% if key == policy.profile %} selected{% endif %}>{{ p.label }}: {{ p.max_vms }} VM, {{ p.vm_memory_mib }} MiB each</option>{% endfor %}</select>
+      <label for="image">Preferred image</label><select id="image" name="image"><option value="">Closest to the exam target</option>{% for i in images %}<option value="{{ i.id }}"{% if i.id == policy.preferred_image %} selected{% endif %}>{{ i.id }}</option>{% endfor %}</select>
+      <button class="btn btn-primary">Save resource settings</button></form>
+    <p class="muted small">Cleanup removes expired labs and anything on the host that no lab owns. It never touches machines this application did not create.</p>
+    <form method="post" action="{% url 'labs:cleanup' %}" data-confirm="Remove expired and orphaned labs?">{% csrf_token %}<button class="btn">{% icon "trash-2" %}Clean up now</button></form>
+  </section>
+</div>
+{% endblock %}

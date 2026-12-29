@@ -102,14 +102,31 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
 
 # Virtualization. See docs/virtualization-security.md.
 RHCSA_ENV = "base"
+# Milestone names are for development; learners see plain "not available yet" wording.
+RHCSA_SHOW_ROADMAP = False
 RHCSA_PROVIDER = os.environ.get("RHCSA_PROVIDER", "libvirt")
-RHCSA_LABD_SOCKET = os.environ.get("RHCSA_LABD_SOCKET", "/run/rhcsa-labd/labd.sock")
+# Lab hosts. A remote host is another entry whose socket is forwarded over SSH.
+RHCSA_HOSTS = {"local": {
+    "socket": os.environ.get("RHCSA_LABD_SOCKET", "/run/rhcsa-labd/labd.sock"),
+    "token_file": os.environ.get("RHCSA_LABD_TOKEN_FILE", "/etc/rhcsa/labd.token"),
+}}
+RHCSA_DEFAULT_HOST = "local"
+# Separates this installation's labs from others sharing a host (and from test runs).
+RHCSA_INSTANCE_ID = os.environ.get("RHCSA_INSTANCE_ID", "default")
+# Hard ceilings. The resource profile chosen in the interface applies within them.
 RHCSA_LAB_LIMITS = {
-    "max_active_labs": 1,
-    "max_vms_per_lab": 2,
-    "max_vcpus_per_vm": 2,
+    "max_active_labs_total": 2,
+    "max_vms_per_lab": 4,
+    "max_vcpus_per_vm": 4,
     "max_memory_mib_per_vm": 4096,
     "max_extra_disks_per_vm": 4,
     "max_disk_gib": 20,
-    "lifetime_minutes": 240,
+    "lifetime_minutes_max": 480,
 }
+# Background jobs. Inline runs them inside the request (development and tests only).
+RHCSA_JOBS_INLINE = False
+RHCSA_JOB_HEARTBEAT_SECONDS = 10
+RHCSA_JOB_STALE_SECONDS = 90
+RHCSA_WORKER_POLL_SECONDS = 1
+RHCSA_BOOT_TIMEOUT_SECONDS = int(os.environ.get("RHCSA_BOOT_TIMEOUT_SECONDS", "300"))
+RHCSA_BOOT_POLL_SECONDS = 3

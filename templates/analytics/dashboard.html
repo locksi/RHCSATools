@@ -7,7 +7,7 @@
     <div class="facts">
       <span>{% icon "clock" %}{% if today_minutes %}{{ today_minutes }} minutes planned today{% else %}Rest day{% endif %}</span>
       <span>{% icon "calendar" %}{% if days_left is None %}<a href="{% url 'accounts:settings' %}">Set your exam date</a>{% elif days_left < 0 %}Target date has passed{% else %}{{ days_left }} days to {{ profile.exam_target_date|date:"j M Y" }}{% if profile.exam_date_provisional %} (provisional){% endif %}{% endif %}</span>
-      {% if path %}<span>{% icon "route" %}First in path: {{ path.0.0.slug }}</span>{% endif %}
+      {% if suggested %}<span>{% icon "route" %}Suggested next: {{ suggested.title }}</span>{% endif %}
     </div>
   </div>
   <div class="cta"><a class="btn btn-primary btn-hero" href="{% url 'analytics:today' %}">{% icon "play" %}Start today's session</a></div>
@@ -17,38 +17,44 @@
 <section class="card"><div class="empty">{% icon "triangle-alert" %}<strong>The curriculum has not been imported</strong><span>Run <code>python manage.py import_curriculum</code> on the server.</span></div></section>
 {% else %}
 <div class="grid">
-  <section class="card stat span-3"><span class="label">Curriculum coverage</span><span class="value">0<small> / {{ objective_count }}</small></span><progress max="{{ objective_count }}" value="0">0</progress><span class="muted small">Objectives with practical evidence</span></section>
-  <section class="card stat span-3"><span class="label">Independent proficiency</span><span class="value">0<small> / {{ skill_count }}</small></span><progress max="{{ skill_count }}" value="0">0</progress><span class="muted small">Skills shown without help</span></section>
-  <section class="card stat span-3"><span class="label">Mastery</span><span class="value">0<small> / {{ objective_count }}</small></span><progress max="{{ objective_count }}" value="0">0</progress><span class="muted small">Needs delayed recall and transfer</span></section>
-  <section class="card stat span-3"><span class="label">Review queue</span><span class="value">0</span><span class="muted small">Nothing to review until you have practised. Scheduling is Milestone 3.</span></section>
+  <section class="card stat span-4"><span class="label">Planned study hours</span><span class="value">{{ planned_hours|floatformat:"-1" }}<small> h this week</small></span><span class="muted small">Your availability. Target: {{ profile.weekly_target_hours }} h</span></section>
+  <section class="card stat span-4"><span class="label">Actual study hours</span><span class="value">–</span><span class="muted small">Study time is not tracked yet, so none is shown</span></section>
+  <section class="card stat span-4"><span class="label">Remaining study hours</span><span class="value">{% if study_hours is None %}–{% else %}{{ study_hours }}<small> h</small>{% endif %}</span><span class="muted small">{% if study_hours is None %}Set your exam date to see this{% else %}Available before your target date{% endif %}</span></section>
+  <section class="card stat span-4"><span class="label">Practical completion</span><span class="value">0<small> / {{ objective_count }}</small></span><progress aria-label="Practical completion" max="{{ objective_count }}" value="0">0</progress><span class="muted small">Objectives with graded practical evidence</span></section>
+  <section class="card stat span-4"><span class="label">Independent proficiency</span><span class="value">0<small> / {{ skill_count }}</small></span><progress aria-label="Independent proficiency" max="{{ skill_count }}" value="0">0</progress><span class="muted small">Skills performed without help</span></section>
+  <section class="card stat span-4"><span class="label">Long-term mastery</span><span class="value">0<small> / {{ objective_count }}</small></span><progress aria-label="Long-term mastery" max="{{ objective_count }}" value="0">0</progress><span class="muted small">Needs delayed recall and transfer</span></section>
+  <section class="card stat span-4"><span class="label">Retention</span><span class="value">–</span><span class="muted small">No delayed reviews have happened yet</span></section>
+  <section class="card stat span-8" aria-labelledby="ready-h"><span class="label" id="ready-h">Examination readiness</span><span class="value value-text">Insufficient evidence</span><span class="muted small">An estimate needs at least two full mock exams and 80% of skills assessed.</span></section>
+
+  {% if suggested %}<section class="card span-12" aria-labelledby="next-h">
+    <div class="card-head"><h2 id="next-h">{% icon "arrow-right" %}Recommended next</h2></div>
+    <p><strong>{{ suggested.title }}</strong>. There is no evidence about your skills yet, so this is the first step in prerequisite order, not a judgement of what you know.</p>
+    <p class="muted small">Already comfortable with it? Skip ahead: every skill is open.</p>
+    <div class="actions"><a class="btn btn-primary" href="{% url 'curriculum:skill' suggested.slug %}">Open this skill</a><a class="btn" href="{% url 'labs:home' %}">Free practice lab</a><a class="btn" href="{% url 'curriculum:map' %}">Explore all skills</a></div>
+  </section>{% endif %}
 
   <section class="card span-7" aria-labelledby="path-h">
     <div class="card-head"><h2 id="path-h">{% icon "route" %}Current learning path</h2><a class="small" href="{% url 'curriculum:map' %}">Open knowledge map</a></div>
     <ul class="rows">{% for skill, state in path %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a><div class="muted small mono">{{ skill.slug }}</div></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>
-    <p class="muted small">Prerequisite order. It adapts to your results from Milestone 3.</p>
+    <p class="muted small">Prerequisite order. It guides, it does not lock.</p>
   </section>
 
   <section class="card span-5" aria-labelledby="week-h">
-    <div class="card-head"><h2 id="week-h">{% icon "target" %}Weekly study target</h2><span class="badge {% if planned_hours < profile.weekly_target_hours %}badge-warn{% else %}badge-ok{% endif %}">{{ planned_hours|floatformat:"-1" }} h planned of {{ profile.weekly_target_hours }} h</span></div>
+    <div class="card-head"><h2 id="week-h">{% icon "target" %}This week</h2><span class="badge {% if planned_hours < profile.weekly_target_hours %}badge-warn{% else %}badge-ok{% endif %}">{{ planned_hours|floatformat:"-1" }} h planned of {{ profile.weekly_target_hours }} h</span></div>
     <ul class="week">{% for name, minutes, is_today in week %}<li{% if is_today %} class="is-today"{% endif %}><span>{{ name }}</span><progress max="{{ week_max }}" value="{{ minutes }}">{{ minutes }}</progress><span>{{ minutes }} min</span></li>{% endfor %}</ul>
-    <p class="muted small">Planned availability. Time actually studied is recorded once labs exist.</p>
+    <p class="muted small">Planned availability. </p>
   </section>
 
-  <section class="card span-4" aria-labelledby="labs-h">
+  <section class="card span-6" aria-labelledby="labs-h">
     <div class="card-head"><h2 id="labs-h">{% icon "server" %}Practical labs</h2></div>
     {% if lab %}<p>A lab is <strong>{{ lab.get_status_display|lower }}</strong>{% if lab.is_simulated %} <span class="badge badge-warn">Simulated</span>{% endif %}.</p>
     <div><a class="btn" href="{% url 'labs:home' %}">Manage lab</a></div>
-    {% else %}<div class="empty"><strong>No lab running</strong><span>Graded exercises arrive in Milestones 1C and 1D.</span><a href="{% url 'labs:home' %}">Lab management</a></div>{% endif %}
+    {% else %}<div class="empty"><strong>No lab running</strong><span>Free practice is available. Graded exercises are not yet.</span><a href="{% url 'labs:home' %}">Lab management</a></div>{% endif %}
   </section>
 
-  <section class="card span-4" aria-labelledby="continue-h">
+  <section class="card span-6" aria-labelledby="continue-h">
     <div class="card-head"><h2 id="continue-h">{% icon "book-open" %}Continue learning</h2></div>
-    <div class="empty"><strong>Nothing in progress</strong><span>Lessons and attempts start in Milestone 2.</span><a href="{% url 'curriculum:browser' %}">Browse the objectives</a></div>
-  </section>
-
-  <section class="card span-4" aria-labelledby="ready-h">
-    <div class="card-head"><h2 id="ready-h">{% icon "shield-check" %}Examination readiness</h2></div>
-    <div class="empty"><strong>Insufficient evidence</strong><span>An estimate needs at least two full mock exams and 80% of skills assessed.</span></div>
+    <div class="empty"><strong>Nothing in progress</strong><span>Guided lessons and attempts are not available yet.</span><a href="{% url 'curriculum:browser' %}">Browse the objectives</a></div>
   </section>
 
   <section class="card span-6" aria-labelledby="weak-h">
@@ -61,7 +67,7 @@
   </section>
 
   <section class="card span-12" aria-labelledby="cov-h">
-    <div class="card-head"><h2 id="cov-h">{% icon "book-open" %}Coverage by category</h2><span class="muted small">Open to start now: {{ ready_count }} of {{ skill_count }} skills</span></div>
+    <div class="card-head"><h2 id="cov-h">{% icon "book-open" %}Coverage by category</h2><span class="muted small">All {{ skill_count }} skills are open to explore</span></div>
     <div class="table-wrap"><table><thead><tr><th>Category</th><th>Objectives</th><th>Practised</th></tr></thead><tbody>
       {% for category in categories %}<tr><td><a href="{% url 'curriculum:browser' %}?category={{ category.code }}">{{ category.title }}</a></td><td>{{ category.objectives.all|length }}</td><td>0</td></tr>{% endfor %}
     </tbody></table></div>

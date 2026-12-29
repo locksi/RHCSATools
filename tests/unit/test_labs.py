@@ -16,7 +16,7 @@ Status = LabEnvironment.Status
 def test_create_records_a_simulated_environment(user):
     lab = services.create_lab(user, "storage")
     assert lab.environment_type == EnvironmentType.SIMULATED and lab.status == Status.STOPPED
-    assert lab.machines.get().disks == [{"name": "disk1", "size_gib": 10}]
+    assert lab.machines.get().disks == [{"name": "disk1", "size_gib": 10}, {"name": "disk2", "size_gib": 5}]
 
 
 def test_one_live_lab_at_a_time(user):

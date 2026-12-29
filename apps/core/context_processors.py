@@ -14,5 +14,6 @@ def shell(request):
         "nav_items": NAV,
         "theme": theme if theme in THEMES else "dark",
         "rhcsa_env": settings.RHCSA_ENV,
+        "show_roadmap": settings.RHCSA_SHOW_ROADMAP,
         "labs_simulated": settings.RHCSA_PROVIDER == "development",
     }

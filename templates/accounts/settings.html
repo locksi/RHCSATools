@@ -2,7 +2,7 @@
 {% load ui %}
 {% block title %}Settings{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>Settings</h1><p>These drive the countdown and session timing now, and the daily planner from Milestone 3.</p></div>
+<div class="page-head"><div><h1>Settings</h1><p>These drive the countdown and session timing.{% if show_roadmap %} The daily planner that uses them is Milestone 3.{% endif %}</p></div>
   <div class="actions"><a class="btn" href="{% url 'accounts:profile' %}">{% icon "user" %}Profile</a><a class="btn" href="{% url 'accounts:password' %}">{% icon "lock" %}Password</a></div></div>
 
 <section class="card" aria-labelledby="exam-h">

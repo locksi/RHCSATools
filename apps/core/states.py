@@ -1,14 +1,16 @@
 """Skill states and the progression rule.
 
-Only the vocabulary and the unlock rule exist so far. States are computed from
-practical evidence starting in Milestone 3.
+Only the vocabulary and the recommendation rule exist so far. States will be computed
+from practical evidence once grading exists.
+
+Prerequisites guide recommendations. They never lock a skill: anything can be opened,
+practised or challenged, and doing so awards nothing for the skills skipped over.
 """
 from django.db import models
 
 
 class SkillState(models.TextChoices):
     NOT_ASSESSED = "not_assessed", "Not assessed"
-    PREREQUISITE_REQUIRED = "prerequisite_required", "Prerequisite required"
     INTRODUCED = "introduced", "Introduced"
     LEARNING = "learning", "Learning"
     PRACTISING = "practising", "Practising"
@@ -28,8 +30,5 @@ SATISFIES_PREREQUISITE = frozenset({
 })
 
 
-def resolve_state(earned_state, prerequisite_states):
-    """Apply prerequisite locking to the state a skill has earned."""
-    if any(state not in SATISFIES_PREREQUISITE for state in prerequisite_states):
-        return SkillState.PREREQUISITE_REQUIRED
-    return earned_state
+def prerequisites_met(prerequisite_states) -> bool:
+    return all(state in SATISFIES_PREREQUISITE for state in prerequisite_states)

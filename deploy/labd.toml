@@ -1,0 +1,19 @@
+# /etc/rhcsa/labd.toml
+state_dir = "/var/lib/rhcsa-labd"
+socket_path = "/run/rhcsa-labd/labd.sock"
+socket_group = "rhcsa-clients"
+token_file = "/etc/rhcsa/labd.token"
+libvirt_uri = "qemu:///system"
+allow_emulation = false
+
+# Hard ceilings. The application's resource profile applies within them.
+[limits]
+max_vms = 4
+max_vcpus = 8
+max_memory_mib = 12288
+max_memory_mib_per_vm = 4096
+max_storage_gib = 150
+max_disk_gib = 20
+max_extra_disks = 4
+reserve_memory_mib = 1024
+min_free_disk_gib = 5

@@ -190,12 +190,16 @@ def check_tools(probe):
     yield result("uefi", "QEMU", "UEFI guest firmware", firmware,
                  "Found" if firmware else "Not found", "sudo dnf install edk2-ovmf", required=False)
     for program, required, package in (
-            ("qemu-img", True, "qemu-img"), ("virt-install", True, "virt-install"),
-            ("ssh", True, "openssh-clients"), ("guestfish", False, "guestfs-tools libguestfs"),
-            ("psql", False, "postgresql"), ("nginx", False, "nginx"), ("git", False, "git")):
+            ("qemu-img", True, "qemu-img"), ("xorriso", True, "xorriso"), ("openssl", True, "openssl"),
+            ("virt-install", False, "virt-install"), ("ssh", False, "openssh-clients"),
+            ("guestfish", False, "guestfs-tools libguestfs"), ("psql", False, "postgresql"),
+            ("nginx", False, "nginx"), ("git", False, "git")):
         found = probe.which(program)
         yield result(f"tool_{program}", "Dependencies", program, bool(found), found or "Not installed",
                      f"sudo dnf install {package}", required=required)
+    code, _ = probe.run("/usr/bin/python3", "-I", "-c", "import libvirt")
+    yield result("python_libvirt", "Dependencies", "libvirt bindings for the system Python", code == 0,
+                 "Importable" if code == 0 else "Not installed", "sudo dnf install python3-libvirt")
     version = probe.python_version()
     yield result("python", "Dependencies", "Python 3.12 or newer", version >= (3, 12),
                  ".".join(map(str, version)), "Install a newer Python.")

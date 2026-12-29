@@ -13,6 +13,17 @@ to the kind of machine it came from. Exercise, attempt, evidence and mastery tab
 yet; they arrive with the code that writes them (1C, 1D, 3). `VirtualizationHost` will be added with
 remote hosts.
 
+## Added in 1B (`labs.0002`)
+
+| Change | Purpose |
+|---|---|
+| `LabJob` | Queued operation: id, owner, lab, operation, status, progress, timestamps, timeout, attempts, error, worker, heartbeat. One active job per lab (partial unique constraint) |
+| `LabPolicy` | Single row: resource profile and preferred image |
+| `LabEnvironment`: `host`, `image_id`, `distro`, `distro_version`, `emulated`, `login_password`, `last_activity_at` | What a lab really runs on, and where |
+| `VirtualMachine.address` | Address on the lab network |
+
+Additive: existing 1A rows keep defaults. No curriculum or learner data changes.
+
 # Full design (proposed)
 
 ## Curriculum and content

@@ -19,7 +19,7 @@ def pages():
     return fixed + [
         reverse("curriculum:objective", args=["ST-05"]),
         reverse("curriculum:skill", args=["fs.grow"]),
-        reverse("labs:host"), reverse("accounts:profile"), reverse("accounts:password"),
+        reverse("labs:host"), reverse("labs:platform"), reverse("accounts:profile"), reverse("accounts:password"),
     ]
 
 
@@ -111,23 +111,44 @@ def test_knowledge_map(make_page):
     page = make_page()
     page.goto(reverse("curriculum:map"))
     page.wait_for_selector("#map[data-ready=true] canvas", state="attached")
-    page.select_option("#map-skill", "fs.grow")
+    expect(page.get_by_role("button", name="Focused skill")).to_have_attribute("aria-pressed", "true")
+    page.select_option("#map-skill", label="Grow the XFS or ext4 file system to match its volume")
     panel = page.locator("#map-panel")
-    panel.get_by_role("button", name="lvm.extend_lv").wait_for()
-    panel.get_by_role("button", name="lvm.extend_lv").click()
-    assert panel.get_by_text("lvm.extend_lv", exact=True).first.is_visible()
+    status = page.locator("#map-status")
+    expect(status).to_contain_text("Showing 1 of")
+    page.get_by_role("button", name="More prerequisites").click()
+    expect(status).to_contain_text("Showing 2 of")
+    page.get_by_role("button", name="Full screen").click()
+    expect(page.locator("#map-shell")).to_have_class(re.compile("map-full"))
+    page.keyboard.press("Escape")
+    expect(page.locator("#map-shell")).not_to_have_class(re.compile("map-full"))
     panel.get_by_role("link", name="Open skill page").click()
-    assert page.url.endswith(reverse("curriculum:skill", args=["lvm.extend_lv"]))
+    assert page.url.endswith(reverse("curriculum:skill", args=["fs.grow"]))
+    assert page.problems == []
+
+
+@pytest.mark.parametrize("viewport", [DESKTOP, MOBILE], ids=["desktop", "mobile"])
+def test_knowledge_map_views(make_page, viewport):
+    page = make_page(viewport)
+    page.goto(reverse("curriculum:map"))
+    page.wait_for_selector("#map[data-ready=true] canvas", state="attached")
+    for name in ("Category", "Overview", "List"):
+        page.get_by_role("button", name=name, exact=True).click()
+        assert overflow(page) <= 0, name
+    assert page.locator("#map-list").is_visible()
+    assert page.locator("#map-list a").count() == 97
     assert page.problems == []
 
 
 def test_lab_lifecycle_in_the_browser(make_page):
     page = make_page()
     page.goto(reverse("labs:home"))
-    page.get_by_role("button", name="Create lab").first.click()
+    page.get_by_role("button", name="Start lab").first.click()
     status = page.get_by_test_id("lab-status")
+    assert status.inner_text() == "Running"
+    page.get_by_role("button", name="Power off").click()
     assert status.inner_text() == "Stopped"
-    page.get_by_role("button", name="Start").click()
+    page.get_by_role("button", name="Start", exact=True).click()
     assert status.inner_text() == "Running"
     page.once("dialog", lambda dialog: dialog.dismiss())
     page.get_by_role("button", name="End lab").click()

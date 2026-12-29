@@ -2,7 +2,7 @@
 {% load ui %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{{ title }}</h1><span class="badge badge-warn">Planned · {{ milestone }}</span></div>
+<div class="page-head"><h1>{{ title }}</h1><span class="badge badge-warn">Not available yet{% if show_roadmap %} · {{ milestone }}{% endif %}</span></div>
 <section class="card"><div class="empty">{% icon icon_name %}<strong>Not built yet</strong><span>{{ description }}</span></div>
   <div class="actions"><a class="btn" href="{% url 'curriculum:browser' %}">Browse the curriculum</a></div></section>
 {% endblock %}

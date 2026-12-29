@@ -4,7 +4,7 @@ import pytest
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
 
-from apps.core.states import SATISFIES_PREREQUISITE, SkillState, resolve_state
+from apps.core.states import SATISFIES_PREREQUISITE, SkillState, prerequisites_met
 from apps.curriculum import data
 from apps.curriculum.models import CurriculumVersion, ExaminationObjective, Skill, SkillPrerequisite
 from apps.curriculum.services import (
@@ -12,6 +12,7 @@ from apps.curriculum.services import (
     graph_data,
     import_curriculum,
     learning_path,
+    recommended_skills,
     skill_states,
 )
 
@@ -77,11 +78,21 @@ def test_learning_path_never_lists_a_skill_before_its_prerequisite(curriculum):
         seen.add(skill.slug)
 
 
-def test_without_evidence_only_root_skills_are_open(curriculum):
+def test_nothing_is_locked_and_nothing_is_awarded(curriculum):
+    assert set(skill_states(curriculum).values()) == {SkillState.NOT_ASSESSED}
+
+
+def test_recommendations_respect_prerequisites(curriculum):
+    suggested = recommended_skills(curriculum, limit=5)
+    assert suggested and all(not skill.prerequisites.exists() for skill in suggested)
+
+
+def test_demonstrated_skills_move_the_recommendation_on_without_awarding_others(curriculum):
     states = skill_states(curriculum)
-    for skill in Skill.objects.all():
-        expected = SkillState.PREREQUISITE_REQUIRED if skill.prerequisites.exists() else SkillState.NOT_ASSESSED
-        assert states[skill.pk] == expected
+    advanced = Skill.objects.filter(version=curriculum).order_by("-depth").first()
+    states[advanced.pk] = SkillState.INDEPENDENT  # challenged out of order
+    assert advanced not in recommended_skills(curriculum, limit=200, states=states)
+    assert all(states[s.pk] == SkillState.NOT_ASSESSED for s in advanced.prerequisites.all())
 
 
 def test_graph_data(curriculum):
@@ -92,9 +103,8 @@ def test_graph_data(curriculum):
 
 
 @pytest.mark.parametrize("state", list(SkillState))
-def test_unlock_rule(state):
-    unlocked = resolve_state(SkillState.NOT_ASSESSED, [state]) == SkillState.NOT_ASSESSED
-    assert unlocked == (state in SATISFIES_PREREQUISITE)
+def test_prerequisite_rule(state):
+    assert prerequisites_met([state]) == (state in SATISFIES_PREREQUISITE)
 
 
 def test_practising_does_not_unlock_and_independent_does():

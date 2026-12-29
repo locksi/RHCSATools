@@ -82,7 +82,7 @@ def test_healthy_host_is_ready():
     ({"flags": readiness.V2_FLAGS | readiness.V3_FLAGS}, "virt_ext", "fail"),
     ({"missing": ("/dev/kvm",)}, "kvm_device", "fail"),
     ({"missing": ("virsh",)}, "virsh", "fail"),
-    ({"missing": ("virt-install",)}, "tool_virt-install", "fail"),
+    ({"missing": ("xorriso",)}, "tool_xorriso", "fail"),
     ({"memory_gib": 4}, "memory_total", "fail"),
     ({"memory_gib": 12}, "memory_total", "warn"),
     ({"free_gib": 20}, "storage", "fail"),
@@ -102,6 +102,8 @@ def test_only_query_commands_are_run():
         if command[0] == "virsh":
             assert "--readonly" in command
             assert {"version", "net-list"} & set(command)
+        elif command[0] == "/usr/bin/python3":
+            assert command[1:] == ("-I", "-c", "import libvirt")
         else:
             assert command[:2] == ("systemctl", "is-active")
 

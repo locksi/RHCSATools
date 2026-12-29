@@ -1,51 +1,45 @@
 # Development progress
 
+**Milestone 1B: IMPLEMENTED — AWAITING REAL HOST VALIDATION.**
+
 ## Status by area
 
 | Status | Items |
 |---|---|
-| **Implemented and tested** | Sign-in with throttling; profile, qualifications, availability, exam target, preferences; dashboard with honest empty states; curriculum import and browser; objective and skill pages; knowledge map; themes and responsive layout; lab lifecycle service with ownership, limits and cleanup (on the test double); readiness report upload and display |
-| **Implemented, awaiting integration testing** | Host readiness checks on real Fedora; `tools/integration.sh` there; systemd units, Nginx config, Fedora install steps |
-| **Partially implemented** | Start Today's Session (splits your time into blocks and shows the first skills; no adaptive plan); skill states (vocabulary and unlock rule only); `LibvirtProvider` (interface only) |
-| **Planned** | labd, terminal, exercises, hints, grading, evidence, mastery, reviews, mistakes, visualizers, mock exams, analytics |
-| **Blocked** | 1B verification: needs your host, readiness report and RHEL 10 media |
+| **Implemented and tested** | Everything from 1A; job queue and worker; lab limits and resource profiles; ownership; topology templates A and B; labd protocol and lifecycle (fake hypervisor, and real libvirt under emulation, see [testing](testing-report.md)); non-locking skill map with focus, category, overview and list views |
+| **Implemented, awaiting integration testing** | KVM; Fedora installer, systemd units, SELinux labels; AlmaLinux 10 and RHEL 10 images; `tools/virtualization_test.sh`; installation-media Kickstart; Nginx |
+| **Partially implemented** | Today's session (no adaptive plan); installation-media repositories (registration only, not attached to labs); remote and multiple hosts (configuration only) |
+| **Planned** | Browser terminal, exercises, grading, evidence, mastery, reviews, mistakes, visualizers, mock exams, analytics; topologies C and D (schema only) |
+| **Blocked** | Real-host validation: needs your Fedora machine |
 
-## Milestone 1A (2026-12-29, awaiting review)
+## Milestone 1B (2026-12-29, awaiting review)
 
-Screenshots are in [screenshots/](screenshots/). Test evidence is in [testing-report.md](testing-report.md).
+Screenshots are in [screenshots/](screenshots/).
 
 ### Limitations
 
-- Labs are simulated. There is no terminal, exercise or grading.
-- No study time, attempts or progress is recorded yet.
-- Single application process (login throttle is in memory).
-- The cleanup timer is provided but has not run under systemd.
-- Lab operations run inside the web request and hold a row lock. Real VM creation is slow, so 1B must
-  move them to labd jobs.
+- No browser terminal or grading. A running lab is used with `sudo virsh console` on the lab host.
+- Not validated on KVM, Fedora, SELinux, AlmaLinux or RHEL.
+- Idle detection sees only application actions, so a lab in console use can be powered off.
+- Checkpoints are full copies of a powered-off VM's disks: simple and slow-growing, not live snapshots.
+- Images are labelled by what you state at registration.
+- The lab password is stored unencrypted in the database, to display it to its owner.
 
-## Plan for Milestone 1B
+## Outstanding real-host validation
 
-1. **Inputs from you:** readiness report; same machine or separate KVM host; RHEL 10 DVD ISO (or agree to
-   start on AlmaLinux 10 and recertify later).
-2. **labd:** a small service using libvirt-python, JSON over a Unix socket, fixed verbs matching the
-   provider interface, long operations as jobs, its own systemd unit and account.
-3. **Images:** Kickstart build of a read-only golden image; per-lab overlays and spare disks.
-4. **Isolation:** one non-forwarding network per lab; host firewall rules; quotas; only resources tagged
-   with a lab ID can be changed; reconciliation that removes orphans.
-5. **`LibvirtProvider`:** client for labd, including remote access over a forwarded socket.
-6. **Spikes that decide 1C and 1D:** SSH over vsock on RHEL 10, GRUB and recovery on the serial console,
-   checkpoints with UEFI, unprivileged versus system libvirt.
-7. **Tests:** protocol and path-safety unit tests here with a fake libvirt; `virtualization`-marked
-   lifecycle and isolation tests on your host, added to the integration package.
+1. `deploy/install-labd.sh` completes on your Fedora release; labd starts under its sandbox.
+2. SELinux permits QEMU to open labd's images; no AVC denials.
+3. A registered AlmaLinux 10 or RHEL 10 image boots, takes its first-boot settings and reaches a login.
+4. `sudo ./tools/virtualization_test.sh` passes with KVM.
+5. A lab started from the web page under the systemd worker.
 
-Done when your host can create, start, checkpoint, restore and destroy a lab from the web page, and the
-isolation tests pass.
+## Plan for Milestone 1C
 
-## Decisions needed
-
-1. Same machine or separate KVM host?
-2. Start the image on AlmaLinux 10 if RHEL media is delayed?
-3. After 1D, pull mock exams and task templates ahead of visualizations, given February?
+1. labd verb to relay one lab VM's serial console; SSH over vsock for extra shell tabs (spike on EL10).
+2. Django Channels WebSocket: session login, lab ownership, single-use ticket, Origin check, timeouts.
+3. xterm.js terminal on the lab page, shown only for real running machines.
+4. First two exercises (permissions, then LVM) with setup, task text and a small visual aid; hints.
+5. Record study time and terminal activity, which also fixes idle detection.
 
 ## Milestone 0 (approved)
 

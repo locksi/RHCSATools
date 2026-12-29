@@ -5,7 +5,7 @@ import json
 
 from django.db import transaction
 
-from apps.core.states import SkillState, resolve_state
+from apps.core.states import SATISFIES_PREREQUISITE, SkillState, prerequisites_met
 
 from . import data
 from .models import (
@@ -86,13 +86,26 @@ def active_version():
 
 
 def skill_states(version):
-    """State of every skill. No evidence is recorded yet, so nothing is above locked or unassessed."""
-    skills = list(Skill.objects.filter(version=version).prefetch_related("requirement_links"))
-    states = {}
-    for skill in skills:  # ordered by depth, so prerequisites come first
-        states[skill.pk] = resolve_state(
-            SkillState.NOT_ASSESSED, [states[link.requires_id] for link in skill.requirement_links.all()])
-    return states
+    """State of every skill. No evidence is recorded yet, so none is above "not assessed"."""
+    return {pk: SkillState.NOT_ASSESSED for pk in
+            Skill.objects.filter(version=version).values_list("pk", flat=True)}
+
+
+def recommended_skills(version, limit=1, states=None):
+    """What to study next: in path order, not yet demonstrated, with its prerequisites met.
+
+    This only advises. Every skill stays open.
+    """
+    states = states or skill_states(version)
+    found = []
+    for skill in Skill.objects.filter(version=version).prefetch_related("requirement_links"):
+        if states[skill.pk] in SATISFIES_PREREQUISITE:
+            continue
+        if prerequisites_met([states[link.requires_id] for link in skill.requirement_links.all()]):
+            found.append(skill)
+            if len(found) == limit:
+                break
+    return found
 
 
 def learning_path(version, limit=None):
@@ -105,6 +118,7 @@ def graph_data(version):
     states = skill_states(version)
     skills = Skill.objects.filter(version=version).prefetch_related(
         "objectives__category", "requirement_links")
+    suggested = recommended_skills(version, states=states)
     nodes, edges = [], []
     for skill in skills:
         category = min((o.category for o in skill.objectives.all()), key=lambda c: c.order)
@@ -115,4 +129,6 @@ def graph_data(version):
             "state": state.value, "stateLabel": state.label,
         })
         edges += [{"source": link.requires_id, "target": skill.pk} for link in skill.requirement_links.all()]
-    return {"nodes": nodes, "edges": edges}
+    categories = [{"code": c.code, "title": c.title, "order": c.order} for c in version.categories.all()]
+    return {"nodes": nodes, "edges": edges, "categories": categories,
+            "recommended": suggested[0].pk if suggested else None}

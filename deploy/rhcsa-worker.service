@@ -1,0 +1,24 @@
+[Unit]
+Description=RHCSA Mastery Lab background worker
+After=postgresql.service rhcsa-labd.service
+Wants=rhcsa-labd.service
+
+[Service]
+User=rhcsa
+Group=rhcsa
+SupplementaryGroups=rhcsa-clients
+WorkingDirectory=/opt/rhcsa
+EnvironmentFile=/etc/rhcsa/env
+ExecStart=/opt/rhcsa/.venv/bin/python manage.py lab_worker
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

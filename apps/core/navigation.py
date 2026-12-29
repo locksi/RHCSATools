@@ -17,16 +17,16 @@ NAV = [
 ]
 
 PLANNED = {
-    "visual": ("Visual Explorer", "eye", "Milestone 4",
+    "visual": ("Visual Explorer", "eye", "Milestone 6",
                "Storage, permissions, systemd, networking, SELinux, boot and filesystem models, "
                "built from the state of your own lab machine."),
-    "challenges": ("Challenges", "puzzle", "Milestone 6",
+    "challenges": ("Challenges", "puzzle", "Milestone 7",
                    "Troubleshooting faults and logic puzzles on real machines."),
     "reviews": ("Review Queue", "repeat", "Milestone 3",
                 "Skills due for spaced retrieval, scheduled from your own results."),
     "mistakes": ("Mistake Journal", "notebook-pen", "Milestone 3",
                  "What the grader observed, what you think caused it, and whether it came back."),
-    "exams": ("Mock Exams", "timer", "Milestone 7",
+    "exams": ("Mock Exams", "timer", "Milestone 5",
               "Timed practical exams with no hints, graded after submission."),
     "analytics": ("Analytics", "chart-line", "Milestone 8",
                   "Independence, retention and mistake trends, with every calculation shown."),

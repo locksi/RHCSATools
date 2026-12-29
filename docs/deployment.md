@@ -1,6 +1,6 @@
 # Installation and deployment
 
-Status: the development steps and a production-mode run (PostgreSQL, Uvicorn) were executed on Ubuntu
+Status: **the Fedora installer and units are untested on Fedora.** The development steps and a production-mode run (PostgreSQL, Uvicorn) were executed on Ubuntu
 24.04. **The Fedora, systemd and Nginx steps have not been run yet.**
 
 ## Check the host first
@@ -13,7 +13,7 @@ python3 tools/host_readiness.py --output readiness.json
 
 ## Development (any Linux, no KVM needed)
 
-Labs are simulated and labelled as such.
+Labs are simulated and labelled as such, and jobs run inline, so no worker is needed.
 
 ```bash
 python3 -m venv .venv
@@ -43,7 +43,19 @@ Open <http://127.0.0.1:8000/>, then set your exam date and availability under Se
 
 ## Fedora, production mode
 
-In production the provider is always `libvirt`, so labs show as unavailable until Milestone 1B.
+One machine runs the web application, the worker, labd and the virtual machines.
+
+### Hardware
+
+| | Minimum | Recommended |
+|---|---|---|
+| CPU | x86-64-v3 with VT-x or AMD-V enabled in firmware, 4 cores | 8 threads or more |
+| Memory | 8 GB (Low profile, one lab) | 16 GB; 32 GB for multi-machine labs |
+| Storage | 60 GB free SSD | 150 GB |
+
+These are estimates from the configured limits, not measurements.
+
+### 1. Application
 
 Install packages and create the service user (not in the `libvirt` group):
 
@@ -91,10 +103,27 @@ Run management commands with that configuration:
 sudo sh -c 'cd /opt/rhcsa && set -a && . /etc/rhcsa/env && set +a && .venv/bin/python manage.py migrate && .venv/bin/python manage.py import_curriculum && .venv/bin/python manage.py collectstatic --noinput && .venv/bin/python manage.py createsuperuser'
 ```
 
-Install the units:
+### 2. Lab service
+
+The installer adds the packages, the `rhcsa-labd` account, the token, SELinux labels and the service.
+Run it from the checkout:
 
 ```bash
-sudo cp deploy/rhcsa-web.service deploy/rhcsa-cleanup.service deploy/rhcsa-cleanup.timer /etc/systemd/system/
+sudo ./deploy/install-labd.sh
+```
+
+### 3. Base image and check
+
+Get an image as described in [base-images.md](base-images.md), register it, then:
+
+```bash
+sudo labd-admin check
+```
+
+### 4. Services
+
+```bash
+sudo cp deploy/rhcsa-web.service deploy/rhcsa-worker.service /etc/systemd/system/
 ```
 
 ```bash
@@ -102,8 +131,29 @@ sudo systemctl daemon-reload
 ```
 
 ```bash
-sudo systemctl enable --now rhcsa-web.service rhcsa-cleanup.timer
+sudo systemctl enable --now rhcsa-web.service rhcsa-worker.service
 ```
+
+If you installed the 1A cleanup timer, remove it (the worker now does this):
+
+```bash
+sudo systemctl disable --now rhcsa-cleanup.timer
+```
+
+```bash
+sudo rm -f /etc/systemd/system/rhcsa-cleanup.service /etc/systemd/system/rhcsa-cleanup.timer
+```
+
+### 5. Test on real hardware
+
+```bash
+sudo ./tools/virtualization_test.sh
+```
+
+It creates disposable machines under a test-only name, never touches others, and writes a sanitized
+report to `integration-results/`. See [troubleshooting.md](troubleshooting.md).
+
+### 6. Web server
 
 For Nginx, create a certificate for your host name, copy [deploy/nginx.conf](../deploy/nginx.conf) to
 `/etc/nginx/conf.d/rhcsa.conf`, allow Nginx to connect to the app, and open the port to your own network only:
@@ -126,5 +176,5 @@ sudo firewall-cmd --reload
 
 ## Updating
 
-Pull, reinstall requirements, then run `migrate`, `import_curriculum` and `collectstatic`, and restart
-`rhcsa-web`. Back up first with `pg_dump rhcsa`. Automated backup and restore is Milestone 9.
+Pull, reinstall requirements, then run `migrate`, `import_curriculum` and `collectstatic`, and run `sudo ./deploy/install-labd.sh`,
+and restart `rhcsa-web` and `rhcsa-worker`. Back up first with `pg_dump rhcsa`. Automated backup and restore is Milestone 9.

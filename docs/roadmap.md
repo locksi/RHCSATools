@@ -2,66 +2,47 @@
 
 ## Hardware for the lab host
 
-Run `python3 tools/host_readiness.py` for a full report (see [deployment](deployment.md)).
-
-| | Minimum | Recommended |
-|---|---|---|
-| CPU | x86-64-v3 with VT-x or AMD-V, 4 cores | 8 threads or more |
-| Memory | 16 GB | 32 GB |
-| Storage | 40 GB free SSD | 100 GB or more |
-
-Check yours:
-
-```bash
-grep -Ec '(vmx|svm)' /proc/cpuinfo
-```
-
-```bash
-ld.so --help | grep x86-64-v3
-```
-
-The first should be above 0 and the second should say `supported`.
+See [deployment](deployment.md#hardware).
 
 ## Software
 
-A supported Fedora release; `qemu-kvm`, `libvirt`, `virt-install`, `libguestfs` tools; Python 3.12+;
-PostgreSQL 16+; Nginx; the RHEL 10 DVD ISO.
+A supported Fedora release; Python 3.12+; PostgreSQL 16+; Nginx; the packages installed by
+`deploy/install-labd.sh`; a RHEL 10 or AlmaLinux 10 base image.
 
 ## The cloud development environment
 
 Checked on 2026-12-29: Ubuntu 24.04, 4 CPUs, 15 GB, Python 3.13, PostgreSQL 16, Redis 7, Node 22.
-**No `/dev/kvm`, no virtualization CPU flags, no QEMU or libvirt.** Django work can be built and tested
-there. Lab, terminal-to-VM and grader work can only be verified on your host.
+**No `/dev/kvm`.** QEMU and libvirt were installed during 1B, so lab machines run there only under slow
+software emulation. KVM, Fedora and SELinux behaviour can only be verified on your host.
 
 ## Roadmap
 
-Approved 2026-12-29.
+Approved 2026-12-29; sequence revised the same day with the 1B instructions.
 
-| Milestone | Delivers | Done when | Status |
-|---|---|---|---|
-| 0 Design | Design documents, curriculum data | Approved | Done |
-| 1A Foundation | Django app, curriculum, knowledge map, settings, lab management on a test double, readiness checks | Tests on PostgreSQL, clean install, desktop and mobile review | Done, awaiting your review and Fedora run |
-| 1B Virtualization | labd, golden image, `LibvirtProvider`, isolated networks, cleanup | Lifecycle and isolation tests pass on your host | Planned |
-| 1C Terminal and first labs | Console and shell tabs; file permissions lab, then LVM lab; hints, attempts, history | Both labs playable on your host | Planned |
-| 1D Grading | Fact collectors, requirement checks, partial credit, reboot verification, evidence records | Reference passes, untouched state fails, survives reboot | Planned |
-| 2 Exercise engine | Templates, variations, diagnostic, complete LVM module | Templates certified on real VMs | Planned |
-| 3 Adaptation | Mastery, spaced repetition, mistake journal, daily planner | Algorithm tests with a controlled clock | Planned |
-| 4 Visualizations | Models fed from lab facts | Match real state in tests | Planned |
-| 5 Curriculum | All 62 objectives | Each has certified templates in 3 families | Planned |
-| 6 Troubleshooting | Fault scenarios, integrated challenges | Certified on real VMs | Planned |
-| 7 Mock exams | Timed exams, grading, analysis | End-to-end exam run | Planned |
-| 8 Analytics and readiness | Metrics and readiness estimate | Each calculation tested | Planned |
-| 9 Hardening | Security review, backup, installer | Restore and clean install verified | Planned |
+| Milestone | Delivers | Status |
+|---|---|---|
+| 0 Design | Design documents, curriculum data | Done |
+| 1A Foundation | Django app, curriculum, knowledge map, settings, readiness checks | Approved |
+| 1B Virtualization infrastructure | labd, libvirt provider, jobs, topologies A and B, checkpoints, isolation, Fedora package | Implemented, awaiting real host validation |
+| 1C Browser terminal and practical exercises | Console and shell tabs; first exercises | Next |
+| 1D Automated grading and attempts | Fact collection, checks, reboot verification, evidence | Planned |
+| 2 Core learning and exercise engine | Templates, variations, challenge and diagnostic | Planned |
+| 3 Adaptive learning and spaced repetition | Mastery, reviews, mistake journal, planner | Planned |
+| 4 Practical exercise library | Templates across categories; topologies C and D | Planned |
+| 5 Mock examinations | Timed exams and analysis | Planned |
+| 6 Advanced visualizations | Models fed from lab facts | Planned |
+| 7 Curriculum and troubleshooting | All 62 objectives, fault scenarios | Planned |
+| 8 Analytics and readiness | Metrics and estimate | Planned |
+| 9 Production hardening | Security review, backup, installer | Planned |
+
+Essential visual explanations, problem-first tasks and recall practice arrive with the exercises from 1C,
+not after them.
 
 ### February 2027 target
 
-From 29 December 2026 there are about eight weeks. The study itself fits (estimate below), but **the
-whole application is unlikely to be finished and validated in that time**, and graded practice does not
-exist before 1D. Do not let your preparation wait for it:
-
-1. Start now in a hand-built RHEL 10 or compatible VM, following the learning path order.
-2. Treat 1B to 1D as urgent; they give you real graded practice.
-3. After 1D, consider pulling a simple mock exam and more task templates ahead of visualizations.
+About eight weeks remain. **The whole application is unlikely to be finished and validated in that
+time**, and graded practice does not exist before 1D. Start studying now in a lab (once validated) or a
+hand-built VM, following the learning path.
 
 ## Study workload estimate
 
@@ -83,6 +64,6 @@ Prior experience could lower it.
 | Flatpak offline repository is awkward to build | SW-03 and SW-04 blocked | Spike early; OCI or ostree repo on the utility VM |
 | Reboot grading is slow | Long waits | Grade live first; reboot on final check |
 | Exam objectives change | Stale curriculum | Versioned data; re-verify monthly and before booking |
-| Mastery thresholds too strict | Stalled progress | Configurable; unlock at Independent; review after 2 weeks of data |
+| Mastery thresholds too strict | Stalled progress | Configurable; prerequisites only advise; review after 2 weeks of data |
 | Scheduler not validated for practical skills | Poor intervals | Log everything; compare against FSRS later |
 | Overconfidence from the app's score | Booking too early | Conservative readiness with stated limits |

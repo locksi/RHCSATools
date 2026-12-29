@@ -1,0 +1,1 @@
+<span class="badge {% if job.status == 'succeeded' %}badge-ok{% elif job.status == 'failed' or job.status == 'timed_out' %}badge-bad{% elif job.status == 'cancelled' %}badge-warn{% else %}badge-info{% endif %}">{{ job.get_status_display }}</span>

@@ -5,24 +5,37 @@
 {% block content %}
 {# Cytoscape skips injecting its inline stylesheet (blocked by our CSP) when this id exists; app.css has the rule. #}
 <span id="__________cytoscape_stylesheet" hidden></span>
-<div class="page-head"><div><h1>Knowledge map</h1><p>Arrows run from a prerequisite to the skill it unlocks. Select a skill to see its whole chain.</p></div>
-  <div class="actions"><button class="btn btn-icon" type="button" data-map="in" aria-label="Zoom in">{% icon "zoom-in" %}</button><button class="btn btn-icon" type="button" data-map="out" aria-label="Zoom out">{% icon "zoom-out" %}</button><button class="btn" type="button" data-map="fit">{% icon "maximize" %}Fit all</button></div></div>
+<div class="page-head"><div><h1>Knowledge map</h1><p>Arrows point from a skill to what builds on it. Nothing is locked: the order is advice.</p></div></div>
 {% if not version %}<section class="card"><div class="empty"><strong>The curriculum has not been imported</strong></div></section>
 {% else %}
-<div class="filters">
-  <div><label for="map-skill">Go to skill</label><select id="map-skill"><option value="">Choose a skill</option>{% for s in skills %}<option value="{{ s.slug }}">{{ s.slug }}</option>{% endfor %}</select></div>
-  <div><label for="map-category">Highlight category</label><select id="map-category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.code }}">{{ c.title }}</option>{% endfor %}</select></div>
+<div class="segmented" role="group" aria-label="View">
+  <button class="btn" type="button" data-mode="focus" aria-pressed="true">{% icon "target" %}Focused skill</button>
+  <button class="btn" type="button" data-mode="category" aria-pressed="false">{% icon "route" %}Category</button>
+  <button class="btn" type="button" data-mode="overview" aria-pressed="false">{% icon "waypoints" %}Overview</button>
+  <button class="btn" type="button" data-mode="list" aria-pressed="false">{% icon "book-open" %}List</button>
 </div>
-<ul class="legend" aria-label="Legend"><li><span class="swatch"></span>Not assessed</li><li><span class="swatch swatch-locked"></span>Prerequisite required</li><li><span class="swatch swatch-selected"></span>Selected</li></ul>
-<div class="map-layout">
-  <div id="map" role="img" aria-label="Prerequisite graph of skills. The same information is in the table below."></div>
-  <aside class="card" id="map-panel" aria-label="Selected skill" data-skill-url="{% url 'curriculum:skill' '__slug__' %}" aria-live="polite"><div class="empty">{% icon "waypoints" %}<strong>No skill selected</strong><span>Tap a node or use “Go to skill”.</span></div></aside>
+<div class="filters">
+  <div data-show="focus"><label for="map-skill">Skill</label><select id="map-skill">{% for s in skills %}<option value="{{ s.id }}">{{ s.title }}</option>{% endfor %}</select></div>
+  <div data-show="category" hidden><label for="map-category">Category</label><select id="map-category">{% for c in graph.categories %}<option value="{{ c.code }}">{{ c.title }}</option>{% endfor %}</select></div>
+</div>
+<div class="map-shell" id="map-shell">
+  <div class="map-tools">
+    <span class="actions" data-show="focus"><button class="btn small" type="button" data-map="less">Fewer prerequisites</button><button class="btn small" type="button" data-map="more">More prerequisites</button></span>
+    <span class="spacer"></span>
+    <button class="btn btn-icon" type="button" data-map="in" aria-label="Zoom in">{% icon "zoom-in" %}</button><button class="btn btn-icon" type="button" data-map="out" aria-label="Zoom out">{% icon "zoom-out" %}</button><button class="btn btn-icon" type="button" data-map="fit" aria-label="Fit to screen">{% icon "maximize" %}</button><button class="btn small" type="button" data-map="full" aria-pressed="false">Full screen</button>
+  </div>
+  <p class="map-status small muted" id="map-status" role="status"></p>
+  <div class="map-layout">
+    <div id="map" role="img" aria-label="Diagram of skills and what they build on. The List view has the same information as text."></div>
+    <aside class="card" id="map-panel" aria-label="Selected skill" data-skill-url="{% url 'curriculum:skill' '__slug__' %}" aria-live="polite"></aside>
+  </div>
+  <ul class="legend" aria-label="Legend"><li>▶ Suggested next</li>{% for value, label in states %}<li class="key key-{{ value }}"><span aria-hidden="true">{% if value == "not_assessed" %}○{% elif value == "introduced" %}◔{% elif value == "learning" %}◑{% elif value == "practising" %}◕{% elif value == "independent" %}●{% elif value == "awaiting_retention" %}◷{% elif value == "mastered" %}★{% elif value == "review_due" %}↻{% else %}!{% endif %}</span> {{ label }}</li>{% endfor %}</ul>
+</div>
+<div id="map-list" class="content-stack" hidden>
+  {% for category, items in listing %}<section class="card"><h2>{{ category.title }}</h2><ul class="rows">
+    {% for node, before in items %}<li><div class="grow"><a href="{% url 'curriculum:skill' node.slug %}">{{ node.title }}</a>{% if node.id == graph.recommended %} <span class="badge badge-info">Suggested next</span>{% endif %}{% if before %}<div class="muted small">After: {{ before|join:"; " }}</div>{% endif %}</div><span class="badge">{{ node.stateLabel }}</span></li>{% endfor %}
+  </ul></section>{% endfor %}
 </div>
 {{ graph|json_script:"graph-data" }}
-<details class="card"><summary>All skills and prerequisites as a table</summary>
-  <div class="table-wrap"><table><thead><tr><th>Depth</th><th>Skill</th><th>State</th></tr></thead><tbody>
-  {% for node in graph.nodes %}<tr><td>{{ node.depth }}</td><td><a href="{% url 'curriculum:skill' node.slug %}">{{ node.title }}</a></td><td>{{ node.stateLabel }}</td></tr>{% endfor %}
-  </tbody></table></div>
-</details>
 {% endif %}
 {% endblock %}

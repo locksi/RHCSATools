@@ -5,9 +5,9 @@ from django.views.decorators.http import require_GET
 from apps.core.states import SkillState
 
 from .models import ExaminationObjective, Skill
-from .services import active_version, graph_data, skill_states
+from .services import active_version, graph_data, recommended_skills, skill_states
 
-# Mirrors the gates in docs/learning-design.md. Nothing can be met before Milestone 3.
+# Mirrors the gates in docs/learning-design.md. Nothing can be met until grading exists.
 MASTERY_GATES = [
     "At least 5 independent successes",
     "Across at least 3 problem families",
@@ -67,16 +67,25 @@ def skill_detail(request, slug):
         "prerequisites": [(s, states[s.pk]) for s in skill.prerequisites.all()],
         "dependents": [(s, states[s.pk]) for s in skill.dependents.all()],
         "gates": MASTERY_GATES,
+        "lab_template": "storage" if any(
+            o.category.title.lower().find("storage") >= 0 or o.category.title.lower().find("file system") >= 0
+            for o in skill.objectives.select_related("category")) else "single",
+        "recommended": skill in recommended_skills(skill.version, states=states),
     })
 
 
 @require_GET
 def knowledge_map(request):
     version = active_version()
+    graph = graph_data(version) if version else {"nodes": [], "edges": [], "categories": [], "recommended": None}
+    titles = {n["id"]: n["title"] for n in graph["nodes"]}
+    before = {}
+    for edge in graph["edges"]:
+        before.setdefault(edge["target"], []).append(titles[edge["source"]])
+    listing = [(c, [(n, before.get(n["id"], [])) for n in graph["nodes"] if n["category"] == c["code"]])
+               for c in graph["categories"]]
     return render(request, "curriculum/map.html", {
-        "active": "map", "version": version,
-        "graph": graph_data(version) if version else {"nodes": [], "edges": []},
-        "categories": version.categories.all() if version else [],
+        "active": "map", "version": version, "graph": graph, "listing": listing,
         "states": SkillState.choices,
-        "skills": version.skills.order_by("slug") if version else [],
+        "skills": sorted(graph["nodes"], key=lambda n: n["title"].lower()),
     })

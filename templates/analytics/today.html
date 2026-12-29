@@ -2,7 +2,7 @@
 {% load ui %}
 {% block title %}Today's session{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>Today's session</h1><p>Your time split into focus blocks. The adaptive planner that fills them is Milestone 3.</p></div></div>
+<div class="page-head"><div><h1>Today's session</h1><p>Your time split into focus blocks.{% if show_roadmap %} The adaptive planner that fills them is Milestone 3.{% endif %}</p></div></div>
 <section class="card">
   <div class="card-head"><h2>{% icon "timer" %}{% if minutes %}{{ minutes }} minutes{% else %}Rest day{% endif %}</h2>
     <div class="actions" role="group" aria-label="Session length">{% for option in options %}<a class="btn{% if option == minutes %} btn-primary{% endif %}" href="?minutes={{ option }}"{% if option == minutes %} aria-current="true"{% endif %}>{{ option }}</a>{% endfor %}</div></div>
@@ -13,7 +13,7 @@
 {% if path %}
 <section class="card">
   <div class="card-head"><h2>{% icon "arrow-right" %}What to do now</h2></div>
-  <p>Start at the top of the learning path. Practise it by hand in any RHEL 10 or compatible virtual machine; nothing is graded or recorded yet.</p>
+  <p>Suggested order. Try each task in a practice lab before reading about it; nothing is graded or recorded yet. You can open any other skill at any time.</p>
   <ul class="rows">{% for skill, state in path|slice:":3" %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a><div class="muted small mono">{{ skill.slug }}</div></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>
 </section>
 {% endif %}

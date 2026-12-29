@@ -1,0 +1,10 @@
+#!/bin/sh
+# Administer labd (images, media, purge). Run with sudo.
+set -eu
+[ "$(id -u)" -eq 0 ] || { echo "Run with sudo" >&2; exit 1; }
+# Image paths are relative to where you run this; labd is imported from its installed copy only.
+status=0
+PYTHONPATH=/opt/rhcsa-labd PYTHONSAFEPATH=1 /usr/bin/python3 -m labd --config /etc/rhcsa/labd.toml "$@" || status=$?
+chown -R rhcsa-labd:rhcsa-labd /var/lib/rhcsa-labd/images /var/lib/rhcsa-labd/media
+command -v restorecon >/dev/null && restorecon -R /var/lib/rhcsa-labd
+exit "$status"

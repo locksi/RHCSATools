@@ -16,6 +16,10 @@ class ProviderUnavailable(ProviderError):
     """The platform cannot be used right now."""
 
 
+class ProviderRejected(ProviderError):
+    """The platform refused the request (limits, invalid input). Retrying will not help."""
+
+
 class CapabilityNotSupported(ProviderError):
     """This provider cannot perform the operation, by design."""
 
@@ -33,6 +37,14 @@ class BaseImage:
     label: str
     os_family: str
     os_major: int
+    distro: str = ""
+    version: str = ""
+    compatibility: str = ""  # target, compatible-development, mechanics-only, simulated
+    validation: str = ""  # registered, boot-verified, checksum-mismatch
+    arch: str = "x86_64"
+    size_gib: int = 0
+    sha256: str = ""
+    registered_at: str = ""
 
 
 @dataclass(frozen=True)
@@ -53,6 +65,7 @@ class DiskSpec:
 class InterfaceSpec:
     name: str
     network: str = "lab"
+    address: str = ""
 
 
 @dataclass(frozen=True)
@@ -63,6 +76,22 @@ class VMSpec:
     memory_mib: int = 2048
     disks: tuple[DiskSpec, ...] = ()
     interfaces: tuple[InterfaceSpec, ...] = (InterfaceSpec("nic0"),)
+    login_password: str = field(default="", repr=False)  # for this disposable machine only
+    peers: tuple[str, ...] = ()  # names of all machines in the lab, for /etc/hosts
+
+
+@dataclass(frozen=True)
+class HostCapacity:
+    cpus: int
+    memory_mib: int
+    memory_available_mib: int
+    storage_total_gib: int
+    storage_free_gib: int
+    allocated_vms: int
+    allocated_vcpus: int
+    allocated_memory_mib: int
+    allocated_storage_gib: int
+    virtualization: str  # kvm, emulated or none
 
 
 @dataclass(frozen=True)
@@ -102,6 +131,7 @@ class Readiness:
     ready: bool
     summary: str
     items: tuple[ReadinessItem, ...] = field(default=())
+    virtualization: str = "none"
 
 
 class VirtualizationProvider(ABC):
@@ -114,6 +144,26 @@ class VirtualizationProvider(ABC):
 
     @abstractmethod
     def list_base_images(self) -> list[BaseImage]: ...
+
+    @abstractmethod
+    def host_capacity(self) -> HostCapacity | None:
+        """None when there is no real host to measure."""
+
+    @abstractmethod
+    def create_network(self, lab_id: str) -> None:
+        """Create the lab's isolated network."""
+
+    @abstractmethod
+    def destroy_lab(self, lab_id: str) -> None:
+        """Remove every machine, disk and network of one lab. Missing is not an error."""
+
+    @abstractmethod
+    def list_labs(self) -> list[str]:
+        """Lab ids that have anything left on the platform, for orphan cleanup."""
+
+    def boot_ready(self, ref: VMRef) -> bool:
+        """Has the operating system reached a login prompt?"""
+        return True
 
     @abstractmethod
     def create_vm(self, spec: VMSpec) -> VMInfo:

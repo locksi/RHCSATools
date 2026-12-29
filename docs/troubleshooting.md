@@ -1,0 +1,47 @@
+# Troubleshooting the lab host
+
+Start with these three:
+
+```bash
+sudo labd-admin check
+```
+
+```bash
+journalctl -u rhcsa-labd -n 100 --no-pager
+```
+
+```bash
+journalctl -u rhcsa-worker -n 100 --no-pager
+```
+
+| Symptom | Likely cause and fix |
+|---|---|
+| "Cannot reach labd" | `systemctl status rhcsa-labd`; the web and worker users must be in group `rhcsa-clients` (restart their services after adding) |
+| "Cannot read the labd token file" | Same group membership; `/etc/rhcsa/labd.token` is `root:rhcsa-clients` mode 0640 |
+| "Cannot connect to libvirt" | `systemctl status virtqemud.socket`; `rhcsa-labd` must be in group `libvirt` |
+| "Permission denied" opening a disk | SELinux label: `sudo restorecon -R /var/lib/rhcsa-labd`; check `sudo ausearch -m avc -ts recent` |
+| Operations stay "Queued" | The worker is not running: `systemctl status rhcsa-worker` |
+| "did not reach a login prompt" | Image has no serial console or cloud-init; test with `sudo virsh console <name>` while the job runs |
+| "Not enough free memory" | Close other programs or choose the Low resource profile |
+| "host limit" errors | Ceilings in `/etc/rhcsa/labd.toml`; restart labd after editing |
+
+## Cleanup
+
+In the application: Practice lab → Platform → Clean up now. On the host, to destroy every lab
+(images are kept; shows a dry run without `--yes`):
+
+```bash
+sudo labd-admin purge --yes
+```
+
+To remove the service completely:
+
+```bash
+sudo systemctl disable --now rhcsa-labd rhcsa-worker
+```
+
+```bash
+sudo labd-admin purge --yes && sudo rm -rf /var/lib/rhcsa-labd /opt/rhcsa-labd /etc/rhcsa/labd.toml /etc/rhcsa/labd.token /usr/local/sbin/labd-admin /etc/systemd/system/rhcsa-labd.service
+```
+
+labd only changes virtual machines and networks that carry its own `rhl-` name and metadata.

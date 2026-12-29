@@ -6,6 +6,8 @@ Wants=network-online.target
 [Service]
 User=rhcsa
 Group=rhcsa
+# Lets the web application reach the labd socket. It is not in the libvirt group.
+SupplementaryGroups=rhcsa-clients
 WorkingDirectory=/opt/rhcsa
 EnvironmentFile=/etc/rhcsa/env
 # One worker: the login throttle lives in process memory.
