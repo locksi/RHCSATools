@@ -268,18 +268,12 @@ def test_the_whole_path_with_a_real_guest(browser, server, real_provider, user, 
     step("another learner cannot reach this lab")
     intruder = sign_in(browser, url, "someone")
     assert intruder.goto(workspace).status == 404
+    intruder.goto(reverse("exercises:catalogue"))  # the 404 page carries no CSRF token
     refused = intruder.evaluate("""async (lab) => {
         const token = JSON.parse(document.body.getAttribute('hx-headers'))['X-CSRFToken'];
         const r = await fetch('/terminal/ticket/', {method: 'POST', headers: {'X-CSRFToken': token},
                               body: JSON.stringify({lab, machine: 'server', port: 'serial'})});
         return [r.status, await r.text()]; }""", str(lab.id))
-    if refused[0] != 403:  # the 404 page has no token; repeat from a page that does
-        intruder.goto(reverse("exercises:catalogue"))
-        refused = intruder.evaluate("""async (lab) => {
-            const token = JSON.parse(document.body.getAttribute('hx-headers'))['X-CSRFToken'];
-            const r = await fetch('/terminal/ticket/', {method: 'POST', headers: {'X-CSRFToken': token},
-                                  body: JSON.stringify({lab, machine: 'server', port: 'serial'})});
-            return [r.status, await r.text()]; }""", str(lab.id))
     assert refused[0] == 403 and "ticket" not in refused[1], refused
 
     step("reboot the guest from inside and watch it boot")
