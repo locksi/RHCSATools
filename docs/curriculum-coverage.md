@@ -58,7 +58,7 @@ Evidence: `reboot` = state re-checked after reboot; `two_hosts` = needs a second
 | RS-02 | Boot systems into different targets manually | `boot.target_manual` | console |
 | RS-03 | Interrupt the boot process in order to gain access to a system | `boot.recovery`, `boot.emergency` | console, reboot |
 | RS-04 | Identify CPU/memory intensive processes and kill processes | `proc.inspect`, `proc.signals` | live state |
-| RS-05 | Adjust  process scheduling | `proc.priority` | live state |
+| RS-05 | Adjust process scheduling | `proc.priority` | live state |
 | RS-06 | Manage tuning profiles | `tuned.profiles` | reboot |
 | RS-07 | Locate and interpret system log files and journals | `services.deps`, `logs.files`, `logs.journal` | live state |
 | RS-08 | Preserve system journals | `logs.persist` | reboot |
@@ -113,7 +113,7 @@ Evidence: `reboot` = state re-checked after reboot; `two_hosts` = needs a second
 | UG-01 | Create, delete, and modify local user accounts | `users.ids`, `users.create`, `users.modify`, `users.defaults` | reboot |
 | UG-02 | Change passwords and adjust password aging for local user accounts | `users.password`, `users.aging`, `users.defaults` | reboot |
 | UG-03 | Create, delete, and modify local groups and group memberships | `groups.manage`, `groups.membership` | reboot |
-| UG-04 | Configure privileged access | `sudo.grant` | reboot |
+| UG-04 | Configure privileged access | `sudo.grant` | reboot |
 
 ## Manage security
 

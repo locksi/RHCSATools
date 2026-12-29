@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Today's session{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Today's session</h1><p>Your time split into focus blocks. The adaptive planner that fills them is Milestone 3.</p></div></div>
+<section class="card">
+  <div class="card-head"><h2>{% icon "timer" %}{% if minutes %}{{ minutes }} minutes{% else %}Rest day{% endif %}</h2>
+    <div class="actions" role="group" aria-label="Session length">{% for option in options %}<a class="btn{% if option == minutes %} btn-primary{% endif %}" href="?minutes={{ option }}"{% if option == minutes %} aria-current="true"{% endif %}>{{ option }}</a>{% endfor %}</div></div>
+  <form class="actions" method="get"><label for="minutes" class="sr-only">Custom length in minutes</label><input class="short" id="minutes" type="number" name="minutes" min="15" max="{{ max_minutes }}" placeholder="Custom" required><button class="btn" type="submit">Set length</button></form>
+  {% if blocks %}<ol class="timeline">{% for kind, length in blocks %}<li class="{{ kind }}"><strong>{{ length }} min</strong><span class="small muted">{{ kind|capfirst }}</span></li>{% endfor %}</ol>
+  {% else %}<div class="empty"><strong>No time set for today</strong><span>Choose a length above if you want to study anyway.</span></div>{% endif %}
+</section>
+{% if path %}
+<section class="card">
+  <div class="card-head"><h2>{% icon "arrow-right" %}What to do now</h2></div>
+  <p>Start at the top of the learning path. Practise it by hand in any RHEL 10 or compatible virtual machine; nothing is graded or recorded yet.</p>
+  <ul class="rows">{% for skill, state in path|slice:":3" %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a><div class="muted small mono">{{ skill.slug }}</div></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

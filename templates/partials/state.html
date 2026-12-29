@@ -1,0 +1,1 @@
+{% load ui %}<span class="badge">{% if state == "prerequisite_required" %}{% icon "lock" %}{% else %}{% icon "circle-dashed" %}{% endif %}{{ state.label }}</span>

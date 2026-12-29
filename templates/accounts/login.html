@@ -1,0 +1,13 @@
+{% extends "base_plain.html" %}
+{% load ui %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div><h1>RHCSA Mastery Lab</h1><p class="muted">Sign in to continue.</p></div>
+<form class="form" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="toast toast-error" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% include "partials/fields.html" with fields=form %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn btn-primary" type="submit">Sign in</button>
+</form>
+{% endblock %}

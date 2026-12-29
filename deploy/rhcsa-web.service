@@ -1,0 +1,25 @@
+[Unit]
+Description=RHCSA Mastery Lab web application
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=rhcsa
+Group=rhcsa
+WorkingDirectory=/opt/rhcsa
+EnvironmentFile=/etc/rhcsa/env
+# One worker: the login throttle lives in process memory.
+ExecStart=/opt/rhcsa/.venv/bin/uvicorn config.asgi:application --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

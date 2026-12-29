@@ -1,0 +1,51 @@
+{% load static ui %}<!doctype html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"allowEval": false, "includeIndicatorStyles": false}'>
+  <title>{% block title %}Dashboard{% endblock %} · RHCSA Mastery Lab</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <nav class="sidebar" aria-label="Primary">
+    <a class="brand" href="{% url 'analytics:dashboard' %}">
+      <span class="brand-mark">{% icon "square-terminal" %}</span>
+      <span class="brand-text">RHCSA Mastery Lab<small>EX200 · RHEL 10</small></span>
+    </a>
+    <ul class="nav">
+      {% for slug, label, icon_name, url_name in nav_items %}
+      <li><a href="{% url url_name %}" title="{{ label }}"{% if active == slug %} aria-current="page"{% endif %}>{% icon icon_name %}<span>{{ label }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <button class="scrim" data-action="close-drawer" aria-label="Close navigation" type="button"></button>
+  <div class="main">
+    {% if rhcsa_env == "development" or rhcsa_env == "test" %}
+    <aside class="env-banner" aria-label="Environment">{% icon "flask-conical" %}<span class="long-banner">Development environment{% if labs_simulated %}: labs are simulated. No Linux machines exist and nothing here counts toward mastery{% endif %}.</span><span class="short-banner">Development{% if labs_simulated %}: labs are simulated{% endif %}</span></aside>
+    {% elif rhcsa_env == "integration" %}
+    <aside class="env-banner" aria-label="Environment">{% icon "flask-conical" %}<span>Integration test environment.</span></aside>
+    {% endif %}
+    <header class="topbar">
+      <button class="btn btn-icon menu-button" type="button" data-action="drawer" aria-expanded="false" aria-label="Open navigation">{% icon "menu" %}</button>
+      <button class="btn btn-icon collapse-button" type="button" data-action="collapse" aria-label="Collapse navigation">{% icon "panel-left" %}</button>
+      <span class="spacer"></span>
+      <form id="theme-form" method="post" action="{% url 'accounts:theme' %}">{% csrf_token %}<input type="hidden" name="theme" value="{% if theme == 'light' %}dark{% else %}light{% endif %}">
+        <button class="btn btn-icon" type="submit" data-action="theme" aria-label="Switch between dark and light theme">{% icon "sun-moon" %}</button></form>
+      <a class="btn btn-icon" href="{% url 'accounts:profile' %}" aria-label="Your profile">{% icon "user" %}</a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-icon" type="submit" aria-label="Sign out">{% icon "log-out" %}</button></form>
+    </header>
+    <main class="content" id="content">
+      <div class="toast-stack" id="toasts" aria-live="polite">
+        {% for message in messages %}<div class="toast toast-{{ message.tags }}" role="status">{% if message.tags == "error" %}{% icon "circle-alert" %}{% else %}{% icon "circle-check" %}{% endif %}{{ message }}</div>{% endfor %}
+      </div>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

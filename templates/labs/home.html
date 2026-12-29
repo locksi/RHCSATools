@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Practice lab{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Practice lab</h1><p>Disposable machines for practice. The browser terminal is Milestone 1C.</p></div>
+  <a class="btn" href="{% url 'labs:host' %}">{% icon "hard-drive" %}Host readiness</a></div>
+
+{% if not readiness.ready %}
+<section class="card"><div class="empty">{% icon "triangle-alert" %}<strong>Labs are unavailable</strong><span>{{ readiness.summary }}</span></div></section>
+{% endif %}
+
+{% if lab %}
+<section class="card" aria-labelledby="lab-h">
+  <div class="card-head"><h2 id="lab-h">{% icon "server" %}{{ profile.title }}</h2>
+    <span class="actions">{% if lab.is_simulated %}<span class="badge badge-warn">{% icon "flask-conical" %}Simulated, not a Linux machine</span>{% endif %}
+    <span class="badge {% if lab.status == 'running' %}badge-ok{% elif lab.status == 'error' %}badge-bad{% else %}badge-info{% endif %}" data-testid="lab-status">{{ lab.get_status_display }}</span></span></div>
+  <div class="table-wrap"><table><thead><tr><th>Machine</th><th>State</th><th>vCPU</th><th>Memory</th><th>Virtual disks</th></tr></thead><tbody>
+    {% for m in lab.machines.all %}<tr><td class="mono">{{ m.name }}</td><td>{{ m.state|capfirst }}</td><td>{{ m.vcpus }}</td><td>{{ m.memory_mib }} MiB</td><td>{% for d in m.disks %}<span class="tag">{{ d.name }} · {{ d.size_gib }} GiB</span> {% empty %}<span class="muted">System disk only</span>{% endfor %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% if lab.last_error %}<div class="toast toast-error">{% icon "circle-alert" %}{{ lab.last_error }}</div>{% endif %}
+  <div class="actions">
+    {% if "start" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'start' %}">{% csrf_token %}<button class="btn btn-primary">{% icon "play" %}Start</button></form>{% endif %}
+    {% if "resume" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'resume' %}">{% csrf_token %}<button class="btn btn-primary">{% icon "play" %}Resume</button></form>{% endif %}
+    {% if "pause" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'pause' %}">{% csrf_token %}<button class="btn">{% icon "pause" %}Pause</button></form>{% endif %}
+    {% if "restart" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'restart' %}">{% csrf_token %}<button class="btn">{% icon "refresh-cw" %}Restart</button></form>{% endif %}
+    {% if "stop" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'stop' %}">{% csrf_token %}<button class="btn">{% icon "power" %}Power off</button></form>{% endif %}
+    {% if "checkpoint" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'checkpoint' %}">{% csrf_token %}<button class="btn">{% icon "save" %}Checkpoint</button></form>{% endif %}
+    {% if "restore" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'restore' %}" data-confirm="Restore the checkpoint? Changes made since then are lost.">{% csrf_token %}<button class="btn">{% icon "undo-2" %}Restore checkpoint</button></form>{% endif %}
+    {% if "reset" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'reset' %}" data-confirm="Discard this machine and create a fresh one?">{% csrf_token %}<button class="btn">{% icon "rotate-ccw" %}Fresh attempt</button></form>{% endif %}
+    {% if "destroy" in allowed %}<form method="post" action="{% url 'labs:action' lab.id 'destroy' %}" data-confirm="End this lab and delete its disks?">{% csrf_token %}<button class="btn btn-danger">{% icon "trash-2" %}End lab</button></form>{% endif %}
+  </div>
+  <p class="muted small">Ends automatically {{ lab.expires_at|date:"j M, H:i" }} when the cleanup job runs.</p>
+</section>
+{% else %}
+<div class="grid">
+  {% for item in profiles %}
+  <section class="card span-6"><div class="card-head"><h2>{% icon "server" %}{{ item.title }}</h2></div><p class="muted">{{ item.description }}</p>
+    <form method="post" action="{% url 'labs:create' %}">{% csrf_token %}<input type="hidden" name="profile" value="{{ item.key }}"><button class="btn btn-primary"{% if not readiness.ready %} disabled{% endif %}>Create lab</button></form></section>
+  {% endfor %}
+</div>
+{% endif %}
+<p class="muted small">Limits: {{ limits.max_active_labs }} lab at a time, {{ limits.max_vms_per_lab }} machines, {{ limits.max_memory_mib_per_vm }} MiB and {{ limits.max_vcpus_per_vm }} vCPUs each, virtual disks up to {{ limits.max_disk_gib }} GiB.</p>
+{% if history %}<section class="card"><h2>Ended labs</h2><ul class="rows">{% for old in history %}<li><span class="grow">{{ old.profile_key }} · {{ old.created_at|date:"j M Y H:i" }}</span>{% if old.is_simulated %}<span class="badge badge-warn">Simulated</span>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+{% endblock %}

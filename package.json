@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Test-only JavaScript dependency. The application itself needs no Node.",
+  "devDependencies": { "axe-core": "^4" }
+}

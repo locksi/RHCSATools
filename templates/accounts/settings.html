@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p>These drive the countdown and session timing now, and the daily planner from Milestone 3.</p></div>
+  <div class="actions"><a class="btn" href="{% url 'accounts:profile' %}">{% icon "user" %}Profile</a><a class="btn" href="{% url 'accounts:password' %}">{% icon "lock" %}Password</a></div></div>
+
+<section class="card" aria-labelledby="exam-h">
+  <div class="card-head"><h2 id="exam-h">{% icon "calendar" %}Examination target</h2>
+    {% if study_hours is not None %}<span class="badge badge-info">About {{ study_hours }} study hours available before that date</span>{% endif %}</div>
+  <form class="form" method="post">{% csrf_token %}<input type="hidden" name="form" value="exam">
+    <div class="fields">{% include "partials/fields.html" with fields=exam_form %}</div>
+    <div><button class="btn btn-primary" type="submit">Save target</button></div>
+  </form>
+</section>
+
+<section class="card" aria-labelledby="avail-h">
+  <div class="card-head"><h2 id="avail-h">{% icon "clock" %}Study availability</h2></div>
+  <form class="form" method="post">{% csrf_token %}<input type="hidden" name="form" value="availability">
+    <div class="fields">
+      <div><label for="{{ availability_form.weekly_target_hours.id_for_label }}">{{ availability_form.weekly_target_hours.label }}</label>{{ availability_form.weekly_target_hours }}{{ availability_form.weekly_target_hours.errors }}</div>
+    </div>
+    <p class="help">Minutes you can study on each day. Zero marks a rest day.</p>
+    <div class="fields">{% include "partials/fields.html" with fields=availability_form.day_fields %}</div>
+    <div><button class="btn btn-primary" type="submit">Save availability</button></div>
+  </form>
+</section>
+
+<section class="card" aria-labelledby="pref-h">
+  <div class="card-head"><h2 id="pref-h">{% icon "settings" %}Application</h2></div>
+  <form class="form" method="post">{% csrf_token %}<input type="hidden" name="form" value="preferences">
+    <div class="fields">{% include "partials/fields.html" with fields=preferences_form %}</div>
+    <div><button class="btn btn-primary" type="submit">Save application settings</button></div>
+  </form>
+</section>
+{% endblock %}

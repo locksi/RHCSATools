@@ -1,4 +1,19 @@
-# Database design (proposed)
+# Database design
+
+## Implemented (Milestone 1A migrations)
+
+| App | Tables | Key constraints |
+|---|---|---|
+| `accounts` | `LearnerProfile`, `StudyAvailability`, `Qualification` | one row per weekday; weekday 0 to 6 |
+| `curriculum` | `CurriculumVersion`, `Category`, `ExaminationObjective`, `Skill`, `SkillPrerequisite` | one active version; unique codes per version; no self-prerequisite |
+| `labs` | `LabEnvironment`, `VirtualMachine`, `LabSnapshot`, `HostReadinessReport` | one live lab per owner; unique machine and snapshot names |
+
+`LabEnvironment.environment_type` records `simulated` or `libvirt`, so later evidence can always be traced
+to the kind of machine it came from. Exercise, attempt, evidence and mastery tables are **not** created
+yet; they arrive with the code that writes them (1C, 1D, 3). `VirtualizationHost` will be added with
+remote hosts.
+
+# Full design (proposed)
 
 ## Curriculum and content
 

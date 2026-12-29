@@ -42,7 +42,7 @@ categories:
       - {id: RS-02, text: "Boot systems into different targets manually"}
       - {id: RS-03, text: "Interrupt the boot process in order to gain access to a system"}
       - {id: RS-04, text: "Identify CPU/memory intensive processes and kill processes"}
-      - {id: RS-05, text: "Adjust  process scheduling"}
+      - {id: RS-05, text: "Adjust process scheduling"}
       - {id: RS-06, text: "Manage tuning profiles"}
       - {id: RS-07, text: "Locate and interpret system log files and journals"}
       - {id: RS-08, text: "Preserve system journals"}
@@ -87,7 +87,7 @@ categories:
       - {id: UG-01, text: "Create, delete, and modify local user accounts"}
       - {id: UG-02, text: "Change passwords and adjust password aging for local user accounts"}
       - {id: UG-03, text: "Create, delete, and modify local groups and group memberships"}
-      - {id: UG-04, text: "Configure privileged access"}
+      - {id: UG-04, text: "Configure privileged access"}
   - code: SE
     title: "Manage security"
     objectives:

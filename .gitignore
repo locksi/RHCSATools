@@ -1,2 +1,12 @@
 __pycache__/
 *.pyc
+.venv*/
+.pytest_cache/
+.ruff_cache/
+db.sqlite3
+var/
+staticfiles/
+integration-results/
+.env
+*.log
+node_modules/

@@ -1,0 +1,14 @@
+[Unit]
+Description=Destroy expired RHCSA practice labs
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=rhcsa
+Group=rhcsa
+WorkingDirectory=/opt/rhcsa
+EnvironmentFile=/etc/rhcsa/env
+ExecStart=/opt/rhcsa/.venv/bin/python manage.py cleanup_labs
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true

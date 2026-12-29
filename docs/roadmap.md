@@ -2,11 +2,13 @@
 
 ## Hardware for the lab host
 
+Run `python3 tools/host_readiness.py` for a full report (see [deployment](deployment.md)).
+
 | | Minimum | Recommended |
 |---|---|---|
 | CPU | x86-64-v3 with VT-x or AMD-V, 4 cores | 8 threads or more |
 | Memory | 16 GB | 32 GB |
-| Storage | 100 GB free SSD | 250 GB SSD |
+| Storage | 40 GB free SSD | 100 GB or more |
 
 Check yours:
 
@@ -33,24 +35,33 @@ there. Lab, terminal-to-VM and grader work can only be verified on your host.
 
 ## Roadmap
 
-Proposed change to your order: a thin end-to-end lab slice (**M1.5**) comes before the learning engine,
-because exercises and diagnostics cannot be trusted without real grading, and it carries the most risk.
+Approved 2026-12-29.
 
-| Milestone | Delivers | Done when |
-|---|---|---|
-| 0 Design | These documents, curriculum data | You approve |
-| 1 Foundation | Project, auth, profile, curriculum import, graph, dashboard with honest empty states, settings, themes | Tests pass on PostgreSQL; clean install from documented steps |
-| **1.5 Lab slice** | Golden image, labd create/reset/destroy, console and shell tabs, one LVM exercise graded with reboot | Reference passes, untouched state fails, on your host |
-| 2 Exercise engine | Templates, generator, hints, attempts, feedback, diagnostic, **LVM module complete** | Module certified on real VMs |
-| 3 Adaptation | Mastery, scheduler, journal, planner | Algorithm tests with a controlled clock |
-| 4 Virtualization, rest | Two-VM topology, utility services, checkpoints, quotas, isolation | Lifecycle and isolation tests |
-| 5 Grading, rest | Check library, partial credit, behavioural and offline checks | False-positive and false-negative suites |
-| 6 Visuals | Seven visualizers fed from lab facts | Match real state in tests |
-| 7 Curriculum | All 62 objectives | Coverage report: each has certified templates in 3 families |
-| 8 Mock exams | Blueprints, timing, grading, analysis | End-to-end exam run |
-| 9 Hardening | Security review, backup and restore, installer, accessibility | Clean install and restore verified |
+| Milestone | Delivers | Done when | Status |
+|---|---|---|---|
+| 0 Design | Design documents, curriculum data | Approved | Done |
+| 1A Foundation | Django app, curriculum, knowledge map, settings, lab management on a test double, readiness checks | Tests on PostgreSQL, clean install, desktop and mobile review | Done, awaiting your review and Fedora run |
+| 1B Virtualization | labd, golden image, `LibvirtProvider`, isolated networks, cleanup | Lifecycle and isolation tests pass on your host | Planned |
+| 1C Terminal and first labs | Console and shell tabs; file permissions lab, then LVM lab; hints, attempts, history | Both labs playable on your host | Planned |
+| 1D Grading | Fact collectors, requirement checks, partial credit, reboot verification, evidence records | Reference passes, untouched state fails, survives reboot | Planned |
+| 2 Exercise engine | Templates, variations, diagnostic, complete LVM module | Templates certified on real VMs | Planned |
+| 3 Adaptation | Mastery, spaced repetition, mistake journal, daily planner | Algorithm tests with a controlled clock | Planned |
+| 4 Visualizations | Models fed from lab facts | Match real state in tests | Planned |
+| 5 Curriculum | All 62 objectives | Each has certified templates in 3 families | Planned |
+| 6 Troubleshooting | Fault scenarios, integrated challenges | Certified on real VMs | Planned |
+| 7 Mock exams | Timed exams, grading, analysis | End-to-end exam run | Planned |
+| 8 Analytics and readiness | Metrics and readiness estimate | Each calculation tested | Planned |
+| 9 Hardening | Security review, backup, installer | Restore and clean install verified | Planned |
 
-Permissions and storage visualizers may move into Milestone 2 with the first modules.
+### February 2027 target
+
+From 29 December 2026 there are about eight weeks. The study itself fits (estimate below), but **the
+whole application is unlikely to be finished and validated in that time**, and graded practice does not
+exist before 1D. Do not let your preparation wait for it:
+
+1. Start now in a hand-built RHEL 10 or compatible VM, following the learning path order.
+2. Treat 1B to 1D as urgent; they give you real graded practice.
+3. After 1D, consider pulling a simple mock exam and more task templates ahead of visualizations.
 
 ## Study workload estimate
 

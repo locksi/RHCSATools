@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Learning path{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Learning path</h1>
+  {% if version %}<p>Official {{ version.exam_code }} objectives for RHEL {{ version.rhel_major }}, verified {{ version.verified_on|date:"j M Y" }} from <a href="{{ version.source_url }}" rel="noreferrer noopener" target="_blank">redhat.com</a>. {{ version.persistence_statement }}</p>{% endif %}</div>
+  <a class="btn" href="{% url 'curriculum:map' %}">{% icon "waypoints" %}Knowledge map</a></div>
+{% if not version %}
+<section class="card"><div class="empty"><strong>The curriculum has not been imported</strong><span>Run <code>python manage.py import_curriculum</code>.</span></div></section>
+{% else %}
+<form class="filters" method="get" role="search" hx-get="{% url 'curriculum:browser' %}" hx-target="#results" hx-trigger="input changed delay:250ms from:#q, change from:#category, submit" hx-push-url="true" hx-indicator="#loading">
+  <div><label for="q">Search objectives and skills</label><input id="q" type="search" name="q" value="{{ query }}" placeholder="for example: fstab, selinux, FS-04"></div>
+  <div><label for="category">Category</label><select id="category" name="category"><option value="">All categories</option>{% for c in version.categories.all %}<option value="{{ c.code }}"{% if c.code == selected %} selected{% endif %}>{{ c.title }}</option>{% endfor %}</select></div>
+  <noscript><button class="btn" type="submit">Search</button></noscript>
+</form>
+<span id="loading" class="htmx-indicator">{% icon "loader-circle" "spin" %}Searching…</span>
+<div id="results" class="content-stack" aria-live="polite">{% include "curriculum/_results.html" %}</div>
+{% endif %}
+{% endblock %}

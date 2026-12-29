@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Learner profile{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Learner profile</h1></div>
+<div class="grid">
+  <section class="card span-6"><h2>About you</h2>
+    <form class="form" method="post">{% csrf_token %}<input type="hidden" name="form" value="profile">
+      {% include "partials/fields.html" with fields=profile_form %}
+      <div><button class="btn btn-primary" type="submit">Save profile</button></div>
+    </form>
+  </section>
+  <section class="card span-6"><h2>Qualifications</h2>
+    {% if qualifications %}
+    <ul class="rows">{% for q in qualifications %}<li><div class="grow"><strong>{{ q.title }}</strong><div class="muted small">{{ q.institution }}{% if q.year %} · {{ q.year }}{% endif %}</div></div>
+      <form method="post" action="{% url 'accounts:delete_qualification' q.pk %}" data-confirm="Remove this qualification?">{% csrf_token %}<button class="btn btn-icon" aria-label="Remove {{ q.title }}">{% icon "trash-2" %}</button></form></li>{% endfor %}</ul>
+    {% else %}<div class="empty"><strong>No qualifications recorded</strong><span>Optional. Add degrees or certifications below.</span></div>{% endif %}
+    <form class="form" method="post">{% csrf_token %}<input type="hidden" name="form" value="qualification">
+      <div class="fields">{% include "partials/fields.html" with fields=qualification_form %}</div>
+      <div><button class="btn" type="submit">Add qualification</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -2,6 +2,24 @@
 
 Items marked **verify** are untested assumptions to settle in the lab spike.
 
+## Provider interface
+
+`apps/labs/providers/base.py` is the only thing the rest of the application knows about virtualization.
+
+| Provider | State |
+|---|---|
+| `DevelopmentProvider` | Implemented. Tracks lifecycle only; refuses terminals and grading facts; refused outside development and test |
+| `LibvirtProvider` | Interface only. Every operation reports unavailable until labd exists (Milestone 1B) |
+| `ProxmoxProvider` | Not started. A future subclass; learning and grading code would not change |
+
+Machines are addressed by lab and name, disks by size only. No call accepts a host path, block device,
+XML or shell text, so a lab cannot be pointed at a physical disk.
+
+**Deployments.** Same machine: Django reaches labd on a local Unix socket. Separate KVM host: the same
+socket is forwarded over SSH by a restricted key, so labd never listens on the network and Django never
+gets a libvirt connection. Several hosts: one socket per host, plus a host record on each lab
+(not modelled yet).
+
 ## Lab topology
 
 ```mermaid

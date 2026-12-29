@@ -1,4 +1,31 @@
-# Architecture (proposed)
+# Architecture
+
+## Built in Milestone 1A
+
+```mermaid
+flowchart LR
+  B[Browser: htmx, vanilla JS, Cytoscape] --> N[Nginx, TLS]
+  N --> U[Uvicorn: Django 5.2]
+  U --> P[(PostgreSQL, SQLite in development)]
+  U --> S[labs.services]
+  S --> I{VirtualizationProvider}
+  I --> D[DevelopmentProvider: simulated]
+  I -.-> L[LibvirtProvider: awaits labd]
+  H[tools/host_readiness.py] -. JSON report .-> U
+```
+
+Apps built: `core`, `accounts`, `curriculum`, `labs`, `analytics`. The others arrive with their features.
+Changes from the Milestone 0 proposal:
+
+| Proposed | Built | Why |
+|---|---|---|
+| Tailwind standalone CLI | Hand-written CSS with design tokens | No build step, small, meets the "equivalent approach" option |
+| Alpine.js | Small plain scripts | Keeps a strict Content-Security-Policy (no `unsafe-eval`) |
+| Python 3.12 or 3.13 | Tested on 3.13 only | 3.12 is untested |
+
+All front-end assets are served locally ([list](../static/vendor/THIRD_PARTY.md)).
+
+# Original proposal (Milestone 0)
 
 ## Components
 

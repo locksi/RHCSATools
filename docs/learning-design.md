@@ -71,7 +71,11 @@ Evaluated in this order; the first match wins.
 | Independent | At least 2 independent successes in 2 families |
 | Practising | At least 1 successful attempt of any kind |
 | Learning | At least 1 attempt |
+| Introduced | The problem or lesson has been opened, with no attempt yet |
 | Not assessed | No valid evidence |
+
+A prerequisite is met at Independent, Awaiting retention check, Mastered or Review due (approved
+2026-12-29, implemented in `apps/core/states.py`). Simulated labs never produce evidence.
 
 The skill page shows every gate as met or unmet, and names the next action.
 A single failed review shortens the interval; it does not remove mastery by itself.

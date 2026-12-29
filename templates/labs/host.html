@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Host readiness{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Host readiness</h1><p>Read-only checks of the machine that will run the virtual machines.</p></div><a class="btn" href="{% url 'labs:home' %}">Back to lab</a></div>
+<div class="grid">
+  <section class="card span-6"><h2>{% icon "server" %}This web server</h2><p class="muted">Use when the application and KVM share one machine.</p>
+    <form method="post" action="{% url 'labs:host_check' %}">{% csrf_token %}<button class="btn btn-primary">{% icon "refresh-cw" %}Run checks here</button></form></section>
+  <section class="card span-6"><h2>{% icon "upload" %}Another host</h2><p class="muted">On the Fedora host run <code>python3 tools/host_readiness.py --output readiness.json</code>, then upload the file.</p>
+    <form class="form" method="post" action="{% url 'labs:host_upload' %}" enctype="multipart/form-data">{% csrf_token %}
+      <div><label for="report">Report file</label><input id="report" type="file" name="report" accept="application/json" required></div><div><button class="btn" type="submit">Import report</button></div></form></section>
+</div>
+{% if latest %}
+<section class="card">
+  <div class="card-head"><h2>Latest report</h2><span class="badge {% if latest.verdict == 'ready' %}badge-ok{% elif latest.verdict == 'not_ready' %}badge-bad{% else %}badge-warn{% endif %}" data-testid="verdict">{% if latest.verdict == 'ready' %}Ready{% elif latest.verdict == 'not_ready' %}Not ready{% else %}Ready, with warnings{% endif %}</span></div>
+  <p class="muted small">{{ latest.get_source_display }} · {{ latest.created_at|date:"j M Y H:i" }}</p>
+</section>
+{% for category, items in groups %}
+<section class="card"><h2>{{ category }}</h2><ul class="rows">
+  {% for item in items %}<li>
+    <span class="badge {% if item.status == 'pass' %}badge-ok{% elif item.status == 'fail' %}badge-bad{% elif item.status == 'warn' %}badge-warn{% endif %}">{% if item.status == 'pass' %}{% icon "circle-check" %}Pass{% elif item.status == 'fail' %}{% icon "circle-x" %}Fail{% elif item.status == 'warn' %}{% icon "triangle-alert" %}Warn{% else %}{% icon "circle-minus" %}Skip{% endif %}</span>
+    <div class="grow"><strong>{{ item.title }}</strong><div class="muted small">{{ item.detail }}</div>{% if item.remedy %}<div class="small">Next step: {{ item.remedy }}</div>{% endif %}</div></li>{% endfor %}
+</ul></section>
+{% endfor %}
+{% else %}
+<section class="card"><div class="empty">{% icon "info" %}<strong>No report yet</strong><span>Run the checks here or upload a report.</span></div></section>
+{% endif %}
+{% endblock %}

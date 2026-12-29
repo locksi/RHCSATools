@@ -1,0 +1,11 @@
+{% load static %}<!doctype html>
+<html lang="en" data-theme="{{ theme|default:'dark' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · RHCSA Mastery Lab</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body><main class="plain"><div class="card">{% block content %}{% endblock %}</div></main></body>
+</html>

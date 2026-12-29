@@ -1,0 +1,13 @@
+<p class="muted small">{{ result_count }} objective{{ result_count|pluralize }} shown</p>
+{% for category, objectives in groups %}
+<section class="card category">
+  <div class="card-head"><h2>{{ category.title }}</h2><span class="badge">{{ objectives|length }}</span></div>
+  <div class="table-wrap"><table class="stack"><thead><tr><th>ID</th><th>Objective</th><th>Skills</th></tr></thead><tbody>
+    {% for objective in objectives %}<tr><td><span class="tag">{{ objective.code }}</span></td>
+      <td><a href="{% url 'curriculum:objective' objective.code %}">{{ objective.text }}</a></td>
+      <td><span class="chips">{% for skill in objective.skills.all %}<a class="chip" href="{% url 'curriculum:skill' skill.slug %}">{{ skill.slug }}</a>{% endfor %}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% empty %}
+<section class="card"><div class="empty"><strong>No objective matches</strong><span>Try a shorter search or choose all categories.</span></div></section>
+{% endfor %}

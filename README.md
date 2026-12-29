@@ -2,7 +2,14 @@
 
 A self-hosted application that plans, delivers, grades and schedules RHCSA (EX200) practice.
 
-**Current state: Milestone 0 (design). There is no application yet.** Awaiting review before Milestone 1.
+**Current state: Milestone 1A.** The web application runs; there are **no real virtual machines, terminal
+or grading yet**. See [progress](docs/progress.md).
+
+![Dashboard](docs/screenshots/dashboard-dark.jpg)
+
+## Quick start
+
+See [deployment](docs/deployment.md) for the commands (development and Fedora).
 
 ## Understanding of the project
 
@@ -34,34 +41,26 @@ Everything else in these documents is a design proposal.
 1. You have, or can get, an x86-64-v3 machine with hardware virtualization to run Fedora and the labs.
 2. You can obtain RHEL 10 installation media (for example through a no-cost Red Hat developer subscription).
 3. It is a single-user application, reached from your own network only.
-4. No exam date is set yet.
+4. The exam target is February 2027, provisional. Set the exact date under Settings.
 5. The host is your own equipment, not employer infrastructure used without permission.
 
 ## Documents
 
 | Document | Contents |
 |---|---|
-| [Curriculum coverage matrix](docs/curriculum-coverage.md) | Official objectives, skills, prerequisites |
-| [Architecture](docs/architecture.md) | Components, Django apps, stack and versions |
-| [Learning design](docs/learning-design.md) | Methodology, algorithms, metrics, recommendations |
-| [Database design](docs/database-design.md) | Entity relationships and integrity rules |
-| [Virtualization and security](docs/virtualization-security.md) | Lab architecture, grading, isolation |
-| [UI wireframes](docs/ui-wireframes.md) | Main screens |
-| [Requirements, roadmap, risks](docs/roadmap.md) | Hardware, software, milestones, mitigations |
-| [Example learning session](docs/example-session.md) | One skill from first problem to mastery |
-| [Progress](docs/progress.md) | Milestone report |
-| [Testing report](docs/testing-report.md) | What was actually run |
+| [Roadmap, requirements, risks](docs/roadmap.md) | Milestones and status |
+| [Architecture](docs/architecture.md) | What is built and what is proposed |
+| [Deployment](docs/deployment.md) | Installation |
+| [Testing](docs/testing-report.md) | How to test, results, integration package |
+| [Progress](docs/progress.md) | Status by area, next milestone, decisions |
+| [Curriculum coverage](docs/curriculum-coverage.md) | Official objectives, skills, prerequisites |
+| [Learning design](docs/learning-design.md) | Methodology, algorithms, metrics |
+| [Database design](docs/database-design.md) | Entities |
+| [Virtualization and security](docs/virtualization-security.md) | Providers, labs, grading, isolation |
+| [UI wireframes](docs/ui-wireframes.md), [example session](docs/example-session.md) | Milestone 0 design |
 
-## Check the curriculum data
+## Repository layout
 
-```bash
-pip install -r requirements-tools.txt
-```
-
-```bash
-python tools/curriculum.py --check
-```
-
-```bash
-python -m unittest discover -s tools -v
-```
+`apps/` Django apps · `config/` settings per environment · `templates/`, `static/` interface ·
+`curriculum/` versioned data · `tools/` readiness, curriculum and integration scripts · `deploy/`
+systemd and Nginx · `tests/` unit, integration and browser tests

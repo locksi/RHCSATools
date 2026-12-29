@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{{ objective.code }}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'curriculum:browser' %}">Learning path</a>{% icon "chevron-right" %}<a href="{% url 'curriculum:browser' %}?category={{ objective.category.code }}">{{ objective.category.title }}</a>{% icon "chevron-right" %}<span>{{ objective.code }}</span></nav>
+<div class="page-head"><div><h1>{{ objective.text }}</h1><p>Official objective {{ objective.code }} (wording from Red Hat; the identifier is ours).</p></div></div>
+<section class="card"><h2>Skills that assess it</h2>
+  <ul class="rows">{% for skill, state in skills %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a><div class="muted small mono">{{ skill.slug }}</div></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>
+  <p class="muted small">The skill breakdown is this application's design, not published by Red Hat.</p>
+</section>
+{% endblock %}

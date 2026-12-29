@@ -1,0 +1,7 @@
+-c requirements.txt
+-r requirements.in
+pip-tools
+playwright>=1.55
+pytest>=8
+pytest-django>=4.9
+ruff
