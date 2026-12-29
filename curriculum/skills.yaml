@@ -1,0 +1,100 @@
+# Proposed skill breakdown (design proposal, NOT published by Red Hat).
+# evidence: reboot = re-graded after reboot; two_hosts = needs a second VM; console = needs boot console.
+skills:
+  - {id: shell.syntax, title: "Run commands with correct syntax, options, quoting and globbing", objectives: [ET-01], requires: [], evidence: []}
+  - {id: shell.paths, title: "Navigate with absolute and relative paths", objectives: [ET-01, ET-08], requires: [shell.syntax], evidence: []}
+  - {id: docs.man, title: "Find and read man and info pages, including search by keyword", objectives: [ET-11], requires: [shell.syntax], evidence: []}
+  - {id: docs.share, title: "Locate package documentation under /usr/share/doc", objectives: [ET-11], requires: [shell.paths], evidence: []}
+  - {id: files.manage, title: "Create, copy, move and delete files and directories", objectives: [ET-08], requires: [shell.paths], evidence: []}
+  - {id: files.edit, title: "Create and edit text files in a terminal editor", objectives: [ET-07], requires: [shell.paths], evidence: []}
+  - {id: links.inodes, title: "Explain how names, inodes and data relate", objectives: [ET-09], requires: [files.manage], evidence: []}
+  - {id: links.create, title: "Create and distinguish hard and symbolic links", objectives: [ET-09], requires: [links.inodes], evidence: []}
+  - {id: io.redirect, title: "Redirect stdout and stderr, overwrite versus append", objectives: [ET-02], requires: [shell.syntax], evidence: []}
+  - {id: io.pipes, title: "Compose commands with pipelines", objectives: [ET-02], requires: [io.redirect], evidence: []}
+  - {id: text.grep, title: "Select lines with grep and its common options", objectives: [ET-03], requires: [io.pipes], evidence: []}
+  - {id: text.regex, title: "Write anchors, classes, repetition and alternation", objectives: [ET-03], requires: [text.grep], evidence: []}
+  - {id: archive.tar, title: "Create, list and extract tar archives", objectives: [ET-06], requires: [files.manage], evidence: []}
+  - {id: archive.compress, title: "Compress and uncompress with gzip and bzip2, alone and through tar", objectives: [ET-06], requires: [archive.tar], evidence: []}
+  - {id: perms.read, title: "Interpret ownership and rwx in symbolic and octal form", objectives: [ET-10], requires: [files.manage], evidence: []}
+  - {id: perms.change, title: "Change mode and ownership", objectives: [ET-10], requires: [perms.read], evidence: []}
+  - {id: perms.directory, title: "Predict effective access on directories and path components", objectives: [ET-10, FS-05], requires: [perms.change, users.ids], evidence: []}
+  - {id: perms.umask, title: "Predict and set default permissions with umask", objectives: [SE-02], requires: [perms.change], evidence: [reboot]}
+  - {id: perms.diagnose, title: "Diagnose and correct a permission fault for a given user", objectives: [FS-05], requires: [perms.directory, groups.membership], evidence: []}
+  - {id: users.ids, title: "Explain UIDs, GIDs and primary versus supplementary groups", objectives: [UG-01], requires: [shell.syntax], evidence: []}
+  - {id: users.create, title: "Create users with required UID, home and shell", objectives: [UG-01], requires: [users.ids], evidence: [reboot]}
+  - {id: users.modify, title: "Modify and remove user accounts", objectives: [UG-01], requires: [users.create], evidence: [reboot]}
+  - {id: users.password, title: "Set passwords and control account locking", objectives: [UG-02], requires: [users.create], evidence: [reboot]}
+  - {id: users.aging, title: "Configure password aging and account expiry", objectives: [UG-02], requires: [users.password], evidence: [reboot]}
+  - {id: users.defaults, title: "Set defaults applied to new accounts", objectives: [UG-01, UG-02], requires: [users.create], evidence: []}
+  - {id: groups.manage, title: "Create, modify and delete groups", objectives: [UG-03], requires: [users.ids], evidence: [reboot]}
+  - {id: groups.membership, title: "Manage memberships without dropping existing ones", objectives: [UG-03], requires: [groups.manage, users.modify], evidence: [reboot]}
+  - {id: users.switch, title: "Log in and switch users, login versus non-login shells", objectives: [ET-05], requires: [users.create], evidence: []}
+  - {id: sudo.grant, title: "Grant scoped privilege through sudoers drop-in files and validate them", objectives: [UG-04], requires: [groups.membership, files.edit, users.switch], evidence: [reboot]}
+  - {id: net.inspect, title: "Read interfaces, addresses, routes and DNS state", objectives: [NW-01], requires: [shell.syntax], evidence: []}
+  - {id: net.ipv4, title: "Configure a persistent static IPv4 connection with NetworkManager", objectives: [NW-01], requires: [net.inspect], evidence: [reboot]}
+  - {id: net.ipv6, title: "Configure persistent static IPv6 addressing", objectives: [NW-01], requires: [net.ipv4], evidence: [reboot]}
+  - {id: net.hostname, title: "Set the system hostname persistently", objectives: [NW-02], requires: [shell.syntax], evidence: [reboot]}
+  - {id: net.resolution, title: "Configure hosts entries, DNS servers and lookup order", objectives: [NW-02], requires: [net.ipv4], evidence: [reboot]}
+  - {id: net.troubleshoot, title: "Localise a connectivity fault layer by layer", objectives: [NW-01, NW-02], requires: [net.resolution], evidence: [two_hosts]}
+  - {id: ssh.client, title: "Open remote shells and run remote commands", objectives: [ET-04], requires: [shell.syntax, net.inspect], evidence: [two_hosts]}
+  - {id: ssh.transfer, title: "Copy files between systems with scp, sftp and rsync", objectives: [RS-10], requires: [ssh.client, files.manage], evidence: [two_hosts]}
+  - {id: ssh.keys, title: "Set up key-based authentication including file permissions", objectives: [SE-03], requires: [ssh.client, perms.change], evidence: [two_hosts, reboot]}
+  - {id: proc.inspect, title: "Find CPU and memory heavy processes", objectives: [RS-04], requires: [shell.syntax], evidence: []}
+  - {id: proc.signals, title: "Terminate processes with appropriate signals", objectives: [RS-04], requires: [proc.inspect], evidence: []}
+  - {id: proc.priority, title: "Set and change nice values and scheduling priority", objectives: [RS-05], requires: [proc.inspect], evidence: []}
+  - {id: tuned.profiles, title: "Query, recommend and activate tuning profiles", objectives: [RS-06], requires: [services.control], evidence: [reboot]}
+  - {id: services.status, title: "Inspect unit state and unit files", objectives: [RS-09, DP-02], requires: [proc.inspect], evidence: []}
+  - {id: services.control, title: "Start, stop and restart services", objectives: [RS-09, DP-02], requires: [services.status], evidence: []}
+  - {id: services.enable, title: "Enable, disable and mask services for boot", objectives: [DP-02, NW-03], requires: [services.control], evidence: [reboot]}
+  - {id: services.network, title: "Run a network service and confirm it listens", objectives: [RS-09, NW-03], requires: [services.enable, net.inspect], evidence: [reboot]}
+  - {id: services.deps, title: "Diagnose failed units and ordering or requirement chains", objectives: [DP-02, RS-07], requires: [services.control, logs.journal], evidence: []}
+  - {id: logs.files, title: "Locate and read traditional log files", objectives: [RS-07], requires: [text.grep], evidence: []}
+  - {id: logs.journal, title: "Filter the journal by unit, priority, boot and time", objectives: [RS-07], requires: [text.grep, services.status], evidence: []}
+  - {id: logs.persist, title: "Make journals survive reboot", objectives: [RS-08], requires: [logs.journal, files.edit], evidence: [reboot]}
+  - {id: boot.sequence, title: "Explain firmware, bootloader, kernel, initramfs and systemd stages", objectives: [RS-01], requires: [services.status], evidence: []}
+  - {id: boot.power, title: "Reboot and shut down cleanly", objectives: [RS-01], requires: [shell.syntax], evidence: []}
+  - {id: boot.target_manual, title: "Switch targets on a running system and from the boot menu", objectives: [RS-02], requires: [boot.sequence, services.control], evidence: [console]}
+  - {id: boot.target_default, title: "Set the default boot target", objectives: [DP-03], requires: [boot.target_manual], evidence: [reboot]}
+  - {id: boot.recovery, title: "Interrupt boot and regain administrative access", objectives: [RS-03], requires: [boot.sequence, fs.mount, selinux.modes], evidence: [console, reboot]}
+  - {id: boot.loader, title: "Change kernel arguments and bootloader defaults persistently", objectives: [DP-06], requires: [boot.sequence, files.edit], evidence: [console, reboot]}
+  - {id: boot.emergency, title: "Repair a system that drops to emergency mode", objectives: [RS-03, ST-05], requires: [boot.recovery, fs.fstab], evidence: [console, reboot]}
+  - {id: sched.at, title: "Schedule one-off jobs with at", objectives: [DP-01], requires: [services.enable], evidence: []}
+  - {id: sched.cron, title: "Schedule recurring jobs with crontab syntax", objectives: [DP-01], requires: [services.enable, users.create], evidence: [reboot]}
+  - {id: sched.timers, title: "Create and enable systemd timer and service units", objectives: [DP-01], requires: [services.enable, files.edit], evidence: [reboot]}
+  - {id: time.client, title: "Configure a chrony time source and verify synchronisation", objectives: [DP-04], requires: [services.enable, net.resolution], evidence: [reboot, two_hosts]}
+  - {id: repo.rpm, title: "Define RPM repositories and verify access", objectives: [SW-01, DP-05], requires: [files.edit, net.resolution], evidence: [reboot]}
+  - {id: rpm.manage, title: "Install, remove and query packages with dnf and rpm", objectives: [SW-02, DP-05], requires: [repo.rpm], evidence: []}
+  - {id: rpm.local, title: "Install packages from local files and local media", objectives: [DP-05], requires: [rpm.manage, fs.mount], evidence: []}
+  - {id: rpm.cdn, title: "Register a system and use Red Hat CDN content", objectives: [DP-05], requires: [rpm.manage], evidence: []}
+  - {id: flatpak.remote, title: "Configure Flatpak remotes, system and user scope", objectives: [SW-03], requires: [rpm.manage], evidence: [reboot]}
+  - {id: flatpak.manage, title: "Install, list and remove Flatpak applications", objectives: [SW-04], requires: [flatpak.remote], evidence: []}
+  - {id: script.basic, title: "Write, make executable and run a shell script", objectives: [SH-03, SH-04], requires: [files.edit, perms.change, io.redirect], evidence: []}
+  - {id: script.args, title: "Use positional parameters and validate input", objectives: [SH-03], requires: [script.basic], evidence: []}
+  - {id: script.conditionals, title: "Branch with if, test, brackets and case on exit status", objectives: [SH-01], requires: [script.args], evidence: []}
+  - {id: script.loops, title: "Iterate over arguments, files and command input", objectives: [SH-02], requires: [script.conditionals], evidence: []}
+  - {id: script.substitution, title: "Capture and process command output", objectives: [SH-04], requires: [script.basic, text.regex, io.pipes], evidence: []}
+  - {id: storage.devices, title: "Identify disks, partitions and existing use before changing anything", objectives: [ST-01], requires: [shell.syntax], evidence: []}
+  - {id: storage.gpt, title: "Create and delete GPT partitions and set types", objectives: [ST-01, ST-06], requires: [storage.devices], evidence: [reboot]}
+  - {id: lvm.concepts, title: "Relate physical volumes, volume groups, extents and logical volumes", objectives: [ST-02, ST-03, ST-04], requires: [storage.gpt], evidence: []}
+  - {id: lvm.pv, title: "Create and remove physical volumes", objectives: [ST-02], requires: [lvm.concepts], evidence: [reboot]}
+  - {id: lvm.vg, title: "Create, extend and reduce volume groups", objectives: [ST-03], requires: [lvm.pv], evidence: [reboot]}
+  - {id: lvm.lv, title: "Create and delete logical volumes by size or extents", objectives: [ST-04, ST-06], requires: [lvm.vg], evidence: [reboot]}
+  - {id: fs.create, title: "Create XFS, ext4 and VFAT file systems", objectives: [FS-01], requires: [storage.gpt], evidence: []}
+  - {id: fs.mount, title: "Mount and unmount file systems and inspect mounts", objectives: [FS-01], requires: [fs.create, files.manage], evidence: []}
+  - {id: fs.fstab, title: "Persist mounts by UUID or label and test before rebooting", objectives: [ST-05], requires: [fs.mount, files.edit], evidence: [reboot]}
+  - {id: swap.manage, title: "Add persistent swap without disturbing existing swap", objectives: [ST-06], requires: [storage.gpt, fs.fstab], evidence: [reboot]}
+  - {id: lvm.extend_lv, title: "Extend a logical volume, growing the volume group if needed", objectives: [FS-04, ST-06], requires: [lvm.lv], evidence: [reboot]}
+  - {id: fs.grow, title: "Grow the XFS or ext4 file system to match its volume", objectives: [FS-04], requires: [lvm.extend_lv, fs.mount], evidence: [reboot]}
+  - {id: storage.troubleshoot, title: "Diagnose a storage stack fault and repair it non-destructively", objectives: [ST-06, FS-04], requires: [fs.grow, fs.fstab], evidence: [reboot]}
+  - {id: nfs.mount, title: "Mount and unmount NFS shares manually and persistently", objectives: [FS-02], requires: [fs.fstab, net.resolution], evidence: [two_hosts, reboot]}
+  - {id: autofs.direct, title: "Configure direct autofs maps", objectives: [FS-03], requires: [nfs.mount, services.enable], evidence: [two_hosts, reboot]}
+  - {id: autofs.indirect, title: "Configure indirect and wildcard autofs maps", objectives: [FS-03], requires: [autofs.direct, users.create], evidence: [two_hosts, reboot]}
+  - {id: selinux.modes, title: "Query and set enforcing or permissive, now and at boot", objectives: [SE-04], requires: [shell.syntax, files.edit], evidence: [reboot]}
+  - {id: selinux.contexts, title: "Read file and process contexts", objectives: [SE-05], requires: [perms.read, proc.inspect], evidence: []}
+  - {id: selinux.restore, title: "Restore and persistently define default file contexts", objectives: [SE-06], requires: [selinux.contexts, selinux.modes], evidence: [reboot]}
+  - {id: selinux.ports, title: "Label ports for services on non-default ports", objectives: [SE-07], requires: [selinux.contexts, services.network], evidence: [reboot]}
+  - {id: selinux.booleans, title: "Find and persistently set booleans", objectives: [SE-08], requires: [selinux.contexts], evidence: [reboot]}
+  - {id: selinux.diagnose, title: "Attribute a denial to label, port or boolean from the audit trail", objectives: [SE-05, SE-07, SE-08], requires: [selinux.restore, selinux.ports, selinux.booleans, logs.journal], evidence: []}
+  - {id: firewall.zones, title: "Explain zones and runtime versus permanent configuration", objectives: [SE-01, NW-04], requires: [net.inspect, services.control], evidence: []}
+  - {id: firewall.rules, title: "Open and close services and ports permanently", objectives: [SE-01, NW-04], requires: [firewall.zones], evidence: [reboot, two_hosts]}
+  - {id: firewall.restrict, title: "Restrict access by zone, source or rich rule", objectives: [NW-04], requires: [firewall.rules], evidence: [reboot, two_hosts]}

@@ -1,0 +1,80 @@
+# Database design (proposed)
+
+## Curriculum and content
+
+```mermaid
+erDiagram
+  CurriculumVersion ||--o{ ExaminationObjective : contains
+  CurriculumVersion ||--o{ Skill : contains
+  ExaminationObjective }o--o{ Skill : "assessed by"
+  Skill ||--o{ SkillPrerequisite : requires
+  Skill ||--o{ Lesson : has
+  Lesson ||--o{ WorkedExample : has
+  ExerciseTemplate ||--o{ ExerciseRequirement : defines
+  Skill ||--o{ ExerciseRequirement : "evidenced by"
+  ExerciseTemplate ||--o{ Hint : offers
+  ExerciseTemplate ||--o{ ExerciseInstance : "generates with seed"
+```
+
+## Practice, grading and mastery
+
+```mermaid
+erDiagram
+  LearnerProfile ||--o{ Qualification : holds
+  LearnerProfile ||--o{ StudyPlan : has
+  StudyPlan ||--o{ StudySession : schedules
+  StudySession ||--o{ SessionActivity : orders
+  ExerciseInstance ||--o{ ExerciseAttempt : "attempted as"
+  SessionActivity ||--o| ExerciseAttempt : produces
+  ExerciseAttempt ||--o{ Submission : records
+  Submission ||--o{ GradingResult : "per requirement"
+  ExerciseAttempt ||--o{ HintUsage : records
+  Hint ||--o{ HintUsage : revealed
+  Submission ||--o{ Evidence : yields
+  Skill ||--o{ Evidence : about
+  Skill ||--o{ SkillMastery : "state per learner"
+  MasteryPolicy ||--o{ SkillMastery : computes
+  Skill ||--o| ReviewSchedule : "next due"
+  ReviewSchedule ||--o{ ReviewHistory : logs
+  Evidence ||--o{ Mistake : raises
+  Mistake ||--o{ Mistake : "recurrence of"
+  LearnerProfile ||--o{ LearningRecommendation : receives
+```
+
+## Labs and examinations
+
+```mermaid
+erDiagram
+  LabEnvironment ||--|{ VirtualMachine : contains
+  VirtualMachine ||--o{ LabSnapshot : has
+  ExerciseAttempt }o--o| LabEnvironment : "runs in"
+  MockExamination ||--o{ PracticalAssessment : "composed of"
+  PracticalAssessment }o--|| ExerciseInstance : uses
+  MockExamination ||--o{ ExaminationAttempt : "taken as"
+  ExaminationAttempt }o--|| LabEnvironment : "runs in"
+  ExaminationAttempt ||--o{ Submission : grades
+```
+
+## Key fields
+
+| Entity | Notable fields |
+|---|---|
+| `Skill` | stable slug, evidence flags |
+| `ExerciseTemplate` | version, family, transfer flag, certification status |
+| `ExerciseInstance` | seed, parameters, frozen requirement snapshot |
+| `Submission` | number, facts collected (JSON), grader version, infrastructure status |
+| `GradingResult` | requirement, `pass` / `fail` / `not_run`, observed, expected (never sent to the browser in assessments) |
+| `Evidence` | as listed in the learning design |
+| `SkillMastery` | state, gate results, policy version, computed at |
+| `Mistake` | category, observed, inferred cause, inference source |
+
+## Integrity rules
+
+- `Evidence`, `Submission`, `GradingResult` and `ReviewHistory` are append-only. Corrections add a
+  superseding row with a reason, for example when a grader bug is found.
+- `SkillMastery` and `ReviewSchedule` can be rebuilt from history under a stated policy version.
+- Published templates, grading definitions, policies and curriculum versions are immutable.
+- Foreign keys into history use `PROTECT`.
+- The prerequisite graph is checked for cycles on import.
+- At most one active attempt per lab, enforced by a partial unique constraint.
+- Timestamps are stored in UTC. Study dates are derived in `America/Jamaica` and stored with the evidence.

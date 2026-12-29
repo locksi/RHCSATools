@@ -1,0 +1,80 @@
+# Architecture (proposed)
+
+## Components
+
+```mermaid
+flowchart LR
+  B[Browser: HTMX, Alpine, xterm.js] -->|HTTPS and WSS| N[Nginx]
+  N --> D[Django ASGI monolith]
+  D --> P[(PostgreSQL)]
+  D -->|Unix socket, fixed verbs| L[labd: lab manager]
+  L --> V[libvirt / QEMU / KVM]
+  V --> S[server VM]
+  V --> U[utility VM]
+  L -->|fact collection| S
+```
+
+- **Django monolith.** All learning logic. It has no libvirt access and runs no learner input.
+- **labd.** A small separate service, the only process allowed to talk to libvirt. It accepts
+  typed requests (create, start, suspend, reset, checkpoint, restore, destroy, open terminal, collect facts).
+  It accepts no XML, file paths or shell text from Django.
+- **Grading.** labd collects raw facts from guests; Django evaluates them against the versioned
+  grading definition. Expected answers never enter the guest.
+
+## Django apps
+
+| App | Owns |
+|---|---|
+| `accounts` | Authentication, learner profile, availability, preferences, qualifications |
+| `curriculum` | Versioned objectives, skills, prerequisite graph, lessons, references |
+| `exercises` | Templates, parameter generation, instances, hints |
+| `learning` | Sessions, attempts, submissions, evidence |
+| `grading` | Check definitions, evaluation, results |
+| `mastery` | Policies, skill states |
+| `reviews` | Scheduler and review history |
+| `mistakes` | Mistake journal and recurrence |
+| `planner` | Daily plan, recommendations, diagnostic selection |
+| `labs` | Lab records, labd client, terminal consumers |
+| `exams` | Mock exam blueprints and attempts |
+| `analytics` | Metric calculations and dashboard |
+
+Changes from the suggested list: `diagnostics` and `scheduling` merge into `planner` (both choose the next
+activity), `terminals` into `labs`, `dashboard` into `analytics`. Visualizations are front-end components
+fed by `labs` facts, not a Django app.
+
+Each app keeps business rules in plain `services.py` functions that take data and a clock and return
+results, so the algorithms can be tested without HTTP or a VM.
+
+## Stack
+
+Latest releases seen on PyPI and npm on 2026-12-29:
+
+| Component | Choice | Reason |
+|---|---|---|
+| Python | 3.12 or 3.13 | Supported by the whole set |
+| Django | **5.2 LTS**, not 6.1.4 | Longer support; plan a move to the next LTS (6.2, expected 2027) |
+| Channels | 4.3.x | Terminal WebSockets |
+| ASGI server | Uvicorn 0.58 | Behind Nginx, under systemd |
+| PostgreSQL | 16 or newer | SQLite only for early development; run tests on PostgreSQL from Milestone 1 |
+| DRF | Not initially | Server-rendered HTMX needs no public API |
+| Redis and Celery | **Deferred** | One user. labd tracks its own long jobs; systemd timers cover nightly work |
+| Frontend | Django templates, htmx 2, Alpine 3, Tailwind 4 standalone CLI | No Node build service in production |
+| Terminal | @xterm/xterm 6 | |
+| Graphs and charts | Cytoscape.js 3, ECharts 6; hand-written SVG for storage and permissions | |
+
+Versions get pinned with a lock file in Milestone 1, after compatibility is tested together.
+
+## Curriculum updates
+
+`curriculum/*.yaml` is imported into the database as a new immutable `CurriculumVersion`. A new exam
+version adds a file and a mapping from old skills to new. History stays linked to the version it was
+earned under.
+
+## Decisions worth your attention
+
+| Decision | Alternative | Why |
+|---|---|---|
+| Deterministic review ladder | FSRS library | Explainable and testable; FSRS is built around flashcard recall, not multi-step tasks. Logged data allows a later comparison |
+| Evidence is append-only; mastery is derived | Stored counters | Policy changes can be replayed without losing history |
+| Skills unlock at "Independent", not "Mastered" | Require mastery | The graph is 10 levels deep and mastery takes over 7 days, so strict gating would cost months |
+| Lab slice before the learning engine | Original milestone order | See [roadmap](roadmap.md) |
