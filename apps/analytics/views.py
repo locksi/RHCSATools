@@ -1,3 +1,5 @@
+import datetime as dt
+
 from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET
@@ -12,6 +14,9 @@ from apps.accounts.services import (
 )
 from apps.curriculum.models import ExaminationObjective
 from apps.curriculum.services import active_version, learning_path, recommended_skills, skill_states
+from apps.exercises import study
+from apps.exercises.models import Attempt
+from apps.exercises.services import open_attempt
 from apps.labs.services import current_lab
 
 
@@ -46,6 +51,11 @@ def dashboard(request):
         "week": [(name, minutes, index == today.weekday()) for index, (name, minutes)
                  in enumerate(zip("MTWTFSS", per_day, strict=True))],
         "lab": current_lab(request.user),
+        "attempt": open_attempt(request.user),
+        "recent": Attempt.objects.filter(user=request.user)[:4],
+        "actual_today": study.seconds_between(request.user, today, today),
+        "actual_hours": round(study.seconds_between(
+            request.user, today - dt.timedelta(days=today.weekday()), today) / 3600, 1),
         **_curriculum_summary(),
     })
 

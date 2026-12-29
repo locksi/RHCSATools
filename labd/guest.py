@@ -22,18 +22,17 @@ PORTS = {"serial": "ttyS0", "tab1": "hvc0", "tab2": "hvc1"}
 AGENT = r"""#!/usr/bin/bash
 # Answers the lab host: terminal window size and exercise setup status. Nothing else.
 port=/dev/virtio-ports/__CHANNEL__
+until [ -e "$port" ]; do sleep 0.5; done
+exec 3<>"$port"
+# The port stays open for good: anything sent to a closed virtio port is silently lost.
 while :; do
-  if [ -e "$port" ] && exec 3<>"$port"; then
-    while IFS=' ' read -r cmd tty rows cols <&3; do
-      case "$cmd" in
-        resize) [[ $tty =~ ^(ttyS0|hvc0|hvc1)$ && $rows =~ ^[0-9]{1,3}$ && $cols =~ ^[0-9]{1,3}$ ]] &&
-          stty -F "/dev/$tty" rows "$rows" cols "$cols" ;;
-        status) printf 'status %s\n' "$(cat /var/lib/rhcsa-lab/setup 2>/dev/null || echo pending)" >&3 ;;
-      esac
-    done
-    exec 3>&-
-  fi
-  sleep 0.5
+  # Fails at once while the host is not connected.
+  if ! IFS=' ' read -r cmd tty rows cols <&3; then sleep 0.2; continue; fi
+  case "$cmd" in
+    resize) [[ $tty =~ ^(ttyS0|hvc0|hvc1)$ && $rows =~ ^[0-9]{1,3}$ && $cols =~ ^[0-9]{1,3}$ ]] &&
+      stty -F "/dev/$tty" rows "$rows" cols "$cols" && echo ok >&3 ;;
+    status) printf 'status %s\n' "$(cat /var/lib/rhcsa-lab/setup 2>/dev/null || echo pending)" >&3 ;;
+  esac
 done
 """.replace("__CHANNEL__", CHANNEL)
 

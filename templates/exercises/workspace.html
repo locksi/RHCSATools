@@ -55,14 +55,14 @@
       {% endif %}
       </div>
     </aside>
-    <div class="ws-splitter" role="separator" aria-orientation="vertical" aria-label="Resize the exercise panel" tabindex="0" data-split="left"></div>
+    <div class="ws-splitter" role="separator" aria-orientation="vertical" aria-label="Resize the exercise panel" aria-valuemin="220" aria-valuemax="520" aria-valuenow="320" tabindex="0" data-split="left"></div>
 
     <section class="ws-pane ws-center" aria-label="Terminal" data-study="terminal">
       <div class="term-bar">
         {% if machines %}<label class="sr-only" for="term-machine">Machine</label>
         <select id="term-machine">{% for m in machines %}<option value="{{ m.name }}">{{ m.name }}</option>{% endfor %}</select>{% endif %}
         <div class="term-tabs" role="tablist" aria-label="Terminals">
-          {% for port, label in ports %}<button type="button" role="tab" class="term-tab" data-port="{{ port }}" id="tab-{{ port }}" aria-controls="screen-{{ port }}" aria-selected="{{ forloop.first|yesno:'true,false' }}">{{ label }}</button>{% endfor %}
+          {% for port, label in ports %}<button type="button" role="tab" class="term-tab" data-port="{{ port }}" id="tab-{{ port }}"{% if terminal_available %} aria-controls="screen-{{ port }}"{% endif %} aria-selected="{{ forloop.first|yesno:'true,false' }}">{{ label }}</button>{% endfor %}
         </div>
         <span class="spacer"></span>
         <details class="term-settings"><summary class="btn btn-icon" aria-label="Terminal settings">{% icon "settings" %}</summary>
@@ -88,7 +88,7 @@
       <p class="muted small" id="ws-progress" role="status"></p>
       {% if open and lab and lab.status == "stopped" %}<form method="post" action="{% url 'exercises:control' attempt.pk 'start' %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% icon "power" %}Power the machine on</button></form>{% endif %}
     </section>
-    <div class="ws-splitter" role="separator" aria-orientation="vertical" aria-label="Resize the help panel" tabindex="0" data-split="right"></div>
+    <div class="ws-splitter" role="separator" aria-orientation="vertical" aria-label="Resize the help panel" aria-valuemin="220" aria-valuemax="520" aria-valuenow="320" tabindex="0" data-split="right"></div>
 
     <aside class="ws-pane ws-right" aria-label="Help and diagrams" data-study="review">
       <button class="btn btn-icon ws-collapse" type="button" data-collapse="right" aria-expanded="true" aria-label="Hide the help panel">{% icon "panel-left" %}</button>

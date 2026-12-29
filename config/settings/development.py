@@ -17,4 +17,6 @@ RHCSA_JOBS_INLINE = os.environ.get("RHCSA_JOBS_INLINE", "1") == "1"
 if os.environ.get("RHCSA_DB_NAME"):
     DATABASES = {"default": postgres_database()}
 else:
-    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+    # Open terminals check the database from their own threads: writers must wait, not fail.
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3",
+                             "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"}}}

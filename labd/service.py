@@ -297,8 +297,10 @@ class Service:
             raise LabdError("invalid", "Unknown terminal")
         validate.integer(rows, 5, 300, "Rows")
         validate.integer(cols, 20, 500, "Columns")
-        self.host.channel_request(xmlgen.domain_name(lab, vm), guest.CHANNEL,
-                                  f"resize {guest.PORTS[port]} {rows} {cols}", expect_reply=False)
+        reply = self.host.channel_request(xmlgen.domain_name(lab, vm), guest.CHANNEL,
+                                          f"resize {guest.PORTS[port]} {rows} {cols}", expect_reply=True)
+        if reply != "ok":
+            raise LabdError("conflict", "The machine did not accept the window size yet")
 
     def setup_status(self, instance, lab, vm):
         """How far the guest got with its starting state: ok, running, pending, failed or missing."""

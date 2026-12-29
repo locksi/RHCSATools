@@ -45,6 +45,7 @@ class LibvirtHost:
     def __init__(self, uri: str, allow_emulation: bool = False):
         self.uri = uri
         self.allow_emulation = allow_emulation
+        self._channel_lock = threading.Lock()
         if libvirt is not None:
             libvirt.registerErrorHandler(lambda *args: None, None)  # errors are raised, not printed
             _start_event_loop()
@@ -193,8 +194,10 @@ class LibvirtHost:
 
     def channel_request(self, name: str, channel: str, line: str, expect_reply: bool,
                         seconds: float = 3.0) -> str:
-        """Send one line to the guest agent. Returns its one-line reply, or "" if none came."""
-        with self._conn() as conn:
+        """Send one line to the guest agent. Returns its one-line reply, or "" if none came.
+
+        One request at a time per host: the channel cannot be opened twice."""
+        with self._channel_lock, self._conn() as conn:
             domain = self._domain(conn, name)
             stream = conn.newStream(libvirt.VIR_STREAM_NONBLOCK)
             domain.openChannel(channel, stream, libvirt.VIR_DOMAIN_CHANNEL_FORCE)

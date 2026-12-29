@@ -21,7 +21,6 @@
 
   const start = data.recommended ?? data.nodes[0]?.id;
   const view = { mode: "focus", skill: start, category: byId.get(start)?.category, depth: 1 };
-  const narrow = () => container.clientWidth < 600;
   const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
   function style() {
@@ -59,7 +58,8 @@
     };
   }
 
-  /* Columns follow the longest chain inside the visible set; on narrow screens they become rows. */
+  /* One rank per step of the longest chain, read top to bottom. A rank wraps to the canvas width,
+     so nothing is ever cut off at the sides. */
   function layered(ids) {
     const level = new Map();
     const measure = (id) => {
@@ -70,25 +70,25 @@
       return level.get(id);
     };
     ids.forEach(measure);
-    const columns = new Map();
+    const ranks = new Map();
     [...ids].map((id) => byId.get(id))
       .sort((a, b) => a.categoryOrder - b.categoryOrder || a.order - b.order)
       .forEach((n) => {
         const key = level.get(n.id);
-        if (!columns.has(key)) columns.set(key, []);
-        columns.get(key).push(n.id);
+        if (!ranks.has(key)) ranks.set(key, []);
+        ranks.get(key).push(n.id);
       });
+    const perRow = Math.max(1, Math.floor(container.clientWidth / 244));
     const positions = {};
-    let offset = 0;
-    [...columns.keys()].sort((a, b) => a - b).forEach((key) => {
-      const members = columns.get(key);
-      if (narrow()) {
-        members.forEach((id, i) => { positions[`n${id}`] = { x: (i % 2) * 236, y: offset + Math.floor(i / 2) * 96 }; });
-        if (members.length === 1) positions[`n${members[0]}`].x = 118;
-        offset += Math.ceil(members.length / 2) * 96 + 50;
-      } else {
-        members.forEach((id, i) => { positions[`n${id}`] = { x: key * 300, y: (i - (members.length - 1) / 2) * 96 }; });
+    let y = 0;
+    [...ranks.keys()].sort((a, b) => a - b).forEach((key) => {
+      const members = ranks.get(key);
+      for (let start = 0; start < members.length; start += perRow) {
+        const row = members.slice(start, start + perRow);
+        row.forEach((id, i) => { positions[`n${id}`] = { x: (i - (row.length - 1) / 2) * 240, y }; });
+        y += 96;
       }
+      y += 46;
     });
     return positions;
   }
@@ -116,7 +116,7 @@
 
   function build() {
     if (view.mode === "overview") {
-      const columns = narrow() ? 1 : 3;
+      const columns = Math.min(3, Math.max(1, Math.floor(container.clientWidth / 340)));
       const links = new Map();
       for (const e of data.edges) {
         const [a, b] = [byId.get(e.source).category, byId.get(e.target).category];
@@ -131,7 +131,7 @@
         data: { id: `c${c.code}`, category: c.code, state: "not_assessed",
           label: `${c.title}\n${data.nodes.filter((n) => n.category === c.code).length} skills` },
         classes: "category",
-        position: { x: (i % columns) * 340, y: Math.floor(i / columns) * (narrow() ? 130 : 190) },
+        position: { x: (i % columns) * 340, y: Math.floor(i / columns) * (columns === 1 ? 130 : 190) },
       }));
       return { elements: [...nodes, ...edges], layout: { name: "preset", fit: false } };
     }
@@ -153,25 +153,21 @@
     return { elements: [...nodes, ...edges], layout: { name: "preset", fit: false } };
   }
 
-  /* Fit everything if it stays legible; otherwise keep text readable and centre on what matters. */
+  /* Size the canvas to the graph: no cut-off nodes and no large empty areas. */
   function frame() {
-    cy.resize();
-    cy.fit(undefined, 24);
-    const floor = narrow() ? 0.62 : 0.72;
-    if (cy.zoom() > 1.05) { cy.zoom(1.05); cy.center(); }
-    if (cy.zoom() < floor) {
-      cy.zoom(floor);
-      const anchor = view.mode === "focus" ? cy.$(`#n${view.skill}`) : cy.nodes().first();
-      cy.center(anchor.length ? anchor : undefined);
-      // Do not leave empty space on one side while nodes are cut off on the other.
-      const box = cy.elements().renderedBoundingBox();
-      const shift = (start, end, size) => {
-        if (start < 24 && end < size - 24) return Math.min(24 - start, size - 24 - end);
-        if (start > 24 && end > size - 24) return -Math.min(start - 24, end - (size - 24));
-        return 0;
-      };
-      cy.panBy({ x: shift(box.x1, box.x2, cy.width()), y: shift(box.y1, box.y2, cy.height()) });
+    if (shell.classList.contains("map-full")) {
+      container.style.height = "";
+      cy.resize();
+      cy.fit(undefined, 24);
+      if (cy.zoom() > 1.05) { cy.zoom(1.05); cy.center(); }
+      return;
     }
+    const box = cy.elements().boundingBox();
+    const zoom = Math.max(0.5, Math.min(1, (container.clientWidth - 24) / box.w));
+    container.style.height = `${Math.max(260, Math.ceil(box.h * zoom) + 40)}px`;
+    cy.resize();
+    cy.zoom(zoom);
+    cy.center();
   }
 
   function element(tag, text, className) {

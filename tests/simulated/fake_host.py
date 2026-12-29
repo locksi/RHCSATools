@@ -68,7 +68,7 @@ class FakeHost:
 
     def channel_request(self, name, channel, line, expect_reply, seconds=3.0):
         self.channel_lines.append((name, line))
-        return self.setup if expect_reply else ""
+        return "ok" if line.startswith("resize ") else self.setup
 
 
 class FakeStream:

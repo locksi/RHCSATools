@@ -6,6 +6,7 @@ that is tests/virtualization/.
 import asyncio
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from asgiref.sync import sync_to_async
@@ -82,7 +83,9 @@ async def opened(user, client, lab, port="serial"):
 
 
 def run(coroutine):
-    asyncio.run(coroutine)
+    # In its own thread: the browser tests leave Playwright's event loop running in the main one.
+    with ThreadPoolExecutor(1) as pool:
+        pool.submit(asyncio.run, coroutine).result()
 
 
 @pytest.mark.parametrize("options", [

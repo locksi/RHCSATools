@@ -20,7 +20,18 @@ class Console:
         os.close(slave)
         self.buffer = b""
 
+    @classmethod
+    def over(cls, connection):
+        """The same driver over a socket: here, the lab service's own console relay."""
+        console = cls.__new__(cls)
+        console.master, console.process, console.connection, console.buffer = (
+            connection.fileno(), None, connection, b"")
+        return console
+
     def close(self):
+        if self.process is None:
+            self.connection.close()
+            return
         self.process.kill()
         self.process.wait()
         os.close(self.master)

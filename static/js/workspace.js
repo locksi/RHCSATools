@@ -64,6 +64,7 @@
     const apply = (width) => {
       const value = Math.max(220, Math.min(520, width));
       ws.style.setProperty(`--${side}`, `${value}px`);
+      splitter.setAttribute("aria-valuenow", String(Math.round(value)));
       store.set(`ws-${side}`, String(value));
       fitSoon();
     };

@@ -69,7 +69,9 @@ def target():
         f'libvirt_uri = "{URI}"\nallow_emulation = {emulate}\n[limits]\nmin_free_disk_gib = 1\n'
         "reserve_memory_mib = 256\n")
     base = [python, "-m", "labd", "--config", str(work / "labd.toml")]
+    manifest = Path(f"{image}.packages")  # written by tools/prepare_image.py
     subprocess.run([*base, "image", "register", image, "--id", "virt-test-image",
+                    *(["--packages", str(manifest)] if manifest.exists() else []),
                     "--distro", os.environ.get("RHCSA_VIRT_IMAGE_DISTRO", "almalinux"),
                     "--version", os.environ.get("RHCSA_VIRT_IMAGE_VERSION", "10")],
                    cwd=ROOT, check=True, capture_output=True)
