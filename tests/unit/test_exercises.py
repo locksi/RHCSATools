@@ -143,7 +143,7 @@ def test_history_survives_reset_end_and_variation(user):
     services.end(user, third, done=True)
     assert third.status == Status.UNVERIFIED and third.ended_at
     assert Attempt.objects.count() == 3 and HintUse.objects.count() == 1
-    assert not Attempt.objects.filter(status=Status.SUBMITTED).exists()
+    assert not Attempt.objects.filter(status__in=[Status.PASSED, Status.NOT_PASSED]).exists()  # nothing was graded
 
 
 def test_a_lab_destroyed_elsewhere_closes_the_attempt(user):

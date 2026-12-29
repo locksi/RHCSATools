@@ -1,7 +1,6 @@
 """Skill states and the progression rule.
 
-Only the vocabulary and the recommendation rule exist so far. States will be computed
-from practical evidence once grading exists.
+States are computed from graded practical evidence (apps/grading/evidence.py).
 
 Prerequisites guide recommendations. They never lock a skill: anything can be opened,
 practised or challenged, and doing so awards nothing for the skills skipped over.

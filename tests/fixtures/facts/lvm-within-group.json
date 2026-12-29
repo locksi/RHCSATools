@@ -1,0 +1,771 @@
+{
+ "baseline": {
+  "access": {},
+  "boot_id": "296e157a-14cc-4ac5-b4a4-81c9ef4c721a",
+  "groups": {},
+  "mounts": {
+   "/data/projects": {
+    "device": "/dev/dm-0",
+    "fstab": true,
+    "fstype": "ext4",
+    "mounted": true,
+    "options": "rw,relatime,seclabel",
+    "size": 1020702720,
+    "source": "/dev/mapper/vgstore-lvmedia",
+    "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+   }
+  },
+  "paths": {
+   "/data/projects/important.txt": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "root",
+    "mode": 420,
+    "owner": "root",
+    "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": [
+    {
+     "fstype": "iso9660",
+     "name": "sr0",
+     "parent": "",
+     "pttype": "",
+     "serial": "drive-scsi0-0-0-0",
+     "size": 385024,
+     "type": "rom"
+    },
+    {
+     "fstype": "",
+     "name": "vda",
+     "parent": "",
+     "pttype": "gpt",
+     "serial": "root",
+     "size": 10737418240,
+     "type": "disk"
+    },
+    {
+     "fstype": "",
+     "name": "vda1",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 1048576,
+     "type": "part"
+    },
+    {
+     "fstype": "vfat",
+     "name": "vda2",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 209715200,
+     "type": "part"
+    },
+    {
+     "fstype": "xfs",
+     "name": "vda3",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 1073741824,
+     "type": "part"
+    },
+    {
+     "fstype": "xfs",
+     "name": "vda4",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 9450815488,
+     "type": "part"
+    },
+    {
+     "fstype": "LVM2_member",
+     "name": "vdb",
+     "parent": "",
+     "pttype": "",
+     "serial": "disk1",
+     "size": 10737418240,
+     "type": "disk"
+    },
+    {
+     "fstype": "",
+     "name": "vdc",
+     "parent": "",
+     "pttype": "",
+     "serial": "disk2",
+     "size": 5368709120,
+     "type": "disk"
+    },
+    {
+     "fstype": "ext4",
+     "name": "vgstore-lvmedia",
+     "parent": "vdb",
+     "pttype": "",
+     "serial": "",
+     "size": 1073741824,
+     "type": "lvm"
+    }
+   ],
+   "lvs": [
+    {
+     "dm": "/dev/dm-0",
+     "lv": "lvmedia",
+     "size": 1073741824,
+     "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+     "vg": "vgstore"
+    }
+   ],
+   "pvs": [
+    {
+     "pv": "vdb",
+     "vg": "vgstore"
+    }
+   ],
+   "vgs": [
+    {
+     "extent": 4194304,
+     "free": 9659482112,
+     "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+     "vg": "vgstore"
+    }
+   ]
+  },
+  "users": {},
+  "v": 1
+ },
+ "family": "lvm",
+ "level": 2,
+ "scenario": "within-group",
+ "seed": 7,
+ "states": {
+  "grown in two steps": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "296e157a-14cc-4ac5-b4a4-81c9ef4c721a",
+     "groups": {},
+     "mounts": {
+      "/data/projects": {
+       "device": "/dev/dm-0",
+       "fstab": true,
+       "fstype": "ext4",
+       "mounted": true,
+       "options": "rw,relatime,seclabel,mb_optimize_scan=0",
+       "size": 3661365248,
+       "source": "/dev/mapper/vgstore-lvmedia",
+       "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+      }
+     },
+     "paths": {
+      "/data/projects/important.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 385024,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "ext4",
+        "name": "vgstore-lvmedia",
+        "parent": "vdb",
+        "pttype": "",
+        "serial": "",
+        "size": 3758096384,
+        "type": "lvm"
+       }
+      ],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvmedia",
+        "size": 3758096384,
+        "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+        "vg": "vgstore"
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgstore"
+       }
+      ],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 6975127552,
+        "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+        "vg": "vgstore"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "boot_id": "10c84a55-18bb-4fec-b22c-e49739102882",
+     "groups": {},
+     "mounts": {
+      "/data/projects": {
+       "device": "/dev/dm-0",
+       "fstab": true,
+       "fstype": "ext4",
+       "mounted": true,
+       "options": "rw,relatime,seclabel",
+       "size": 3661365248,
+       "source": "/dev/mapper/vgstore-lvmedia",
+       "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+      }
+     },
+     "paths": {
+      "/data/projects/important.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 385024,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "ext4",
+        "name": "vgstore-lvmedia",
+        "parent": "vdb",
+        "pttype": "",
+        "serial": "",
+        "size": 3758096384,
+        "type": "lvm"
+       }
+      ],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvmedia",
+        "size": 3758096384,
+        "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+        "vg": "vgstore"
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgstore"
+       }
+      ],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 6975127552,
+        "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+        "vg": "vgstore"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 4,
+   "results": {
+    "data:/data/projects/important.txt": "pass",
+    "fs-size": "pass",
+    "fstab": "pass",
+    "lv-size": "pass",
+    "mounted": "pass",
+    "no-new-disks": "pass",
+    "persisted": "pass",
+    "same-volume": "pass",
+    "stayed-mounted": "unverifiable"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "296e157a-14cc-4ac5-b4a4-81c9ef4c721a",
+     "groups": {},
+     "mounts": {
+      "/data/projects": {
+       "device": "/dev/dm-0",
+       "fstab": true,
+       "fstype": "ext4",
+       "mounted": true,
+       "options": "rw,relatime,seclabel",
+       "size": 1020702720,
+       "source": "/dev/mapper/vgstore-lvmedia",
+       "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+      }
+     },
+     "paths": {
+      "/data/projects/important.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 385024,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "ext4",
+        "name": "vgstore-lvmedia",
+        "parent": "vdb",
+        "pttype": "",
+        "serial": "",
+        "size": 1073741824,
+        "type": "lvm"
+       }
+      ],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvmedia",
+        "size": 1073741824,
+        "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+        "vg": "vgstore"
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgstore"
+       }
+      ],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 9659482112,
+        "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+        "vg": "vgstore"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_run",
+   "possible": 4,
+   "results": {
+    "data:/data/projects/important.txt": "pass",
+    "fs-size": "fail",
+    "fstab": "pass",
+    "lv-size": "fail",
+    "mounted": "pass",
+    "no-new-disks": "pass",
+    "persisted": "not_run",
+    "same-volume": "pass",
+    "stayed-mounted": "unverifiable"
+   },
+   "status": "graded"
+  },
+  "volume only": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "296e157a-14cc-4ac5-b4a4-81c9ef4c721a",
+     "groups": {},
+     "mounts": {
+      "/data/projects": {
+       "device": "/dev/dm-0",
+       "fstab": true,
+       "fstype": "ext4",
+       "mounted": true,
+       "options": "rw,relatime,seclabel",
+       "size": 1020702720,
+       "source": "/dev/mapper/vgstore-lvmedia",
+       "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+      }
+     },
+     "paths": {
+      "/data/projects/important.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 385024,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "ext4",
+        "name": "vgstore-lvmedia",
+        "parent": "vdb",
+        "pttype": "",
+        "serial": "",
+        "size": 3758096384,
+        "type": "lvm"
+       }
+      ],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvmedia",
+        "size": 3758096384,
+        "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+        "vg": "vgstore"
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgstore"
+       }
+      ],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 6975127552,
+        "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+        "vg": "vgstore"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_run",
+   "possible": 4,
+   "results": {
+    "data:/data/projects/important.txt": "pass",
+    "fs-size": "fail",
+    "fstab": "pass",
+    "lv-size": "pass",
+    "mounted": "pass",
+    "no-new-disks": "pass",
+    "persisted": "not_run",
+    "same-volume": "pass",
+    "stayed-mounted": "unverifiable"
+   },
+   "status": "graded"
+  }
+ }
+}

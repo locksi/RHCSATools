@@ -45,7 +45,7 @@ class LibvirtHost:
     def __init__(self, uri: str, allow_emulation: bool = False):
         self.uri = uri
         self.allow_emulation = allow_emulation
-        self._channel_lock = threading.Lock()
+        self._channel_locks: dict = {}  # per machine: a long collection must not stall other labs
         if libvirt is not None:
             libvirt.registerErrorHandler(lambda *args: None, None)  # errors are raised, not printed
             _start_event_loop()
@@ -193,30 +193,44 @@ class LibvirtHost:
         return LibvirtStream(conn, stream)
 
     def channel_request(self, name: str, channel: str, line: str, expect_reply: bool,
-                        seconds: float = 3.0) -> str:
+                        seconds: float = 3.0, prefix: str = "", limit: int = 1024) -> str:
         """Send one line to the guest agent. Returns its one-line reply, or "" if none came.
 
-        One request at a time per host: the channel cannot be opened twice."""
-        with self._channel_lock, self._conn() as conn:
+        With `prefix`, lines that do not start with it (a late answer to an earlier request)
+        are skipped. One request at a time per machine: the channel cannot be opened twice."""
+        with self._channel_locks.setdefault(name, threading.Lock()), self._conn() as conn:
             domain = self._domain(conn, name)
             stream = conn.newStream(libvirt.VIR_STREAM_NONBLOCK)
             domain.openChannel(channel, stream, libvirt.VIR_DOMAIN_CHANNEL_FORCE)
-            reply = b""
+            reply, found = b"", ""
             deadline = time.monotonic() + seconds
             try:
-                stream.send(line.encode() + b"\n")
-                while expect_reply and b"\n" not in reply and time.monotonic() < deadline:
-                    chunk = stream.recv(1024)
+                pending = line.encode() + b"\n"
+                while pending and time.monotonic() < deadline:  # a long line goes in pieces
+                    sent = stream.send(pending[:4096])
+                    if sent == -2 or sent == 0:
+                        time.sleep(0.02)
+                        continue
+                    pending = pending[sent:]
+                while expect_reply and not found and time.monotonic() < deadline:
+                    chunk = stream.recv(65536)
                     if chunk == -2 or not chunk:
                         time.sleep(0.05)
                         continue
-                    reply = (reply + chunk)[-1024:]
+                    reply += chunk
+                    while b"\n" in reply and not found:
+                        first, reply = reply.split(b"\n", 1)
+                        text = first.decode(errors="replace")
+                        if text.startswith(prefix):
+                            found = text
+                    if len(reply) > limit:  # an endless line from the guest
+                        break
                 if not expect_reply:
                     time.sleep(0.1)  # let the line leave before the stream is torn down
             finally:
                 with contextlib.suppress(libvirt.libvirtError):
                     stream.abort()
-        return reply.split(b"\n", 1)[0].decode(errors="replace") if b"\n" in reply else ""
+        return found[:limit]
 
     def console_probe(self, name: str, seconds: float = 4.0) -> bool:
         """Is there a login prompt on the serial console? Never takes over a console in use."""

@@ -28,6 +28,8 @@ ACTIONS = {
     "checkpoint": {Status.STOPPED},
     "restore": {Status.STOPPED},
     "reset": {Status.STOPPED, Status.RUNNING, Status.PAUSED, Status.ERROR},
+    "grade": {Status.RUNNING, Status.ERROR},
+    "recover": {Status.RUNNING, Status.ERROR, Status.STOPPED},
     "destroy": {Status.CREATING, Status.STOPPED, Status.RUNNING, Status.PAUSED, Status.ERROR},
 }
 CHECKPOINT_NAME = "checkpoint"
@@ -105,7 +107,7 @@ def _finish(job):
     return job
 
 
-def create_lab(user, template_key, *, start=False, setup=None, image=None):
+def create_lab(user, template_key, *, start=False, setup=None, image=None, probe=None):
     template = TEMPLATES.get(template_key)
     if template is None or not template.enabled:
         raise LabError("Unknown lab type.")
@@ -122,7 +124,7 @@ def create_lab(user, template_key, *, start=False, setup=None, image=None):
     try:
         with transaction.atomic():
             lab = LabEnvironment.objects.create(
-                owner=user, profile_key=template.key, provider=provider.name, setup=setup or {},
+                owner=user, profile_key=template.key, provider=provider.name, setup=setup or {}, probe=probe or {},
                 host=settings.RHCSA_DEFAULT_HOST,
                 environment_type=EnvironmentType.SIMULATED if provider.is_simulated
                 else EnvironmentType.LIBVIRT,

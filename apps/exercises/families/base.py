@@ -6,6 +6,8 @@ route to the learner is through hint level 5, after confirmation.
 """
 from dataclasses import dataclass, field
 
+from ..checks import REBOOT, probe_for
+
 LEVELS = {1: "Level 1: direct configuration", 2: "Level 2: constraints", 3: "Level 3: troubleshooting"}
 
 
@@ -43,6 +45,15 @@ class Exercise:
     diagram: dict = field(default_factory=dict)
     example: str = ""  # a worked example with other names and values, offered in guided mode
     manuals: tuple[str, ...] = ()  # manual pages worth reading, listed in guided mode
+    checks: tuple = field(repr=False, default=())  # graded requirements; server-side only
+
+    @property
+    def probe(self) -> dict:
+        return probe_for(self.checks)
+
+    @property
+    def needs_reboot(self) -> bool:
+        return any(c.stage == REBOOT for c in self.checks)
 
 
 def complete_solution(reference) -> str:

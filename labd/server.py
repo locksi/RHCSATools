@@ -66,7 +66,7 @@ class Handler(socketserver.StreamRequestHandler):
         if verb == "console":
             self.console, result = result, None
         if verb not in {"readiness", "capacity", "list_images", "list_labs", "inspect_vm", "boot_ready",
-                        "setup_status", "console_resize"}:
+                        "setup_status", "console_resize", "boot_state"}:
             logger.info("%s %s %s %s", instance, verb, args.get("lab", ""), args.get("vm", ""))  # never secrets
         return result
 

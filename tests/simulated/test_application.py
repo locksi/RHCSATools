@@ -210,7 +210,8 @@ def test_an_exercise_waits_for_the_guest_to_confirm_its_setup(user, real_lab_set
 
     attempt = exercises.start(user, "independent", "lvm", 2)
     assert attempt.setup_state == "ready" and attempt.environment_type == "libvirt"
-    assert [line for _, line in real_lab_settings.host.channel_lines] == ["status"]
+    lines = [line.split()[0] for _, line in real_lab_settings.host.channel_lines]
+    assert lines == ["status", "collect"]  # confirmed first, then the starting state is recorded
 
 
 @pytest.mark.parametrize("reply,message", [("status missing lvcreate", "lvcreate"),

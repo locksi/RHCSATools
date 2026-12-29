@@ -70,7 +70,7 @@ with the learner's web session has the learner's terminals; output is in labd's 
 idle ones (terminal input and activity in the workspace count as use), and destroys tagged objects
 that no lab owns. Cleanup acts only on objects carrying this instance's metadata.
 
-# Later design (grading, not built)
+# Milestone 0 design, for topics not built yet
 
 Parts below are the Milestone 0 proposal. Where they differ from the section above (utility VM, host
 firewall rules, Kickstart golden image), the section above describes what exists.
@@ -107,30 +107,8 @@ A graphical console (noVNC) is a later option if serial differs too much from th
 
 ## Grading
 
-1. labd collects facts using a fixed, versioned set of read-only commands with machine-readable output
-   (`lsblk --json`, `findmnt --json`, `lvs --reportformat json`, `nmcli`, `getent`, `firewall-cmd`, `semanage`).
-2. Django evaluates the facts on the host. Outcomes are judged, not command history.
-3. For persistent tasks, the host requests a reboot, confirms the boot ID changed, and collects again.
-4. Behavioural checks where state is not enough: log in as a user, connect from the utility VM.
-
-**Channel.** Preferred: SSH over virtio-vsock with a grader key, independent of guest networking
-(**verify** on RHEL 10). Fallbacks: SSH on the lab network; offline disk inspection with libguestfs when
-the guest will not boot. The QEMU guest agent is not preferred, as RHEL restricts command execution
-through it (**verify**).
-
-**Trust limit.** You have root in the guest, so anything measured inside it can be faked or broken. That
-is acceptable for a personal tool. Guest output is still treated as hostile input: size limits, strict
-parsing, never evaluated.
-
-**Outcomes** are `pass`, `fail` or `not_run`:
-
-| Situation | Result |
-|---|---|
-| Check ran, state wrong | fail |
-| Guest booted before your changes and now does not | fail (boot requirement) |
-| Setup failed, host error, timeout, labd down, grader exception | not_run; attempt is void |
-
-A submission with any mandatory check `not_run` can never succeed.
+Built in 1D. See [grading](grading.md), including its trust boundaries; where it differs from the
+Milestone 0 proposal, that document describes what exists.
 
 ## Security model
 

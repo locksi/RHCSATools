@@ -1,0 +1,321 @@
+{
+ "baseline": {
+  "access": {},
+  "boot_id": "0b9b1252-b55d-4d2a-a82c-202530e447a6",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/rota-support": {
+    "exists": false
+   },
+   "/srv/rota-support/forecast.csv": {
+    "exists": false
+   }
+  },
+  "sandbox": {},
+  "users": {
+   "carla": {
+    "exists": true,
+    "groups": [
+     "carla",
+     "support"
+    ],
+    "primary": "carla",
+    "uid": 1003
+   },
+   "imani": {
+    "exists": true,
+    "groups": [
+     "imani"
+    ],
+    "primary": "imani",
+    "uid": 1002
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 1,
+ "scenario": "build",
+ "seed": 7,
+ "states": {
+  "agent back": {
+   "earned": 12,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "0b9b1252-b55d-4d2a-a82c-202530e447a6",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/rota-support": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "support",
+       "mode": 493,
+       "owner": "imani",
+       "type": "dir"
+      },
+      "/srv/rota-support/forecast.csv": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "support",
+       "mode": 416,
+       "owner": "imani",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "carla": {
+       "exists": true,
+       "groups": [
+        "carla",
+        "support"
+       ],
+       "primary": "carla",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 12,
+   "results": {
+    "groups:carla": "pass",
+    "groups:imani": "pass",
+    "mode:/srv/rota-support": "pass",
+    "mode:/srv/rota-support/forecast.csv": "pass",
+    "owner:/srv/rota-support": "pass",
+    "owner:/srv/rota-support/forecast.csv": "pass",
+    "type:/srv/rota-support": "pass",
+    "type:/srv/rota-support/forecast.csv": "pass"
+   },
+   "status": "graded"
+  },
+  "agent stopped": {
+   "earned": 0,
+   "facts": [],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 0,
+   "results": {
+    "groups:carla": "error",
+    "groups:imani": "error",
+    "mode:/srv/rota-support": "error",
+    "mode:/srv/rota-support/forecast.csv": "error",
+    "owner:/srv/rota-support": "error",
+    "owner:/srv/rota-support/forecast.csv": "error",
+    "type:/srv/rota-support": "error",
+    "type:/srv/rota-support/forecast.csv": "error"
+   },
+   "status": "incomplete"
+  },
+  "partial": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "0b9b1252-b55d-4d2a-a82c-202530e447a6",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/rota-support": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 493,
+       "owner": "root",
+       "type": "dir"
+      },
+      "/srv/rota-support/forecast.csv": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "carla": {
+       "exists": true,
+       "groups": [
+        "carla",
+        "support"
+       ],
+       "primary": "carla",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 12,
+   "results": {
+    "groups:carla": "pass",
+    "groups:imani": "pass",
+    "mode:/srv/rota-support": "pass",
+    "mode:/srv/rota-support/forecast.csv": "fail",
+    "owner:/srv/rota-support": "fail",
+    "owner:/srv/rota-support/forecast.csv": "fail",
+    "type:/srv/rota-support": "pass",
+    "type:/srv/rota-support/forecast.csv": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 12,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "0b9b1252-b55d-4d2a-a82c-202530e447a6",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/rota-support": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "support",
+       "mode": 493,
+       "owner": "imani",
+       "type": "dir"
+      },
+      "/srv/rota-support/forecast.csv": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "support",
+       "mode": 416,
+       "owner": "imani",
+       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "carla": {
+       "exists": true,
+       "groups": [
+        "carla",
+        "support"
+       ],
+       "primary": "carla",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 12,
+   "results": {
+    "groups:carla": "pass",
+    "groups:imani": "pass",
+    "mode:/srv/rota-support": "pass",
+    "mode:/srv/rota-support/forecast.csv": "pass",
+    "owner:/srv/rota-support": "pass",
+    "owner:/srv/rota-support/forecast.csv": "pass",
+    "type:/srv/rota-support": "pass",
+    "type:/srv/rota-support/forecast.csv": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "0b9b1252-b55d-4d2a-a82c-202530e447a6",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/rota-support": {
+       "exists": false
+      },
+      "/srv/rota-support/forecast.csv": {
+       "exists": false
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "carla": {
+       "exists": true,
+       "groups": [
+        "carla",
+        "support"
+       ],
+       "primary": "carla",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 12,
+   "results": {
+    "groups:carla": "pass",
+    "groups:imani": "pass",
+    "mode:/srv/rota-support": "fail",
+    "mode:/srv/rota-support/forecast.csv": "fail",
+    "owner:/srv/rota-support": "fail",
+    "owner:/srv/rota-support/forecast.csv": "fail",
+    "type:/srv/rota-support": "fail",
+    "type:/srv/rota-support/forecast.csv": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

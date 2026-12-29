@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Mistake Journal{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Mistake Journal</h1>
+  <p>What the grader observed, one entry per concept, however often it recurs. The cause is yours to fill in: the application does not guess it.</p></div></div>
+{% if not open_items and not resolved %}<div class="empty"><strong>Nothing recorded.</strong><span>Failed requirements from graded work appear here.</span></div>{% endif %}
+{% for item in open_items %}
+<section class="card" data-mistake="{{ item.key }}" aria-labelledby="m{{ item.pk }}">
+  <div class="card-head"><h2 id="m{{ item.pk }}">{{ item.concept|capfirst }}</h2>
+    <span class="chips">{% if item.critical %}<span class="badge badge-bad">Critical</span>{% endif %}<span class="badge badge-warn">Open</span><span class="badge">Seen in {{ item.occurrences }} attempt{{ item.occurrences|pluralize }}</span>{% if item.recurrences %}<span class="badge badge-bad">Came back {{ item.recurrences }}×</span>{% endif %}</span></div>
+  <p class="muted small">{{ item.family_title }} · level {{ item.level }} · last seen {{ item.last_seen|date:"j M, H:i" }} · review: {{ item.area }}</p>
+  <p><strong>Observed:</strong> {{ item.requirement }} — {{ item.observed }}</p>
+  <p class="muted">{{ item.explanation }}</p>
+  <p class="chips">{% for slug, title in item.skill_titles %}<a class="chip" href="{% url 'curriculum:skill' slug %}">{{ title }}</a>{% endfor %}</p>
+  <form class="stack-form" method="post" action="{% url 'grading:cause' item.pk %}">{% csrf_token %}
+    <label for="cause{{ item.pk }}">What do you think caused it?</label>
+    <textarea id="cause{{ item.pk }}" name="cause" rows="2" maxlength="1000">{{ item.cause }}</textarea>
+    <button class="btn" type="submit">Save note</button></form>
+  <form method="post" action="{% url 'exercises:start' %}">{% csrf_token %}
+    <input type="hidden" name="family" value="{{ item.family }}"><input type="hidden" name="level" value="{{ item.level }}"><input type="hidden" name="mode" value="independent">
+    <button class="btn btn-primary" type="submit"{% if busy %} disabled title="Finish your current exercise first"{% endif %}>Practise a fresh variation</button>
+    {% if busy %}<p class="help">Finish or end your current exercise first: there is one lab at a time.</p>{% endif %}</form>
+</section>
+{% endfor %}
+{% if resolved %}
+<section class="card"><h2>Resolved</h2><ul class="rows">{% for item in resolved %}<li><span class="grow">{{ item.concept|capfirst }} <span class="muted small">{{ item.family_title }}</span></span><span class="badge badge-ok">Resolved {{ item.resolved_at|date:"j M" }}</span></li>{% endfor %}</ul></section>
+{% endif %}
+{% endblock %}

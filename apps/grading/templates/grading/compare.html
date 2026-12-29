@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Compare attempts{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Compare attempts</h1><p>The last graded submission of each.</p></div></div>
+<form class="card" method="get">
+  <div class="fields">
+    <div><label for="a">First</label><select id="a" name="a">{% for x in attempts %}<option value="{{ x.pk }}"{% if sides.0.0.pk == x.pk %} selected{% endif %}>{{ x.started_at|date:"j M H:i" }} · {{ x.title }}</option>{% endfor %}</select></div>
+    <div><label for="b">Second</label><select id="b" name="b">{% for x in attempts %}<option value="{{ x.pk }}"{% if sides.1.0.pk == x.pk %} selected{% endif %}>{{ x.started_at|date:"j M H:i" }} · {{ x.title }}</option>{% endfor %}</select></div>
+  </div>
+  <button class="btn btn-primary" type="submit"{% if not attempts %} disabled{% endif %}>Compare</button>
+</form>
+{% if sides|length == 2 %}
+<section class="card"><div class="table-wrap"><table class="stack">
+  <thead><tr><th></th>{% for a, s in sides %}<th>{{ a.title }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    <tr><td>Score</td>{% for a, s in sides %}<td data-label="Score">{% if s %}{{ s.percent }}% · {{ s.verdict }}{% else %}Not graded{% endif %}</td>{% endfor %}</tr>
+    <tr><td>Help used</td>{% for a, s in sides %}<td data-label="Help">{{ a.assistance }}</td>{% endfor %}</tr>
+    <tr><td>Active time</td>{% for a, s in sides %}<td data-label="Time">{{ a.active_seconds|duration }}</td>{% endfor %}</tr>
+    {% for row in rows %}<tr><td>{{ row.requirement }}</td><td data-label="First"><span class="badge badge-{{ row.before.1 }}">{{ row.before.0 }}</span></td><td data-label="Second"><span class="badge badge-{{ row.after.1 }}">{{ row.after.0 }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% if not rows %}<p class="muted small">These are different kinds of exercise, so their requirements are not matched up.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

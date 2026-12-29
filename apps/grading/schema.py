@@ -1,0 +1,93 @@
+"""Guest evidence is untrusted input. Keep what has the expected shape; drop the rest.
+
+Dropping is deliberate: a requirement that then finds nothing to judge reports an
+error, which never counts against the learner.
+"""
+TEXT = 300
+
+
+def _text(value):
+    return isinstance(value, str) and len(value) <= TEXT
+
+
+def _int(value):
+    return isinstance(value, int) and not isinstance(value, bool) and 0 <= value < 2 ** 63
+
+
+def _bool(value):
+    return isinstance(value, bool)
+
+
+def _texts(value):
+    return isinstance(value, list) and len(value) <= 60 and all(_text(v) for v in value)
+
+
+def _shape(value, required, optional=()):
+    if not isinstance(value, dict) or not all(k in value and check(value[k]) for k, check in required.items()):
+        return False
+    return all(check(value[k]) for k, check in optional if k in value)
+
+
+def _user(v):
+    return _shape(v, {"exists": _bool}) and (not v["exists"] or _shape(v, {"groups": _texts, "primary": _text}))
+
+
+def _path(v):
+    if not _shape(v, {"exists": _bool}):
+        return False
+    if not v["exists"]:
+        return True
+    if not _shape(v, {"type": _text, "owner": _text, "group": _text, "mode": _int}, (("sha256", _text),)):
+        return False
+    return v["type"] not in ("dir", "file") or _shape(v, {"acl": _texts, "default_acl": _texts})
+
+
+def _mount(v):
+    if not _shape(v, {"mounted": _bool, "fstab": _bool}):
+        return False
+    return not v["mounted"] or _shape(v, {"source": _text, "device": _text, "fstype": _text, "options": _text,
+                                          "uuid": _text, "size": _int})
+
+
+def _sandbox(v):
+    if not _shape(v, {"ran": _bool}):
+        return False
+    if not v["ran"]:
+        return _text(v.get("why"))
+    return _shape(v, {"created": _bool, "group": _text, "second_created": _bool, "other_deleted": _bool,
+                      "other_renamed": _bool})
+
+
+def _rows(required):
+    def check(value):
+        return isinstance(value, list) and len(value) <= 60 and all(_shape(r, required) for r in value)
+
+    return check
+
+
+_STORAGE = {
+    "lvs": _rows({"vg": _text, "lv": _text, "size": _int, "uuid": _text, "dm": _text}),
+    "vgs": _rows({"vg": _text, "extent": _int, "free": _int, "uuid": _text}),
+    "pvs": _rows({"pv": _text, "vg": _text}),
+    "disks": _rows({"name": _text, "type": _text, "size": _int, "serial": _text, "fstype": _text, "pttype": _text,
+                    "parent": _text}),
+}
+_SECTIONS = {
+    "users": _user, "groups": lambda v: _shape(v, {"exists": _bool}), "paths": _path, "mounts": _mount,
+    "access": lambda v: v is None or _bool(v), "sandbox": _sandbox,
+}
+
+
+def clean(facts) -> dict:
+    """Raises ValueError when the answer is not a fact report at all."""
+    if not isinstance(facts, dict) or facts.get("v") != 1 or not _text(facts.get("boot_id")):
+        raise ValueError("not a fact report")
+    result = {"v": 1, "boot_id": facts["boot_id"]}
+    for section, check in _SECTIONS.items():
+        values = facts.get(section)
+        result[section] = {k: v for k, v in values.items() if _text(k) and check(v)} if isinstance(
+            values, dict) else {}
+    storage = facts.get("storage")
+    storage = storage if isinstance(storage, dict) else {}
+    result["storage"] = {k: storage[k] if check(storage.get(k)) else None for k, check in _STORAGE.items()}
+    return result

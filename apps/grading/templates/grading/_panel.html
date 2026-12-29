@@ -1,0 +1,60 @@
+{% load ui %}<section id="grading" class="grading stack" aria-labelledby="grading-h">
+  <h2 id="grading-h">Grading</h2>
+  {% if grading_active %}
+    <div class="grading-progress" role="status">
+      <strong>{% if grading_active.kind == "final" %}Grading submission {{ grading_active.number }}{% else %}Checking the current state{% endif %}</strong>
+      <progress aria-label="Grading in progress"></progress>
+      <span class="small muted" id="grading-step">{{ grading_active.progress }}</span>
+      <form method="post" action="{% url 'grading:cancel' attempt.pk %}">{% csrf_token %}<button class="btn" type="submit">Cancel grading</button></form>
+    </div>
+  {% elif not submission %}
+    <p class="muted small">Not graded yet. Grading looks at the state of your machine, not at what you typed{% if exercise.needs_reboot %}, and reboots it to see what persists{% endif %}.</p>
+    {% if submit_refusal and open %}<p class="help">{{ submit_refusal }}</p>{% endif %}
+  {% else %}
+    <div class="grading-summary">
+      <span class="badge {% if submission.passed %}badge-ok{% elif submission.status == 'graded' and submission.kind == 'final' %}badge-bad{% else %}badge-info{% endif %}" data-verdict>{{ submission.verdict }}</span>
+      {% if submission.possible %}<strong class="score">{{ submission.earned }} / {{ submission.possible }} marks ({{ submission.percent }}%)</strong>{% endif %}
+      <span class="small muted">{% if submission.kind == "final" %}Submission{% else %}Check{% endif %} {{ submission.number }} · {{ submission.finished_at|date:"j M, H:i" }} · help used: {% if submission.assistance == "no help" %}none{% else %}{{ submission.assistance }}{% endif %}</span>
+      {% if submission.persistence != "not_required" %}<span class="badge {% if submission.persistence == 'persisted' %}badge-ok{% elif submission.persistence == 'not_run' %}badge-info{% elif submission.persistence == 'error' %}badge-warn{% else %}badge-bad{% endif %}" data-persistence="{{ submission.persistence }}">After reboot: {{ submission.get_persistence_display }}</span>{% endif %}
+    </div>
+    {% if submission.message %}<p class="grading-note" role="status">{{ submission.message }}</p>{% endif %}
+    {% if submission.persistence == "boot_failed" or submission.persistence == "temporary" %}
+      <div class="grading-note">
+        <strong>Recovery.</strong> Nothing was repaired for you.
+        {% if submission.persistence == "boot_failed" %}Open the <em>Console</em> terminal, log in as <code>root</code> with the lab password, fix the cause, then run <code>systemctl reboot</code>.{% else %}Make the configuration persistent, then submit again.{% endif %}
+        {% if can_recover %}<form method="post" action="{% url 'grading:recover' attempt.pk %}" data-confirm="Put the disks back to how they were just before the last grading reboot? Changes made since then are lost.">{% csrf_token %}<button class="btn" type="submit">Restore the pre-grading checkpoint</button></form>{% endif %}
+      </div>
+    {% endif %}
+    {% if failed_count %}<p class="small"><a href="?submission={{ submission.number }}{% if not failed_only %}&amp;only=failed{% endif %}#grading">{% if failed_only %}Show every requirement{% else %}Show only the {{ failed_count }} failed{% endif %}</a> · <a href="{% url 'grading:mistakes' %}">Review mistakes</a></p>{% endif %}
+    <ul class="results">
+      {% for row in rows %}
+      <li class="result result-{{ row.status }}" data-status="{{ row.status }}">
+        <details{% if row.status == "fail" and guided_help %} open{% endif %}>
+          <summary><span class="badge badge-{{ row.tone }}">{{ row.label }}</span> <span class="result-text">{{ row.requirement }}</span>
+            <span class="muted small">{% if row.weight %}{{ row.marks }}/{{ row.weight }}{% else %}rule{% endif %}{% if row.critical %} · critical{% endif %}</span></summary>
+          <dl>
+            <dt>Expected</dt><dd>{{ row.expected }}</dd>
+            <dt>Observed</dt><dd>{{ row.observed }}</dd>
+            {% if row.after_label and row.stage == "current" %}<dt>After reboot</dt><dd><span class="badge badge-{{ row.after_tone }}">{{ row.after_label }}</span> {{ row.after_observed }}</dd>{% endif %}
+            {% if explain %}<dt>Why</dt><dd>{{ row.explanation }}</dd><dt>Review</dt><dd>{{ row.area }}</dd>{% endif %}
+          </dl>
+        </details>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if can_ask_explain %}<form method="post" action="{% url 'grading:explain' attempt.pk submission.number %}">{% csrf_token %}<button class="btn" type="submit">Explain the failures (counts as help)</button></form>{% endif %}
+    {% if guided_help and failed_count and open %}<p class="help">Still stuck? The hints on the left open one step at a time.</p>{% endif %}
+    {% if comparison %}
+      <details><summary>Changes since submission {{ previous.number }}</summary>
+        <ul class="small">{% for c in comparison %}<li><strong>{{ c.change|capfirst }}:</strong> {{ c.requirement }}</li>{% endfor %}</ul></details>
+    {% endif %}
+    {% if skill_rows %}
+      <details><summary>Score by skill</summary>
+        <table class="small"><tbody>{% for s in skill_rows %}<tr><td class="mono">{{ s.skill }}</td><td>{{ s.met }} of {{ s.total }} met</td></tr>{% endfor %}</tbody></table></details>
+    {% endif %}
+  {% endif %}
+  {% if history|length > 1 or history and grading_active %}
+    <details><summary>Submission history ({{ history|length }})</summary>
+      <ul class="rows small">{% for s in history %}<li><span class="grow"><a href="?submission={{ s.number }}#grading">{% if s.kind == "final" %}Submission{% else %}Check{% endif %} {{ s.number }}</a> <span class="muted">{{ s.created_at|date:"H:i" }}</span></span><span>{{ s.verdict }}{% if s.possible %} · {{ s.percent }}%{% endif %}</span></li>{% endfor %}</ul></details>
+  {% endif %}
+</section>

@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-head">
   <div><h1>Practice exercises</h1>
-    <p>Try the problem first. Help is there when you ask for it, and is recorded. Nothing is graded yet, so nothing here counts as mastery.</p></div>
+    <p>Try the problem first. Help is there when you ask for it, and is recorded. Grading reads the state of your machine.</p></div>
   <a class="btn" href="{% url 'labs:home' %}">{% icon "server" %}Lab machines</a>
 </div>
 {% if current %}
@@ -23,7 +23,7 @@
       <div><label for="level-{{ key }}">Level</label>
         <select id="level-{{ key }}" name="level">{% for number, label in levels.items %}<option value="{{ number }}">{{ label }}</option>{% endfor %}</select></div>
       <div><label for="mode-{{ key }}">How you want to work</label>
-        <select id="mode-{{ key }}" name="mode"><option value="independent">Independent challenge</option><option value="guided">Guided learning</option></select></div>
+        <select id="mode-{{ key }}" name="mode"><option value="independent">Independent challenge</option><option value="guided">Guided learning</option><option value="exam">Exam conditions</option></select></div>
       <button class="btn btn-primary" type="submit"{% if current or lab %} disabled{% endif %}>Start {{ title|lower }}</button>
     </form>
   </section>
@@ -40,7 +40,7 @@
   </section>
 </div>
 <section class="card" aria-labelledby="history">
-  <h2 id="history">{% icon "clock" %}Recent attempts</h2>
+  <div class="card-head"><h2 id="history">{% icon "clock" %}Recent attempts</h2><a class="small" href="{% url 'grading:compare' %}">Compare attempts</a></div>
   {% if attempts %}
   <div class="table-wrap"><table class="stack">
     <thead><tr><th>Exercise</th><th>Mode</th><th>Outcome</th><th>Help used</th><th>Active time</th><th>Environment</th></tr></thead>

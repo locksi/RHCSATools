@@ -1,9 +1,12 @@
 """The verbs labd offers. Arguments are validated; objects are found only by instance and lab id."""
+import base64
 import json
 import os
 import re
+import secrets
 import shutil
 import threading
+import zlib
 from pathlib import Path
 
 from . import guest, seed, validate, xmlgen
@@ -13,6 +16,8 @@ from .errors import LabdError
 from .images import GIB, Registry, run
 
 SYSTEM_DISK = "root"
+MAX_REPLY = 200_000  # one line from the guest agent
+MAX_FACTS = 400_000  # after decompression
 
 
 class Service:
@@ -314,6 +319,38 @@ class Service:
         detail = re.sub(r"[^A-Za-z0-9 ._-]", "", " ".join(words[2:]))[:80]
         return {"state": words[1], "detail": detail}
 
+    def collect_facts(self, instance, lab, vm, probe):
+        """Run the read-only collector in the guest. The answer is untrusted data."""
+        self._machine(instance, lab, vm)
+        nonce = secrets.token_hex(8)
+        reply = self.host.channel_request(
+            xmlgen.domain_name(lab, vm), guest.CHANNEL, f"collect {nonce} {guest.collector_payload(probe)}",
+            expect_reply=True, seconds=100, prefix=f"facts {nonce} ", limit=MAX_REPLY)
+        if not reply:
+            raise LabdError("conflict", "The guest agent did not answer")
+        try:
+            packed = base64.b64decode(reply.split(" ", 2)[2], validate=True)
+            unpacker = zlib.decompressobj(16 + zlib.MAX_WBITS)
+            data = unpacker.decompress(packed, MAX_FACTS)
+            if unpacker.unconsumed_tail or not unpacker.eof:
+                raise ValueError("too large or cut off")
+            facts = json.loads(data)
+        except (ValueError, IndexError, zlib.error, RecursionError):
+            raise LabdError("conflict", "The guest agent's answer was not usable") from None
+        if not isinstance(facts, dict):
+            raise LabdError("conflict", "The guest agent's answer was not usable")
+        return facts
+
+    def boot_state(self, instance, lab, vm):
+        """What the serial console shows of the current boot. Keeps listening between calls."""
+        self._machine(instance, lab, vm)
+        name = xmlgen.domain_name(lab, vm)
+        if self.host.state(name) != "running":
+            return "off"
+        session = self.consoles.open((instance, lab, vm, "serial"),
+                                     lambda: self.host.open_console(name, None))
+        return session.boot_state()
+
     # --- devices -------------------------------------------------------------
 
     def attach_disk(self, instance, lab, vm, name, size_gib):
@@ -463,7 +500,8 @@ VERBS = {
                   ("peers", "media", "setup")),
     **{verb: (("lab", "vm"), ()) for verb in (
         "start_vm", "shutdown_vm", "force_off_vm", "restart_vm", "pause_vm", "resume_vm", "inspect_vm",
-        "boot_ready", "attach_interface", "destroy_vm")},
+        "boot_ready", "boot_state", "attach_interface", "destroy_vm")},
+    "collect_facts": (("lab", "vm", "probe"), ()),
     "attach_disk": (("lab", "vm", "name", "size_gib"), ()),
     "setup_status": (("lab", "vm"), ()), "console": (("lab", "vm", "port"), ()),
     "console_resize": (("lab", "vm", "port", "rows", "cols"), ()),

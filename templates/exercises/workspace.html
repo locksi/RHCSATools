@@ -11,7 +11,7 @@
 <div class="workspace" id="workspace" data-attempt="{{ attempt.pk }}" data-nonce="{{ nonce }}" data-open="{{ open|yesno:'1,0' }}"
      data-lab="{{ lab.pk|default:'' }}" data-status-url="{% url 'exercises:status' attempt.pk %}" data-study-url="{% url 'exercises:study' %}"
      data-ticket-url="{% url 'terminal:ticket' %}" data-extend-url="{% url 'exercises:control' attempt.pk 'extend' %}"
-     data-terminal="{{ terminal_available|yesno:'1,0' }}" data-seconds="{{ attempt.active_seconds }}">
+     data-terminal="{{ terminal_available|yesno:'1,0' }}" data-seconds="{{ attempt.active_seconds }}" data-grading="{{ grading_active|yesno:'1,0' }}">
 
   <div class="ws-top" role="toolbar" aria-label="Exercise">
     <div class="ws-title"><h1>{{ attempt.title }}</h1>
@@ -28,7 +28,7 @@
     <span></span>
     <button class="btn btn-primary" type="button" data-do="extend">Keep working</button>
   </div>
-  {% if not open %}<div class="ws-notice" role="status"><span><strong>{{ attempt.get_status_display }}.</strong> {{ attempt.setup_detail }} Nothing was graded.</span></div>{% endif %}
+  {% if not open %}<div class="ws-notice" role="status"><span><strong>{{ attempt.get_status_display }}.</strong> {{ attempt.setup_detail }}{% if not graded %} Nothing was graded.{% endif %}</span></div>{% endif %}
 
   <div class="ws-tabs" role="group" aria-label="Show panel">
     <button class="btn" type="button" data-pane="left" aria-pressed="false">Exercise</button>
@@ -44,12 +44,12 @@
         <section><h2>Scenario</h2><p>{{ exercise.scenario }}</p></section>
         <section><h2>Requirements</h2>
           <ul class="checklist">{% for item in exercise.requirements %}<li><label><input type="checkbox" data-check="{{ forloop.counter }}"><span>{{ item }}</span></label></li>{% endfor %}</ul>
-          <p class="help">Your own checklist. Ticking a box does not grade anything.</p></section>
+          <p class="help">Your own checklist. Ticking a box does not grade anything; the grader reads the machine.</p></section>
         <section><h2>Constraints</h2><ul>{% for item in exercise.constraints %}<li>{{ item }}</li>{% endfor %}</ul></section>
         <section><h2>You will practise</h2><ul class="muted small">{% for item in exercise.learning %}<li>{{ item }}</li>{% endfor %}</ul>
           {% if attempt.objectives %}<p class="small muted">Exam objectives: {% for code in attempt.objectives %}<span class="tag">{{ code }}</span> {% endfor %}</p>{% endif %}</section>
         <section>{% include "exercises/_prediction.html" %}</section>
-        <section><h2>Hints</h2>{% include "exercises/_hints.html" %}</section>
+        {% if not exam %}<section><h2>Hints</h2>{% include "exercises/_hints.html" %}</section>{% else %}<section><p class="muted small">Exam conditions: no hints, no explanations and one submission.</p></section>{% endif %}
       {% else %}
         <section><h2>Free practice</h2><p>No objectives. Experiment, break things, and reset when you like. Checkpoints are on the <a href="{% url 'labs:home' %}">lab page</a> (the machine must be powered off).</p></section>
       {% endif %}
@@ -94,14 +94,14 @@
       <button class="btn btn-icon ws-collapse" type="button" data-collapse="right" aria-expanded="true" aria-label="Hide the help panel">{% icon "panel-left" %}</button>
       <div class="ws-scroll" tabindex="0">
       {% if exercise %}
-        <details open><summary>Concept diagram</summary>{% include "exercises/_diagram.html" %}</details>
-        <details{% if show_concept %} open{% endif %}><summary>Explanation</summary>{% include "exercises/_concept.html" %}</details>
+        {% include "grading/_panel.html" %}
+        <details{% if not submission and not grading_active %} open{% endif %}><summary>Concept diagram</summary>{% include "exercises/_diagram.html" %}</details>
+        {% if not exam %}<details{% if show_concept %} open{% endif %}><summary>Explanation</summary>{% include "exercises/_concept.html" %}</details>{% endif %}
         <details><summary>Documentation</summary>
           <p class="small">The exam gives you the manual pages inside the machine, and no internet. Find things with <code>man -k word</code>.</p>
           {% if guided %}<p class="small muted">Worth reading for this exercise:</p><p class="chips">{% for page in exercise.manuals %}<span class="tag">man {{ page }}</span>{% endfor %}</p>{% endif %}
         </details>
-        <details><summary>Recall checkpoints</summary>{% include "exercises/_prompts.html" %}</details>
-        <details><summary>Grading feedback</summary><p class="muted">Automated grading arrives in a later version. Until then nothing is marked right or wrong, and no attempt counts as mastery.</p></details>
+        {% if not exam %}<details><summary>Recall checkpoints</summary>{% include "exercises/_prompts.html" %}</details>{% endif %}
       {% else %}<p class="muted">Use <code>man</code> and <code>--help</code> inside the machine.</p>{% endif %}
       </div>
     </aside>
@@ -109,7 +109,11 @@
 
   <div class="ws-bottom" role="toolbar" aria-label="Attempt actions">
     {% if exercise %}
-      {% if open %}<button class="btn" type="button" data-do="hint">{% icon "info" %}Request hint</button>
+      {% if open %}
+      {% if not submit_refusal %}<form method="post" action="{% url 'grading:submit' attempt.pk %}"{% if exercise.needs_reboot %} data-confirm="Submit for grading? Your machine will be shut down and started again to check what persists. Save open files first; terminals will disconnect."{% elif exam %} data-confirm="Submit for grading? Under exam conditions there is only one submission."{% endif %}>{% csrf_token %}<input type="hidden" name="kind" value="final"><button class="btn btn-primary" type="submit"{% if grading_active %} disabled{% endif %}>{% icon "circle-check" %}Submit for grading</button></form>{% endif %}
+      {% if not check_refusal %}<form method="post" action="{% url 'grading:submit' attempt.pk %}">{% csrf_token %}<input type="hidden" name="kind" value="check"><button class="btn" type="submit"{% if grading_active %} disabled{% endif %}>{% icon "eye" %}Check current state</button></form>{% endif %}
+      {% endif %}
+      {% if open and not exam %}<button class="btn" type="button" data-do="hint">{% icon "info" %}Request hint</button>
       <button class="btn" type="button" data-do="concept">{% icon "book-open" %}Explain concept</button>{% endif %}
       <form method="post" action="{% url 'exercises:control' attempt.pk 'retry' %}" data-confirm="Start this problem again on a new machine? The current machine is destroyed.">{% csrf_token %}<button class="btn" type="submit">{% icon "rotate-ccw" %}Retry</button></form>
       <form method="post" action="{% url 'exercises:control' attempt.pk 'variation' %}" data-confirm="Start a different version of this exercise? The current machine is destroyed.">{% csrf_token %}<button class="btn" type="submit">{% icon "repeat" %}Fresh variation</button></form>
@@ -117,7 +121,7 @@
     {% if open %}
       {% if lab %}<form method="post" action="{% url 'exercises:control' attempt.pk 'reset' %}" data-confirm="Rebuild the machine from the clean image? Everything you changed is lost.">{% csrf_token %}<button class="btn" type="submit">{% icon "undo-2" %}Reset environment</button></form>{% endif %}
       <span class="spacer"></span>
-      {% if exercise %}<form method="post" action="{% url 'exercises:control' attempt.pk 'finish' %}" data-confirm="End the exercise as finished? It is not graded, and the machine is destroyed.">{% csrf_token %}<button class="btn" type="submit">{% icon "circle-check" %}I have finished (not graded)</button></form>{% endif %}
+      {% if exercise %}<form method="post" action="{% url 'exercises:control' attempt.pk 'finish' %}" data-confirm="{% if graded %}End the exercise? Your last submission decides the result, and the machine is destroyed.{% else %}End the exercise as finished? It is not graded, and the machine is destroyed.{% endif %}">{% csrf_token %}<button class="btn" type="submit">{% icon "circle-check" %}{% if graded %}Finish exercise{% else %}I have finished (not graded){% endif %}</button></form>{% endif %}
       <form method="post" action="{% url 'exercises:control' attempt.pk 'abandon' %}" data-confirm="End the exercise? The machine is destroyed.">{% csrf_token %}<button class="btn btn-danger" type="submit">{% icon "circle-x" %}End exercise</button></form>
     {% endif %}
   </div>

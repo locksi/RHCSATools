@@ -1,0 +1,238 @@
+"""Read-only fact collector that runs INSIDE a lab machine, as root.
+
+labd sends this source to the guest agent together with a validated probe (what to
+look at). It is never imported by the application. It changes nothing the learner
+can see: behavioural tests run on a copy inside a private mount namespace.
+
+Everything it reports comes from a machine the learner controls. It is evidence,
+not proof.
+"""
+import base64
+import grp
+import hashlib
+import json
+import os
+import pwd
+import stat
+import subprocess
+import sys
+
+PROBE = json.loads(base64.b64decode("__PROBE__"))
+MAX_HASHED = 65536
+
+
+def run(argv, timeout=20):
+    try:
+        return subprocess.run(argv, capture_output=True, text=True, timeout=timeout, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def name_of(lookup, ident):
+    try:
+        return lookup(ident)[0]
+    except KeyError:
+        return str(ident)
+
+
+def user(name):
+    try:
+        entry = pwd.getpwnam(name)
+    except KeyError:
+        return {"exists": False}
+    groups = [name_of(grp.getgrgid, g) for g in os.getgrouplist(name, entry.pw_gid)]
+    return {"exists": True, "uid": entry.pw_uid, "primary": name_of(grp.getgrgid, entry.pw_gid),
+            "groups": sorted(set(groups))}
+
+
+def group(name):
+    try:
+        grp.getgrnam(name)
+    except KeyError:
+        return {"exists": False}
+    return {"exists": True}
+
+
+def acls(path):
+    done = run(["getfacl", "-cpE", "--", path])
+    if done is None or done.returncode:
+        return None, None
+    lines = [line.strip() for line in done.stdout.splitlines() if line.strip()]
+    base = ("user::", "group::", "other::")
+    access = [x for x in lines if not x.startswith(("default:", *base))]
+    default = [x for x in lines if x.startswith("default:")]
+    return access[:20], default[:20]
+
+
+def path(target):
+    try:
+        info = os.lstat(target)
+    except OSError:
+        return {"exists": False}
+    kind = ("dir" if stat.S_ISDIR(info.st_mode) else "file" if stat.S_ISREG(info.st_mode)
+            else "symlink" if stat.S_ISLNK(info.st_mode) else "other")
+    found = {"exists": True, "type": kind, "owner": name_of(pwd.getpwuid, info.st_uid),
+             "group": name_of(grp.getgrgid, info.st_gid), "mode": stat.S_IMODE(info.st_mode)}
+    if kind in ("dir", "file"):
+        access, default = acls(target)
+        if access is not None:
+            found["acl"], found["default_acl"] = access, default
+    if kind == "file" and info.st_size <= MAX_HASHED:
+        with open(target, "rb") as handle:
+            found["sha256"] = hashlib.sha256(handle.read(MAX_HASHED)).hexdigest()
+    return found
+
+
+def access_key(item):
+    return " ".join((item["user"], item["op"], item["path"], item.get("without", "")))
+
+
+def access(item):
+    """Can this user do this, as the kernel sees it? Optionally with one group taken away."""
+    try:
+        entry = pwd.getpwnam(item["user"])
+    except KeyError:
+        return None
+    groups = os.getgrouplist(entry.pw_name, entry.pw_gid)
+    primary = entry.pw_gid
+    if item.get("without"):
+        try:
+            removed = grp.getgrnam(item["without"]).gr_gid
+        except KeyError:
+            return None
+        groups = [g for g in groups if g != removed]
+        if primary == removed:
+            primary = 65534
+    done = run(["setpriv", f"--reuid={entry.pw_uid}", f"--regid={primary}",
+                "--groups=" + ",".join(str(g) for g in groups or [primary]),
+                "test", "-" + item["op"], item["path"]])
+    return None if done is None or done.returncode > 1 else done.returncode == 0
+
+
+# $1 is the directory, $2 and $3 are members. Runs in its own mount namespace: the copy
+# covers the original only there, and disappears with the namespace.
+DROPBOX = r"""
+set -u
+work=$(mktemp -d /run/rhcsa-probe.XXXXXX) || exit 2
+mount -t tmpfs -o size=16m,mode=0755 tmpfs "$work" || exit 2
+cp -a -- "$1" "$work/copy" || exit 2
+mount --bind "$work/copy" "$1" || exit 2
+cd / || exit 2
+first="$1/.probe-first"; second="$1/.probe-second"
+runuser -u "$2" -- touch "$first" 2>/dev/null && echo created=1 && echo "group=$(stat -c %G "$first")"
+runuser -u "$3" -- touch "$second" 2>/dev/null && echo second=1
+if [ -e "$first" ]; then
+  runuser -u "$3" -- rm -f "$first" 2>/dev/null; [ -e "$first" ] || echo deleted=1
+  if [ -e "$first" ]; then
+    runuser -u "$3" -- mv "$first" "$first.moved" 2>/dev/null; [ -e "$first" ] || echo renamed=1
+  fi
+fi
+echo done=1
+"""
+
+
+def dropbox(item):
+    directory = item["dir"]
+    if not os.path.isdir(directory) or os.path.islink(directory):
+        return {"ran": False, "why": "not a directory"}
+    size, count = 0, 0
+    for root, dirs, files in os.walk(directory):
+        for name in dirs + files:
+            count += 1
+            size += os.lstat(os.path.join(root, name)).st_size
+        if count > 200 or size > 4 * 1024 * 1024:
+            return {"ran": False, "why": "the directory is too large to copy"}
+    done = run(["unshare", "--mount", "--propagation", "private", "bash", "-c", DROPBOX, "probe",
+                directory, item["first"], item["second"]], timeout=40)
+    run(["bash", "-c", "rmdir /run/rhcsa-probe.?????? 2>/dev/null"])
+    if done is None or "done=1" not in done.stdout:
+        return {"ran": False, "why": "the test copy could not be made"}
+    seen = dict(line.split("=", 1) for line in done.stdout.split() if "=" in line)
+    return {"ran": True, "created": "created" in seen, "group": seen.get("group", ""),
+            "second_created": "second" in seen, "other_deleted": "deleted" in seen,
+            "other_renamed": "renamed" in seen}
+
+
+def tool_json(argv):
+    done = run(argv)
+    if done is None or done.returncode:
+        return None
+    try:
+        return json.loads(done.stdout)
+    except ValueError:
+        return None
+
+
+def report(tool, fields):
+    data = tool_json([tool, "--reportformat", "json", "--units", "b", "--nosuffix", "-o", fields])
+    try:
+        return next(iter(data["report"][0].values()))[:40]
+    except (TypeError, KeyError, IndexError, StopIteration):
+        return None
+
+
+def number(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+
+def storage():
+    lvs = report("lvs", "vg_name,lv_name,lv_size,lv_uuid,lv_dm_path")
+    vgs = report("vgs", "vg_name,vg_extent_size,vg_free,vg_uuid")
+    pvs = report("pvs", "pv_name,vg_name")
+    tree = tool_json(["lsblk", "--json", "--list", "--bytes", "-o",
+                      "NAME,TYPE,SIZE,SERIAL,FSTYPE,PTTYPE,PKNAME"])
+    return {
+        "lvs": None if lvs is None else [
+            {"vg": r["vg_name"], "lv": r["lv_name"], "size": number(r["lv_size"]), "uuid": r["lv_uuid"],
+             "dm": os.path.realpath(r["lv_dm_path"])} for r in lvs],
+        "vgs": None if vgs is None else [
+            {"vg": r["vg_name"], "extent": number(r["vg_extent_size"]), "free": number(r["vg_free"]),
+             "uuid": r["vg_uuid"]} for r in vgs],
+        "pvs": None if pvs is None else [
+            {"pv": os.path.basename(os.path.realpath(r["pv_name"])), "vg": r["vg_name"]} for r in pvs],
+        "disks": None if tree is None else [
+            {"name": d.get("name") or "", "type": d.get("type") or "", "size": number(d.get("size")),
+             "serial": d.get("serial") or "", "fstype": d.get("fstype") or "", "pttype": d.get("pttype") or "",
+             "parent": d.get("pkname") or ""} for d in tree.get("blockdevices", [])[:60]],
+    }
+
+
+def mount(point):
+    found = {"mounted": False, "fstab": False}
+    now = tool_json(["findmnt", "--json", "--bytes", "-o", "SOURCE,FSTYPE,OPTIONS,UUID", "--mountpoint", point])
+    if now:
+        entry = now["filesystems"][-1]
+        source = entry.get("source") or ""
+        sizes = os.statvfs(point)
+        found.update(mounted=True, source=source, device=os.path.realpath(source.split("[")[0]),
+                     fstype=entry.get("fstype") or "", options=(entry.get("options") or "")[:200],
+                     uuid=entry.get("uuid") or "", size=sizes.f_blocks * sizes.f_frsize)
+    listed = run(["findmnt", "--fstab", "--noheadings", "-o", "SOURCE", "--mountpoint", point])
+    found["fstab"] = bool(listed and listed.returncode == 0 and listed.stdout.strip())
+    return found
+
+
+def boot_id():
+    with open("/proc/sys/kernel/random/boot_id") as handle:
+        return handle.read().strip()
+
+
+def collect():
+    facts = {"v": 1, "boot_id": boot_id(),
+             "users": {n: user(n) for n in PROBE.get("users", [])},
+             "groups": {n: group(n) for n in PROBE.get("groups", [])},
+             "paths": {p: path(p) for p in PROBE.get("paths", [])},
+             "access": {access_key(i): access(i) for i in PROBE.get("access", [])},
+             "sandbox": {i["dir"]: dropbox(i) for i in PROBE.get("sandbox", [])},
+             "mounts": {m: mount(m) for m in PROBE.get("mounts", [])}}
+    if PROBE.get("storage"):
+        facts["storage"] = storage()
+    return facts
+
+
+if __name__ == "__main__":
+    os.sync()  # what the learner wrote must survive the reboot that may follow
+    json.dump(collect(), sys.stdout)

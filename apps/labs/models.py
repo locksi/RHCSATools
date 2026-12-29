@@ -36,6 +36,9 @@ class LabEnvironment(models.Model):
     emulated = models.BooleanField(default=False)
     login_password = models.CharField(max_length=64, blank=True)  # disposable, isolated machine only
     setup = models.JSONField(default=dict, blank=True)  # exercise starting state, re-applied on reset
+    probe = models.JSONField(default=dict, blank=True)  # what grading looks at, if it is an exercise
+    baseline = models.JSONField(default=dict, blank=True)  # those facts before the learner began
+    generation = models.PositiveIntegerField(default=0)  # changes when the disks are replaced
     last_error = models.CharField(max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField()

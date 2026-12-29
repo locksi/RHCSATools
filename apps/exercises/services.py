@@ -140,7 +140,8 @@ def start(user, mode, family="", level=0, scenario=None, seed=None, template="si
     try:
         # The required commands travel with the setup, so the guest confirms them before the exercise is offered.
         setup = {"requires": list(exercise.requires), **exercise.setup} if exercise else None
-        labs.create_lab(user, template, start=True, setup=setup, image=image)
+        labs.create_lab(user, template, start=True, setup=setup, image=image,
+                        probe=exercise.probe if exercise else None)
     except labs.LabError as exc:
         error = str(exc)
     lab = LabEnvironment.objects.filter(owner=user).exclude(pk__in=before).first()
@@ -162,6 +163,8 @@ def request_hint(attempt, level, confirmed=False):
     exercise = exercise_for(attempt)
     if exercise is None or not attempt.is_open:
         raise ExerciseError("There are no hints here.")
+    if attempt.mode == Attempt.Mode.EXAM:
+        raise ExerciseError("No hints under exam conditions.")
     if level <= attempt.hint_level:
         return
     if level != attempt.hint_level + 1 or level > len(exercise.hints):
@@ -176,7 +179,7 @@ def request_hint(attempt, level, confirmed=False):
 
 
 def view_concept(attempt):
-    if attempt.is_open and exercise_for(attempt):
+    if attempt.is_open and attempt.mode != Attempt.Mode.EXAM and exercise_for(attempt):
         touch(attempt)
         HintUse.objects.get_or_create(attempt=attempt, level=0)
         attempt.concept_viewed = True
@@ -206,10 +209,16 @@ def rate(attempt, key, rating):
     Reflection.objects.filter(attempt=attempt, key=key, self_rating__isnull=True).update(self_rating=rating)
 
 
+def _refuse_while_grading(attempt):
+    if attempt.submissions.filter(status__in=["queued", "running"]).exists():
+        raise ExerciseError("Grading is running. Wait for it to finish, or cancel it.")
+
+
 def reset(user, attempt):
     """The same problem on a freshly built machine. Help already taken stays recorded."""
     if not attempt.is_open or attempt.lab is None:
         raise ExerciseError("This exercise is over.")
+    _refuse_while_grading(attempt)
     attempt.reset_count += 1
     attempt.setup_state = Attempt.Setup.PENDING
     attempt.save(update_fields=["reset_count", "setup_state"])
@@ -223,9 +232,15 @@ def reset(user, attempt):
 
 
 def end(user, attempt, done):
-    """Close the attempt and destroy its machine. "Done" is the learner's word, not a grade."""
+    """Close the attempt and destroy its machine. A graded submission decides the outcome;
+    without one, "done" is the learner's word, not a grade."""
     if attempt.is_open:
-        _finish(attempt, Status.UNVERIFIED if done else Status.ABANDONED)
+        _refuse_while_grading(attempt)
+        graded = attempt.submissions.filter(kind="final", status="graded").order_by("-number").first()
+        if graded:
+            _finish(attempt, Status.PASSED if graded.passed else Status.NOT_PASSED)
+        else:
+            _finish(attempt, Status.UNVERIFIED if done else Status.ABANDONED)
     lab = attempt.lab
     if lab and lab.status != LabEnvironment.Status.DESTROYED:
         try:

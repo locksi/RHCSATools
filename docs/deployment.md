@@ -197,6 +197,16 @@ sudo firewall-cmd --permanent --add-service=https
 sudo firewall-cmd --reload
 ```
 
+## Upgrading to 1D
+
+The application and labd must be updated together (two new labd verbs). Run migrations, restart the web
+service, the worker and labd, and end any lab that was created before the upgrade. No new packages, image
+changes or settings are needed: the collector is sent into the guest when grading runs, and uses
+`python3`, `lvm2`, `acl` and `util-linux`, which the prepared image already has.
+
+Grading needs the background worker (as in production); with inline jobs, as in development settings, the
+Submit request waits for the whole grading, including a reboot.
+
 ## Updating
 
 Pull, reinstall requirements, then run `migrate`, `import_curriculum` and `collectstatic`, and run `sudo ./deploy/install-labd.sh`,

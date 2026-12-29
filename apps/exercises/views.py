@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_POST
 
 from apps.core.middleware import policy_with_style_nonce
+from apps.grading import presenter
 from apps.labs import services as labs
 from apps.labs.models import LabEnvironment
 from labd.guest import PORTS
@@ -58,6 +59,8 @@ def _help_context(attempt, exercise):
                  for n, text in enumerate(exercise.hints, 1)]
     prompts = [(p, answered.get(p.key)) for p in exercise.prompts] if exercise else []
     guided = attempt.mode == Attempt.Mode.GUIDED
+    if attempt.mode == Attempt.Mode.EXAM:
+        hints, prompts = [], []
     return {"attempt": attempt, "exercise": exercise, "hints": hints, "prompts": prompts, "guided": guided,
             "show_concept": bool(exercise) and (guided or attempt.concept_viewed),
             "ratings": Reflection.Rating.choices, "open": attempt.is_open}
@@ -74,7 +77,9 @@ def workspace(request, attempt_id):
         "machines": list(lab.machines.all()) if lab else [],
         "ports": [(port, PORT_LABELS[port]) for port in PORTS],
         "terminal_available": bool(lab) and not lab.is_simulated,
+        "graded": attempt.submissions.filter(kind="final", status="graded").exists(),
         **_help_context(attempt, exercise),
+        **presenter.panel(attempt, request.GET.get("submission"), request.GET.get("only") == "failed"),
     })
     # The terminal library creates style elements; this page alone may run them, by nonce.
     response["Content-Security-Policy"] = policy_with_style_nonce(nonce)
@@ -90,7 +95,8 @@ def status(request, attempt_id):
     data = {"attempt": attempt.status, "setup": attempt.setup_state, "detail": attempt.setup_detail,
             "active_seconds": attempt.active_seconds, "lab": lab.status if lab else "destroyed",
             "lab_label": lab.get_status_display() if lab else "Ended",
-            "busy": bool(job and job.is_active), "progress": job.progress if job and job.is_active else ""}
+            "busy": bool(job and job.is_active), "progress": job.progress if job and job.is_active else "",
+            "grading": bool(job and job.is_active and job.operation in ("grade", "recover"))}
     if lab and lab.status != LabEnvironment.Status.DESTROYED:
         data.update(study.idle_state(lab))
     return JsonResponse(data)
@@ -160,7 +166,10 @@ def control(request, attempt_id, action):
             target = services.again(request.user, attempt, fresh=action == "variation")
         elif action in {"finish", "abandon"}:
             services.end(request.user, attempt, done=action == "finish")
-            messages.success(request, "Recorded as completed without verification. Nothing was graded."
+            attempt.refresh_from_db()
+            messages.success(request, f"Exercise ended. Recorded as: {attempt.get_status_display().lower()}."
+                             if attempt.status in ("passed", "not_passed") else
+                             "Recorded as completed without verification. Nothing was graded."
                              if action == "finish" else "Exercise ended.")
             return redirect("exercises:catalogue")
         elif action == "save" and lab:

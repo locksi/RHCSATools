@@ -57,6 +57,63 @@ Without an installed labd (as root, throwaway service):
 RHCSA_VIRT_TESTS=1 RHCSA_VIRT_IMAGE_FILE=/path/to/image.qcow2 .venv/bin/python -m pytest tests/virtualization -s
 ```
 
+## Results for 1D, 2026-12-29 (same container; software emulation, no KVM)
+
+| Kind | What ran | Result |
+|---|---|---|
+| Unit and simulated | `pytest` on SQLite, including grading rules, service flows with real labd and a fake hypervisor, and replay of recorded guest evidence | 436 passed, 32 skipped (virtualization); on PostgreSQL 440 passed, 28 skipped |
+| Real guest, grading | `test_grading_real.py`: all 12 scenarios on AlmaLinux 10.3 | 11 tests passed in 47 min; the two affected by a later fix re-run |
+| Real guest, browser | `test_browser_grading.py` on PostgreSQL | Passed: submit, feedback, correction, resubmission, temporary mount detected by reboot, made persistent, passed; journal, dashboard, phone width |
+| Real guest, 1C regression | `test_browser_terminal.py` and `test_exercises_real.py`, rerun after the changes | Passed (1 and 12 tests) |
+| Real guest, 1B infrastructure | `test_real_host.py`, rerun because labd changed | 2 passed |
+
+Per scenario on real guests: unsolved gets 0 marks and fails; a correct solution passes; wrong or partial
+solutions fail the specific requirement. Alternatives that passed: symbolic modes, different ownership
+with the same effective access, ACL instead of a mode bit, `gpasswd`, `sfdisk`, growing in two steps,
+`fstab` by UUID. Also verified: mounted by hand (temporary), a bad `fstab` line (boot failed, repaired at
+the emergency console, passed), stopped guest agent (nothing counted), data overwritten and file system
+recreated (critical).
+
+`tests/fixtures/facts/` holds the evidence those guests returned. Replaying it checks the rules; it is
+not a guest test.
+
+| Requested case | Where |
+|---|---|
+| Unsolved, reference, alternative, partial, wrong permissions or storage, missing persistence | `test_grading_real.py` |
+| Reset and restore during grading, duplicate and concurrent submission | `test_grading.py` (refused, or result superseded) |
+| Guest disconnection, reboot failure, missing or malformed evidence | `test_grading.py`, `test_grading_engine.py` |
+| Another learner | `test_grading.py` |
+
+Concurrency is tested as ordering on one worker, backed by database constraints; parallel requests under
+load were not.
+
+### PostgreSQL teardown warning
+
+It recurred: `database "test_rhcsa" is being accessed by other users`, after the browser tests against real
+guests. Querying `pg_stat_activity` just before the drop showed one or two **idle** connections from the
+in-process web server, last used for ordinary reads; one dated from before the test's deliberate server
+restart, when requests are cut off and their threads never close their connection. The number stayed at one
+or two over hundreds of requests, so it is not a leak per request. No transaction is left open; only dropping
+the test database is affected. The warning is left visible rather than suppressed. It did not occur in the
+full suite or the other browser tests on PostgreSQL (440 passed, 28 skipped).
+
+### Faults found by real guests and tests, and fixed
+
+- Recording evidence crashed on a misnamed profile field; only a real submission reached it.
+- Cancelling a still-queued grading left it queued for ever, blocking the attempt.
+- "Grow the file system" passed on an untouched machine for one scenario (old size filled the old
+  volume); it now also requires the requested size.
+- A guest-channel lock shared by all machines would have stalled other labs during a collection.
+- An exercise page opened while its lab was still being built hit a script error and never refreshed its
+  status (present since 1C; found by the browser test).
+
+### Test changes in 1D
+
+`test_exercises.py` and `test_application.py`: the unused `submitted` status was replaced by
+`passed`/`not_passed`, and setup now sends a second channel request (the starting-state collection).
+`test_views.py` gained sample arguments for the new URLs. The fake host answers collection requests.
+No assertion was weakened.
+
 ## Results for 1C, 2026-12-29 (Ubuntu 24.04 container, software emulation, no KVM)
 
 | Layer | What it is | Result |

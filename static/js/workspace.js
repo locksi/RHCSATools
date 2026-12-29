@@ -97,6 +97,13 @@
         && !event.target.closest?.(".term-screen")) focusButton.click();
   });
 
+  if (location.hash === "#grading" && $("#grading")) {
+    // After a submission: bring the results into view without covering the terminal.
+    if (ws.classList.contains("right-collapsed")) setCollapsed("right", false);
+    $('[data-pane="right"]').click();
+    $("#grading").scrollIntoView({ block: "start" });
+  }
+
   /* ---------- the learner's own checklist ---------- */
   $$("[data-check]").forEach((box) => {
     const key = `check-${attempt}-${box.dataset.check}`;
@@ -274,9 +281,12 @@
     if (manual) state.retries = 0;
     show(port, "connecting", state.retries ? "reconnecting" : "connecting");
     state.fit.fit();
+    // A lab still being built has no machines yet; the page reloads when it is ready.
+    const machine = $("#term-machine")?.value;
+    if (!machine) { show(port, "closed", "waiting for the machine"); return; }
     let ticket;
     try {
-      const response = await post(ws.dataset.ticketUrl, { lab: ws.dataset.lab, machine: $("#term-machine").value, port });
+      const response = await post(ws.dataset.ticketUrl, { lab: ws.dataset.lab, machine, port });
       const body = await response.json();
       if (!response.ok) { show(port, "closed", body.error || "not authorized"); return; }
       ticket = body.ticket;
@@ -359,7 +369,7 @@
         if (step) { const next = tabs[(index + step + tabs.length) % tabs.length]; next.focus(); next.click(); }
       });
     });
-    $("#term-machine").addEventListener("change", () => {
+    $("#term-machine")?.addEventListener("change", () => {
       for (const [port, state] of Object.entries(terminals)) { state.term.reset(); connect(port, true); }
     });
     $("#term-reconnect").addEventListener("click", () => connect(currentPort, true));
@@ -391,6 +401,10 @@
     const data = await response.json();
     $("#ws-machine").textContent = `Machine: ${data.busy ? "working" : data.lab_label.toLowerCase()}`;
     $("#ws-progress").textContent = data.progress;
+    const step = $("#grading-step");
+    if (step && data.progress) step.textContent = data.progress;
+    // Grading may have finished between rendering this page and now.
+    if (ws.dataset.grading === "1" && !data.busy) { location.reload(); return; }
     seconds = data.active_seconds;
     showTime();
     const idle = $("#ws-idle");
@@ -404,7 +418,7 @@
     const changed = lastLab !== null && (lastLab !== data.lab || (wasBusy && !data.busy));
     if (changed && !data.busy) {
       // Rebuilds, expiry and destruction change what the page can do: reload it once.
-      if (wasBusy || data.lab === "destroyed" || data.lab === "stopped") location.reload();
+      if (wasBusy || data.lab === "destroyed" || data.lab === "stopped") location.reload(); // results appear
       else if (data.lab === "running" && available && terminals[currentPort]?.state === "closed") connect(currentPort, true);
     }
     lastLab = data.lab;

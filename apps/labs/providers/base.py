@@ -224,5 +224,9 @@ class VirtualizationProvider(ABC):
     def resource_usage(self, ref: VMRef) -> ResourceUsage: ...
 
     @abstractmethod
-    def collect_facts(self, ref: VMRef, collectors: list[str]) -> dict:
+    def collect_facts(self, ref: VMRef, probe: dict) -> dict:
         """Read system state for grading. Simulated providers must refuse."""
+
+    def boot_state(self, ref: VMRef) -> str:
+        """After a reboot: "login", "emergency", "booting" or "off"."""
+        return "login"

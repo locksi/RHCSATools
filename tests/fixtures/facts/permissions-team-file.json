@@ -1,0 +1,336 @@
+{
+ "baseline": {
+  "access": {
+   "brian r /srv/handover-analytics ": false,
+   "brian r /srv/handover-analytics/runbook.md ": false,
+   "imani r /srv/handover-analytics/runbook.md ": false,
+   "imani w /srv/handover-analytics/runbook.md ": false,
+   "jonas r /srv/handover-analytics/runbook.md ": false,
+   "jonas r /srv/handover-analytics/runbook.md analytics": false,
+   "jonas w /srv/handover-analytics/runbook.md ": false
+  },
+  "boot_id": "9d12c818-3096-4990-995d-780f5e2c8c0f",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/handover-analytics": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "root",
+    "mode": 448,
+    "owner": "root",
+    "type": "dir"
+   },
+   "/srv/handover-analytics/runbook.md": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "root",
+    "mode": 384,
+    "owner": "root",
+    "sha256": "fb85a230133e25e247a2af4b20b77bfa92c24a5edbcb762396f0acb6bdeb4e2d",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "users": {
+   "brian": {
+    "exists": true,
+    "groups": [
+     "brian"
+    ],
+    "primary": "brian",
+    "uid": 1004
+   },
+   "imani": {
+    "exists": true,
+    "groups": [
+     "imani"
+    ],
+    "primary": "imani",
+    "uid": 1002
+   },
+   "jonas": {
+    "exists": true,
+    "groups": [
+     "analytics",
+     "jonas"
+    ],
+    "primary": "jonas",
+    "uid": 1003
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 2,
+ "scenario": "team-file",
+ "seed": 7,
+ "states": {
+  "alternative ownership": {
+   "earned": 8,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-analytics ": false,
+      "brian r /srv/handover-analytics/runbook.md ": false,
+      "imani r /srv/handover-analytics/runbook.md ": true,
+      "imani w /srv/handover-analytics/runbook.md ": true,
+      "jonas r /srv/handover-analytics/runbook.md ": true,
+      "jonas r /srv/handover-analytics/runbook.md analytics": false,
+      "jonas w /srv/handover-analytics/runbook.md ": false
+     },
+     "boot_id": "9d12c818-3096-4990-995d-780f5e2c8c0f",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-analytics": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 488,
+       "owner": "imani",
+       "type": "dir"
+      },
+      "/srv/handover-analytics/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 416,
+       "owner": "imani",
+       "sha256": "fb85a230133e25e247a2af4b20b77bfa92c24a5edbcb762396f0acb6bdeb4e2d",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1004
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1003
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "access:brian r /srv/handover-analytics ": "pass",
+    "access:brian r /srv/handover-analytics/runbook.md ": "pass",
+    "access:imani r /srv/handover-analytics/runbook.md ": "pass",
+    "access:imani w /srv/handover-analytics/runbook.md ": "pass",
+    "access:jonas r /srv/handover-analytics/runbook.md ": "pass",
+    "access:jonas w /srv/handover-analytics/runbook.md ": "pass",
+    "groups:brian": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "no-acl": "pass",
+    "no-other": "pass",
+    "via:jonas:/srv/handover-analytics/runbook.md": "pass"
+   },
+   "status": "graded"
+  },
+  "open to everyone": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-analytics ": true,
+      "brian r /srv/handover-analytics/runbook.md ": true,
+      "imani r /srv/handover-analytics/runbook.md ": true,
+      "imani w /srv/handover-analytics/runbook.md ": true,
+      "jonas r /srv/handover-analytics/runbook.md ": true,
+      "jonas r /srv/handover-analytics/runbook.md analytics": true,
+      "jonas w /srv/handover-analytics/runbook.md ": false
+     },
+     "boot_id": "9d12c818-3096-4990-995d-780f5e2c8c0f",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-analytics": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 493,
+       "owner": "imani",
+       "type": "dir"
+      },
+      "/srv/handover-analytics/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 420,
+       "owner": "imani",
+       "sha256": "fb85a230133e25e247a2af4b20b77bfa92c24a5edbcb762396f0acb6bdeb4e2d",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1004
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1003
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "access:brian r /srv/handover-analytics ": "fail",
+    "access:brian r /srv/handover-analytics/runbook.md ": "fail",
+    "access:imani r /srv/handover-analytics/runbook.md ": "pass",
+    "access:imani w /srv/handover-analytics/runbook.md ": "pass",
+    "access:jonas r /srv/handover-analytics/runbook.md ": "pass",
+    "access:jonas w /srv/handover-analytics/runbook.md ": "pass",
+    "groups:brian": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "no-acl": "pass",
+    "no-other": "fail",
+    "via:jonas:/srv/handover-analytics/runbook.md": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-analytics ": false,
+      "brian r /srv/handover-analytics/runbook.md ": false,
+      "imani r /srv/handover-analytics/runbook.md ": false,
+      "imani w /srv/handover-analytics/runbook.md ": false,
+      "jonas r /srv/handover-analytics/runbook.md ": false,
+      "jonas r /srv/handover-analytics/runbook.md analytics": false,
+      "jonas w /srv/handover-analytics/runbook.md ": false
+     },
+     "boot_id": "9d12c818-3096-4990-995d-780f5e2c8c0f",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-analytics": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 448,
+       "owner": "root",
+       "type": "dir"
+      },
+      "/srv/handover-analytics/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 384,
+       "owner": "root",
+       "sha256": "fb85a230133e25e247a2af4b20b77bfa92c24a5edbcb762396f0acb6bdeb4e2d",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1004
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1003
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "access:brian r /srv/handover-analytics ": "pass",
+    "access:brian r /srv/handover-analytics/runbook.md ": "pass",
+    "access:imani r /srv/handover-analytics/runbook.md ": "fail",
+    "access:imani w /srv/handover-analytics/runbook.md ": "fail",
+    "access:jonas r /srv/handover-analytics/runbook.md ": "fail",
+    "access:jonas w /srv/handover-analytics/runbook.md ": "pass",
+    "groups:brian": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "no-acl": "pass",
+    "no-other": "pass",
+    "via:jonas:/srv/handover-analytics/runbook.md": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

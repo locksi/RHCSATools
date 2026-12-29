@@ -23,7 +23,7 @@
   <section class="card span-6"><h2>{% icon "square-terminal" %}Practise it</h2>
     <p>Start a disposable machine and experiment. Free practice is not graded or recorded.</p>
     <div class="actions"><form method="post" action="{% url 'labs:create' %}">{% csrf_token %}<input type="hidden" name="profile" value="{{ lab_template }}"><input type="hidden" name="start" value="1"><button class="btn btn-primary">{% icon "play" %}Free practice lab</button></form></div>
-    <div class="empty"><strong>Lesson and graded challenge: not available yet</strong><span>Challenging a skill, prerequisite checks and the diagnostic need automatic grading.{% if show_roadmap %} Grading is Milestone 1D; the diagnostic is Milestone 2.{% endif %}</span></div>
+    <p class="small">Graded practice lives under <a href="{% url 'exercises:catalogue' %}">Exercises</a>, for permissions and LVM so far. Lessons and the diagnostic are not available yet.</p>
   </section>
 </div>
 {% endblock %}

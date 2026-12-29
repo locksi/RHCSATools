@@ -85,8 +85,11 @@ def active_version():
     return CurriculumVersion.objects.filter(is_active=True).first()
 
 
-def skill_states(version):
-    """State of every skill. No evidence is recorded yet, so none is above "not assessed"."""
+def skill_states(version, user=None):
+    """State of every skill, from this learner's graded evidence."""
+    if user is not None:
+        from apps.grading import evidence  # grading builds on the curriculum, not the other way round
+        return evidence.skill_states(user, version)
     return {pk: SkillState.NOT_ASSESSED for pk in
             Skill.objects.filter(version=version).values_list("pk", flat=True)}
 
@@ -114,8 +117,8 @@ def learning_path(version, limit=None):
     return list(queryset[:limit] if limit else queryset)
 
 
-def graph_data(version):
-    states = skill_states(version)
+def graph_data(version, user=None):
+    states = skill_states(version, user)
     skills = Skill.objects.filter(version=version).prefetch_related(
         "objectives__category", "requirement_links")
     suggested = recommended_skills(version, states=states)

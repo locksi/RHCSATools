@@ -7,7 +7,7 @@ from apps.core.states import SkillState
 from .models import ExaminationObjective, Skill
 from .services import active_version, graph_data, recommended_skills, skill_states
 
-# Mirrors the gates in docs/learning-design.md. Nothing can be met until grading exists.
+# Mirrors the gates in docs/learning-design.md, computed in apps/grading/evidence.py.
 MASTERY_GATES = [
     "At least 5 independent successes",
     "Across at least 3 problem families",
@@ -50,7 +50,7 @@ def objective_detail(request, code):
     objective = get_object_or_404(
         ExaminationObjective.objects.select_related("category"),
         code=code, category__version__is_active=True)
-    states = skill_states(objective.category.version)
+    states = skill_states(objective.category.version, request.user)
     return render(request, "curriculum/objective.html", {
         "active": "path", "objective": objective,
         "skills": [(skill, states[skill.pk]) for skill in objective.skills.all()],
@@ -60,7 +60,7 @@ def objective_detail(request, code):
 @require_GET
 def skill_detail(request, slug):
     skill = get_object_or_404(Skill, slug=slug, version__is_active=True)
-    states = skill_states(skill.version)
+    states = skill_states(skill.version, request.user)
     return render(request, "curriculum/skill.html", {
         "active": "path", "skill": skill, "state": states[skill.pk],
         "objectives": skill.objectives.select_related("category"),
@@ -77,7 +77,8 @@ def skill_detail(request, slug):
 @require_GET
 def knowledge_map(request):
     version = active_version()
-    graph = graph_data(version) if version else {"nodes": [], "edges": [], "categories": [], "recommended": None}
+    empty = {"nodes": [], "edges": [], "categories": [], "recommended": None}
+    graph = graph_data(version, request.user) if version else empty
     titles = {n["id"]: n["title"] for n in graph["nodes"]}
     before = {}
     for edge in graph["edges"]:

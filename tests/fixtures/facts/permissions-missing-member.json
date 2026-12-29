@@ -1,0 +1,301 @@
+{
+ "baseline": {
+  "access": {
+   "brian r /srv/handover-audit/runbook.md ": false,
+   "hector r /srv/handover-audit/runbook.md ": false
+  },
+  "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/handover-audit": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "audit",
+    "mode": 488,
+    "owner": "alice",
+    "type": "dir"
+   },
+   "/srv/handover-audit/runbook.md": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "audit",
+    "mode": 416,
+    "owner": "alice",
+    "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "users": {
+   "brian": {
+    "exists": true,
+    "groups": [
+     "brian",
+     "support"
+    ],
+    "primary": "brian",
+    "uid": 1002
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 3,
+ "scenario": "missing-member",
+ "seed": 7,
+ "states": {
+  "gpasswd alternative": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-audit/runbook.md ": true,
+      "hector r /srv/handover-audit/runbook.md ": false
+     },
+     "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-audit": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 488,
+       "owner": "alice",
+       "type": "dir"
+      },
+      "/srv/handover-audit/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 416,
+       "owner": "alice",
+       "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "audit",
+        "brian",
+        "support"
+       ],
+       "primary": "brian",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "access:brian r /srv/handover-audit/runbook.md ": "pass",
+    "access:hector r /srv/handover-audit/runbook.md ": "pass",
+    "groups:brian": "pass",
+    "mode:/srv/handover-audit": "pass",
+    "mode:/srv/handover-audit/runbook.md": "pass",
+    "owner:/srv/handover-audit": "pass",
+    "owner:/srv/handover-audit/runbook.md": "pass"
+   },
+   "status": "graded"
+  },
+  "groups replaced": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-audit/runbook.md ": true,
+      "hector r /srv/handover-audit/runbook.md ": false
+     },
+     "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-audit": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 488,
+       "owner": "alice",
+       "type": "dir"
+      },
+      "/srv/handover-audit/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 416,
+       "owner": "alice",
+       "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "audit",
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "access:brian r /srv/handover-audit/runbook.md ": "pass",
+    "access:hector r /srv/handover-audit/runbook.md ": "pass",
+    "groups:brian": "fail",
+    "mode:/srv/handover-audit": "pass",
+    "mode:/srv/handover-audit/runbook.md": "pass",
+    "owner:/srv/handover-audit": "pass",
+    "owner:/srv/handover-audit/runbook.md": "pass"
+   },
+   "status": "graded"
+  },
+  "repaired": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-audit/runbook.md ": true,
+      "hector r /srv/handover-audit/runbook.md ": false
+     },
+     "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-audit": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 488,
+       "owner": "alice",
+       "type": "dir"
+      },
+      "/srv/handover-audit/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 416,
+       "owner": "alice",
+       "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "audit",
+        "brian",
+        "support"
+       ],
+       "primary": "brian",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "access:brian r /srv/handover-audit/runbook.md ": "pass",
+    "access:hector r /srv/handover-audit/runbook.md ": "pass",
+    "groups:brian": "pass",
+    "mode:/srv/handover-audit": "pass",
+    "mode:/srv/handover-audit/runbook.md": "pass",
+    "owner:/srv/handover-audit": "pass",
+    "owner:/srv/handover-audit/runbook.md": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-audit/runbook.md ": false,
+      "hector r /srv/handover-audit/runbook.md ": false
+     },
+     "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-audit": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 488,
+       "owner": "alice",
+       "type": "dir"
+      },
+      "/srv/handover-audit/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 416,
+       "owner": "alice",
+       "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian",
+        "support"
+       ],
+       "primary": "brian",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "access:brian r /srv/handover-audit/runbook.md ": "fail",
+    "access:hector r /srv/handover-audit/runbook.md ": "pass",
+    "groups:brian": "pass",
+    "mode:/srv/handover-audit": "pass",
+    "mode:/srv/handover-audit/runbook.md": "pass",
+    "owner:/srv/handover-audit": "pass",
+    "owner:/srv/handover-audit/runbook.md": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

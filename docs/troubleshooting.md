@@ -29,6 +29,15 @@ journalctl -u rhcsa-worker -n 100 --no-pager
 | "Not enough free memory" | Close other programs or choose the Low resource profile |
 | "host limit" errors | Ceilings in `/etc/rhcsa/labd.toml`; restart labd after editing |
 
+## Grading
+
+| Symptom | Likely cause and fix |
+|---|---|
+| "could not be fully graded" | The guest agent did not answer: `systemctl status qemu-guest-agent` in the guest (console). Nothing was counted; submit again |
+| Every submission errors right after an upgrade | labd is older than the application (no `collect_facts`): restart `rhcsa-labd` |
+| Persistence "error" | No login prompt within `RHCSA_BOOT_TIMEOUT_SECONDS`; look at the console, raise it on slow hosts |
+| Grading stays queued | The worker is not running: `systemctl status rhcsa-worker` |
+
 ## Cleanup
 
 In the application: Practice lab → Platform → Clean up now. On the host, to destroy every lab

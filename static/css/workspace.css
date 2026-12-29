@@ -28,7 +28,6 @@
 .checklist label { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: .92rem; margin: 0; }
 .checklist input { flex: none; margin-top: 2px; }
 .stack { display: flex; flex-direction: column; gap: 8px; }
-textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
 blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--border-strong); white-space: pre-wrap; }
 .prose { white-space: pre-line; }
 .solution { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-2); border-radius: 8px; padding: 10px; margin: 0; font-family: var(--mono); font-size: .8rem; }
@@ -38,6 +37,24 @@ blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--border-s
 .hints form { margin: 0; }
 .hint-name { font-weight: 600; font-size: .85rem; }
 .checkpoint { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* Grading results live in the side panel, never over the terminal. */
+.grading { border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.grading-summary { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.grading-summary .badge { white-space: normal; }
+.grading-progress { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.grading-progress form { margin: 0; }
+.grading-note { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; font-size: .86rem; }
+.grading-note form { margin: 8px 0 0; }
+.results { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 6px; }
+.result { border: 1px solid var(--border); border-left-width: 3px; border-radius: 8px; padding: 6px 8px; }
+.result-pass { border-left-color: var(--ok); }
+.result-fail { border-left-color: var(--bad); }
+.result-error { border-left-color: var(--warn); }
+.result summary { font-weight: 500; font-size: .86rem; margin: 0; overflow-wrap: anywhere; }
+.result dl { margin: 6px 0 0; font-size: .82rem; }
+.result dt { color: var(--muted); font-weight: 600; }
+.result dd { margin: 0 0 4px; overflow-wrap: anywhere; }
 
 /* Terminal */
 .ws-center { padding: 8px; gap: 6px; }

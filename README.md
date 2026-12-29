@@ -2,12 +2,14 @@
 
 A self-hosted application that plans, delivers, grades and schedules RHCSA (EX200) practice.
 
-**Current state: Milestone 1C.** Practise permissions and LVM problems in a browser terminal on a
-disposable VM. **Nothing is graded yet.** It has run on real AlmaLinux guests only under software
-emulation; KVM and Fedora validation is outstanding. Without a lab host, labs are simulated, labelled so,
-and have no terminal. See [progress](docs/progress.md).
+**Current state: Milestone 1D.** Practise permissions and LVM problems in a browser terminal on a
+disposable VM, then submit: the resulting system state is graded, with a reboot where the work must
+persist, and recorded as evidence, mistakes and reviews. See [grading](docs/grading.md) for what that
+evidence can and cannot prove. It has run on real AlmaLinux guests only under software emulation; KVM and
+Fedora validation is outstanding. Without a lab host, labs are simulated, labelled so, have no terminal and
+are never graded. See [progress](docs/progress.md).
 
-![Dashboard](docs/screenshots/dashboard-dark.jpg)
+![A graded LVM exercise on a real AlmaLinux guest](docs/screenshots/1d-real-guest-06-lvm-passed.jpg)
 
 ## Quick start
 
@@ -55,6 +57,7 @@ Everything else in these documents is a design proposal.
 | [Deployment](docs/deployment.md) | Installation |
 | [Base images](docs/base-images.md), [compatibility](docs/compatibility.md) | Image preparation; RHEL 10 and AlmaLinux 10 |
 | [Troubleshooting](docs/troubleshooting.md) | Lab host faults and cleanup |
+| [Grading](docs/grading.md) | Methodology, evidence, trust boundaries |
 | [Testing](docs/testing-report.md) | How to test, results, integration package |
 | [Progress](docs/progress.md) | Status by area, next milestone, decisions |
 | [Curriculum coverage](docs/curriculum-coverage.md) | Official objectives, skills, prerequisites |

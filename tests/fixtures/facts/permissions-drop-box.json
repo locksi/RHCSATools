@@ -1,0 +1,307 @@
+{
+ "baseline": {
+  "access": {
+   "jonas r /srv/budget-platform ": true,
+   "jonas x /srv/budget-platform ": true
+  },
+  "boot_id": "664d32ca-2b51-485c-8336-9702ae4382df",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/budget-platform": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "root",
+    "mode": 493,
+    "owner": "root",
+    "type": "dir"
+   }
+  },
+  "sandbox": {
+   "/srv/budget-platform": {
+    "created": false,
+    "group": "",
+    "other_deleted": false,
+    "other_renamed": false,
+    "ran": true,
+    "second_created": false
+   }
+  },
+  "users": {
+   "farid": {
+    "exists": true,
+    "groups": [
+     "farid",
+     "platform"
+    ],
+    "primary": "farid",
+    "uid": 1003
+   },
+   "imani": {
+    "exists": true,
+    "groups": [
+     "imani",
+     "platform"
+    ],
+    "primary": "imani",
+    "uid": 1002
+   },
+   "jonas": {
+    "exists": true,
+    "groups": [
+     "jonas"
+    ],
+    "primary": "jonas",
+    "uid": 1004
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 2,
+ "scenario": "drop-box",
+ "seed": 7,
+ "states": {
+  "no sticky bit": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {
+      "jonas r /srv/budget-platform ": false,
+      "jonas x /srv/budget-platform ": false
+     },
+     "boot_id": "664d32ca-2b51-485c-8336-9702ae4382df",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/budget-platform": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "platform",
+       "mode": 1528,
+       "owner": "root",
+       "type": "dir"
+      }
+     },
+     "sandbox": {
+      "/srv/budget-platform": {
+       "created": true,
+       "group": "platform",
+       "other_deleted": true,
+       "other_renamed": false,
+       "ran": true,
+       "second_created": true
+      }
+     },
+     "users": {
+      "farid": {
+       "exists": true,
+       "groups": [
+        "farid",
+        "platform"
+       ],
+       "primary": "farid",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani",
+        "platform"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:jonas r /srv/budget-platform ": "pass",
+    "access:jonas x /srv/budget-platform ": "pass",
+    "dropbox:create": "pass",
+    "dropbox:inherit": "pass",
+    "dropbox:protect": "fail",
+    "groups:farid": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "no-acl": "pass"
+   },
+   "status": "graded"
+  },
+  "symbolic alternative": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {
+      "jonas r /srv/budget-platform ": false,
+      "jonas x /srv/budget-platform ": false
+     },
+     "boot_id": "664d32ca-2b51-485c-8336-9702ae4382df",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/budget-platform": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "platform",
+       "mode": 2040,
+       "owner": "root",
+       "type": "dir"
+      }
+     },
+     "sandbox": {
+      "/srv/budget-platform": {
+       "created": true,
+       "group": "platform",
+       "other_deleted": false,
+       "other_renamed": false,
+       "ran": true,
+       "second_created": true
+      }
+     },
+     "users": {
+      "farid": {
+       "exists": true,
+       "groups": [
+        "farid",
+        "platform"
+       ],
+       "primary": "farid",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani",
+        "platform"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:jonas r /srv/budget-platform ": "pass",
+    "access:jonas x /srv/budget-platform ": "pass",
+    "dropbox:create": "pass",
+    "dropbox:inherit": "pass",
+    "dropbox:protect": "pass",
+    "groups:farid": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "no-acl": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "jonas r /srv/budget-platform ": true,
+      "jonas x /srv/budget-platform ": true
+     },
+     "boot_id": "664d32ca-2b51-485c-8336-9702ae4382df",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/budget-platform": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 493,
+       "owner": "root",
+       "type": "dir"
+      }
+     },
+     "sandbox": {
+      "/srv/budget-platform": {
+       "created": false,
+       "group": "",
+       "other_deleted": false,
+       "other_renamed": false,
+       "ran": true,
+       "second_created": false
+      }
+     },
+     "users": {
+      "farid": {
+       "exists": true,
+       "groups": [
+        "farid",
+        "platform"
+       ],
+       "primary": "farid",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani",
+        "platform"
+       ],
+       "primary": "imani",
+       "uid": 1002
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:jonas r /srv/budget-platform ": "fail",
+    "access:jonas x /srv/budget-platform ": "fail",
+    "dropbox:create": "fail",
+    "dropbox:inherit": "fail",
+    "dropbox:protect": "fail",
+    "groups:farid": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "no-acl": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

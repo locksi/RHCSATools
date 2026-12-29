@@ -1,0 +1,440 @@
+{
+ "baseline": {
+  "access": {
+   "carla r /srv/quotes-audit/current/schedule.txt ": false,
+   "carla r /srv/quotes-audit/current/schedule.txt audit": false,
+   "grace r /srv/quotes-audit/current/schedule.txt ": false
+  },
+  "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/quotes-audit": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "root",
+    "mode": 448,
+    "owner": "root",
+    "type": "dir"
+   },
+   "/srv/quotes-audit/current": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "audit",
+    "mode": 488,
+    "owner": "brian",
+    "type": "dir"
+   },
+   "/srv/quotes-audit/current/schedule.txt": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "audit",
+    "mode": 416,
+    "owner": "brian",
+    "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "users": {
+   "brian": {
+    "exists": true,
+    "groups": [
+     "brian"
+    ],
+    "primary": "brian",
+    "uid": 1003
+   },
+   "carla": {
+    "exists": true,
+    "groups": [
+     "audit",
+     "carla"
+    ],
+    "primary": "carla",
+    "uid": 1002
+   },
+   "grace": {
+    "exists": true,
+    "groups": [
+     "grace"
+    ],
+    "primary": "grace",
+    "uid": 1004
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 3,
+ "scenario": "blocked-parent",
+ "seed": 7,
+ "states": {
+  "ACL alternative": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {
+      "carla r /srv/quotes-audit/current/schedule.txt ": true,
+      "carla r /srv/quotes-audit/current/schedule.txt audit": false,
+      "grace r /srv/quotes-audit/current/schedule.txt ": false
+     },
+     "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/quotes-audit": {
+       "acl": [
+        "group:audit:--x",
+        "mask::--x"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 456,
+       "owner": "root",
+       "type": "dir"
+      },
+      "/srv/quotes-audit/current": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 488,
+       "owner": "brian",
+       "type": "dir"
+      },
+      "/srv/quotes-audit/current/schedule.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 416,
+       "owner": "brian",
+       "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "carla": {
+       "exists": true,
+       "groups": [
+        "audit",
+        "carla"
+       ],
+       "primary": "carla",
+       "uid": 1002
+      },
+      "grace": {
+       "exists": true,
+       "groups": [
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "access:carla r /srv/quotes-audit/current/schedule.txt ": "pass",
+    "access:grace r /srv/quotes-audit/current/schedule.txt ": "pass",
+    "groups:brian": "pass",
+    "groups:carla": "pass",
+    "groups:grace": "pass",
+    "mode:/srv/quotes-audit/current/schedule.txt": "pass",
+    "no-other": "pass",
+    "owner:/srv/quotes-audit/current/schedule.txt": "pass",
+    "via:carla:/srv/quotes-audit/current/schedule.txt": "pass"
+   },
+   "status": "graded"
+  },
+  "opened to other": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {
+      "carla r /srv/quotes-audit/current/schedule.txt ": true,
+      "carla r /srv/quotes-audit/current/schedule.txt audit": false,
+      "grace r /srv/quotes-audit/current/schedule.txt ": false
+     },
+     "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/quotes-audit": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 449,
+       "owner": "root",
+       "type": "dir"
+      },
+      "/srv/quotes-audit/current": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 488,
+       "owner": "brian",
+       "type": "dir"
+      },
+      "/srv/quotes-audit/current/schedule.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 416,
+       "owner": "brian",
+       "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "carla": {
+       "exists": true,
+       "groups": [
+        "audit",
+        "carla"
+       ],
+       "primary": "carla",
+       "uid": 1002
+      },
+      "grace": {
+       "exists": true,
+       "groups": [
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "access:carla r /srv/quotes-audit/current/schedule.txt ": "pass",
+    "access:grace r /srv/quotes-audit/current/schedule.txt ": "pass",
+    "groups:brian": "pass",
+    "groups:carla": "pass",
+    "groups:grace": "pass",
+    "mode:/srv/quotes-audit/current/schedule.txt": "pass",
+    "no-other": "fail",
+    "owner:/srv/quotes-audit/current/schedule.txt": "pass",
+    "via:carla:/srv/quotes-audit/current/schedule.txt": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {
+      "carla r /srv/quotes-audit/current/schedule.txt ": true,
+      "carla r /srv/quotes-audit/current/schedule.txt audit": false,
+      "grace r /srv/quotes-audit/current/schedule.txt ": false
+     },
+     "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/quotes-audit": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 456,
+       "owner": "root",
+       "type": "dir"
+      },
+      "/srv/quotes-audit/current": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 488,
+       "owner": "brian",
+       "type": "dir"
+      },
+      "/srv/quotes-audit/current/schedule.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 416,
+       "owner": "brian",
+       "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "carla": {
+       "exists": true,
+       "groups": [
+        "audit",
+        "carla"
+       ],
+       "primary": "carla",
+       "uid": 1002
+      },
+      "grace": {
+       "exists": true,
+       "groups": [
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "access:carla r /srv/quotes-audit/current/schedule.txt ": "pass",
+    "access:grace r /srv/quotes-audit/current/schedule.txt ": "pass",
+    "groups:brian": "pass",
+    "groups:carla": "pass",
+    "groups:grace": "pass",
+    "mode:/srv/quotes-audit/current/schedule.txt": "pass",
+    "no-other": "pass",
+    "owner:/srv/quotes-audit/current/schedule.txt": "pass",
+    "via:carla:/srv/quotes-audit/current/schedule.txt": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "carla r /srv/quotes-audit/current/schedule.txt ": false,
+      "carla r /srv/quotes-audit/current/schedule.txt audit": false,
+      "grace r /srv/quotes-audit/current/schedule.txt ": false
+     },
+     "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/quotes-audit": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 448,
+       "owner": "root",
+       "type": "dir"
+      },
+      "/srv/quotes-audit/current": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 488,
+       "owner": "brian",
+       "type": "dir"
+      },
+      "/srv/quotes-audit/current/schedule.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "audit",
+       "mode": 416,
+       "owner": "brian",
+       "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "carla": {
+       "exists": true,
+       "groups": [
+        "audit",
+        "carla"
+       ],
+       "primary": "carla",
+       "uid": 1002
+      },
+      "grace": {
+       "exists": true,
+       "groups": [
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "access:carla r /srv/quotes-audit/current/schedule.txt ": "fail",
+    "access:grace r /srv/quotes-audit/current/schedule.txt ": "pass",
+    "groups:brian": "pass",
+    "groups:carla": "pass",
+    "groups:grace": "pass",
+    "mode:/srv/quotes-audit/current/schedule.txt": "pass",
+    "no-other": "pass",
+    "owner:/srv/quotes-audit/current/schedule.txt": "pass",
+    "via:carla:/srv/quotes-audit/current/schedule.txt": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

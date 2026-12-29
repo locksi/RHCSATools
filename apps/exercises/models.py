@@ -1,6 +1,6 @@
 """The permanent record of practice. It outlives the labs it happened on.
 
-Nothing here says an exercise was passed: there is no grader yet.
+Only the grader (apps/grading) can mark an attempt passed.
 """
 from django.conf import settings
 from django.db import models
@@ -12,12 +12,14 @@ class Attempt(models.Model):
         GUIDED = "guided", "Guided learning"
         INDEPENDENT = "independent", "Independent challenge"
         FREE = "free", "Free practice"
+        EXAM = "exam", "Exam conditions"
 
     class Status(models.TextChoices):
         STARTED = "started", "Started"
         IN_PROGRESS = "in_progress", "In progress"
         ABANDONED = "abandoned", "Abandoned"
-        SUBMITTED = "submitted", "Submitted for grading"  # reserved for the grader
+        PASSED = "passed", "Passed"
+        NOT_PASSED = "not_passed", "Not passed"
         UNVERIFIED = "unverified", "Completed without verification"
         INFRASTRUCTURE = "infrastructure", "Infrastructure failure"
 

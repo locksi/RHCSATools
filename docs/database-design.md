@@ -39,6 +39,21 @@ Additive: existing 1A rows keep defaults. No curriculum or learner data changes.
 Attempt states: started, in progress, abandoned, submitted for grading (unused until 1D), completed
 without verification, infrastructure failure. There is no passed or failed state yet.
 
+## Added in 1D (`labs.0004`, `exercises.0002`, `grading.0001`)
+
+| Table or field | Purpose | Integrity |
+|---|---|---|
+| `labs_labenvironment.probe`, `baseline`, `generation` | What grading looks at; the starting state; which disks results are about | generation rises on every build and restore |
+| `exercises_attempt` | Status `passed`, `not_passed` (replaces the unused `submitted`); mode `exam` | |
+| `grading_submission` | Every check and submission: per-requirement results, score, persistence, mode, assistance, engine version | unique `(attempt, number)`; one active per attempt |
+| `grading_evidence` | First and final result per skill and attempt, independence, delay, transfer | unique `(attempt, skill)` |
+| `grading_mistake` | One row per learner, family and concept; occurrences, recurrences, your note | unique `(user, key)` |
+| `grading_reviewitem` | Next review date per skill and the ladder step | unique `(user, skill)` |
+
+Migrating is `python manage.py migrate`; no data is rewritten. Attempts made before 1D stay "completed
+without verification" and give no evidence. Labs created before 1D have no probe or baseline: end them
+and start new ones.
+
 # Full design (proposed)
 
 ## Curriculum and content

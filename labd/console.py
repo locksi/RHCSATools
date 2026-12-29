@@ -11,6 +11,8 @@ import threading
 import time
 
 BACKLOG = 64 * 1024
+EMERGENCY = re.compile(rb"You are in (?:emergency|rescue) mode|Give root password for maintenance"
+                       rb"|Cannot open access to console, the root account is locked")
 # Sequences that make a terminal answer (device and status reports, mode, colour and
 # capability queries). The answer arrives as keyboard input, so replaying an old query
 # would type junk into whatever is running now.
@@ -26,6 +28,7 @@ class Session:
         self.backlog = bytearray()
         self.client = None
         self.closed = False
+        self.heard_at = time.monotonic()
         self._lock = threading.Lock()
         self._on_close = on_close
         threading.Thread(target=self._read, daemon=True).start()
@@ -42,6 +45,7 @@ class Session:
                 continue
             idle = 0.01
             with self._lock:
+                self.heard_at = time.monotonic()
                 self.backlog += data
                 del self.backlog[:-BACKLOG]
                 self._send(data)
@@ -76,6 +80,20 @@ class Session:
     def write(self, client, data: bytes):
         if self.client is client and not self.closed:
             self.stream.write(data)
+
+    def boot_state(self, quiet_seconds: float = 15.0) -> str:
+        """"login", "emergency" or "booting", from what the console has said since it was cleared."""
+        with self._lock:
+            seen = bytes(self.backlog)
+            quiet = time.monotonic() - self.heard_at > quiet_seconds
+        if EMERGENCY.search(seen):
+            return "emergency"
+        if b"login:" in seen:
+            return "login"
+        if quiet and not self.closed:  # the prompt may have been printed before we attached
+            self.heard_at = time.monotonic()
+            self.stream.write(b"\r")
+        return "booting"
 
     def clear(self):
         with self._lock:

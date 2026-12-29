@@ -12,7 +12,8 @@ All thresholds are configurable instructional defaults, not validated predictors
 - Recall checkpoints: answer first, then see the model answer and a rubric, and rate yourself. The first
   answer stands. No keyword matching, no AI service.
 - Two families, three levels each, two scenarios per level with randomised names and sizes.
-- Nothing is graded: no attempt counts toward proficiency or mastery.
+- Since 1D, attempts are graded; [grading](grading.md) says how sections 2 to 4 below are applied and
+  where they are not yet.
 
 ## 1. Methodology mapped to mechanics
 

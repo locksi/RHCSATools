@@ -1,5 +1,20 @@
 # Architecture
 
+## Added in Milestone 1D: grading
+
+A new `grading` app turns guest facts into results and results into evidence; [grading](grading.md) has
+the design. Decisions:
+
+- **Guest agent over the existing virtio channel**, not SSH over vsock as proposed in Milestone 0: it needs
+  no guest network, no key and no `vhost_vsock`, and it was already there.
+- **The collector travels with each request** instead of being baked into images, so updating the
+  application updates it, and images need nothing new.
+- **Requirements live beside their exercise generator**, so parameters are written once.
+- **Grading is a lab job** (`jobs.register`), which gives exclusion against reset and restore, progress,
+  cancel and timeouts without new machinery.
+- **labd gained two verbs**, `collect_facts` (validated probe in, untrusted JSON out) and `boot_state`
+  (reads the serial console). Upgrade labd together with the application.
+
 ## Added in Milestone 1C: terminal and exercises
 
 ```mermaid

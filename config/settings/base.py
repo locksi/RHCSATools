@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "apps.labs",
     "apps.terminal",
     "apps.exercises",
+    "apps.grading",
     "apps.analytics",
 ]
 

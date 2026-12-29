@@ -1,6 +1,8 @@
 """File permissions: configure, choose from constraints, and diagnose."""
+import hashlib
 import random
 
+from .. import checks as c
 from .base import Exercise, Prompt, complete_solution
 
 KEY = "permissions"
@@ -77,6 +79,10 @@ def _can(user, flag, path, yes=True):
             f"{negate}runuser -u {user} -- test {flag} {path}")
 
 
+def _digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
 def generate(level: int, scenario: str, seed: int) -> Exercise:
     rng = random.Random(f"{KEY}/{level}/{scenario}/{seed}")
     first, second, third = rng.sample(USERS, 3)
@@ -119,6 +125,15 @@ def _build(*, rng, users, group, directory, path, file_name, **_):
                       f"sudo chown {owner}:{group} {directory} {path}",
                       f"sudo chmod {dir_mode:04o} {directory}", f"sudo chmod {_symbolic(file_mode)} {path}"],
         "verify": (_stat(directory, owner, group, dir_mode), _stat(path, owner, group, file_mode)),
+        "checks": (
+            c.is_type(directory, "dir", area="Creating files and directories", skills=("files.manage",)),
+            c.is_type(path, "file", area="Creating files and directories", skills=("files.manage",)),
+            c.owned(directory, owner, group, area="Ownership (chown, chgrp)", skills=("perms.change",)),
+            c.owned(path, owner, group, area="Ownership (chown, chgrp)", skills=("perms.change",)),
+            c.mode_is(directory, dir_mode, area="Numeric modes", skills=("perms.change", "perms.read")),
+            c.mode_is(path, file_mode, area="Symbolic and numeric modes", skills=("perms.change", "perms.read")),
+            c.memberships(owner, [owner], area="Users and groups", skills=("perms.change",)),
+            c.memberships(member, [member, group], area="Users and groups", skills=("perms.change",))),
         "hints": ("Three separate things: the objects must exist, have the right owners, then the right modes.",
                   "The manual pages for chown and chmod cover both notations. man chmod, section MODES.",
                   "Commands: mkdir, touch, chown user:group, chmod.",
@@ -148,6 +163,13 @@ def _tighten(*, rng, users, group, other_group, directory, path, file_name, **_)
                       f"sudo chmod {_symbolic(dir_mode)} {directory}", f"sudo chmod {file_mode:04o} {path}"],
         "verify": (_stat(directory, owner, group, dir_mode), _stat(path, owner, group, file_mode),
                    ("the contents are unchanged", f"grep -qx 'Quarterly figures. Keep.' {path}")),
+        "checks": (
+            c.owned(directory, owner, group, area="Ownership (chown, chgrp)", skills=("perms.change",)),
+            c.owned(path, owner, group, area="Ownership (chown, chgrp)", skills=("perms.change",)),
+            c.mode_is(directory, dir_mode, area="Symbolic modes", skills=("perms.change", "perms.read")),
+            c.mode_is(path, file_mode, area="Numeric modes", skills=("perms.change", "perms.read")),
+            c.contents(path, _digest("Quarterly figures. Keep.\n"), area="Changing without destroying",
+                       skills=("perms.change",))),
         "hints": ("Look before you change: what are the current owner, group and mode?",
                   "ls -ld shows a directory itself; stat shows the octal mode.",
                   "chown changes owner and group together; chmod changes the mode.",
@@ -182,6 +204,19 @@ def _team_file(*, users, group, directory, path, file_name, **_):
                    _can(reader, "-w", path, False), _can(outsider, "-r", path, False),
                    _can(outsider, "-r", directory, False),
                    ("no permissions for other", f"test \"$(stat -c %A {path} | cut -c8-10)\" = '---'")),
+        "checks": (
+            c.can(editor, "r", path, area="Permission classes", skills=("perms.change",)),
+            c.can(editor, "w", path, area="Permission classes", skills=("perms.change",)),
+            c.can(reader, "r", path, area="Group access", skills=("perms.change", "perms.directory")),
+            c.can(reader, "w", path, False, area="Permission classes", skills=("perms.change",)),
+            c.can(outsider, "r", path, False, area="Restricting others", skills=("perms.directory",)),
+            c.can(outsider, "r", directory, False, area="Directory permissions", skills=("perms.directory",)),
+            c.through_group(reader, path, group, area="Group access", skills=("users.ids", "perms.change")),
+            c.no_other([directory, path], area="Restricting others", skills=("perms.change",)),
+            c.no_acl([directory, path], area="Exercise constraints", skills=("perms.change",)),
+            c.memberships(editor, [editor], area="Users and groups", skills=("users.ids",)),
+            c.memberships(reader, [reader, group], area="Users and groups", skills=("users.ids",)),
+            c.memberships(outsider, [outsider], area="Users and groups", skills=("users.ids",))),
         "hints": ("Sort the three people into the three classes first. Ownership decides the class.",
                   "The directory matters as much as the file: see path resolution in man 7 path_resolution.",
                   "Use chown or chgrp to choose the classes, then chmod.",
@@ -214,6 +249,19 @@ def _drop_box(*, users, group, directory, **_):
              f"runuser -u {first} -- touch {directory}/check && test \"$(stat -c %G {directory}/check)\" = {group}"),
             ("another member cannot delete it", f"! runuser -u {second} -- rm -f {directory}/check"),
             _can(outsider, "-x", directory, False)),
+        "checks": (
+            c.dropbox(directory, first, second, "create", group, area="Directory permissions",
+                      skills=("perms.directory", "perms.change")),
+            c.dropbox(directory, first, second, "inherit", group, area="SetGID on directories",
+                      skills=("perms.directory",)),
+            c.dropbox(directory, first, second, "protect", group, area="The sticky bit",
+                      skills=("perms.directory",)),
+            c.can(outsider, "r", directory, False, area="Restricting others", skills=("perms.directory",)),
+            c.can(outsider, "x", directory, False, area="Restricting others", skills=("perms.directory",)),
+            c.no_acl([directory], area="Exercise constraints", skills=("perms.change",)),
+            c.memberships(first, [first, group], area="Users and groups", skills=("users.ids",)),
+            c.memberships(second, [second, group], area="Users and groups", skills=("users.ids",)),
+            c.memberships(outsider, [outsider], area="Users and groups", skills=("users.ids",))),
         "hints": ("Two of the requirements are not about read or write at all. There are special mode bits.",
                   "man chmod, 'RESTRICTED DELETION FLAG OR STICKY BIT' and 'SETUID AND SETGID BITS'.",
                   "chgrp, then chmod with a four-digit mode.",
@@ -246,6 +294,16 @@ def _blocked_parent(*, users, group, directory, file_name, **_):
         "reference": [f"sudo chgrp {group} {directory}", f"sudo chmod g+x {directory}"],
         "verify": (_can(reader, "-r", path), _can(outsider, "-r", path, False),
                    _stat(path, writer, group, 0o640)),
+        "checks": (
+            c.can(reader, "r", path, area="Path resolution", skills=("perms.diagnose", "perms.directory")),
+            c.through_group(reader, path, group, area="Group access", skills=("perms.directory",)),
+            c.can(outsider, "r", path, False, area="Restricting others", skills=("perms.directory",)),
+            c.owned(path, writer, group, weight=0, area="Exercise constraints", skills=("perms.diagnose",)),
+            c.mode_is(path, 0o640, weight=0, area="Exercise constraints", skills=("perms.diagnose",)),
+            c.no_other([directory, inner, path], area="Granting the least", skills=("perms.directory",)),
+            c.memberships(reader, [reader, group], area="Users and groups", skills=("perms.diagnose",)),
+            c.memberships(writer, [writer], area="Users and groups", skills=("perms.diagnose",)),
+            c.memberships(outsider, [outsider], area="Users and groups", skills=("perms.diagnose",))),
         "hints": ("The file is fine. What else is checked before the kernel gets to it?",
                   "man 7 path_resolution. The command namei -l PATH shows every component.",
                   "namei -l, then chgrp and chmod on the component that blocks.",
@@ -274,6 +332,16 @@ def _missing_member(*, users, group, other_group, directory, path, file_name, **
         "reference": [f"sudo usermod -aG {group} {reader}"],
         "verify": (_can(reader, "-r", path), _can(outsider, "-r", path, False),
                    (f"{reader} kept {other_group}", f"id -nG {reader} | grep -qw {other_group}")),
+        "checks": (
+            c.can(reader, "r", path, area="Identity and group membership",
+                  skills=("perms.diagnose", "perms.directory")),
+            c.can(outsider, "r", path, False, area="Restricting others", skills=("perms.directory",)),
+            c.memberships(reader, [reader, other_group], exact=False, critical=True,
+                          area="Adding supplementary groups", skills=("perms.diagnose",)),
+            c.mode_is(directory, 0o750, weight=0, area="Exercise constraints", skills=("perms.diagnose",)),
+            c.mode_is(path, 0o640, weight=0, area="Exercise constraints", skills=("perms.diagnose",)),
+            c.owned(directory, writer, weight=0, area="Exercise constraints", skills=("perms.diagnose",)),
+            c.owned(path, writer, weight=0, area="Exercise constraints", skills=("perms.diagnose",))),
         "hints": ("Permissions are only half of the decision. The other half is who is asking.",
                   "id shows the groups a user has; man usermod shows how to change them.",
                   "id NAME, then usermod.",

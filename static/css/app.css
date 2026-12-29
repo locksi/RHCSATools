@@ -233,3 +233,4 @@ input.short { width: 110px; }
 .next { font-size: 1.15rem; margin-top: 4px; }
 details.card > summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 details.card > summary h2 { display: inline-flex; gap: 8px; align-items: center; }
+textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; resize: vertical; }

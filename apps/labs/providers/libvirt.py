@@ -12,7 +12,6 @@ from labd.guest import PORTS
 
 from .base import (
     BaseImage,
-    CapabilityNotSupported,
     ConnectionInfo,
     DiskSpec,
     HostCapacity,
@@ -176,5 +175,8 @@ class LibvirtProvider(VirtualizationProvider):
         return ResourceUsage(vcpus=info.vcpus if live else 0, memory_mib=info.memory_mib if live else 0,
                              disk_gib=sum(d.size_gib for d in info.disks))
 
-    def collect_facts(self, ref, collectors):
-        raise CapabilityNotSupported("Grading is not implemented yet")
+    def collect_facts(self, ref, probe):
+        return self._call("collect_facts", lab=ref.lab_id, vm=ref.name, probe=probe)
+
+    def boot_state(self, ref):
+        return self._call("boot_state", timeout=12, lab=ref.lab_id, vm=ref.name)

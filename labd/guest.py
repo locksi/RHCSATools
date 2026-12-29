@@ -6,7 +6,10 @@ script. No value can add a command: names and paths match strict patterns and fi
 contents travel base64-encoded.
 """
 import base64
+import gzip
+import json
 import re
+from pathlib import Path
 
 from .errors import LabdError
 
@@ -20,7 +23,7 @@ MAX_CONTENT = 4000
 PORTS = {"serial": "ttyS0", "tab1": "hvc0", "tab2": "hvc1"}
 
 AGENT = r"""#!/usr/bin/bash
-# Answers the lab host: terminal window size and exercise setup status. Nothing else.
+# Answers the lab host: window size, setup status, and fact collection for grading.
 port=/dev/virtio-ports/__CHANNEL__
 until [ -e "$port" ]; do sleep 0.5; done
 exec 3<>"$port"
@@ -32,6 +35,10 @@ while :; do
     resize) [[ $tty =~ ^(ttyS0|hvc0|hvc1)$ && $rows =~ ^[0-9]{1,3}$ && $cols =~ ^[0-9]{1,3}$ ]] &&
       stty -F "/dev/$tty" rows "$rows" cols "$cols" && echo ok >&3 ;;
     status) printf 'status %s\n' "$(cat /var/lib/rhcsa-lab/setup 2>/dev/null || echo pending)" >&3 ;;
+    # tty is the request id and rows the collector. Only the host can write to this port.
+    collect) [[ $tty =~ ^[0-9a-f]{16}$ && $rows =~ ^[A-Za-z0-9+/=]+$ ]] &&
+      printf 'facts %s %s\n' "$tty" "$(printf %s "$rows" | base64 -d | gzip -d |
+        timeout 90 python3 -I - 2>/dev/null | gzip | base64 -w0)" >&3 ;;
   esac
 done
 """.replace("__CHANNEL__", CHANNEL)
@@ -180,6 +187,47 @@ def _volumes(spec, disks):
         add = _number(extension["add_mib"], 32, 20000, "extension size")
         lines.append(f"lvextend -q -L +{add}M /dev/{group}/{name}")
     return lines
+
+
+def _strings(spec, key, pattern, limit, what):
+    return [_match(pattern, value, what) for value in _list(spec, key, limit)]
+
+
+def probe(spec) -> dict:
+    """Validate what grading wants to look at. It names things; it cannot say what to run."""
+    if not isinstance(spec, dict) or not set(spec) <= {
+            "users", "groups", "paths", "access", "sandbox", "mounts", "storage"}:
+        _bad("unknown probe section")
+    clean = {"users": [_account(u, "user name") for u in _list(spec, "users")],
+             "groups": [_account(g, "group name") for g in _list(spec, "groups")],
+             "paths": _strings(spec, "paths", PATH, 16, "path"),
+             "mounts": _strings(spec, "mounts", PATH, 4, "mount point"),
+             "access": [], "sandbox": [], "storage": bool(spec.get("storage"))}
+    for item in _list(spec, "access", 30):
+        _keys(item, ("user", "path", "op"), ("without",))
+        if item["op"] not in ("r", "w", "x"):
+            _bad("access operation")
+        entry = {"user": _account(item["user"], "user name"), "path": _match(PATH, item["path"], "path"),
+                 "op": item["op"]}
+        if item.get("without"):
+            entry["without"] = _account(item["without"], "group name")
+        clean["access"].append(entry)
+    for item in _list(spec, "sandbox", 2):
+        _keys(item, ("dir", "first", "second"))
+        clean["sandbox"].append({"dir": _match(PATH, item["dir"], "path"),
+                                 "first": _account(item["first"], "user name"),
+                                 "second": _account(item["second"], "user name")})
+    return clean
+
+
+COLLECTOR = (Path(__file__).parent / "collector.py").read_text()
+
+
+def collector_payload(spec) -> str:
+    """The collector with its probe, ready to send down the guest channel."""
+    encoded = base64.b64encode(json.dumps(probe(spec)).encode()).decode()
+    source = COLLECTOR.replace("__PROBE__", encoded)
+    return base64.b64encode(gzip.compress(source.encode(), mtime=0)).decode()
 
 
 # Serial and virtio consoles default to a monochrome terminal type.

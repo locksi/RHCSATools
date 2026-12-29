@@ -8,4 +8,5 @@ urlpatterns = [
     path("labs/", include("apps.labs.urls")),
     path("terminal/", include("apps.terminal.urls")),
     path("exercises/", include("apps.exercises.urls")),
+    path("", include("apps.grading.urls")),
 ]

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Added (Milestone 1D)
+- Grading of the real guest state for all permissions and LVM scenarios, with weighted, mandatory,
+  guard and critical requirements, partial credit and per-requirement feedback by mode.
+- Reboot verification with a pre-grading checkpoint, emergency-mode detection and recovery options.
+- Submission history and comparison, evidence, mastery states, Mistake Journal, Review Queue, dashboard
+  measures, exam-conditions mode.
+- labd verbs `collect_facts` and `boot_state`; guest collector.
+
+### Changed
+- The within-group LVM exercise now states that the volume stays mounted persistently (its checks already
+  required it).
+- Channel requests are locked per machine instead of per host.
+
 ### Added (Milestone 1C)
 - Browser terminal (xterm.js): serial and two virtio consoles per machine over an authenticated WebSocket,
   one-time tickets, revocation, limits, reconnection with screen recovery, resize, settings, full screen.

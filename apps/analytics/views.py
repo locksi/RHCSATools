@@ -17,20 +17,30 @@ from apps.curriculum.services import active_version, learning_path, recommended_
 from apps.exercises import study
 from apps.exercises.models import Attempt
 from apps.exercises.services import open_attempt
+from apps.grading import evidence
+from apps.grading.models import Evidence
 from apps.labs.services import current_lab
 
 
-def _curriculum_summary():
+def _curriculum_summary(user):
     version = active_version()
     if not version:
         return {"version": None}
     path = learning_path(version)
-    states = skill_states(version)
+    states = skill_states(version, user)
+    practised = set(Evidence.objects.filter(user=user).values_list("skill", flat=True))
+    objectives = set()
+    for codes in Evidence.objects.filter(user=user, final_outcome="passed").values_list("objectives", flat=True):
+        objectives.update(codes)
+    categories = list(version.categories.prefetch_related("objectives__skills"))
+    for category in categories:
+        category.practised = sum(any(s.slug in practised for s in o.skills.all()) for o in category.objectives.all())
     return {
+        "evidence": evidence.summary(user, version), "completed_objectives": len(objectives),
         "version": version,
         "objective_count": ExaminationObjective.objects.filter(category__version=version).count(),
         "skill_count": len(path),
-        "categories": version.categories.prefetch_related("objectives"),
+        "categories": categories,
         "path": [(skill, states[skill.pk]) for skill in path[:5]],
         "suggested": next(iter(recommended_skills(version, states=states)), None),
     }
@@ -56,7 +66,7 @@ def dashboard(request):
         "actual_today": study.seconds_between(request.user, today, today),
         "actual_hours": round(study.seconds_between(
             request.user, today - dt.timedelta(days=today.weekday()), today) / 3600, 1),
-        **_curriculum_summary(),
+        **_curriculum_summary(request.user),
     })
 
 
@@ -73,5 +83,5 @@ def today(request):
         "options": [n for n in (15, 25, 45, 60, 90, 120) if n <= profile.max_session_minutes],
         "max_minutes": profile.max_session_minutes,
         "blocks": session_blocks(minutes, profile.focus_block_minutes, profile.break_minutes),
-        **_curriculum_summary(),
+        **_curriculum_summary(request.user),
     })

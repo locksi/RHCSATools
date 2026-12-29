@@ -5,7 +5,8 @@ import socket
 from . import PROTOCOL
 from .errors import LabdError
 
-TIMEOUTS = {"create_vm": 300, "create_checkpoint": 280, "restore_checkpoint": 280, "validate_image": 600}
+TIMEOUTS = {"create_vm": 300, "create_checkpoint": 280, "restore_checkpoint": 280, "validate_image": 600,
+            "collect_facts": 130}
 
 
 def call(socket_path: str, token: str, instance: str, verb: str, timeout: float | None = None, **args):

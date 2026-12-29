@@ -30,8 +30,14 @@ Status = LabEnvironment.Status
 Job = LabJob.Status
 
 TIMEOUTS = {"create": 900, "reset": 900, "start": 420, "restart": 420, "stop": 240,
-            "checkpoint": 600, "restore": 600, "destroy": 300}
+            "checkpoint": 600, "restore": 600, "destroy": 300, "grade": 1800, "recover": 900}
 BUILDS = {"create", "reset"}
+#: Operations other applications add: name -> (run, on failure). They never mark the lab as broken.
+HANDLERS: dict = {}
+
+
+def register(operation, run, failed):
+    HANDLERS[operation] = (run, failed)
 
 
 class Cancelled(Exception):
@@ -55,6 +61,8 @@ def request_cancel(job) -> bool:
         job.refresh_from_db()
         if job.operation == "create":  # a queued reset has not touched the existing lab
             _abandon_build(job)
+        if job.operation in HANDLERS:  # it will never run, so whoever queued it must hear now
+            HANDLERS[job.operation][1](job, "Cancelled.")
         return True
     return bool(LabJob.objects.filter(pk=job.pk, status=Job.RUNNING).update(cancel_requested=True))
 
@@ -161,6 +169,9 @@ def _fail(job, status, message, *, keep_lab=False):
     LabJob.objects.filter(pk=job.pk).update(
         status=status, finished_at=timezone.now(), progress="", error=message[:300])
     job.refresh_from_db()
+    if job.operation in HANDLERS:
+        HANDLERS[job.operation][1](job, message)
+        return
     built = job.operation in BUILDS and getattr(job, "mutated", True)
     lab = LabEnvironment.objects.filter(pk=job.lab_id).exclude(status=Status.DESTROYED)
     if keep_lab or (status == Job.CANCELLED and not built):
@@ -202,6 +213,9 @@ def _wait_for_boot(provider, lab, machines, context):
 def _build(lab, provider, context):
     template = TEMPLATES[lab.profile_key]
     limits = LabPolicy.load().limits
+    lab.generation += 1
+    lab.baseline = {}
+    lab.save(update_fields=["generation", "baseline"])
     context.step("Removing anything left from an earlier attempt")
     provider.destroy_lab(str(lab.id))
     lab.machines.all().delete()
@@ -247,6 +261,7 @@ def _wait_for_setup(provider, lab, machine, context):
     while True:
         state, detail = provider.setup_status(_ref(lab, machine))
         if state == "ok":
+            _record_baseline(provider, lab, machine)
             return
         if state == "missing":
             raise ProviderRejected(f"This base image cannot run the exercise: the command '{detail}' is "
@@ -259,8 +274,23 @@ def _wait_for_setup(provider, lab, machine, context):
         context.check()
 
 
+def _record_baseline(provider, lab, machine):
+    """The starting state, so grading can tell what was preserved. Kept from the first boot only."""
+    if not lab.probe or lab.baseline:
+        return
+    try:
+        lab.baseline = provider.collect_facts(_ref(lab, machine), lab.probe)
+    except ProviderError as exc:  # the exercise still works; preservation becomes unverifiable
+        logger.warning("Lab %s: the starting state could not be recorded: %s", lab.id, exc)
+        return
+    lab.save(update_fields=["baseline"])
+
+
 def _apply(lab, job, provider, context):
     action = job.operation
+    if action in HANDLERS:
+        HANDLERS[action][0](lab, job, provider, context)
+        return
     if action == "destroy":
         context.step("Removing machines, disks and network")
         provider.destroy_lab(str(lab.id))
@@ -300,6 +330,8 @@ def _apply(lab, job, provider, context):
             LabSnapshot.objects.update_or_create(machine=machine, name="checkpoint")
         elif action == "restore":
             info = provider.restore_checkpoint(ref, "checkpoint")
+            lab.generation += 1
+            lab.save(update_fields=["generation"])
         else:
             raise ProviderRejected("Unknown operation.")
         _record_state(machine, info)

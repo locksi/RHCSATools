@@ -26,10 +26,12 @@
   <section class="card stat span-4"><span class="label">Planned study hours</span><span class="value">{{ planned_hours|floatformat:"-1" }}<small> h this week</small></span><span class="muted small">Your availability. Target: {{ profile.weekly_target_hours }} h</span></section>
   <section class="card stat span-4"><span class="label">Actual study hours</span><span class="value">{{ actual_hours }}<small> h this week</small></span><span class="muted small">Active time recorded in exercises. Today: {{ actual_today|duration }}</span></section>
   <section class="card stat span-4"><span class="label">Remaining study hours</span><span class="value">{% if study_hours is None %}–{% else %}{{ study_hours }}<small> h</small>{% endif %}</span><span class="muted small">{% if study_hours is None %}Set your exam date to see this{% else %}Available before your target date{% endif %}</span></section>
-  <section class="card stat span-4"><span class="label">Practical completion</span><span class="value">0<small> / {{ objective_count }}</small></span><progress aria-label="Practical completion" max="{{ objective_count }}" value="0">0</progress><span class="muted small">Objectives with graded practical evidence</span></section>
-  <section class="card stat span-4"><span class="label">Independent proficiency</span><span class="value">0<small> / {{ skill_count }}</small></span><progress aria-label="Independent proficiency" max="{{ skill_count }}" value="0">0</progress><span class="muted small">Skills performed without help</span></section>
-  <section class="card stat span-4"><span class="label">Long-term mastery</span><span class="value">0<small> / {{ objective_count }}</small></span><progress aria-label="Long-term mastery" max="{{ objective_count }}" value="0">0</progress><span class="muted small">Needs delayed recall and transfer</span></section>
-  <section class="card stat span-4"><span class="label">Retention</span><span class="value">–</span><span class="muted small">No delayed reviews have happened yet</span></section>
+  <section class="card stat span-4" data-stat="completion"><span class="label">Practical completion</span><span class="value">{{ completed_objectives }}<small> / {{ objective_count }}</small></span><progress aria-label="Practical completion" max="{{ objective_count }}" value="{{ completed_objectives }}">{{ completed_objectives }}</progress><span class="muted small">Objectives with a passed, graded task. {{ evidence.completed }} exercise{{ evidence.completed|pluralize }} passed.</span></section>
+  <section class="card stat span-4" data-stat="assisted"><span class="label">Assisted proficiency</span><span class="value">{{ evidence.assisted }}<small> / {{ skill_count }}</small></span><progress aria-label="Assisted proficiency" max="{{ skill_count }}" value="{{ evidence.assisted }}">{{ evidence.assisted }}</progress><span class="muted small">Skills passed only with help or after feedback</span></section>
+  <section class="card stat span-4" data-stat="independent"><span class="label">Independent proficiency</span><span class="value">{{ evidence.independent }}<small> / {{ skill_count }}</small></span><progress aria-label="Independent proficiency" max="{{ skill_count }}" value="{{ evidence.independent }}">{{ evidence.independent }}</progress><span class="muted small">Skills passed first time, without help, on an unseen problem</span></section>
+  <section class="card stat span-4" data-stat="retention"><span class="label">Delayed retention</span><span class="value">{{ evidence.retained }}<small> skills</small></span><span class="muted small">Unaided again after 7 days or more. {{ evidence.due_reviews }} review{{ evidence.due_reviews|pluralize }} due.</span></section>
+  <section class="card stat span-4" data-stat="transfer"><span class="label">Transfer</span><span class="value">{{ evidence.transferred }}<small> skills</small></span><span class="muted small">Unaided on a kind of problem not met before</span></section>
+  <section class="card stat span-4" data-stat="mastery"><span class="label">Long-term mastery</span><span class="value">{{ evidence.mastered }}<small> / {{ skill_count }}</small></span><progress aria-label="Long-term mastery" max="{{ skill_count }}" value="{{ evidence.mastered }}">{{ evidence.mastered }}</progress><span class="muted small">All mastery gates met. One pass is never enough.</span></section>
   <section class="card stat span-8" aria-labelledby="ready-h"><span class="label" id="ready-h">Examination readiness</span><span class="value value-text">Insufficient evidence</span><span class="muted small">An estimate needs at least two full mock exams and 80% of skills assessed.</span></section>
 
   <section class="card span-7" aria-labelledby="path-h">
@@ -53,13 +55,13 @@
     <div class="card-head"><h2 id="labs-h">{% icon "server" %}Practical labs</h2></div>
     {% if lab %}<p>A lab is <strong>{{ lab.get_status_display|lower }}</strong>{% if lab.is_simulated %} <span class="badge badge-warn">Simulated</span>{% endif %}. <a href="{% url 'labs:home' %}">Manage it</a></p>
     {% else %}<p class="muted">No lab running. <a href="{% url 'labs:home' %}">Lab management</a></p>{% endif %}
-    <p class="muted small">Weak skills are not known yet: they come from graded attempts, and grading is not available.</p>
+    <p class="small"><a href="{% url 'grading:mistakes' %}">{{ evidence.open_mistakes }} open mistake{{ evidence.open_mistakes|pluralize }}</a> · <a href="{% url 'grading:reviews' %}">{{ evidence.due_reviews }} review{{ evidence.due_reviews|pluralize }} due</a></p>
   </section>
 
   <details class="card span-12" id="coverage">
     <summary><h2>{% icon "book-open" %}Coverage by category</h2> <span class="muted small">All {{ skill_count }} skills are open to explore</span></summary>
     <div class="table-wrap"><table><thead><tr><th>Category</th><th>Objectives</th><th>Practised</th></tr></thead><tbody>
-      {% for category in categories %}<tr><td><a href="{% url 'curriculum:browser' %}?category={{ category.code }}">{{ category.title }}</a></td><td>{{ category.objectives.all|length }}</td><td>0</td></tr>{% endfor %}
+      {% for category in categories %}<tr><td><a href="{% url 'curriculum:browser' %}?category={{ category.code }}">{{ category.title }}</a></td><td>{{ category.objectives.all|length }}</td><td>{{ category.practised }}</td></tr>{% endfor %}
     </tbody></table></div>
   </details>
 </div>

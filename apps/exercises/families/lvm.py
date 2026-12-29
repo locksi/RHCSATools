@@ -1,6 +1,8 @@
 """LVM: provision, expand, and find out why a file system did not grow."""
+import hashlib
 import random
 
+from .. import checks as c
 from .base import Exercise, Prompt, complete_solution
 
 KEY = "lvm"
@@ -90,6 +92,19 @@ def generate(level: int, scenario: str, seed: int) -> Exercise:
         packages=("lvm2", "xfsprogs", "e2fsprogs", "util-linux", "parted", "sudo"), **parts)
 
 
+DATA_SHA256 = hashlib.sha256(b"Exercise data: keep me.\n").hexdigest()
+
+
+def _kept(mount, skills):
+    return c.contents(f"{mount}/important.txt", DATA_SHA256, area="Preserving data", skills=skills)
+
+
+def _persists(mount, fs, group, volume, **meta):
+    """Judged after a controlled reboot."""
+    return c.mounted(mount, fs, group, volume, key="persisted", stage=c.REBOOT, area="/etc/fstab",
+                     skills=("fs.fstab",) if meta.get("weight", 2) else ("fs.grow",), **meta)
+
+
 def _diagram(groups=(), volumes=()):
     """The starting layout, drawn from the exercise definition. It is not read from the machine."""
     return {"kind": "lvm", "disks": [{"name": n, "size_gib": s} for n, s in DISKS.items()],
@@ -125,6 +140,15 @@ def _new_volume(*, rng, group, volume, mount, **_):
                    ("extent size", f"test \"$(vgs --noheadings --nosuffix --units m -o vg_extent_size {group} | "
                                    f"tr -d ' ')\" = {extent}.00"),
                    ("the reserved disk is untouched", f"! blkid -p {_disk(other)}")),
+        "checks": (
+            c.group_on(group, disk, DISKS[disk], area="Identifying block devices",
+                       skills=("storage.devices", "lvm.pv")),
+            c.extent_size(group, extent, area="Volume groups", skills=("lvm.vg",)),
+            c.lv_size(group, volume, size * 1024, area="Logical volumes", skills=("lvm.lv",)),
+            c.mounted(mount, "xfs", group, volume, area="File systems and mounting", skills=("fs.create",)),
+            c.in_fstab(mount, area="/etc/fstab", skills=("fs.fstab",)),
+            _persists(mount, "xfs", group, volume),
+            c.disk_untouched(other, DISKS[other], area="Identifying block devices", skills=("storage.devices",))),
         "hints": ("Storage is built in layers. Which device is which? Sizes and serials tell them apart.",
                   "lsblk -o NAME,SIZE,SERIAL,FSTYPE; man pvcreate, vgcreate (look for extent size), lvcreate.",
                   "pvcreate, vgcreate -s, lvcreate -n -L, mkfs.xfs, /etc/fstab, mount -a.",
@@ -161,6 +185,16 @@ def _partitioned(*, rng, group, volume, mount, **_):
         "verify": (_lv(group, volume), _mounted(mount, "ext4"), _persistent(mount),
                    ("the physical volume is a partition",
                     f"lsblk -no TYPE $(pvs --noheadings -o pv_name -S vg_name={group}) | grep -q part")),
+        "checks": (
+            c.pv_is_partition(group, "disk1", part * 1024, area="GPT partitions",
+                              skills=("storage.gpt", "lvm.pv")),
+            c.group_on(group, "disk1", DISKS["disk1"], area="Volume groups", skills=("lvm.vg", "storage.devices")),
+            c.lv_size(group, volume, size * 1024, area="Logical volumes", skills=("lvm.lv",)),
+            c.mounted(mount, "ext4", group, volume, area="File systems and mounting", skills=("fs.fstab",)),
+            c.in_fstab(mount, area="/etc/fstab", skills=("fs.fstab",)),
+            _persists(mount, "ext4", group, volume),
+            c.disk_untouched("disk2", DISKS["disk2"], area="Identifying block devices",
+                             skills=("storage.devices",))),
         "hints": ("A partition table comes first; LVM then treats the partition like a small disk.",
                   "man parted (mklabel, mkpart, set), then the LVM manual pages.",
                   "parted, pvcreate on the partition, vgcreate, lvcreate, mkfs.ext4, fstab.",
@@ -189,6 +223,15 @@ def _add_disk(*, rng, group, volume, mount, **_):
         "reference": [f"sudo pvcreate {_disk('disk1')}", f"sudo vgextend {group} {_disk('disk1')}",
                       f"sudo lvextend -r -L {target}G {device}"],
         "verify": (_size_at_least(mount, target * 10), ("files kept", KEPT.format(mount)), _persistent(mount)),
+        "checks": (
+            c.lv_size(group, volume, target * 1024, area="Extending volume groups and volumes",
+                      skills=("lvm.vg", "lvm.extend_lv")),
+            c.fs_fills(mount, group, volume, min_mib=target * 1024, area="Growing file systems", skills=("fs.grow",)),
+            c.mounted(mount, "xfs", group, volume, weight=0, area="Mounting", skills=("fs.grow",)),
+            c.in_fstab(mount, weight=0, area="/etc/fstab", skills=("fs.grow",)),
+            _persists(mount, "xfs", group, volume, weight=0),
+            _kept(mount, ("lvm.extend_lv", "fs.grow")),
+            c.not_recreated(mount, group, volume, area="Preserving data", skills=("lvm.extend_lv",))),
         "hints": ("How much room does the group have? Capacity is added one layer at a time.",
                   "vgs and pvs; man vgextend and man lvextend (look for --resizefs).",
                   "pvcreate, vgextend, then lvextend with the option that grows the file system too.",
@@ -209,7 +252,7 @@ def _within_group(*, rng, group, volume, mount, **_):
         "scenario": f"{mount} is an ext4 file system on {group}/{volume}, {start} GiB. Its owners have asked "
                     "for more room and the volume group has free space.",
         "requirements": (f"Make the volume {add} MiB larger than it is now, and the file system with it.",
-                         "Existing files are kept."),
+                         "Existing files are kept.", "The volume stays mounted persistently."),
         "constraints": ("The file system stays mounted while you work.",
                         "Do not add disks to the group."),
         "learning": ("Relative and absolute sizes", "Online ext4 growth"),
@@ -220,6 +263,20 @@ def _within_group(*, rng, group, volume, mount, **_):
                                            "fs": "ext4", "mount": mount, "persist": True}]}},
         "reference": [f"sudo lvextend -r -L +{add}M {device}"],
         "verify": (_size_at_least(mount, total_tenths), ("files kept", KEPT.format(mount)), _persistent(mount)),
+        "checks": (
+            c.lv_size(group, volume, start * 1024 + add, area="Relative sizes in lvextend",
+                      skills=("lvm.extend_lv",)),
+            c.fs_fills(mount, group, volume, min_mib=start * 1024 + add, area="Growing file systems",
+                       skills=("fs.grow",)),
+            c.mounted(mount, "ext4", group, volume, weight=0, area="Mounting", skills=("fs.grow",)),
+            c.in_fstab(mount, weight=0, area="/etc/fstab", skills=("fs.grow",)),
+            _persists(mount, "ext4", group, volume, weight=0),
+            _kept(mount, ("lvm.extend_lv", "fs.grow")),
+            c.only_disks(group, ["disk1"], area="Exercise constraints", skills=("lvm.extend_lv",)),
+            c.not_recreated(mount, group, volume, area="Preserving data", skills=("lvm.extend_lv",)),
+            c.unverifiable("stayed-mounted", "The file system stayed mounted while you worked",
+                           "The final state cannot show what was mounted during the work.",
+                           area="Exercise constraints", skills=())),
         "hints": ("Two things must grow: the block device and the file system on it.",
                   "man lvextend: the meaning of + in -L, and --resizefs.", "lvextend with -r.",
                   f"sudo lvextend -r -L +?M {device}"),
@@ -252,6 +309,17 @@ def _short(*, rng, group, volume, mount, scenario, **_):
         "reference": [grow],
         "verify": (_size_at_least(mount, (start + add) * 10), ("files kept", KEPT.format(mount)),
                    _persistent(mount)),
+        "checks": (
+            c.fs_fills(mount, group, volume, area="Growing file systems",
+                       skills=("storage.troubleshoot", "fs.grow")),
+            c.not_shrunk(group, volume, (start + add) * 1024, area="Exercise constraints",
+                         skills=("storage.troubleshoot",)),
+            c.mounted(mount, fs, group, volume, weight=0, area="Mounting", skills=("fs.grow",)),
+            c.in_fstab(mount, weight=0, area="/etc/fstab", skills=("fs.grow",)),
+            _persists(mount, fs, group, volume, weight=0),
+            _kept(mount, ("storage.troubleshoot",)),
+            c.only_disks(group, ["disk1"], area="Exercise constraints", skills=("storage.troubleshoot",)),
+            c.not_recreated(mount, group, volume, area="Preserving data", skills=("storage.troubleshoot",))),
         "hints": ("Ask each layer how big it thinks it is, and find where the numbers stop agreeing.",
                   "lvs, lsblk, df -h; findmnt shows the file system type.",
                   "The tool that grows a file system depends on its type: xfs_growfs or resize2fs.",
