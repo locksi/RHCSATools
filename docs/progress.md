@@ -1,6 +1,6 @@
 # Development progress
 
-**Milestone 1D: implemented and tested under software emulation, awaiting review.**
+**Milestone 1D: approved (implemented and tested under software emulation; not validated on a real host).**
 **Milestone 1C: approved.**
 **Milestone 1B: IMPLEMENTED — AWAITING REAL HOST VALIDATION.**
 
@@ -14,7 +14,7 @@
 | **Planned** | Adaptive planning, live visualizers, timed mock exams, analytics; grading for other categories; topologies C and D |
 | **Blocked** | Real-host validation: needs your Fedora machine |
 
-## Milestone 1D (2026-12-29, awaiting review)
+## Milestone 1D (2026-12-29, approved)
 
 See [grading](grading.md). Screenshots are in [screenshots/](screenshots/), prefixed `1d-`; all come from a
 real AlmaLinux guest.
