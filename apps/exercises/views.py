@@ -103,11 +103,13 @@ def status(request, attempt_id):
     attempt = services.sync(_attempt(request, attempt_id))
     lab = attempt.lab
     job = lab.jobs.first() if lab else None
+    # Looking at the machine changes nothing, and the page must not reload when it ends.
+    working = bool(job and job.is_active and job.operation != "observe")
     data = {"attempt": attempt.status, "setup": attempt.setup_state, "detail": attempt.setup_detail,
             "active_seconds": attempt.active_seconds, "lab": lab.status if lab else "destroyed",
             "lab_label": lab.get_status_display() if lab else "Ended",
-            "busy": bool(job and job.is_active), "progress": job.progress if job and job.is_active else "",
-            "grading": bool(job and job.is_active and job.operation in ("grade", "recover"))}
+            "busy": working, "progress": job.progress if working else "",
+            "grading": working and job.operation in ("grade", "recover")}
     if lab and lab.status != LabEnvironment.Status.DESTROYED:
         data.update(study.idle_state(lab))
     return JsonResponse(data)

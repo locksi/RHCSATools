@@ -73,17 +73,19 @@ def test_the_pictures_follow_a_real_machine(browser, server, real_provider, work
     storage = facts["storage"]
     assert storage["mounts"] is not None and storage["fstab"], "real mount and fstab facts were not collected"
     assert page.locator(".vwarn", has_text="smaller than its logical volume").count() == 1, volume
-    scroll_to_visual(page)
-    shot(page, "05-lvm-live")
     page.click("#ws-expand")
-    page.locator(".vnode-bad").first.click()
+    scroll_to_visual(page)
     shot(page, "06-lvm-mismatch")
+    page.locator(".vnode-bad").first.click()
+    shot(page, "06b-lvm-component-details")
 
     step("grow the file system in the guest and look again")
     mount = next(m["target"] for m in storage["mounts"] if m["target"].startswith(("/srv", "/data", "/mnt")))
     run_in_guest(attempt.lab, f"xfs_growfs {mount}")
     look(page, attempt)
     assert page.locator(".vwarn").count() == 0
+    scroll_to_visual(page)
+    shot(page, "05-lvm-live")
     page.get_by_role("button", name="Before and after").click()
     page.locator("[data-changes] li").first.wait_for()
     assert "Capacity" in page.locator("[data-changes]").inner_text()

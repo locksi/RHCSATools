@@ -19,7 +19,7 @@ from apps.grading import evidence, services
 from apps.grading.models import Evidence, Mistake, ReviewItem, Submission
 from apps.labs import jobs
 from apps.labs import services as labs
-from apps.labs.models import LabEnvironment
+from apps.labs.models import LabEnvironment, LabJob
 from apps.labs.providers.libvirt import LibvirtProvider
 
 pytestmark = pytest.mark.django_db
@@ -323,3 +323,12 @@ def test_states_follow_the_documented_gates():
     assert state(many) == SkillState.MASTERED
     assert state(many, critical=True) == SkillState.NEEDS_REMEDIATION
     assert state([*many, row("failed"), row("failed")]) == SkillState.NEEDS_REMEDIATION
+
+
+def test_looking_at_the_machine_does_not_make_the_page_reload(bench, auth_client, user):
+    attempt = bench("lvm", "new-volume").attempt
+    job = LabJob.objects.create(lab=attempt.lab, owner=user, operation="observe", status=LabJob.Status.RUNNING)
+    url = reverse("exercises:status", args=[attempt.pk])
+    assert auth_client.get(url).json()["busy"] is False
+    LabJob.objects.filter(pk=job.pk).update(operation="reset")
+    assert auth_client.get(url).json()["busy"] is True
