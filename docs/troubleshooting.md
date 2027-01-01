@@ -1,6 +1,12 @@
 # Troubleshooting the lab host
 
-Start with these three:
+Start with the preflight, which points at the failing part:
+
+```bash
+sudo python3 tools/preflight.py
+```
+
+Then these three:
 
 ```bash
 sudo labd-admin check
@@ -37,6 +43,15 @@ journalctl -u rhcsa-worker -n 100 --no-pager
 | Every submission errors right after an upgrade | labd is older than the application (no `collect_facts`): restart `rhcsa-labd` |
 | Persistence "error" | No login prompt within `RHCSA_BOOT_TIMEOUT_SECONDS`; look at the console, raise it on slow hosts |
 | Grading stays queued | The worker is not running: `systemctl status rhcsa-worker` |
+
+## Visualizers and adaptive features
+
+| Symptom | Likely cause and fix |
+|---|---|
+| "Look at the machine" stays on "Reading" | The worker is not running, or another job holds the lab |
+| Map shows "mount state unknown" | The observation predates the upgrade, or labd was not reinstalled: look again |
+| Picture labelled "Stale" | The machine was reset or restored since that observation: look again |
+| `migrate` fails after a rollback | Restore the database dump taken with the older code (see deployment.md) |
 
 ## Cleanup
 

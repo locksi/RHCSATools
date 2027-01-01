@@ -3,9 +3,29 @@
 Status: **the Fedora installer and units are untested on Fedora.** The development steps and a production-mode run (PostgreSQL, Uvicorn) were executed on Ubuntu
 24.04. **The Fedora, systemd and Nginx steps have not been run yet.**
 
+## Preflight
+
+After installing (and after every upgrade), run one command from the checkout:
+
+```bash
+sudo python3 tools/preflight.py
+```
+
+It reports every check as PASS, FAIL, WARNING or NOT TESTED and changes nothing. NOT TESTED means the
+check did not run (no root, no service yet, or it needs a virtual machine): it is not a pass. It covers CPU
+virtualization, KVM, libvirt, QEMU, memory, disk, packages, SELinux and today's denials, the Nginx
+WebSocket block, services, Django settings, PostgreSQL, migrations, the job queue, labd and registered
+images. Guest agent and checkpoint/restore need a machine, so only the integration run verifies them:
+
+```bash
+sudo python3 tools/preflight.py --integration
+```
+
+That runs `tools/virtualization_test.sh`, which creates and destroys its own test machines.
+
 ## Check the host first
 
-Read-only; it installs and changes nothing. Connecting to libvirt may start its socket-activated daemon.
+Before installing anything, the smaller host assessment. Read-only; it installs and changes nothing. Connecting to libvirt may start its socket-activated daemon.
 
 ```bash
 python3 tools/host_readiness.py --output readiness.json
@@ -206,6 +226,61 @@ changes or settings are needed: the collector is sent into the guest when gradin
 
 Grading needs the background worker (as in production); with inline jobs, as in development settings, the
 Submit request waits for the whole grading, including a reboot.
+
+## Upgrading to 1E
+
+Take a backup and note the running commit before anything else (you need both to roll back):
+
+```bash
+pg_dump -h 127.0.0.1 -U rhcsa -Fc rhcsa > rhcsa-before-1e.dump
+```
+
+```bash
+git rev-parse HEAD
+```
+
+Then stop the services, end running labs, pull, and update. The database gains columns and tables
+(`accounts 0002`, `exercises 0003` and `0004`, `grading 0002` and `0003`); no packages or image changes are
+needed. labd must be reinstalled, because the collector and the exercise setup are part of it.
+
+```bash
+sudo systemctl stop rhcsa-web rhcsa-worker
+```
+
+```bash
+git pull
+```
+
+```bash
+sudo ./deploy/install-labd.sh
+```
+
+Reinstall requirements, then run `migrate`, `import_curriculum` and `collectstatic` as in "Application"
+above, start both services and run the preflight.
+
+## Rolling back
+
+Put the code and the database back together; an older application must not run against the newer schema.
+Study recorded after the backup is lost.
+
+```bash
+sudo systemctl stop rhcsa-web rhcsa-worker
+```
+
+```bash
+git checkout <the commit you noted>
+```
+
+```bash
+sudo -u postgres pg_restore --clean --if-exists -d rhcsa rhcsa-before-1e.dump
+```
+
+```bash
+sudo ./deploy/install-labd.sh
+```
+
+Run `collectstatic`, start the services, and run the preflight. `pg_restore --clean` removes only objects that
+are in the dump; the extra 1E tables stay unused and are harmless.
 
 ## Updating
 

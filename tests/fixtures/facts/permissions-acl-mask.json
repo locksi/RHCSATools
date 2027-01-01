@@ -1,0 +1,314 @@
+{
+ "baseline": {
+  "access": {
+   "brian r /srv/quotes-finance/notes.md ": false,
+   "brian w /srv/quotes-finance/notes.md ": false,
+   "carla r /srv/quotes-finance/notes.md ": false,
+   "elena r /srv/quotes-finance/notes.md ": false,
+   "elena w /srv/quotes-finance/notes.md ": false
+  },
+  "boot_id": "ead9008d-b9c3-446f-83c5-b8ca3d4b009a",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/quotes-finance": {
+    "acl": [
+     "user:brian:--x",
+     "mask::r-x"
+    ],
+    "default_acl": [],
+    "exists": true,
+    "group": "finance",
+    "mode": 488,
+    "owner": "devon",
+    "type": "dir"
+   },
+   "/srv/quotes-finance/notes.md": {
+    "acl": [
+     "user:brian:r--",
+     "mask::---"
+    ],
+    "default_acl": [],
+    "exists": true,
+    "group": "finance",
+    "mode": 384,
+    "owner": "devon",
+    "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "users": {
+   "brian": {
+    "exists": true,
+    "groups": [
+     "brian"
+    ],
+    "primary": "brian",
+    "uid": 1003
+   },
+   "elena": {
+    "exists": true,
+    "groups": [
+     "elena",
+     "finance"
+    ],
+    "primary": "elena",
+    "uid": 1004
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 3,
+ "scenario": "acl-mask",
+ "seed": 7,
+ "states": {
+  "reference": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/quotes-finance/notes.md ": true,
+      "brian w /srv/quotes-finance/notes.md ": false,
+      "carla r /srv/quotes-finance/notes.md ": false,
+      "elena r /srv/quotes-finance/notes.md ": true,
+      "elena w /srv/quotes-finance/notes.md ": false
+     },
+     "boot_id": "ead9008d-b9c3-446f-83c5-b8ca3d4b009a",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/quotes-finance": {
+       "acl": [
+        "user:brian:--x",
+        "mask::r-x"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "finance",
+       "mode": 488,
+       "owner": "devon",
+       "type": "dir"
+      },
+      "/srv/quotes-finance/notes.md": {
+       "acl": [
+        "user:brian:r--",
+        "mask::r--"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "finance",
+       "mode": 416,
+       "owner": "devon",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "elena": {
+       "exists": true,
+       "groups": [
+        "elena",
+        "finance"
+       ],
+       "primary": "elena",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "access:brian r /srv/quotes-finance/notes.md ": "pass",
+    "access:brian w /srv/quotes-finance/notes.md ": "pass",
+    "access:carla r /srv/quotes-finance/notes.md ": "pass",
+    "access:elena r /srv/quotes-finance/notes.md ": "pass",
+    "access:elena w /srv/quotes-finance/notes.md ": "pass",
+    "data:/srv/quotes-finance/notes.md": "pass",
+    "groups:brian": "pass",
+    "groups:elena": "pass",
+    "no-other": "pass",
+    "owner:/srv/quotes-finance/notes.md": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/quotes-finance/notes.md ": false,
+      "brian w /srv/quotes-finance/notes.md ": false,
+      "carla r /srv/quotes-finance/notes.md ": false,
+      "elena r /srv/quotes-finance/notes.md ": false,
+      "elena w /srv/quotes-finance/notes.md ": false
+     },
+     "boot_id": "ead9008d-b9c3-446f-83c5-b8ca3d4b009a",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/quotes-finance": {
+       "acl": [
+        "user:brian:--x",
+        "mask::r-x"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "finance",
+       "mode": 488,
+       "owner": "devon",
+       "type": "dir"
+      },
+      "/srv/quotes-finance/notes.md": {
+       "acl": [
+        "user:brian:r--",
+        "mask::---"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "finance",
+       "mode": 384,
+       "owner": "devon",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "elena": {
+       "exists": true,
+       "groups": [
+        "elena",
+        "finance"
+       ],
+       "primary": "elena",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "access:brian r /srv/quotes-finance/notes.md ": "fail",
+    "access:brian w /srv/quotes-finance/notes.md ": "pass",
+    "access:carla r /srv/quotes-finance/notes.md ": "pass",
+    "access:elena r /srv/quotes-finance/notes.md ": "fail",
+    "access:elena w /srv/quotes-finance/notes.md ": "pass",
+    "data:/srv/quotes-finance/notes.md": "pass",
+    "groups:brian": "pass",
+    "groups:elena": "pass",
+    "no-other": "pass",
+    "owner:/srv/quotes-finance/notes.md": "pass"
+   },
+   "status": "graded"
+  },
+  "write granted": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/quotes-finance/notes.md ": true,
+      "brian w /srv/quotes-finance/notes.md ": true,
+      "carla r /srv/quotes-finance/notes.md ": false,
+      "elena r /srv/quotes-finance/notes.md ": true,
+      "elena w /srv/quotes-finance/notes.md ": false
+     },
+     "boot_id": "ead9008d-b9c3-446f-83c5-b8ca3d4b009a",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/quotes-finance": {
+       "acl": [
+        "user:brian:--x",
+        "mask::r-x"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "finance",
+       "mode": 488,
+       "owner": "devon",
+       "type": "dir"
+      },
+      "/srv/quotes-finance/notes.md": {
+       "acl": [
+        "user:brian:rw-",
+        "mask::rw-"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "finance",
+       "mode": 432,
+       "owner": "devon",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "elena": {
+       "exists": true,
+       "groups": [
+        "elena",
+        "finance"
+       ],
+       "primary": "elena",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "access:brian r /srv/quotes-finance/notes.md ": "pass",
+    "access:brian w /srv/quotes-finance/notes.md ": "fail",
+    "access:carla r /srv/quotes-finance/notes.md ": "pass",
+    "access:elena r /srv/quotes-finance/notes.md ": "pass",
+    "access:elena w /srv/quotes-finance/notes.md ": "pass",
+    "data:/srv/quotes-finance/notes.md": "pass",
+    "groups:brian": "pass",
+    "groups:elena": "pass",
+    "no-other": "pass",
+    "owner:/srv/quotes-finance/notes.md": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}
