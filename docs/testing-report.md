@@ -61,11 +61,12 @@ RHCSA_VIRT_TESTS=1 RHCSA_VIRT_IMAGE_FILE=/path/to/image.qcow2 .venv/bin/python -
 
 | Run | Result |
 |---|---|
-| All tests except virtualization, SQLite | 552 passed, 4 PostgreSQL-only skipped (before the last two small fixes) |
+| All tests except virtualization, SQLite | 552 passed, 4 PostgreSQL-only skipped (before the last small fixes) |
 | All tests except virtualization, PostgreSQL | 557 passed |
 | `ruff check .`, `makemigrations --check` | clean |
 | Every scenario on a real AlmaLinux 10.3 guest: untouched fails, partial or wrong states fail, reference passes | 33 of 33 (12 original, 21 new), over several runs |
 | Browser with real guests: grading; terminal | 1 passed; 1 passed |
+| Real guests: lab lifecycle and network isolation | 2 passed |
 | Browser with real guests: visualizers | 1 passed: observed LVM mismatch and repair, view after reboot, predicted access equal to the guest's own answers, mobile width |
 | Preflight inside the development container | 17 pass, 8 fail, 11 warning, 10 not tested; there are no Fedora services here |
 
