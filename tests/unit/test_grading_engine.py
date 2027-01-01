@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from apps.exercises import checks
 from apps.exercises.families import FAMILIES, generate
 from apps.grading import engine, schema
 from labd import guest
@@ -121,3 +122,19 @@ def test_the_collector_reads_without_changing(tmp_path):
     assert facts["paths"][str(tmp_path / "gone")] == {"exists": False}
     assert facts["users"]["root"]["exists"] and not facts["users"]["nobody-here"]["exists"]
     assert before == (target.stat().st_mtime_ns, target.stat().st_mode)
+
+
+def test_data_on_an_unmounted_volume_is_not_called_destroyed():
+    check = checks.contents("/srv/x/f", "abc", volume=("/srv/x", "vg", "lv"))
+    volume = {"vg": "vg", "lv": "lv", "dm": "/dev/dm-0"}
+
+    def judge(lvs, mounted, device="/dev/dm-0", entry=None):
+        facts = {"storage": {"lvs": lvs}, "mounts": {"/srv/x": {"mounted": mounted, "device": device}},
+                 "paths": {"/srv/x/f": entry or {"exists": False}}}
+        return check.test(facts, {})[0]
+
+    assert judge([volume], mounted=False) is None
+    assert judge([volume], mounted=True, device="/dev/dm-1") is None  # another volume is mounted there
+    assert judge([volume], mounted=True) is False  # the right volume, and the file is gone
+    assert judge([], mounted=False) is False  # the volume itself is gone
+    assert judge([volume], mounted=True, entry={"exists": True, "type": "file", "sha256": "abc"}) is True

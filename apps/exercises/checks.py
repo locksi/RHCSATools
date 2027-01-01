@@ -204,8 +204,18 @@ def memberships(user, groups, exact=True, **meta):
                  explanation="usermod -G replaces the supplementary group list; appending needs -a as well.", **meta)
 
 
-def contents(path, sha256, **meta):
+def contents(path, sha256, volume=None, **meta):
+    """volume is (mount, group, name) for a file that lives on its own file system: it can only be read
+    while that volume is the one mounted there. A volume that no longer exists has lost the data."""
     def test(facts, _):
+        if volume:
+            mount, group, name = volume
+            found = _lv(facts, group, name)
+            if found is None:
+                return False, f"the volume {group}/{name} no longer exists"
+            live = facts["mounts"][mount]
+            if not live["mounted"] or live["device"] != found["dm"]:
+                return None, f"cannot look: {group}/{name} is not what is mounted on {mount}"
         entry = _path(facts, path)
         if not entry["exists"] or entry["type"] != "file":
             return False, f"{path} is gone"
@@ -214,8 +224,9 @@ def contents(path, sha256, **meta):
 
     meta.setdefault("weight", 0)
     meta.setdefault("critical", True)
+    needs = {"paths": [path], **({"mounts": [volume[0]], **STORE} if volume else {})}
     return Check(key=f"data:{path}", requirement=f"The data in {path} is preserved", expected="unchanged contents",
-                 test=test, needs={"paths": [path]}, concept="data preservation",
+                 test=test, needs=needs, concept="data preservation",
                  explanation="Administration tasks should leave existing data intact.", **meta)
 
 

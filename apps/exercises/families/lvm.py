@@ -103,8 +103,9 @@ def generate(level: int, scenario: str, seed: int) -> Exercise:
 DATA_SHA256 = hashlib.sha256(b"Exercise data: keep me.\n").hexdigest()
 
 
-def _kept(mount, skills):
-    return c.contents(f"{mount}/important.txt", DATA_SHA256, area="Preserving data", skills=skills)
+def _kept(mount, group, volume, skills):
+    return c.contents(f"{mount}/important.txt", DATA_SHA256, volume=(mount, group, volume), area="Preserving data",
+                      skills=skills)
 
 
 def _persists(mount, fs, group, volume, **meta):
@@ -239,7 +240,7 @@ def _add_disk(*, rng, group, volume, mount, **_):
             c.mounted(mount, "xfs", group, volume, weight=0, area="Mounting", skills=("fs.grow",)),
             c.in_fstab(mount, weight=0, area="/etc/fstab", skills=("fs.grow",)),
             _persists(mount, "xfs", group, volume, weight=0),
-            _kept(mount, ("lvm.extend_lv", "fs.grow")),
+            _kept(mount, group, volume, ("lvm.extend_lv", "fs.grow")),
             c.not_recreated(mount, group, volume, area="Preserving data", skills=("lvm.extend_lv",))),
         "hints": ("How much room does the group have? Capacity is added one layer at a time.",
                   "vgs and pvs; man vgextend and man lvextend (look for --resizefs).",
@@ -280,7 +281,7 @@ def _within_group(*, rng, group, volume, mount, **_):
             c.mounted(mount, "ext4", group, volume, weight=0, area="Mounting", skills=("fs.grow",)),
             c.in_fstab(mount, weight=0, area="/etc/fstab", skills=("fs.grow",)),
             _persists(mount, "ext4", group, volume, weight=0),
-            _kept(mount, ("lvm.extend_lv", "fs.grow")),
+            _kept(mount, group, volume, ("lvm.extend_lv", "fs.grow")),
             c.only_disks(group, ["disk1"], area="Exercise constraints", skills=("lvm.extend_lv",)),
             c.not_recreated(mount, group, volume, area="Preserving data", skills=("lvm.extend_lv",)),
             c.unverifiable("stayed-mounted", "The file system stayed mounted while you worked",
@@ -326,7 +327,7 @@ def _short(*, rng, group, volume, mount, scenario, **_):
             c.mounted(mount, fs, group, volume, weight=0, area="Mounting", skills=("fs.grow",)),
             c.in_fstab(mount, weight=0, area="/etc/fstab", skills=("fs.grow",)),
             _persists(mount, fs, group, volume, weight=0),
-            _kept(mount, ("storage.troubleshoot",)),
+            _kept(mount, group, volume, ("storage.troubleshoot",)),
             c.only_disks(group, ["disk1"], area="Exercise constraints", skills=("storage.troubleshoot",)),
             c.not_recreated(mount, group, volume, area="Preserving data", skills=("storage.troubleshoot",))),
         "hints": ("Ask each layer how big it thinks it is, and find where the numbers stop agreeing.",
@@ -431,7 +432,7 @@ def _mount_existing(*, rng, group, volume, mount, **_):
             c.fstab_options(mount, ("noexec", "nodev"), area="Mount options", skills=("fs.fstab",)),
             c.live_options(mount, ("noexec", "nodev"), area="Mount options", skills=("fs.mount",)),
             _persists(mount, fs, group, volume),
-            _kept(mount, ("fs.mount",)),
+            _kept(mount, group, volume, ("fs.mount",)),
             c.same_volumes(group, [volume], area="Preserving data", skills=("fs.mount",))),
         "hints": ("Look at what is already on the volume before doing anything to it.",
                   "blkid or lsblk -f; man 5 fstab and man mount (noexec, nodev).",
@@ -504,7 +505,7 @@ def _migrate(*, rng, group, volume, mount, **_):
                             skills=("lvm.pv", "lvm.vg")),
             c.mounted(mount, fs, group, volume, weight=0, area="Mounting", skills=("storage.troubleshoot",)),
             _persists(mount, fs, group, volume, weight=0),
-            _kept(mount, ("storage.troubleshoot",)),
+            _kept(mount, group, volume, ("storage.troubleshoot",)),
             c.not_recreated(mount, group, volume, area="Preserving data", skills=("storage.troubleshoot",))),
         "hints": ("Data can be moved while it is in use, as long as there is somewhere for it to go.",
                   "man vgextend, pvmove, vgreduce, pvremove.", "Add the new disk, move, remove the old one.",
@@ -547,7 +548,8 @@ def _retire(*, rng, group, volume, mount, **_):
             c.fs_fills(mount, group, volume, min_mib=target, area="Growing file systems", skills=("fs.grow",)),
             c.mounted(mount, fs, group, volume, weight=0, area="Mounting", skills=("fs.grow",)),
             _persists(mount, fs, group, volume, weight=0),
-            c.contents(f"{mount}/important.txt", _data("live"), area="Preserving data", skills=("lvm.lv",)),
+            c.contents(f"{mount}/important.txt", _data("live"), volume=(mount, group, volume), area="Preserving data",
+                       skills=("lvm.lv",)),
             c.only_disks(group, ["disk2"], area="Exercise constraints", skills=("lvm.extend_lv",)),
             c.same_volumes(group, [volume], area="Preserving data", skills=("lvm.lv",))),
         "hints": ("Undo the layers of the old volume in the reverse order they were built.",
@@ -589,7 +591,7 @@ def _partition_extend(*, rng, group, volume, mount, **_):
             c.fs_fills(mount, group, volume, min_mib=target, area="Growing file systems", skills=("fs.grow",)),
             c.mounted(mount, "ext4", group, volume, weight=0, area="Mounting", skills=("fs.grow",)),
             _persists(mount, "ext4", group, volume, weight=0),
-            _kept(mount, ("lvm.extend_lv",)),
+            _kept(mount, group, volume, ("lvm.extend_lv",)),
             c.not_recreated(mount, group, volume, area="Preserving data", skills=("lvm.extend_lv",))),
         "hints": ("Capacity is added bottom up: partition, physical volume, group, volume, file system.",
                   "man parted, vgextend, lvextend.", "parted, vgextend on the partition, lvextend -r.",
@@ -621,7 +623,7 @@ def _bad_fstab(*, rng, group, volume, mount, **_):
             c.mounted(mount, fs, group, volume, area="Diagnosing mounts", skills=("storage.troubleshoot",)),
             c.in_fstab(mount, weight=0, area="/etc/fstab", skills=("fs.fstab",)),
             _persists(mount, fs, group, volume),
-            _kept(mount, ("storage.troubleshoot",)),
+            _kept(mount, group, volume, ("storage.troubleshoot",)),
             c.same_volumes(group, [volume], area="Preserving data", skills=("storage.troubleshoot",))),
         "hints": ("Compare what the line says with what is really on the volume.",
                   "mount -a shows the error; blkid shows the file system type; man 5 fstab.",
@@ -654,7 +656,7 @@ def _lost_mount(*, rng, group, volume, mount, **_):
                       skills=("storage.troubleshoot", "lvm.concepts")),
             c.in_fstab(mount, area="/etc/fstab", skills=("fs.fstab",)),
             _persists(mount, fs, group, volume),
-            _kept(mount, ("storage.troubleshoot",)),
+            _kept(mount, group, volume, ("storage.troubleshoot",)),
             c.only_disks(group, ["disk1"], area="Preserving data", skills=("storage.troubleshoot",))),
         "hints": ("Files do not vanish with an empty mount point. Where would they be?",
                   "lsblk -f, pvs, vgs, lvs -o +lv_active; man vgchange.",
@@ -695,8 +697,8 @@ def _swapped(*, rng, group, volume, mount, **_):
                 c.mounted(where, "ext4", group, name, key=f"mounted:{where}", area="Mounting",
                           skills=("storage.troubleshoot", "fs.mount")),
                 _persists_at(where, "ext4", group, name),
-                c.contents(f"{where}/important.txt", _data(marker), weight=0, area="Preserving data",
-                           skills=("storage.troubleshoot",)))
+                c.contents(f"{where}/important.txt", _data(marker), volume=(where, group, name), weight=0,
+                           area="Preserving data", skills=("storage.troubleshoot",)))
         ) + (c.same_volumes(group, [volume, other_volume], area="Preserving data",
                             skills=("storage.troubleshoot",)),),
         "hints": ("Find out what is really mounted where, and what fstab says.",
@@ -731,7 +733,7 @@ def _read_only(*, rng, group, volume, mount, **_):
             c.mounted(mount, fs, group, volume, area="Mount options", skills=("storage.troubleshoot", "fs.mount")),
             c.fstab_options(mount, unwanted=("ro",), area="/etc/fstab", skills=("fs.fstab",)),
             _persists(mount, fs, group, volume),
-            _kept(mount, ("storage.troubleshoot",)),
+            _kept(mount, group, volume, ("storage.troubleshoot",)),
             c.not_recreated(mount, group, volume, area="Preserving data", skills=("storage.troubleshoot",))),
         "hints": ("Ask the system how it is mounted before suspecting damage.",
                   "findmnt shows the options; man mount (ro, rw, remount).",
@@ -776,7 +778,7 @@ def _partition_swap(*, rng, group, volume, mount, **_):
             c.pv_is_partition(group, "disk2", part * 1024, area="GPT partitions",
                               skills=("storage.gpt", "lvm.vg", "storage.devices")),
             c.mounted(mount, "ext4", group, volume, weight=0, area="Mounting", skills=("lvm.vg",)),
-            _kept(mount, ("lvm.vg",)),
+            _kept(mount, group, volume, ("lvm.vg",)),
             c.same_volumes(group, [volume], area="Preserving data", skills=("lvm.vg",))),
         "hints": ("One partition table, two partitions, two quite different uses.",
                   "man parted (mkpart), mkswap, swapon, vgextend.",
