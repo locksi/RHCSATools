@@ -55,6 +55,7 @@ def look(page, attempt):
     deadline = time.monotonic() + 300
     while attempt.observations.count() == before and time.monotonic() < deadline:
         time.sleep(2)
+    page.locator("#visual:not([hx-get])").wait_for()  # the panel polls until the job is over
     page.locator("[data-source]", has_text="Observed at").wait_for()
     return Observation.objects.filter(attempt=attempt).first().facts
 
@@ -65,6 +66,10 @@ def scroll_to_visual(page):
 
 def test_the_pictures_follow_a_real_machine(browser, server, real_provider, worker, user, curriculum):  # noqa: F811
     page = sign_in(browser, server[0].url, "learner")
+    blocked = []
+    page.expose_function("reportBlocked", blocked.append)
+    page.add_init_script("document.addEventListener('securitypolicyviolation', e => window.reportBlocked("
+                         "[e.violatedDirective, e.sourceFile, e.lineNumber, e.target.outerHTML?.slice(0, 300)]))")
 
     step("LVM: a volume larger than its file system, as observed")
     attempt = start(page, user, "lvm", 3, "xfs-short")
@@ -116,14 +121,17 @@ def test_the_pictures_follow_a_real_machine(browser, server, real_provider, work
     checked = 0
     for key, actual in list(facts["access"].items()):
         parts = key.split(" ")
-        if len(parts) != 3 or actual is None:
+        if len(parts) != 4 or parts[3] or actual is None:  # the fourth part names a group left out
             continue
-        name, op, target = parts
+        name, op, target = parts[:3]
+        if target not in facts["paths"]:
+            continue
         body = page.request.get(reverse("exercises:visual", args=[attempt.pk]),
                                 params={"state": "current", "user": name, "op": op, "path": target},
                                 headers={"HX-Request": "true"}).text()
         predicted = "allowed" if 'data-verdict="allowed"' in body else "denied"
         assert predicted == ("allowed" if actual else "denied"), (key, body[-1500:])
+        assert f"Verified on the machine: {predicted}" in body, key
         checked += 1
     assert checked >= 2
     page.locator(".vask").scroll_into_view_if_needed()
@@ -140,4 +148,4 @@ def test_the_pictures_follow_a_real_machine(browser, server, real_provider, work
     page.locator(".vperm").first.wait_for()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     shot(page, "14-mobile-workspace")
-    assert not page.problems, page.problems
+    assert not page.problems, (page.problems, blocked)

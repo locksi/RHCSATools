@@ -73,7 +73,8 @@ def _permissions(facts, params):
             obj[field] = value
     info = users.get(user, {})
     verdict = dac.evaluate(user, info.get("groups", []), chain, op)
-    actual = None if changed else (facts.get("access") or {}).get(f"{user} {op} {target}")
+    # The collector's key ends with the group left out of the test, empty here.
+    actual = None if changed else (facts.get("access") or {}).get(" ".join((user, op, target, "")))
     return {
         "objects": [dict(path=p, **dac.matrix(facts["paths"][p])) for p in sorted(paths)],
         "missing": [p for p, o in facts["paths"].items() if not o.get("exists")],

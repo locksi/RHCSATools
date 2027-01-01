@@ -1,7 +1,7 @@
 """The two pictures: they must show what is there, and say so when they do not know."""
 import pytest
 
-from apps.exercises import dac
+from apps.exercises import dac, visual_panel
 from apps.grading import visual
 
 GIB = 1024 ** 3
@@ -100,3 +100,12 @@ def test_before_and_after_names_what_changed():
     rows = visual.changes(visual.lvm(storage(2, 2)), visual.lvm(storage(4, 4)))
     changed = {r["what"]: r["details"] for r in rows}
     assert "2.00 GiB → 4.00 GiB" in changed["LV data"]
+
+
+def test_the_machines_own_answer_is_shown_beside_the_prediction():
+    key = "ann r /srv/f "  # as labd.collector.access_key writes it; importing that module runs it
+    facts = {"paths": {"/srv/f": obj("/srv/f", 0o644, kind="file")}, "users": {"ann": {"exists": True, "groups": []}},
+             "access": {key: True}}
+    params = {"path": "/srv/f", "user": "ann", "op": "r"}
+    assert visual_panel._permissions(facts, params)["actual"] is True
+    assert visual_panel._permissions(facts, {**params, "mode": "0600"})["actual"] is None  # a hypothetical
