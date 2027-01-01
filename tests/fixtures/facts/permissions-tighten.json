@@ -1,15 +1,77 @@
 {
  "baseline": {
   "access": {},
-  "boot_id": "60a5db2d-009f-49e2-99b4-54de54877d7e",
+  "boot_id": "be3723c7-aa3d-463b-abdd-f94cf8f201cc",
   "groups": {},
   "mounts": {},
+  "parents": {
+   "/srv/budget-analytics": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    }
+   ],
+   "/srv/budget-analytics/summary.txt": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "research",
+     "group_obj": "rwx",
+     "mode": 511,
+     "owner": "root",
+     "path": "/srv/budget-analytics",
+     "type": "dir"
+    }
+   ]
+  },
   "paths": {
    "/srv/budget-analytics": {
     "acl": [],
     "default_acl": [],
     "exists": true,
     "group": "research",
+    "group_obj": "rwx",
     "mode": 511,
     "owner": "root",
     "type": "dir"
@@ -19,6 +81,7 @@
     "default_acl": [],
     "exists": true,
     "group": "research",
+    "group_obj": "rw-",
     "mode": 438,
     "owner": "root",
     "sha256": "2c987db183b709049c3dd8ed9d93023264785749dbdff1b98c54b32623e3284a",
@@ -39,15 +102,77 @@
    "facts": [
     {
      "access": {},
-     "boot_id": "60a5db2d-009f-49e2-99b4-54de54877d7e",
+     "boot_id": "be3723c7-aa3d-463b-abdd-f94cf8f201cc",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/budget-analytics": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/budget-analytics/summary.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "analytics",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "brian",
+        "path": "/srv/budget-analytics",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/budget-analytics": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "analytics",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "brian",
        "type": "dir"
@@ -57,6 +182,7 @@
        "default_acl": [],
        "exists": true,
        "group": "analytics",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "brian",
        "sha256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1",
@@ -86,15 +212,77 @@
    "facts": [
     {
      "access": {},
-     "boot_id": "60a5db2d-009f-49e2-99b4-54de54877d7e",
+     "boot_id": "be3723c7-aa3d-463b-abdd-f94cf8f201cc",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/budget-analytics": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/budget-analytics/summary.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "analytics",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "brian",
+        "path": "/srv/budget-analytics",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/budget-analytics": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "analytics",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "brian",
        "type": "dir"
@@ -104,6 +292,7 @@
        "default_acl": [],
        "exists": true,
        "group": "analytics",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "brian",
        "sha256": "2c987db183b709049c3dd8ed9d93023264785749dbdff1b98c54b32623e3284a",
@@ -133,15 +322,77 @@
    "facts": [
     {
      "access": {},
-     "boot_id": "60a5db2d-009f-49e2-99b4-54de54877d7e",
+     "boot_id": "be3723c7-aa3d-463b-abdd-f94cf8f201cc",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/budget-analytics": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/budget-analytics/summary.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "research",
+        "group_obj": "rwx",
+        "mode": 511,
+        "owner": "root",
+        "path": "/srv/budget-analytics",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/budget-analytics": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "research",
+       "group_obj": "rwx",
        "mode": 511,
        "owner": "root",
        "type": "dir"
@@ -151,6 +402,7 @@
        "default_acl": [],
        "exists": true,
        "group": "research",
+       "group_obj": "rw-",
        "mode": 438,
        "owner": "root",
        "sha256": "2c987db183b709049c3dd8ed9d93023264785749dbdff1b98c54b32623e3284a",

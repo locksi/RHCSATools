@@ -4,15 +4,77 @@
    "brian r /srv/handover-audit/runbook.md ": false,
    "hector r /srv/handover-audit/runbook.md ": false
   },
-  "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+  "boot_id": "e56dffe9-77e6-4831-887f-4082179679a7",
   "groups": {},
   "mounts": {},
+  "parents": {
+   "/srv/handover-audit": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    }
+   ],
+   "/srv/handover-audit/runbook.md": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "audit",
+     "group_obj": "r-x",
+     "mode": 488,
+     "owner": "alice",
+     "path": "/srv/handover-audit",
+     "type": "dir"
+    }
+   ]
+  },
   "paths": {
    "/srv/handover-audit": {
     "acl": [],
     "default_acl": [],
     "exists": true,
     "group": "audit",
+    "group_obj": "r-x",
     "mode": 488,
     "owner": "alice",
     "type": "dir"
@@ -22,6 +84,7 @@
     "default_acl": [],
     "exists": true,
     "group": "audit",
+    "group_obj": "r--",
     "mode": 416,
     "owner": "alice",
     "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
@@ -55,15 +118,77 @@
       "brian r /srv/handover-audit/runbook.md ": true,
       "hector r /srv/handover-audit/runbook.md ": false
      },
-     "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+     "boot_id": "e56dffe9-77e6-4831-887f-4082179679a7",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/handover-audit": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/handover-audit/runbook.md": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "alice",
+        "path": "/srv/handover-audit",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/handover-audit": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "alice",
        "type": "dir"
@@ -73,6 +198,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "alice",
        "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
@@ -118,15 +244,77 @@
       "brian r /srv/handover-audit/runbook.md ": true,
       "hector r /srv/handover-audit/runbook.md ": false
      },
-     "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+     "boot_id": "e56dffe9-77e6-4831-887f-4082179679a7",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/handover-audit": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/handover-audit/runbook.md": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "alice",
+        "path": "/srv/handover-audit",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/handover-audit": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "alice",
        "type": "dir"
@@ -136,6 +324,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "alice",
        "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
@@ -180,15 +369,77 @@
       "brian r /srv/handover-audit/runbook.md ": true,
       "hector r /srv/handover-audit/runbook.md ": false
      },
-     "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+     "boot_id": "e56dffe9-77e6-4831-887f-4082179679a7",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/handover-audit": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/handover-audit/runbook.md": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "alice",
+        "path": "/srv/handover-audit",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/handover-audit": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "alice",
        "type": "dir"
@@ -198,6 +449,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "alice",
        "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",
@@ -243,15 +495,77 @@
       "brian r /srv/handover-audit/runbook.md ": false,
       "hector r /srv/handover-audit/runbook.md ": false
      },
-     "boot_id": "383f70fe-e619-4782-9227-0dfcf6a2ccc2",
+     "boot_id": "e56dffe9-77e6-4831-887f-4082179679a7",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/handover-audit": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/handover-audit/runbook.md": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "alice",
+        "path": "/srv/handover-audit",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/handover-audit": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "alice",
        "type": "dir"
@@ -261,6 +575,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "alice",
        "sha256": "417381cdc6dd8ce10d04f352f0fbfb39b51caf8cb1d16298339eca9dfc6b74e1",

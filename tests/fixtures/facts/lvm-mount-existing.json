@@ -230,6 +230,1037 @@
  "scenario": "mount-existing",
  "seed": 7,
  "states": {
+  "mounted by hand": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "e228cd4d-90dd-406e-a467-9808937d5e24",
+     "groups": {},
+     "mounts": {
+      "/srv/repo": {
+       "device": "/dev/dm-0",
+       "fstab": false,
+       "fstab_options": "",
+       "fstab_source": "",
+       "fstype": "xfs",
+       "mounted": true,
+       "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+       "size": 2080374784,
+       "source": "/dev/mapper/vgdata-lvreports",
+       "uuid": "672e931a-6c2f-4548-a908-e42e46b066a3"
+      }
+     },
+     "parents": {
+      "/srv/repo/important.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv/repo",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/repo/important.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "group_obj": "r--",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vgdata-lvreports",
+        "parent": "vdb",
+        "pttype": "",
+        "serial": "",
+        "size": 2147483648,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvreports",
+        "size": 2147483648,
+        "uuid": "2Vr5C9-1VA4-CKxe-27uC-U1wv-os6G-K7YaEa",
+        "vg": "vgdata"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483329536
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 2080374784,
+        "source": "/dev/mapper/vgdata-lvreports",
+        "target": "/srv/repo",
+        "used": 73719808
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgdata"
+       }
+      ],
+      "swaps": [],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 8585740288,
+        "uuid": "YG5nzS-VV62-wfuJ-hfWo-Pyvh-9VZH-8LpywK",
+        "vg": "vgdata"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "boot_id": "bf703f0d-4bf8-4e9e-956c-87ec96776438",
+     "groups": {},
+     "mounts": {
+      "/srv/repo": {
+       "fstab": false,
+       "fstab_options": "",
+       "fstab_source": "",
+       "mounted": false
+      }
+     },
+     "parents": {
+      "/srv/repo/important.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv/repo",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/repo/important.txt": {
+       "exists": false
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vgdata-lvreports",
+        "parent": "vdb",
+        "pttype": "",
+        "serial": "",
+        "size": 2147483648,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvreports",
+        "size": 2147483648,
+        "uuid": "2Vr5C9-1VA4-CKxe-27uC-U1wv-os6G-K7YaEa",
+        "vg": "vgdata"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483509760
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgdata"
+       }
+      ],
+      "swaps": [],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 8585740288,
+        "uuid": "YG5nzS-VV62-wfuJ-hfWo-Pyvh-9VZH-8LpywK",
+        "vg": "vgdata"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "temporary",
+   "possible": 6,
+   "results": {
+    "data:/srv/repo/important.txt": "pass",
+    "fstab": "fail",
+    "fstab-options": "fail",
+    "fstab-uuid": "fail",
+    "live-options": "fail",
+    "mounted": "pass",
+    "persisted": "fail",
+    "same-volumes": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 12,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "bf703f0d-4bf8-4e9e-956c-87ec96776438",
+     "groups": {},
+     "mounts": {
+      "/srv/repo": {
+       "device": "/dev/dm-0",
+       "fstab": true,
+       "fstab_options": "noexec,nodev",
+       "fstab_source": "UUID=672e931a-6c2f-4548-a908-e42e46b066a3",
+       "fstype": "xfs",
+       "mounted": true,
+       "options": "rw,nodev,noexec,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+       "size": 2080374784,
+       "source": "/dev/mapper/vgdata-lvreports",
+       "uuid": "672e931a-6c2f-4548-a908-e42e46b066a3"
+      }
+     },
+     "parents": {
+      "/srv/repo/important.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv/repo",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/repo/important.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "group_obj": "r--",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vgdata-lvreports",
+        "parent": "vdb",
+        "pttype": "",
+        "serial": "",
+        "size": 2147483648,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "noexec,nodev",
+        "size": 0,
+        "source": "UUID=672e931a-6c2f-4548-a908-e42e46b066a3",
+        "target": "/srv/repo",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvreports",
+        "size": 2147483648,
+        "uuid": "2Vr5C9-1VA4-CKxe-27uC-U1wv-os6G-K7YaEa",
+        "vg": "vgdata"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483513856
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "rw,nodev,noexec,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 2080374784,
+        "source": "/dev/mapper/vgdata-lvreports",
+        "target": "/srv/repo",
+        "used": 73719808
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgdata"
+       }
+      ],
+      "swaps": [],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 8585740288,
+        "uuid": "YG5nzS-VV62-wfuJ-hfWo-Pyvh-9VZH-8LpywK",
+        "vg": "vgdata"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "boot_id": "07112485-14f0-44bf-a1f3-4f9cc19db8f4",
+     "groups": {},
+     "mounts": {
+      "/srv/repo": {
+       "device": "/dev/dm-0",
+       "fstab": true,
+       "fstab_options": "noexec,nodev",
+       "fstab_source": "UUID=672e931a-6c2f-4548-a908-e42e46b066a3",
+       "fstype": "xfs",
+       "mounted": true,
+       "options": "rw,nodev,noexec,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+       "size": 2080374784,
+       "source": "/dev/mapper/vgdata-lvreports",
+       "uuid": "672e931a-6c2f-4548-a908-e42e46b066a3"
+      }
+     },
+     "parents": {
+      "/srv/repo/important.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv/repo",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/repo/important.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "group_obj": "r--",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vgdata-lvreports",
+        "parent": "vdb",
+        "pttype": "",
+        "serial": "",
+        "size": 2147483648,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "noexec,nodev",
+        "size": 0,
+        "source": "UUID=672e931a-6c2f-4548-a908-e42e46b066a3",
+        "target": "/srv/repo",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvreports",
+        "size": 2147483648,
+        "uuid": "2Vr5C9-1VA4-CKxe-27uC-U1wv-os6G-K7YaEa",
+        "vg": "vgdata"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483751424
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "rw,nodev,noexec,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 2080374784,
+        "source": "/dev/mapper/vgdata-lvreports",
+        "target": "/srv/repo",
+        "used": 73719808
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgdata"
+       }
+      ],
+      "swaps": [],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 8585740288,
+        "uuid": "YG5nzS-VV62-wfuJ-hfWo-Pyvh-9VZH-8LpywK",
+        "vg": "vgdata"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 12,
+   "results": {
+    "data:/srv/repo/important.txt": "pass",
+    "fstab": "pass",
+    "fstab-options": "pass",
+    "fstab-uuid": "pass",
+    "live-options": "pass",
+    "mounted": "pass",
+    "persisted": "pass",
+    "same-volumes": "pass"
+   },
+   "status": "graded"
+  },
   "untouched": {
    "earned": 0,
    "facts": [

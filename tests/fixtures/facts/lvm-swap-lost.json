@@ -1,0 +1,1171 @@
+{
+ "baseline": {
+  "access": {},
+  "boot_id": "0b0a7b9f-0910-45b1-b614-e5c1af785323",
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": [
+    {
+     "fstype": "iso9660",
+     "name": "sr0",
+     "parent": "",
+     "pttype": "",
+     "serial": "drive-scsi0-0-0-0",
+     "size": 382976,
+     "type": "rom"
+    },
+    {
+     "fstype": "",
+     "name": "vda",
+     "parent": "",
+     "pttype": "gpt",
+     "serial": "root",
+     "size": 10737418240,
+     "type": "disk"
+    },
+    {
+     "fstype": "",
+     "name": "vda1",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 1048576,
+     "type": "part"
+    },
+    {
+     "fstype": "vfat",
+     "name": "vda2",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 209715200,
+     "type": "part"
+    },
+    {
+     "fstype": "xfs",
+     "name": "vda3",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 1073741824,
+     "type": "part"
+    },
+    {
+     "fstype": "xfs",
+     "name": "vda4",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 9450815488,
+     "type": "part"
+    },
+    {
+     "fstype": "",
+     "name": "vdb",
+     "parent": "",
+     "pttype": "",
+     "serial": "disk1",
+     "size": 10737418240,
+     "type": "disk"
+    },
+    {
+     "fstype": "LVM2_member",
+     "name": "vdc",
+     "parent": "",
+     "pttype": "",
+     "serial": "disk2",
+     "size": 5368709120,
+     "type": "disk"
+    },
+    {
+     "fstype": "",
+     "name": "vgproj-lvswap",
+     "parent": "vdc",
+     "pttype": "",
+     "serial": "",
+     "size": 805306368,
+     "type": "lvm"
+    }
+   ],
+   "fstab": [
+    {
+     "dev": "/dev/vda4",
+     "fstype": "xfs",
+     "options": "defaults",
+     "size": 0,
+     "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+     "target": "/",
+     "used": 0
+    },
+    {
+     "dev": "/dev/vda3",
+     "fstype": "xfs",
+     "options": "defaults",
+     "size": 0,
+     "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+     "target": "/boot",
+     "used": 0
+    },
+    {
+     "dev": "/dev/vda2",
+     "fstype": "vfat",
+     "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+     "size": 0,
+     "source": "UUID=7263-4762",
+     "target": "/boot/efi",
+     "used": 0
+    }
+   ],
+   "fstab_swaps": [],
+   "lvs": [
+    {
+     "dm": "/dev/dm-0",
+     "lv": "lvswap",
+     "size": 805306368,
+     "uuid": "xZRt5m-uP6n-KVid-LFju-YbIC-5DUN-UdAtLx",
+     "vg": "vgproj"
+    }
+   ],
+   "mounts": [
+    {
+     "dev": "/dev/vda4",
+     "fstype": "xfs",
+     "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+     "size": 9383706624,
+     "source": "/dev/vda4",
+     "target": "/",
+     "used": 1483325440
+    },
+    {
+     "dev": "/dev/vda3",
+     "fstype": "xfs",
+     "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+     "size": 1006632960,
+     "source": "/dev/vda3",
+     "target": "/boot",
+     "used": 235589632
+    },
+    {
+     "dev": "/dev/vda2",
+     "fstype": "vfat",
+     "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+     "size": 209489920,
+     "source": "/dev/vda2",
+     "target": "/boot/efi",
+     "used": 9506816
+    }
+   ],
+   "pvs": [
+    {
+     "pv": "vdc",
+     "vg": "vgproj"
+    }
+   ],
+   "swaps": [],
+   "vgs": [
+    {
+     "extent": 4194304,
+     "free": 4559208448,
+     "uuid": "rWyslx-D1Mk-oDSw-wwop-uVh5-9HEY-1glco7",
+     "vg": "vgproj"
+    }
+   ]
+  },
+  "users": {},
+  "v": 1
+ },
+ "family": "lvm",
+ "level": 3,
+ "scenario": "swap-lost",
+ "seed": 7,
+ "states": {
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "3737ecbf-3644-44f7-b4a1-66d6e3fb8398",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "swap",
+        "name": "vgproj-lvswap",
+        "parent": "vdc",
+        "pttype": "",
+        "serial": "",
+        "size": 805306368,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "swap",
+        "options": "defaults",
+        "size": 0,
+        "source": "/dev/vgproj/lvswap",
+        "target": "none",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [
+       {
+        "dev": "/dev/dm-0"
+       }
+      ],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvswap",
+        "size": 805306368,
+        "uuid": "xZRt5m-uP6n-KVid-LFju-YbIC-5DUN-UdAtLx",
+        "vg": "vgproj"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483472896
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdc",
+        "vg": "vgproj"
+       }
+      ],
+      "swaps": [
+       {
+        "dev": "/dev/dm-0",
+        "size": 805302272
+       }
+      ],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 4559208448,
+        "uuid": "rWyslx-D1Mk-oDSw-wwop-uVh5-9HEY-1glco7",
+        "vg": "vgproj"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "boot_id": "a4800cf4-1bdd-4a66-833c-5f3efb998759",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "swap",
+        "name": "vgproj-lvswap",
+        "parent": "vdc",
+        "pttype": "",
+        "serial": "",
+        "size": 805306368,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "swap",
+        "options": "defaults",
+        "size": 0,
+        "source": "/dev/vgproj/lvswap",
+        "target": "none",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [
+       {
+        "dev": "/dev/dm-0"
+       }
+      ],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvswap",
+        "size": 805306368,
+        "uuid": "xZRt5m-uP6n-KVid-LFju-YbIC-5DUN-UdAtLx",
+        "vg": "vgproj"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483653120
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdc",
+        "vg": "vgproj"
+       }
+      ],
+      "swaps": [
+       {
+        "dev": "/dev/dm-0",
+        "size": 805302272
+       }
+      ],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 4559208448,
+        "uuid": "rWyslx-D1Mk-oDSw-wwop-uVh5-9HEY-1glco7",
+        "vg": "vgproj"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 6,
+   "results": {
+    "same-volumes": "pass",
+    "swap-fstab": "pass",
+    "swap-on": "pass",
+    "swap-persisted": "pass"
+   },
+   "status": "graded"
+  },
+  "swapon only": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "0b0a7b9f-0910-45b1-b614-e5c1af785323",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vgproj-lvswap",
+        "parent": "vdc",
+        "pttype": "",
+        "serial": "",
+        "size": 805306368,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvswap",
+        "size": 805306368,
+        "uuid": "xZRt5m-uP6n-KVid-LFju-YbIC-5DUN-UdAtLx",
+        "vg": "vgproj"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483329536
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdc",
+        "vg": "vgproj"
+       }
+      ],
+      "swaps": [
+       {
+        "dev": "/dev/dm-0",
+        "size": 805302272
+       }
+      ],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 4559208448,
+        "uuid": "rWyslx-D1Mk-oDSw-wwop-uVh5-9HEY-1glco7",
+        "vg": "vgproj"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "boot_id": "3737ecbf-3644-44f7-b4a1-66d6e3fb8398",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "swap",
+        "name": "vgproj-lvswap",
+        "parent": "vdc",
+        "pttype": "",
+        "serial": "",
+        "size": 805306368,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvswap",
+        "size": 805306368,
+        "uuid": "xZRt5m-uP6n-KVid-LFju-YbIC-5DUN-UdAtLx",
+        "vg": "vgproj"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483440128
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdc",
+        "vg": "vgproj"
+       }
+      ],
+      "swaps": [],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 4559208448,
+        "uuid": "rWyslx-D1Mk-oDSw-wwop-uVh5-9HEY-1glco7",
+        "vg": "vgproj"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "temporary",
+   "possible": 4,
+   "results": {
+    "same-volumes": "pass",
+    "swap-fstab": "fail",
+    "swap-on": "fail",
+    "swap-persisted": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "0b0a7b9f-0910-45b1-b614-e5c1af785323",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vgproj-lvswap",
+        "parent": "vdc",
+        "pttype": "",
+        "serial": "",
+        "size": 805306368,
+        "type": "lvm"
+       }
+      ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
+      "lvs": [
+       {
+        "dm": "/dev/dm-0",
+        "lv": "lvswap",
+        "size": 805306368,
+        "uuid": "xZRt5m-uP6n-KVid-LFju-YbIC-5DUN-UdAtLx",
+        "vg": "vgproj"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483325440
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdc",
+        "vg": "vgproj"
+       }
+      ],
+      "swaps": [],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 4559208448,
+        "uuid": "rWyslx-D1Mk-oDSw-wwop-uVh5-9HEY-1glco7",
+        "vg": "vgproj"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_run",
+   "possible": 4,
+   "results": {
+    "same-volumes": "pass",
+    "swap-fstab": "fail",
+    "swap-on": "fail",
+    "swap-persisted": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

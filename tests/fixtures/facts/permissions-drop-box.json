@@ -4,15 +4,42 @@
    "jonas r /srv/budget-platform ": true,
    "jonas x /srv/budget-platform ": true
   },
-  "boot_id": "664d32ca-2b51-485c-8336-9702ae4382df",
+  "boot_id": "b5a81566-7e67-4abb-95fc-3197b7201e71",
   "groups": {},
   "mounts": {},
+  "parents": {
+   "/srv/budget-platform": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    }
+   ]
+  },
   "paths": {
    "/srv/budget-platform": {
     "acl": [],
     "default_acl": [],
     "exists": true,
     "group": "root",
+    "group_obj": "r-x",
     "mode": 493,
     "owner": "root",
     "type": "dir"
@@ -24,6 +51,7 @@
     "group": "",
     "other_deleted": false,
     "other_renamed": false,
+    "other_writable": false,
     "ran": true,
     "second_created": false
    }
@@ -71,15 +99,42 @@
       "jonas r /srv/budget-platform ": false,
       "jonas x /srv/budget-platform ": false
      },
-     "boot_id": "664d32ca-2b51-485c-8336-9702ae4382df",
+     "boot_id": "b5a81566-7e67-4abb-95fc-3197b7201e71",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/budget-platform": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/budget-platform": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "platform",
+       "group_obj": "rwx",
        "mode": 1528,
        "owner": "root",
        "type": "dir"
@@ -91,6 +146,7 @@
        "group": "platform",
        "other_deleted": true,
        "other_renamed": false,
+       "other_writable": false,
        "ran": true,
        "second_created": true
       }
@@ -151,15 +207,42 @@
       "jonas r /srv/budget-platform ": false,
       "jonas x /srv/budget-platform ": false
      },
-     "boot_id": "664d32ca-2b51-485c-8336-9702ae4382df",
+     "boot_id": "b5a81566-7e67-4abb-95fc-3197b7201e71",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/budget-platform": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/budget-platform": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "platform",
+       "group_obj": "rwx",
        "mode": 2040,
        "owner": "root",
        "type": "dir"
@@ -171,6 +254,7 @@
        "group": "platform",
        "other_deleted": false,
        "other_renamed": false,
+       "other_writable": false,
        "ran": true,
        "second_created": true
       }
@@ -231,15 +315,42 @@
       "jonas r /srv/budget-platform ": true,
       "jonas x /srv/budget-platform ": true
      },
-     "boot_id": "664d32ca-2b51-485c-8336-9702ae4382df",
+     "boot_id": "b5a81566-7e67-4abb-95fc-3197b7201e71",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/budget-platform": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/budget-platform": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "r-x",
        "mode": 493,
        "owner": "root",
        "type": "dir"
@@ -251,6 +362,7 @@
        "group": "",
        "other_deleted": false,
        "other_renamed": false,
+       "other_writable": false,
        "ran": true,
        "second_created": false
       }

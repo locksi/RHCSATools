@@ -1,14 +1,17 @@
 {
  "baseline": {
   "access": {},
-  "boot_id": "bcf9607f-5d0a-4315-a480-ab2d386bb363",
+  "boot_id": "35a2d28a-fafb-4727-8029-c1ce1a9d3f49",
   "groups": {},
   "mounts": {
    "/srv/media": {
     "fstab": false,
+    "fstab_options": "",
+    "fstab_source": "",
     "mounted": false
    }
   },
+  "parents": {},
   "paths": {},
   "sandbox": {},
   "storage": {
@@ -86,8 +89,68 @@
      "type": "disk"
     }
    ],
+   "fstab": [
+    {
+     "dev": "/dev/vda4",
+     "fstype": "xfs",
+     "options": "defaults",
+     "size": 0,
+     "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+     "target": "/",
+     "used": 0
+    },
+    {
+     "dev": "/dev/vda3",
+     "fstype": "xfs",
+     "options": "defaults",
+     "size": 0,
+     "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+     "target": "/boot",
+     "used": 0
+    },
+    {
+     "dev": "/dev/vda2",
+     "fstype": "vfat",
+     "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+     "size": 0,
+     "source": "UUID=7263-4762",
+     "target": "/boot/efi",
+     "used": 0
+    }
+   ],
+   "fstab_swaps": [],
    "lvs": [],
+   "mounts": [
+    {
+     "dev": "/dev/vda4",
+     "fstype": "xfs",
+     "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+     "size": 9383706624,
+     "source": "/dev/vda4",
+     "target": "/",
+     "used": 1483407360
+    },
+    {
+     "dev": "/dev/vda3",
+     "fstype": "xfs",
+     "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+     "size": 1006632960,
+     "source": "/dev/vda3",
+     "target": "/boot",
+     "used": 235589632
+    },
+    {
+     "dev": "/dev/vda2",
+     "fstype": "vfat",
+     "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+     "size": 209489920,
+     "source": "/dev/vda2",
+     "target": "/boot/efi",
+     "used": 9506816
+    }
+   ],
    "pvs": [],
+   "swaps": [],
    "vgs": []
   },
   "users": {},
@@ -103,20 +166,23 @@
    "facts": [
     {
      "access": {},
-     "boot_id": "694d6d80-672e-48b0-85ee-8ca5ceb8f70f",
+     "boot_id": "74218d53-ad6e-4fe4-af8b-b54fc482c375",
      "groups": {},
      "mounts": {
       "/srv/media": {
        "device": "/dev/dm-0",
        "fstab": true,
+       "fstab_options": "defaults",
+       "fstab_source": "UUID=da0d19c8-bd0e-471e-a644-18cf01b3e901",
        "fstype": "xfs",
        "mounted": true,
        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
        "size": 1006632960,
        "source": "/dev/mapper/vgapp-lvcache",
-       "uuid": "5781c509-2a57-4e4e-9d7f-ba44ebd45f93"
+       "uuid": "da0d19c8-bd0e-471e-a644-18cf01b3e901"
       }
      },
+     "parents": {},
      "paths": {},
      "sandbox": {},
      "storage": {
@@ -203,13 +269,90 @@
         "type": "lvm"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=da0d19c8-bd0e-471e-a644-18cf01b3e901",
+        "target": "/srv/media",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [
        {
         "dm": "/dev/dm-0",
         "lv": "lvcache",
         "size": 1073741824,
-        "uuid": "xGZqMt-yxUQ-IS7S-7MhL-YFT5-MQV1-JS160w",
+        "uuid": "v4VSgX-YAJC-mg3G-BDmv-YdEY-s0E0-y0d3DM",
         "vg": "vgapp"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483440128
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/mapper/vgapp-lvcache",
+        "target": "/srv/media",
+        "used": 53174272
        }
       ],
       "pvs": [
@@ -218,11 +361,12 @@
         "vg": "vgapp"
        }
       ],
+      "swaps": [],
       "vgs": [
        {
         "extent": 16777216,
         "free": 4278190080,
-        "uuid": "lzk0JT-MzMS-cr8T-K2n8-AZph-CiaG-zEe06h",
+        "uuid": "YIyV2j-ciUP-I1W0-VIze-ibTi-iKVr-QxGWcu",
         "vg": "vgapp"
        }
       ]
@@ -232,20 +376,23 @@
     },
     {
      "access": {},
-     "boot_id": "6cd266d4-6c1e-429e-8a64-f8088176348b",
+     "boot_id": "76a3bf5f-16b1-4756-9130-cdb29c3e1b53",
      "groups": {},
      "mounts": {
       "/srv/media": {
        "device": "/dev/dm-0",
        "fstab": true,
+       "fstab_options": "defaults",
+       "fstab_source": "UUID=da0d19c8-bd0e-471e-a644-18cf01b3e901",
        "fstype": "xfs",
        "mounted": true,
        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
        "size": 1006632960,
        "source": "/dev/mapper/vgapp-lvcache",
-       "uuid": "5781c509-2a57-4e4e-9d7f-ba44ebd45f93"
+       "uuid": "da0d19c8-bd0e-471e-a644-18cf01b3e901"
       }
      },
+     "parents": {},
      "paths": {},
      "sandbox": {},
      "storage": {
@@ -332,13 +479,90 @@
         "type": "lvm"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=da0d19c8-bd0e-471e-a644-18cf01b3e901",
+        "target": "/srv/media",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [
        {
         "dm": "/dev/dm-0",
         "lv": "lvcache",
         "size": 1073741824,
-        "uuid": "xGZqMt-yxUQ-IS7S-7MhL-YFT5-MQV1-JS160w",
+        "uuid": "v4VSgX-YAJC-mg3G-BDmv-YdEY-s0E0-y0d3DM",
         "vg": "vgapp"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483743232
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/mapper/vgapp-lvcache",
+        "target": "/srv/media",
+        "used": 53174272
        }
       ],
       "pvs": [
@@ -347,11 +571,12 @@
         "vg": "vgapp"
        }
       ],
+      "swaps": [],
       "vgs": [
        {
         "extent": 16777216,
         "free": 4278190080,
-        "uuid": "lzk0JT-MzMS-cr8T-K2n8-AZph-CiaG-zEe06h",
+        "uuid": "YIyV2j-ciUP-I1W0-VIze-ibTi-iKVr-QxGWcu",
         "vg": "vgapp"
        }
       ]
@@ -376,24 +601,27 @@
    "status": "graded"
   },
   "mounted by hand": {
-   "earned": 6,
+   "earned": 8,
    "facts": [
     {
      "access": {},
-     "boot_id": "bcf9607f-5d0a-4315-a480-ab2d386bb363",
+     "boot_id": "35a2d28a-fafb-4727-8029-c1ce1a9d3f49",
      "groups": {},
      "mounts": {
       "/srv/media": {
        "device": "/dev/dm-0",
        "fstab": false,
+       "fstab_options": "",
+       "fstab_source": "",
        "fstype": "xfs",
        "mounted": true,
        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
        "size": 1006632960,
        "source": "/dev/mapper/vgapp-lvcache",
-       "uuid": "5781c509-2a57-4e4e-9d7f-ba44ebd45f93"
+       "uuid": "da0d19c8-bd0e-471e-a644-18cf01b3e901"
       }
      },
+     "parents": {},
      "paths": {},
      "sandbox": {},
      "storage": {
@@ -480,13 +708,81 @@
         "type": "lvm"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [
        {
         "dm": "/dev/dm-0",
         "lv": "lvcache",
         "size": 1073741824,
-        "uuid": "xGZqMt-yxUQ-IS7S-7MhL-YFT5-MQV1-JS160w",
+        "uuid": "v4VSgX-YAJC-mg3G-BDmv-YdEY-s0E0-y0d3DM",
         "vg": "vgapp"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483325440
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/mapper/vgapp-lvcache",
+        "target": "/srv/media",
+        "used": 53174272
        }
       ],
       "pvs": [
@@ -495,11 +791,12 @@
         "vg": "vgapp"
        }
       ],
+      "swaps": [],
       "vgs": [
        {
         "extent": 16777216,
         "free": 4278190080,
-        "uuid": "lzk0JT-MzMS-cr8T-K2n8-AZph-CiaG-zEe06h",
+        "uuid": "YIyV2j-ciUP-I1W0-VIze-ibTi-iKVr-QxGWcu",
         "vg": "vgapp"
        }
       ]
@@ -509,14 +806,17 @@
     },
     {
      "access": {},
-     "boot_id": "694d6d80-672e-48b0-85ee-8ca5ceb8f70f",
+     "boot_id": "74218d53-ad6e-4fe4-af8b-b54fc482c375",
      "groups": {},
      "mounts": {
       "/srv/media": {
        "fstab": false,
+       "fstab_options": "",
+       "fstab_source": "",
        "mounted": false
       }
      },
+     "parents": {},
      "paths": {},
      "sandbox": {},
      "storage": {
@@ -603,13 +903,72 @@
         "type": "lvm"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [
        {
         "dm": "/dev/dm-0",
         "lv": "lvcache",
         "size": 1073741824,
-        "uuid": "xGZqMt-yxUQ-IS7S-7MhL-YFT5-MQV1-JS160w",
+        "uuid": "v4VSgX-YAJC-mg3G-BDmv-YdEY-s0E0-y0d3DM",
         "vg": "vgapp"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483468800
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
        }
       ],
       "pvs": [
@@ -618,11 +977,12 @@
         "vg": "vgapp"
        }
       ],
+      "swaps": [],
       "vgs": [
        {
         "extent": 16777216,
         "free": 4278190080,
-        "uuid": "lzk0JT-MzMS-cr8T-K2n8-AZph-CiaG-zEe06h",
+        "uuid": "YIyV2j-ciUP-I1W0-VIze-ibTi-iKVr-QxGWcu",
         "vg": "vgapp"
        }
       ]
@@ -634,13 +994,13 @@
    "kind": "final",
    "passed": false,
    "persistence": "temporary",
-   "possible": 12,
+   "possible": 10,
    "results": {
     "extent": "pass",
     "fstab": "fail",
     "group-disk": "pass",
     "lv-size": "pass",
-    "mounted": "fail",
+    "mounted": "pass",
     "persisted": "fail",
     "reserved-disk": "pass"
    },
@@ -651,14 +1011,17 @@
    "facts": [
     {
      "access": {},
-     "boot_id": "bcf9607f-5d0a-4315-a480-ab2d386bb363",
+     "boot_id": "35a2d28a-fafb-4727-8029-c1ce1a9d3f49",
      "groups": {},
      "mounts": {
       "/srv/media": {
        "fstab": false,
+       "fstab_options": "",
+       "fstab_source": "",
        "mounted": false
       }
      },
+     "parents": {},
      "paths": {},
      "sandbox": {},
      "storage": {
@@ -736,8 +1099,68 @@
         "type": "disk"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483296768
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       }
+      ],
       "pvs": [],
+      "swaps": [],
       "vgs": []
      },
      "users": {},

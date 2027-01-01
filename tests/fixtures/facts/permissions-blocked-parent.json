@@ -5,15 +5,123 @@
    "carla r /srv/quotes-audit/current/schedule.txt audit": false,
    "grace r /srv/quotes-audit/current/schedule.txt ": false
   },
-  "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+  "boot_id": "9f56e835-37d0-4123-8a40-9497b5031683",
   "groups": {},
   "mounts": {},
+  "parents": {
+   "/srv/quotes-audit": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    }
+   ],
+   "/srv/quotes-audit/current": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "---",
+     "mode": 448,
+     "owner": "root",
+     "path": "/srv/quotes-audit",
+     "type": "dir"
+    }
+   ],
+   "/srv/quotes-audit/current/schedule.txt": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "---",
+     "mode": 448,
+     "owner": "root",
+     "path": "/srv/quotes-audit",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "audit",
+     "group_obj": "r-x",
+     "mode": 488,
+     "owner": "brian",
+     "path": "/srv/quotes-audit/current",
+     "type": "dir"
+    }
+   ]
+  },
   "paths": {
    "/srv/quotes-audit": {
     "acl": [],
     "default_acl": [],
     "exists": true,
     "group": "root",
+    "group_obj": "---",
     "mode": 448,
     "owner": "root",
     "type": "dir"
@@ -23,6 +131,7 @@
     "default_acl": [],
     "exists": true,
     "group": "audit",
+    "group_obj": "r-x",
     "mode": 488,
     "owner": "brian",
     "type": "dir"
@@ -32,6 +141,7 @@
     "default_acl": [],
     "exists": true,
     "group": "audit",
+    "group_obj": "r--",
     "mode": 416,
     "owner": "brian",
     "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
@@ -82,9 +192,122 @@
       "carla r /srv/quotes-audit/current/schedule.txt audit": false,
       "grace r /srv/quotes-audit/current/schedule.txt ": false
      },
-     "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+     "boot_id": "9f56e835-37d0-4123-8a40-9497b5031683",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/quotes-audit": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/quotes-audit/current": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [
+         "group:audit:--x",
+         "mask::--x"
+        ],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "---",
+        "mode": 456,
+        "owner": "root",
+        "path": "/srv/quotes-audit",
+        "type": "dir"
+       }
+      ],
+      "/srv/quotes-audit/current/schedule.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [
+         "group:audit:--x",
+         "mask::--x"
+        ],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "---",
+        "mode": 456,
+        "owner": "root",
+        "path": "/srv/quotes-audit",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "brian",
+        "path": "/srv/quotes-audit/current",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/quotes-audit": {
        "acl": [
@@ -94,6 +317,7 @@
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "---",
        "mode": 456,
        "owner": "root",
        "type": "dir"
@@ -103,6 +327,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "brian",
        "type": "dir"
@@ -112,6 +337,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "brian",
        "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
@@ -175,15 +401,123 @@
       "carla r /srv/quotes-audit/current/schedule.txt audit": false,
       "grace r /srv/quotes-audit/current/schedule.txt ": false
      },
-     "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+     "boot_id": "9f56e835-37d0-4123-8a40-9497b5031683",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/quotes-audit": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/quotes-audit/current": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "---",
+        "mode": 449,
+        "owner": "root",
+        "path": "/srv/quotes-audit",
+        "type": "dir"
+       }
+      ],
+      "/srv/quotes-audit/current/schedule.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "---",
+        "mode": 449,
+        "owner": "root",
+        "path": "/srv/quotes-audit",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "brian",
+        "path": "/srv/quotes-audit/current",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/quotes-audit": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "---",
        "mode": 449,
        "owner": "root",
        "type": "dir"
@@ -193,6 +527,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "brian",
        "type": "dir"
@@ -202,6 +537,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "brian",
        "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
@@ -265,15 +601,123 @@
       "carla r /srv/quotes-audit/current/schedule.txt audit": false,
       "grace r /srv/quotes-audit/current/schedule.txt ": false
      },
-     "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+     "boot_id": "9f56e835-37d0-4123-8a40-9497b5031683",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/quotes-audit": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/quotes-audit/current": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "--x",
+        "mode": 456,
+        "owner": "root",
+        "path": "/srv/quotes-audit",
+        "type": "dir"
+       }
+      ],
+      "/srv/quotes-audit/current/schedule.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "--x",
+        "mode": 456,
+        "owner": "root",
+        "path": "/srv/quotes-audit",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "brian",
+        "path": "/srv/quotes-audit/current",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/quotes-audit": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "--x",
        "mode": 456,
        "owner": "root",
        "type": "dir"
@@ -283,6 +727,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "brian",
        "type": "dir"
@@ -292,6 +737,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "brian",
        "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",
@@ -355,15 +801,123 @@
       "carla r /srv/quotes-audit/current/schedule.txt audit": false,
       "grace r /srv/quotes-audit/current/schedule.txt ": false
      },
-     "boot_id": "9cb7aa6d-7f54-4f45-9466-e4a9dae141d3",
+     "boot_id": "9f56e835-37d0-4123-8a40-9497b5031683",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/quotes-audit": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/quotes-audit/current": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "---",
+        "mode": 448,
+        "owner": "root",
+        "path": "/srv/quotes-audit",
+        "type": "dir"
+       }
+      ],
+      "/srv/quotes-audit/current/schedule.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "---",
+        "mode": 448,
+        "owner": "root",
+        "path": "/srv/quotes-audit",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "audit",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "brian",
+        "path": "/srv/quotes-audit/current",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/quotes-audit": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "---",
        "mode": 448,
        "owner": "root",
        "type": "dir"
@@ -373,6 +927,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "brian",
        "type": "dir"
@@ -382,6 +937,7 @@
        "default_acl": [],
        "exists": true,
        "group": "audit",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "brian",
        "sha256": "89f57229448c61ff6b9739276fd242ae2752eafe0e313af5c0ac7a6f35575052",

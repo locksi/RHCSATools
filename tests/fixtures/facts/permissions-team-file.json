@@ -9,15 +9,77 @@
    "jonas r /srv/handover-analytics/runbook.md analytics": false,
    "jonas w /srv/handover-analytics/runbook.md ": false
   },
-  "boot_id": "9d12c818-3096-4990-995d-780f5e2c8c0f",
+  "boot_id": "af8db110-d6cd-4b1f-b9bf-87a2038f9c55",
   "groups": {},
   "mounts": {},
+  "parents": {
+   "/srv/handover-analytics": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    }
+   ],
+   "/srv/handover-analytics/runbook.md": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "---",
+     "mode": 448,
+     "owner": "root",
+     "path": "/srv/handover-analytics",
+     "type": "dir"
+    }
+   ]
+  },
   "paths": {
    "/srv/handover-analytics": {
     "acl": [],
     "default_acl": [],
     "exists": true,
     "group": "root",
+    "group_obj": "---",
     "mode": 448,
     "owner": "root",
     "type": "dir"
@@ -27,6 +89,7 @@
     "default_acl": [],
     "exists": true,
     "group": "root",
+    "group_obj": "---",
     "mode": 384,
     "owner": "root",
     "sha256": "fb85a230133e25e247a2af4b20b77bfa92c24a5edbcb762396f0acb6bdeb4e2d",
@@ -81,15 +144,77 @@
       "jonas r /srv/handover-analytics/runbook.md analytics": false,
       "jonas w /srv/handover-analytics/runbook.md ": false
      },
-     "boot_id": "9d12c818-3096-4990-995d-780f5e2c8c0f",
+     "boot_id": "af8db110-d6cd-4b1f-b9bf-87a2038f9c55",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/handover-analytics": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/handover-analytics/runbook.md": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "analytics",
+        "group_obj": "r-x",
+        "mode": 488,
+        "owner": "imani",
+        "path": "/srv/handover-analytics",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/handover-analytics": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "analytics",
+       "group_obj": "r-x",
        "mode": 488,
        "owner": "imani",
        "type": "dir"
@@ -99,6 +224,7 @@
        "default_acl": [],
        "exists": true,
        "group": "analytics",
+       "group_obj": "r--",
        "mode": 416,
        "owner": "imani",
        "sha256": "fb85a230133e25e247a2af4b20b77bfa92c24a5edbcb762396f0acb6bdeb4e2d",
@@ -169,15 +295,77 @@
       "jonas r /srv/handover-analytics/runbook.md analytics": true,
       "jonas w /srv/handover-analytics/runbook.md ": false
      },
-     "boot_id": "9d12c818-3096-4990-995d-780f5e2c8c0f",
+     "boot_id": "af8db110-d6cd-4b1f-b9bf-87a2038f9c55",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/handover-analytics": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/handover-analytics/runbook.md": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "analytics",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "imani",
+        "path": "/srv/handover-analytics",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/handover-analytics": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "analytics",
+       "group_obj": "r-x",
        "mode": 493,
        "owner": "imani",
        "type": "dir"
@@ -187,6 +375,7 @@
        "default_acl": [],
        "exists": true,
        "group": "analytics",
+       "group_obj": "r--",
        "mode": 420,
        "owner": "imani",
        "sha256": "fb85a230133e25e247a2af4b20b77bfa92c24a5edbcb762396f0acb6bdeb4e2d",
@@ -257,15 +446,77 @@
       "jonas r /srv/handover-analytics/runbook.md analytics": false,
       "jonas w /srv/handover-analytics/runbook.md ": false
      },
-     "boot_id": "9d12c818-3096-4990-995d-780f5e2c8c0f",
+     "boot_id": "af8db110-d6cd-4b1f-b9bf-87a2038f9c55",
      "groups": {},
      "mounts": {},
+     "parents": {
+      "/srv/handover-analytics": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ],
+      "/srv/handover-analytics/runbook.md": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "---",
+        "mode": 448,
+        "owner": "root",
+        "path": "/srv/handover-analytics",
+        "type": "dir"
+       }
+      ]
+     },
      "paths": {
       "/srv/handover-analytics": {
        "acl": [],
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "---",
        "mode": 448,
        "owner": "root",
        "type": "dir"
@@ -275,6 +526,7 @@
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "---",
        "mode": 384,
        "owner": "root",
        "sha256": "fb85a230133e25e247a2af4b20b77bfa92c24a5edbcb762396f0acb6bdeb4e2d",

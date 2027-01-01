@@ -1,19 +1,58 @@
 {
  "baseline": {
   "access": {},
-  "boot_id": "296e157a-14cc-4ac5-b4a4-81c9ef4c721a",
+  "boot_id": "691fb46f-e780-46b3-b023-ef1b666b5a15",
   "groups": {},
   "mounts": {
    "/data/projects": {
     "device": "/dev/dm-0",
     "fstab": true,
+    "fstab_options": "defaults",
+    "fstab_source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
     "fstype": "ext4",
     "mounted": true,
     "options": "rw,relatime,seclabel",
     "size": 1020702720,
     "source": "/dev/mapper/vgstore-lvmedia",
-    "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+    "uuid": "5ca11757-d8de-407f-922b-7b912320d514"
    }
+  },
+  "parents": {
+   "/data/projects/important.txt": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 365,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/data",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "mode": 493,
+     "owner": "root",
+     "path": "/data/projects",
+     "type": "dir"
+    }
+   ]
   },
   "paths": {
    "/data/projects/important.txt": {
@@ -21,6 +60,7 @@
     "default_acl": [],
     "exists": true,
     "group": "root",
+    "group_obj": "r--",
     "mode": 420,
     "owner": "root",
     "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
@@ -112,13 +152,90 @@
      "type": "lvm"
     }
    ],
+   "fstab": [
+    {
+     "dev": "/dev/vda4",
+     "fstype": "xfs",
+     "options": "defaults",
+     "size": 0,
+     "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+     "target": "/",
+     "used": 0
+    },
+    {
+     "dev": "/dev/vda3",
+     "fstype": "xfs",
+     "options": "defaults",
+     "size": 0,
+     "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+     "target": "/boot",
+     "used": 0
+    },
+    {
+     "dev": "/dev/vda2",
+     "fstype": "vfat",
+     "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+     "size": 0,
+     "source": "UUID=7263-4762",
+     "target": "/boot/efi",
+     "used": 0
+    },
+    {
+     "dev": "/dev/dm-0",
+     "fstype": "ext4",
+     "options": "defaults",
+     "size": 0,
+     "source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
+     "target": "/data/projects",
+     "used": 0
+    }
+   ],
+   "fstab_swaps": [],
    "lvs": [
     {
      "dm": "/dev/dm-0",
      "lv": "lvmedia",
      "size": 1073741824,
-     "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+     "uuid": "p63R7h-y3zF-nCKa-IfyY-sVPY-14U3-RnwAIZ",
      "vg": "vgstore"
+    }
+   ],
+   "mounts": [
+    {
+     "dev": "/dev/vda4",
+     "fstype": "xfs",
+     "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+     "size": 9383706624,
+     "source": "/dev/vda4",
+     "target": "/",
+     "used": 1483329536
+    },
+    {
+     "dev": "/dev/vda3",
+     "fstype": "xfs",
+     "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+     "size": 1006632960,
+     "source": "/dev/vda3",
+     "target": "/boot",
+     "used": 235589632
+    },
+    {
+     "dev": "/dev/vda2",
+     "fstype": "vfat",
+     "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+     "size": 209489920,
+     "source": "/dev/vda2",
+     "target": "/boot/efi",
+     "used": 9506816
+    },
+    {
+     "dev": "/dev/dm-0",
+     "fstype": "ext4",
+     "options": "rw,relatime,seclabel",
+     "size": 1020702720,
+     "source": "/dev/mapper/vgstore-lvmedia",
+     "target": "/data/projects",
+     "used": 28672
     }
    ],
    "pvs": [
@@ -127,11 +244,12 @@
      "vg": "vgstore"
     }
    ],
+   "swaps": [],
    "vgs": [
     {
      "extent": 4194304,
      "free": 9659482112,
-     "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+     "uuid": "zitixP-SkDr-vHyQ-kdqc-PHjm-REL1-S7SYvt",
      "vg": "vgstore"
     }
    ]
@@ -149,19 +267,58 @@
    "facts": [
     {
      "access": {},
-     "boot_id": "296e157a-14cc-4ac5-b4a4-81c9ef4c721a",
+     "boot_id": "691fb46f-e780-46b3-b023-ef1b666b5a15",
      "groups": {},
      "mounts": {
       "/data/projects": {
        "device": "/dev/dm-0",
        "fstab": true,
+       "fstab_options": "defaults",
+       "fstab_source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
        "fstype": "ext4",
        "mounted": true,
        "options": "rw,relatime,seclabel,mb_optimize_scan=0",
        "size": 3661365248,
        "source": "/dev/mapper/vgstore-lvmedia",
-       "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+       "uuid": "5ca11757-d8de-407f-922b-7b912320d514"
       }
+     },
+     "parents": {
+      "/data/projects/important.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/data",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/data/projects",
+        "type": "dir"
+       }
+      ]
      },
      "paths": {
       "/data/projects/important.txt": {
@@ -169,6 +326,7 @@
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "r--",
        "mode": 420,
        "owner": "root",
        "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
@@ -260,13 +418,90 @@
         "type": "lvm"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "ext4",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
+        "target": "/data/projects",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [
        {
         "dm": "/dev/dm-0",
         "lv": "lvmedia",
         "size": 3758096384,
-        "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+        "uuid": "p63R7h-y3zF-nCKa-IfyY-sVPY-14U3-RnwAIZ",
         "vg": "vgstore"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483337728
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "ext4",
+        "options": "rw,relatime,seclabel,mb_optimize_scan=0",
+        "size": 3661365248,
+        "source": "/dev/mapper/vgstore-lvmedia",
+        "target": "/data/projects",
+        "used": 28672
        }
       ],
       "pvs": [
@@ -275,11 +510,12 @@
         "vg": "vgstore"
        }
       ],
+      "swaps": [],
       "vgs": [
        {
         "extent": 4194304,
         "free": 6975127552,
-        "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+        "uuid": "zitixP-SkDr-vHyQ-kdqc-PHjm-REL1-S7SYvt",
         "vg": "vgstore"
        }
       ]
@@ -289,19 +525,58 @@
     },
     {
      "access": {},
-     "boot_id": "10c84a55-18bb-4fec-b22c-e49739102882",
+     "boot_id": "1efea6ee-3ff2-4b3d-8ad2-03832450826e",
      "groups": {},
      "mounts": {
       "/data/projects": {
        "device": "/dev/dm-0",
        "fstab": true,
+       "fstab_options": "defaults",
+       "fstab_source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
        "fstype": "ext4",
        "mounted": true,
        "options": "rw,relatime,seclabel",
        "size": 3661365248,
        "source": "/dev/mapper/vgstore-lvmedia",
-       "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+       "uuid": "5ca11757-d8de-407f-922b-7b912320d514"
       }
+     },
+     "parents": {
+      "/data/projects/important.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/data",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/data/projects",
+        "type": "dir"
+       }
+      ]
      },
      "paths": {
       "/data/projects/important.txt": {
@@ -309,6 +584,7 @@
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "r--",
        "mode": 420,
        "owner": "root",
        "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
@@ -400,13 +676,90 @@
         "type": "lvm"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "ext4",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
+        "target": "/data/projects",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [
        {
         "dm": "/dev/dm-0",
         "lv": "lvmedia",
         "size": 3758096384,
-        "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+        "uuid": "p63R7h-y3zF-nCKa-IfyY-sVPY-14U3-RnwAIZ",
         "vg": "vgstore"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483546624
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "ext4",
+        "options": "rw,relatime,seclabel",
+        "size": 3661365248,
+        "source": "/dev/mapper/vgstore-lvmedia",
+        "target": "/data/projects",
+        "used": 28672
        }
       ],
       "pvs": [
@@ -415,11 +768,12 @@
         "vg": "vgstore"
        }
       ],
+      "swaps": [],
       "vgs": [
        {
         "extent": 4194304,
         "free": 6975127552,
-        "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+        "uuid": "zitixP-SkDr-vHyQ-kdqc-PHjm-REL1-S7SYvt",
         "vg": "vgstore"
        }
       ]
@@ -450,19 +804,58 @@
    "facts": [
     {
      "access": {},
-     "boot_id": "296e157a-14cc-4ac5-b4a4-81c9ef4c721a",
+     "boot_id": "691fb46f-e780-46b3-b023-ef1b666b5a15",
      "groups": {},
      "mounts": {
       "/data/projects": {
        "device": "/dev/dm-0",
        "fstab": true,
+       "fstab_options": "defaults",
+       "fstab_source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
        "fstype": "ext4",
        "mounted": true,
        "options": "rw,relatime,seclabel",
        "size": 1020702720,
        "source": "/dev/mapper/vgstore-lvmedia",
-       "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+       "uuid": "5ca11757-d8de-407f-922b-7b912320d514"
       }
+     },
+     "parents": {
+      "/data/projects/important.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/data",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/data/projects",
+        "type": "dir"
+       }
+      ]
      },
      "paths": {
       "/data/projects/important.txt": {
@@ -470,6 +863,7 @@
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "r--",
        "mode": 420,
        "owner": "root",
        "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
@@ -561,13 +955,90 @@
         "type": "lvm"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "ext4",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
+        "target": "/data/projects",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [
        {
         "dm": "/dev/dm-0",
         "lv": "lvmedia",
         "size": 1073741824,
-        "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+        "uuid": "p63R7h-y3zF-nCKa-IfyY-sVPY-14U3-RnwAIZ",
         "vg": "vgstore"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483329536
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "ext4",
+        "options": "rw,relatime,seclabel",
+        "size": 1020702720,
+        "source": "/dev/mapper/vgstore-lvmedia",
+        "target": "/data/projects",
+        "used": 28672
        }
       ],
       "pvs": [
@@ -576,11 +1047,12 @@
         "vg": "vgstore"
        }
       ],
+      "swaps": [],
       "vgs": [
        {
         "extent": 4194304,
         "free": 9659482112,
-        "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+        "uuid": "zitixP-SkDr-vHyQ-kdqc-PHjm-REL1-S7SYvt",
         "vg": "vgstore"
        }
       ]
@@ -611,19 +1083,58 @@
    "facts": [
     {
      "access": {},
-     "boot_id": "296e157a-14cc-4ac5-b4a4-81c9ef4c721a",
+     "boot_id": "691fb46f-e780-46b3-b023-ef1b666b5a15",
      "groups": {},
      "mounts": {
       "/data/projects": {
        "device": "/dev/dm-0",
        "fstab": true,
+       "fstab_options": "defaults",
+       "fstab_source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
        "fstype": "ext4",
        "mounted": true,
        "options": "rw,relatime,seclabel",
        "size": 1020702720,
        "source": "/dev/mapper/vgstore-lvmedia",
-       "uuid": "a1785be2-0872-460d-86a5-c605d44f8802"
+       "uuid": "5ca11757-d8de-407f-922b-7b912320d514"
       }
+     },
+     "parents": {
+      "/data/projects/important.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 365,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/data",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "mode": 493,
+        "owner": "root",
+        "path": "/data/projects",
+        "type": "dir"
+       }
+      ]
      },
      "paths": {
       "/data/projects/important.txt": {
@@ -631,6 +1142,7 @@
        "default_acl": [],
        "exists": true,
        "group": "root",
+       "group_obj": "r--",
        "mode": 420,
        "owner": "root",
        "sha256": "0588eb74cb82036317e763af492b9dc24e74b091117c94c6a99b6db0f74bdbf5",
@@ -722,13 +1234,90 @@
         "type": "lvm"
        }
       ],
+      "fstab": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4",
+        "target": "/",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20",
+        "target": "/boot",
+        "used": 0
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "defaults,uid=0,gid=0,umask=077,shortname=winnt",
+        "size": 0,
+        "source": "UUID=7263-4762",
+        "target": "/boot/efi",
+        "used": 0
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "ext4",
+        "options": "defaults",
+        "size": 0,
+        "source": "UUID=5ca11757-d8de-407f-922b-7b912320d514",
+        "target": "/data/projects",
+        "used": 0
+       }
+      ],
+      "fstab_swaps": [],
       "lvs": [
        {
         "dm": "/dev/dm-0",
         "lv": "lvmedia",
         "size": 3758096384,
-        "uuid": "UUQzxG-EdMU-4RR2-Ai4T-DuFz-r2er-aEhz1Q",
+        "uuid": "p63R7h-y3zF-nCKa-IfyY-sVPY-14U3-RnwAIZ",
         "vg": "vgstore"
+       }
+      ],
+      "mounts": [
+       {
+        "dev": "/dev/vda4",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 9383706624,
+        "source": "/dev/vda4",
+        "target": "/",
+        "used": 1483337728
+       },
+       {
+        "dev": "/dev/vda3",
+        "fstype": "xfs",
+        "options": "rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+        "size": 1006632960,
+        "source": "/dev/vda3",
+        "target": "/boot",
+        "used": 235589632
+       },
+       {
+        "dev": "/dev/vda2",
+        "fstype": "vfat",
+        "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro",
+        "size": 209489920,
+        "source": "/dev/vda2",
+        "target": "/boot/efi",
+        "used": 9506816
+       },
+       {
+        "dev": "/dev/dm-0",
+        "fstype": "ext4",
+        "options": "rw,relatime,seclabel",
+        "size": 1020702720,
+        "source": "/dev/mapper/vgstore-lvmedia",
+        "target": "/data/projects",
+        "used": 28672
        }
       ],
       "pvs": [
@@ -737,11 +1326,12 @@
         "vg": "vgstore"
        }
       ],
+      "swaps": [],
       "vgs": [
        {
         "extent": 4194304,
         "free": 6975127552,
-        "uuid": "G9wDgK-GWz7-D15C-MVjA-LGBn-LESP-4jWbfE",
+        "uuid": "zitixP-SkDr-vHyQ-kdqc-PHjm-REL1-S7SYvt",
         "vg": "vgstore"
        }
       ]
