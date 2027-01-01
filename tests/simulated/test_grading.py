@@ -327,7 +327,8 @@ def test_states_follow_the_documented_gates():
 
 def test_looking_at_the_machine_does_not_make_the_page_reload(bench, auth_client, user):
     attempt = bench("lvm", "new-volume").attempt
-    job = LabJob.objects.create(lab=attempt.lab, owner=user, operation="observe", status=LabJob.Status.RUNNING)
+    job = LabJob.objects.create(lab=attempt.lab, owner=user, operation="observe", timeout_seconds=150,
+                                status=LabJob.Status.RUNNING)
     url = reverse("exercises:status", args=[attempt.pk])
     assert auth_client.get(url).json()["busy"] is False
     LabJob.objects.filter(pk=job.pk).update(operation="reset")
