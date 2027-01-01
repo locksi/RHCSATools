@@ -107,6 +107,7 @@ def test_submit_correct_resubmit_and_persist(browser, server, real_provider, wor
     lab = attempt.lab
     term = Terminal(page)
     root_shell(term, lab.login_password)
+    page.click("#rtab-grading")  # before a first submission the panel opens on "Learn" (1E)
     page.locator("#grading").scroll_into_view_if_needed()
     assert "Not graded yet" in page.locator("#grading").inner_text()
     shot(page, "01-ungraded")
@@ -135,6 +136,7 @@ def test_submit_correct_resubmit_and_persist(browser, server, real_provider, wor
     page.get_by_text("Submission history").click()
     page.get_by_text("Submission history").scroll_into_view_if_needed()
     shot(page, "09-submission-history")
+    page.get_by_text("More", exact=True).click()  # moved into the "More" menu in 1E
     page.get_by_role("button", name="Finish exercise").click()
     page.wait_for_url("**/exercises/")
     attempt.refresh_from_db()

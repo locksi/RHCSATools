@@ -128,7 +128,7 @@ blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--border-s
 .more .menu { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; min-width: 230px; display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px; box-shadow: var(--shadow); }
 .more .menu .btn { width: 100%; justify-content: flex-start; }
 .confidence { width: auto; min-height: 34px; margin-right: 4px; font-size: .84rem; }
-.ws-bottom form { display: flex; align-items: center; }
+.ws-bottom form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .vbar, .vstates { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .vbar form { margin: 0; }
 .vstates .btn { padding: 3px 8px; font-size: .78rem; min-height: 30px; }

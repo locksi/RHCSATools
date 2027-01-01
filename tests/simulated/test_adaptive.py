@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from apps.accounts.services import get_profile
 from apps.analytics import insights, planner
-from apps.exercises import coverage
+from apps.exercises import coverage, recall
 from apps.exercises import services as exercises
 from apps.exercises.families import FAMILIES
 from apps.grading import evidence
@@ -158,3 +158,10 @@ def test_the_picture_belongs_to_its_owner(bench, client, other_user):  # noqa: F
     for name in ("visual", "observe"):
         method = client.get if name == "visual" else client.post
         assert method(reverse(f"exercises:{name}", args=[b.attempt.pk]), headers=HX).status_code == 404
+
+
+def test_recall_practice_mixes_kinds_and_does_not_repeat_at_once(auth_client, user, curriculum):
+    first = recall.pick(user, limit=4)
+    assert len({card["kind"] for card in first}) == 4
+    auth_client.post(reverse("grading:recall"), {"key": first[0]["key"], "rating": "3"})
+    assert first[0]["key"] not in {card["key"] for card in recall.pick(user, limit=50)}

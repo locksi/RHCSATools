@@ -16,7 +16,7 @@ from apps.core.states import SkillState
 from apps.curriculum.models import Skill
 from apps.curriculum.services import active_version
 from apps.exercises import coverage, recall, study
-from apps.exercises.families import FAMILIES, LEVELS
+from apps.exercises.families import FAMILIES
 from apps.exercises.models import Attempt
 from apps.exercises.services import open_attempt
 from apps.grading import evidence
@@ -72,7 +72,8 @@ def _item(history, kind, entry, skills, reason):
     family, level = entry["family"], entry["level"]
     return {"kind": kind, "priority": PRIORITIES[kind], "reason": reason, "skills": sorted(skills),
             "skill_titles": [history.titles.get(s, s) for s in sorted(skills)],
-            "title": f"{FAMILIES[family].TITLE}: {LEVELS[level].split(': ')[1]}",
+            # Named by what it practises, not by the scenario: a scenario name can give the fault away.
+            "title": f"{FAMILIES[family].TITLE}: {history.titles.get(min(skills), min(skills))}",
             "family": family, "level": level, "scenario": entry["scenario"],
             "minutes": history.minutes(family, level)}
 

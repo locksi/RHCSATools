@@ -316,6 +316,7 @@ def test_the_whole_path_with_a_real_guest(browser, server, real_provider, user, 
 
     step("reset the environment")
     term.run("touch ~/before-reset; echo before-$((0))reset", "before-0reset")
+    page.get_by_text("More", exact=True).click()  # reset and end moved into the "More" menu in 1E
     page.get_by_role("button", name="Reset environment").click()
     page.wait_for_load_state()
     connected(page)
@@ -333,6 +334,7 @@ def test_the_whole_path_with_a_real_guest(browser, server, real_provider, user, 
     watcher.click("#tab-tab1")
     connected(watcher)
     page.click("#tab-tab1")
+    page.get_by_text("More", exact=True).click()
     page.get_by_role("button", name="End exercise").click()
     page.wait_for_url("**/exercises/")
     watcher.wait_for_function("document.querySelector('#ws-connection').dataset.state !== 'connected'", timeout=30_000)

@@ -50,7 +50,8 @@
   // Loading state, double-submit protection and confirmation for destructive actions.
   document.addEventListener("submit", (event) => {
     const form = event.target;
-    if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) { event.preventDefault(); return; }
+    const question = event.submitter?.dataset.confirm || form.dataset.confirm;
+    if (question && !window.confirm(question)) { event.preventDefault(); return; }
     if (form.dataset.busy) { event.preventDefault(); return; }
     form.dataset.busy = "true";
     const button = event.submitter;

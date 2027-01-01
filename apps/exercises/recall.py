@@ -85,6 +85,12 @@ def pick(user, skills=(), limit=5) -> list[dict]:
         recently = when is not None and (now - when).days < (1 if rating < 3 else 7)
         return (recently, not set(card_skills) & set(skills), when.timestamp() if when else 0, key)
 
-    ordered = sorted(CARDS, key=rank)
+    waiting = sorted((card for card in CARDS if not rank(card)[0]), key=rank)
+    # Take the kinds in turn, so that a short list is still mixed practice.
+    turn: dict = {}
+    order = {}
+    for position, card in enumerate(waiting):
+        turn[card[1]] = turn.get(card[1], 0) + 1
+        order[card[0]] = (rank(card)[1], turn[card[1]], position)
     return [{"key": k, "kind": KINDS[kind], "skills": s, "question": q, "answer": a}
-            for k, kind, s, q, a in ordered if not rank((k, kind, s, q, a))[0]][:limit]
+            for k, kind, s, q, a in sorted(waiting, key=lambda card: order[card[0]])][:limit]
