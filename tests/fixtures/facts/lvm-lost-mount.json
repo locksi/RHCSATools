@@ -1,0 +1,269 @@
+{
+ "baseline": {
+  "access": {},
+  "boot_id": "87c03f00-4a3a-4143-b738-ab7e9719e451",
+  "groups": {},
+  "mounts": {
+   "/data/reports": {
+    "fstab": false,
+    "fstab_options": "",
+    "fstab_source": "",
+    "mounted": false
+   }
+  },
+  "paths": {
+   "/data/reports/important.txt": {
+    "exists": false
+   }
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": [
+    {
+     "fstype": "iso9660",
+     "name": "sr0",
+     "parent": "",
+     "pttype": "",
+     "serial": "drive-scsi0-0-0-0",
+     "size": 382976,
+     "type": "rom"
+    },
+    {
+     "fstype": "",
+     "name": "vda",
+     "parent": "",
+     "pttype": "gpt",
+     "serial": "root",
+     "size": 10737418240,
+     "type": "disk"
+    },
+    {
+     "fstype": "",
+     "name": "vda1",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 1048576,
+     "type": "part"
+    },
+    {
+     "fstype": "vfat",
+     "name": "vda2",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 209715200,
+     "type": "part"
+    },
+    {
+     "fstype": "xfs",
+     "name": "vda3",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 1073741824,
+     "type": "part"
+    },
+    {
+     "fstype": "xfs",
+     "name": "vda4",
+     "parent": "vda",
+     "pttype": "gpt",
+     "serial": "",
+     "size": 9450815488,
+     "type": "part"
+    },
+    {
+     "fstype": "LVM2_member",
+     "name": "vdb",
+     "parent": "",
+     "pttype": "",
+     "serial": "disk1",
+     "size": 10737418240,
+     "type": "disk"
+    },
+    {
+     "fstype": "",
+     "name": "vdc",
+     "parent": "",
+     "pttype": "",
+     "serial": "disk2",
+     "size": 5368709120,
+     "type": "disk"
+    }
+   ],
+   "fstab_swaps": [],
+   "lvs": [
+    {
+     "dm": "/dev/mapper/vgarchive-lvreports",
+     "lv": "lvreports",
+     "size": 2147483648,
+     "uuid": "1S185B-CHrT-CWwg-P8JM-90ya-sDyN-CTrpIl",
+     "vg": "vgarchive"
+    }
+   ],
+   "pvs": [
+    {
+     "pv": "vdb",
+     "vg": "vgarchive"
+    }
+   ],
+   "swaps": [],
+   "vgs": [
+    {
+     "extent": 4194304,
+     "free": 8585740288,
+     "uuid": "VlDpKO-c97J-Q0vV-CFAr-IU2j-QPxM-X96ir6",
+     "vg": "vgarchive"
+    }
+   ]
+  },
+  "users": {},
+  "v": 1
+ },
+ "family": "lvm",
+ "level": 3,
+ "scenario": "lost-mount",
+ "seed": 7,
+ "states": {
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "boot_id": "87c03f00-4a3a-4143-b738-ab7e9719e451",
+     "groups": {},
+     "mounts": {
+      "/data/reports": {
+       "fstab": false,
+       "fstab_options": "",
+       "fstab_source": "",
+       "mounted": false
+      }
+     },
+     "paths": {
+      "/data/reports/important.txt": {
+       "exists": false
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": [
+       {
+        "fstype": "iso9660",
+        "name": "sr0",
+        "parent": "",
+        "pttype": "",
+        "serial": "drive-scsi0-0-0-0",
+        "size": 382976,
+        "type": "rom"
+       },
+       {
+        "fstype": "",
+        "name": "vda",
+        "parent": "",
+        "pttype": "gpt",
+        "serial": "root",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vda1",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1048576,
+        "type": "part"
+       },
+       {
+        "fstype": "vfat",
+        "name": "vda2",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 209715200,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda3",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 1073741824,
+        "type": "part"
+       },
+       {
+        "fstype": "xfs",
+        "name": "vda4",
+        "parent": "vda",
+        "pttype": "gpt",
+        "serial": "",
+        "size": 9450815488,
+        "type": "part"
+       },
+       {
+        "fstype": "LVM2_member",
+        "name": "vdb",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk1",
+        "size": 10737418240,
+        "type": "disk"
+       },
+       {
+        "fstype": "",
+        "name": "vdc",
+        "parent": "",
+        "pttype": "",
+        "serial": "disk2",
+        "size": 5368709120,
+        "type": "disk"
+       }
+      ],
+      "fstab_swaps": [],
+      "lvs": [
+       {
+        "dm": "/dev/mapper/vgarchive-lvreports",
+        "lv": "lvreports",
+        "size": 2147483648,
+        "uuid": "1S185B-CHrT-CWwg-P8JM-90ya-sDyN-CTrpIl",
+        "vg": "vgarchive"
+       }
+      ],
+      "pvs": [
+       {
+        "pv": "vdb",
+        "vg": "vgarchive"
+       }
+      ],
+      "swaps": [],
+      "vgs": [
+       {
+        "extent": 4194304,
+        "free": 8585740288,
+        "uuid": "VlDpKO-c97J-Q0vV-CFAr-IU2j-QPxM-X96ir6",
+        "vg": "vgarchive"
+       }
+      ]
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_run",
+   "possible": 4,
+   "results": {
+    "data:/data/reports/important.txt": "fail",
+    "fstab": "fail",
+    "mounted": "fail",
+    "no-new-disks": "pass",
+    "persisted": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}
