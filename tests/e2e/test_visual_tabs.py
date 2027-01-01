@@ -3,10 +3,8 @@ import json
 from pathlib import Path
 
 import pytest
-from django.urls import reverse
 
 from apps.exercises import services
-from apps.grading import observe
 
 from ..simulated.conftest import labd, qcow2, real_lab_settings  # noqa: F401
 from .test_workspace import AXE_SOURCE, open_page, server, workspace  # noqa: F401
