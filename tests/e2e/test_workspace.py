@@ -161,6 +161,7 @@ def test_terminal_in_the_browser_connects_types_reconnects_and_is_revoked(open_p
     page.click("#tab-tab1")
     page.locator("#screen-tab1 .xterm-rows").get_by_text("fake console").wait_for()
     second.on("dialog", lambda d: d.accept())
+    second.get_by_text("More", exact=True).click()  # ending moved into the "More" menu in 1E
     second.get_by_role("button", name="End exercise").click()
     second.wait_for_url("**/exercises/")
     page.wait_for_function("document.querySelector('#ws-connection').dataset.state !== 'connected'")

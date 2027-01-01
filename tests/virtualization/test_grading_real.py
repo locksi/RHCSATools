@@ -83,6 +83,7 @@ class Guest:
         assert any(r["status"] == "fail" and r["mandatory"] for r in result.results)
         assert not any(r["status"] == "error" for r in result.results)
         assert not result.critical, "doing nothing is not a critical failure"
+        assert result.earned == 0, "marks for doing nothing"
         return result
 
     def passes(self, label):

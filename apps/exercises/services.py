@@ -1,4 +1,6 @@
 """Starting, helping with and ending practice attempts."""
+import secrets
+
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
@@ -110,7 +112,10 @@ def start(user, mode, family="", level=0, scenario=None, seed=None, template="si
     if mode != Attempt.Mode.FREE:
         if family not in FAMILIES or level not in FAMILIES[family].SCENARIOS:
             raise ExerciseError("Unknown exercise.")
-        if scenario is not None and seed is not None:
+        if scenario is not None:
+            if scenario not in FAMILIES[family].SCENARIOS[level]:
+                raise ExerciseError("Unknown exercise.")
+            seed = secrets.randbelow(2 ** 31) if seed is None else seed
             exercise = generate(family, level, scenario, seed)
         else:
             exercise = new_variation(family, level, previous)
@@ -155,6 +160,9 @@ def start(user, mode, family="", level=0, scenario=None, seed=None, template="si
     sync(attempt)
     if error:
         raise ExerciseError(error)
+    if exercise:
+        from apps.grading.evidence import start_practising  # grading imports exercises
+        start_practising(user, attempt)
     return attempt
 
 
@@ -184,6 +192,51 @@ def view_concept(attempt):
         HintUse.objects.get_or_create(attempt=attempt, level=0)
         attempt.concept_viewed = True
         attempt.save(update_fields=["concept_viewed"])
+
+
+def view_visualizer(attempt):
+    """Seeing the machine drawn for you is help, so the attempt is no longer independent."""
+    if attempt.is_open and attempt.mode != Attempt.Mode.EXAM and exercise_for(attempt):
+        touch(attempt)
+        attempt.visualizer_viewed = True
+        attempt.save(update_fields=["visualizer_viewed"])
+
+
+# The optional learning loop. Keys share the Reflection table with the exercise's own checkpoints.
+LOOP_PROMPTS = (
+    ("loop-changed", "What changed on the machine?"),
+    ("loop-why", "Why did it change?"),
+    ("loop-verify", "How would you verify it?"),
+    ("loop-reboot", "What would happen after a reboot?"),
+    ("loop-reverse", "How would you reverse the change?"),
+    ("loop-explain", "Explain the concept in your own words."),
+)
+
+
+def reflect(attempt, key, response):
+    if attempt.mode == Attempt.Mode.EXAM or key not in dict(LOOP_PROMPTS) or exercise_for(attempt) is None:
+        raise ExerciseError("Unknown question.")
+    if response.strip():
+        Reflection.objects.update_or_create(attempt=attempt, key=key,
+                                            defaults={"response": response.strip()[:2000]})
+
+
+def transfer_target(attempt):
+    """A different kind of problem that uses the same skills, for trying the idea somewhere new."""
+    exercise = exercise_for(attempt)
+    if exercise is None:
+        return None
+    wanted, best = set(exercise.skills), None
+    for level, scenarios in FAMILIES[attempt.family].SCENARIOS.items():
+        for name in scenarios:
+            if name == attempt.scenario:
+                continue
+            other = generate(attempt.family, level, name, 1)
+            shared = len(wanted & set(other.skills))
+            rank = (shared, -abs(level - attempt.level))
+            if shared and (best is None or rank > best[0]):
+                best = (rank, {"family": attempt.family, "level": level, "scenario": name, "title": other.title})
+    return best[1] if best else None
 
 
 def predict(attempt, text):

@@ -3,6 +3,7 @@ import datetime as dt
 
 from django.utils import timezone
 
+from apps.accounts.models import parse_intervals
 from apps.accounts.services import get_profile
 from apps.core.states import SATISFIES_PREREQUISITE, SkillState
 from apps.curriculum.models import Skill
@@ -11,9 +12,10 @@ from apps.exercises.models import Attempt, HintUse
 from . import engine
 from .models import Evidence, Mistake, ReviewItem
 
-LADDER = (1, 3, 7, 14, 30, 60)
 UNAIDED = "no help"
-DELAY_DAYS = 7
+DELAY_DAYS = 7  # the retention gate; configuring the intervals does not change it
+LEVEL_FACTOR = {1: 0.85, 2: 1.0, 3: 1.15}  # harder work that went well can wait a little longer
+CONFIDENT, DOUBTFUL = 4, 2
 
 
 def record(submission, exercise):
@@ -37,6 +39,13 @@ def record(submission, exercise):
         row.save()
 
 
+def start_practising(user, attempt):
+    """Working on the same kind of problem again is practising it, not yet putting it right."""
+    Mistake.objects.filter(user=user, family=attempt.family,
+                           status__in=[Mistake.Status.OPEN, Mistake.Status.RECURRING]).update(
+        status=Mistake.Status.PRACTISING)
+
+
 def _assistance(submission):
     if submission.explained and submission.assistance == UNAIDED:
         return "some help"
@@ -47,6 +56,10 @@ def _unaided(submission, today):
     """No help of any kind, on a problem not seen before."""
     attempt = submission.attempt
     if _assistance(submission) != UNAIDED or attempt.mode == Attempt.Mode.GUIDED:
+        return False
+    # An earlier check or submission that showed what was wrong was help, whatever it is called.
+    earlier = attempt.submissions.filter(number__lt=submission.number, status="graded")
+    if any(r["status"] == engine.FAIL for s in earlier for r in s.results):
         return False
     same = Attempt.objects.filter(user=submission.user, family=attempt.family, level=attempt.level,
                                   scenario=attempt.scenario).exclude(pk=attempt.pk)
@@ -77,35 +90,84 @@ def _first(submission, exercise, skill, outcome, today):
         transfer=bool(independent and not met_before and earlier.filter(independent=True)
                       .exclude(scenario=attempt.scenario).exists()),
         persistence=submission.persistence, active_seconds=submission.active_seconds,
-        verification=submission.verification, engine_version=submission.engine_version, local_date=today)
-    _schedule(submission.user, skill, outcome, independent, today)
+        confidence=submission.confidence, verification=submission.verification,
+        engine_version=submission.engine_version, local_date=today)
+    _schedule(submission.user, skill, outcome, independent, today, attempt.level, submission.confidence)
 
 
-def _schedule(user, skill, outcome, independent, today):
+def _schedule(user, skill, outcome, independent, today, level=2, confidence=None):
     """Only the first retrieval of a skill on a date moves the ladder."""
     item = ReviewItem.objects.filter(user=user, skill=skill).first()
     if item and item.last_reviewed == today:
         return
-    step, lapses = (item.step, item.lapses) if item else (0, 0)
+    profile = get_profile(user)
+    ladder = parse_intervals(profile.review_intervals)
+    step, lapses = (min(item.step, len(ladder) - 1), item.lapses) if item else (0, 0)
+    confident_miss, factor = False, 1.0
     if outcome == "failed":
         step, lapses, reason = 0, lapses + bool(item), "Failed at the last attempt"
+        if confidence and confidence >= CONFIDENT:
+            confident_miss, reason = True, "Confident but wrong: check for a misconception"
+    elif independent and confidence and confidence <= DOUBTFUL:
+        reason = "Passed unaided but unsure: same interval again"
     elif independent:
-        step, reason = min(step + 1, len(LADDER) - 1) if item else 0, "Retention check after an unaided pass"
+        step, reason = min(step + 1, len(ladder) - 1) if item else 0, "Retention check after an unaided pass"
+        factor = LEVEL_FACTOR.get(level, 1.0) if step else 1.0
     else:
         step, reason = max(step - 1, 0), "Passed with help; try it unaided"
-    days = max(1, round(LADDER[step] * 0.85 ** lapses))
-    exam = get_profile(user).exam_target_date
+    days = max(1, round(ladder[step] * factor * 0.85 ** lapses))
+    exam = profile.exam_target_date
     if exam and exam > today:
         days = min(days, max(1, (exam - today).days // 3))
     ReviewItem.objects.update_or_create(user=user, skill=skill, defaults={
         "step": step, "lapses": lapses, "due": today + dt.timedelta(days=days), "last_reviewed": today,
-        "reason": reason})
+        "reason": reason, "confident_miss": confident_miss})
+
+
+def priority(item, today) -> tuple:
+    """Most urgent first: confident mistakes, then how overdue relative to the interval."""
+    interval = max(1, (item.due - item.last_reviewed).days)
+    return (not item.confident_miss, -((today - item.due).days / interval), item.due, item.skill)
+
+
+def advise(entry, results) -> str:
+    """What to review, only as far as the observations support it."""
+    by_key = {r["key"]: r for r in results}
+    key = entry["key"]
+    if key.startswith(("persisted", "swap-persisted")):
+        if entry.get("after_observed", "").startswith("the machine stopped in emergency"):
+            return ("The boot stopped. Look for a line in /etc/fstab that names something that cannot be "
+                    "mounted, and test with mount -a before rebooting.")
+        suffix = key.partition(":")[2]
+        before = by_key.get(f"mounted:{suffix}" if suffix else "mounted") or by_key.get("swap-on")
+        listed = by_key.get(f"fstab:{suffix}" if suffix else "fstab") or by_key.get("swap-fstab")
+        if before and before["status"] == engine.PASS:
+            if listed and listed["status"] == engine.PASS:
+                return ("It worked before the reboot and /etc/fstab has a line, but the line did not bring it "
+                        "back. Check the device or UUID, type and options. Do not recreate anything.")
+            return ("It worked before the reboot and was lost by it. Review persistent configuration in "
+                    "/etc/fstab. The file system or swap area already exists: do not recreate it.")
+        return ""
+    if key == "fs-size":
+        size = by_key.get("lv-size")
+        if size is None or size["status"] == engine.PASS:
+            return ("The volume has the space; the file system on it does not use it. Grow the file system "
+                    "with the tool for its type. Do not recreate it.")
+        return "First get the logical volume to the required size, then check what the file system reports."
+    if key.startswith("groups:"):
+        return "Compare the memberships before and after. usermod -G without -a replaces the list."
+    if key.startswith("data:") or key.startswith("same-"):
+        return "Something that existed was lost. Review which commands destroy data before running them again."
+    return ""
 
 
 def _journal(submission, final):
     attempt, now = submission.attempt, timezone.now()
     failed, passed = {}, {}
+    explained = engine.consequences(submission.results)
     for entry in submission.results:
+        if entry["key"] in explained:
+            continue
         key = f"{attempt.family}:{entry['concept']}"
         if entry["status"] == engine.FAIL:
             failed.setdefault(key, entry)
@@ -114,6 +176,7 @@ def _journal(submission, final):
     for key, entry in failed.items():
         values = {"requirement": entry["requirement"][:300], "observed": entry["observed"][:300],
                   "explanation": entry["explanation"][:400], "area": entry["area"][:80],
+                  "advice": advise(entry, submission.results)[:400],
                   "skills": entry["skills"], "level": attempt.level, "last_seen": now, "clean_passes": 0}
         mistake = Mistake.objects.filter(user=submission.user, key=key).first()
         if mistake is None:
@@ -121,8 +184,9 @@ def _journal(submission, final):
                                    concept=entry["concept"], critical=entry["critical"], last_attempt=attempt,
                                    **values)
             continue
-        if mistake.status == Mistake.Status.RESOLVED:
-            mistake.status, mistake.resolved_at = Mistake.Status.OPEN, None
+        if mistake.status not in Mistake.ACTIVE:  # it had been put right
+            mistake.status, mistake.resolved_at = Mistake.Status.RECURRING, None
+            mistake.corrected_at = mistake.verified_at = None
             mistake.recurrences += 1
         if mistake.last_attempt_id != attempt.pk:
             mistake.occurrences += 1
@@ -130,23 +194,36 @@ def _journal(submission, final):
         for name, value in values.items():
             setattr(mistake, name, value)
         mistake.save()
-    if not (final and submission.passed):
+    if not final:
         return
-    # A concept is put right by a later passed exercise, not by fixing it after being told.
-    for mistake in Mistake.objects.filter(user=submission.user, status=Mistake.Status.OPEN,
-                                          key__in=passed.keys() - failed.keys()).exclude(last_attempt=attempt):
+    unaided = _unaided(submission, timezone.localdate())
+    for mistake in Mistake.objects.filter(user=submission.user, key__in=passed.keys() - failed.keys()).exclude(
+            status=Mistake.Status.RESOLVED):
+        _progress_mistake(mistake, attempt, passed[mistake.key], submission.passed and unaided, now)
+
+
+def _progress_mistake(mistake, attempt, entry, verified, now):
+    """Open -> corrected (put right at all) -> independently verified (unaided, on another exercise)
+    -> resolved (verified a second time: on a later date, or twice for a critical one)."""
+    Status = Mistake.Status
+    same_attempt = mistake.last_attempt_id == attempt.pk
+    if mistake.status in Mistake.ACTIVE:
+        mistake.status, mistake.corrected_at = Status.CORRECTED, now
+        mistake.correction = f"{entry['requirement']}: {entry['observed']}"[:300]
+    if verified and not same_attempt:
         mistake.clean_passes += 1
-        needed = 2 if mistake.critical else 1
-        if _unaided(submission, timezone.localdate()) or not mistake.critical:
-            if mistake.clean_passes >= needed:
-                mistake.status, mistake.resolved_at = Mistake.Status.RESOLVED, now
+        later = mistake.verified_at and timezone.localdate(mistake.verified_at) < timezone.localdate(now)
+        if mistake.status == Status.VERIFIED and (mistake.critical or later):
+            mistake.status, mistake.resolved_at = Status.RESOLVED, now
+        elif mistake.status != Status.VERIFIED:
+            mistake.status, mistake.verified_at = Status.VERIFIED, now
         mistake.last_attempt = attempt
-        mistake.save()
+    mistake.save()
 
 
 # --- states ------------------------------------------------------------------
 
-def gates(rows, critical_open: bool) -> dict:
+def gates(rows, critical_open: bool, needs_reboot: bool = False) -> dict:
     """The mastery gates for one skill's evidence, oldest first."""
     successes = [r for r in rows if r.independent]
     retrievals = rows[1:][-10:]  # the first ever result is the pretest
@@ -158,13 +235,13 @@ def gates(rows, critical_open: bool) -> dict:
         "G4": len(retrievals) >= 5 and good / len(retrievals) >= 0.9,
         "G5": any(r.delayed for r in successes),
         "G6": any(r.transfer for r in successes),
-        # A pass of a persistent requirement is only recorded after the reboot, so G7 is inherent.
-        "G7": bool(successes),
+        # A skill about persistent configuration needs a success that was seen after a reboot.
+        "G7": any(r.persistence == "persisted" for r in successes) if needs_reboot else bool(successes),
         "G8": not critical_open,
     }
 
 
-def state_of(rows, critical_open: bool, due, today) -> SkillState:
+def state_of(rows, critical_open: bool, due, today, needs_reboot: bool = False) -> SkillState:
     successes = [r for r in rows if r.independent]
     independent = len(successes) >= 2 and len({(r.family, r.scenario) for r in successes}) >= 2
     recent = [r for r in rows if r.hint_level == 0][-3:]
@@ -172,7 +249,7 @@ def state_of(rows, critical_open: bool, due, today) -> SkillState:
         return SkillState.NEEDS_REMEDIATION
     if independent and due and due <= today:
         return SkillState.REVIEW_DUE
-    met = gates(rows, critical_open)
+    met = gates(rows, critical_open, needs_reboot)
     if all(met.values()):
         return SkillState.MASTERED
     if all(met[g] for g in ("G1", "G2", "G3", "G4", "G6", "G7")):
@@ -194,14 +271,15 @@ def _by_skill(user):
 def skill_states(user, version) -> dict:
     """{skill primary key: state} from this learner's evidence."""
     rows = _by_skill(user)
-    critical = {s for m in Mistake.objects.filter(user=user, status="open", critical=True) for s in m.skills}
+    critical = {s for m in Mistake.objects.filter(user=user, critical=True).exclude(
+        status=Mistake.Status.RESOLVED) for s in m.skills}
     due = dict(ReviewItem.objects.filter(user=user).values_list("skill", "due"))
     opened = {s for skills in Attempt.objects.filter(user=user).values_list("skills", flat=True) for s in skills}
     today = timezone.localdate()
     states = {}
-    for pk, slug in Skill.objects.filter(version=version).values_list("pk", "slug"):
+    for pk, slug, needs in Skill.objects.filter(version=version).values_list("pk", "slug", "evidence"):
         if slug in rows:
-            states[pk] = state_of(rows[slug], slug in critical, due.get(slug), today)
+            states[pk] = state_of(rows[slug], slug in critical, due.get(slug), today, "reboot" in needs)
         else:
             states[pk] = SkillState.INTRODUCED if slug in opened else SkillState.NOT_ASSESSED
     return states
@@ -220,6 +298,6 @@ def summary(user, version) -> dict:
         "transferred": len({r.skill for r in rows if r.transfer}),
         "mastered": sum(s == SkillState.MASTERED for s in states),
         "demonstrated": sum(s in SATISFIES_PREREQUISITE for s in states),
-        "open_mistakes": Mistake.objects.filter(user=user, status="open").count(),
+        "open_mistakes": Mistake.objects.filter(user=user, status__in=Mistake.UNPROVEN).count(),
         "due_reviews": ReviewItem.objects.filter(user=user, due__lte=timezone.localdate()).count(),
     }

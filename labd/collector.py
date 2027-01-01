@@ -56,12 +56,14 @@ def group(name):
 def acls(path):
     done = run(["getfacl", "-cpE", "--", path])
     if done is None or done.returncode:
-        return None, None
+        return None, None, ""
     lines = [line.strip() for line in done.stdout.splitlines() if line.strip()]
     base = ("user::", "group::", "other::")
     access = [x for x in lines if not x.startswith(("default:", *base))]
     default = [x for x in lines if x.startswith("default:")]
-    return access[:20], default[:20]
+    # With an ACL the mode's group bits are the mask, so the owning group's own entry is needed too.
+    group_obj = next((x[7:10] for x in lines if x.startswith("group::")), "")
+    return access[:20], default[:20], group_obj
 
 
 def path(target):
@@ -74,12 +76,26 @@ def path(target):
     found = {"exists": True, "type": kind, "owner": name_of(pwd.getpwuid, info.st_uid),
              "group": name_of(grp.getgrgid, info.st_gid), "mode": stat.S_IMODE(info.st_mode)}
     if kind in ("dir", "file"):
-        access, default = acls(target)
+        access, default, group_obj = acls(target)
         if access is not None:
-            found["acl"], found["default_acl"] = access, default
+            found["acl"], found["default_acl"], found["group_obj"] = access, default, group_obj
     if kind == "file" and info.st_size <= MAX_HASHED:
         with open(target, "rb") as handle:
             found["sha256"] = hashlib.sha256(handle.read(MAX_HASHED)).hexdigest()
+    return found
+
+
+def parents(target):
+    """Every directory the kernel passes through to reach the path, outermost first."""
+    found = []
+    current = os.path.dirname(target)
+    while current and len(found) < 8:
+        entry = path(current)
+        if entry["exists"]:
+            found.insert(0, dict(entry, path=current))
+        if current == "/":
+            break
+        current = os.path.dirname(current)
     return found
 
 
@@ -121,6 +137,7 @@ cd / || exit 2
 first="$1/.probe-first"; second="$1/.probe-second"
 runuser -u "$2" -- touch "$first" 2>/dev/null && echo created=1 && echo "group=$(stat -c %G "$first")"
 runuser -u "$3" -- touch "$second" 2>/dev/null && echo second=1
+runuser -u "$3" -- test -w "$first" && echo editable=1
 if [ -e "$first" ]; then
   runuser -u "$3" -- rm -f "$first" 2>/dev/null; [ -e "$first" ] || echo deleted=1
   if [ -e "$first" ]; then
@@ -150,7 +167,7 @@ def dropbox(item):
     seen = dict(line.split("=", 1) for line in done.stdout.split() if "=" in line)
     return {"ran": True, "created": "created" in seen, "group": seen.get("group", ""),
             "second_created": "second" in seen, "other_deleted": "deleted" in seen,
-            "other_renamed": "renamed" in seen}
+            "other_renamed": "renamed" in seen, "other_writable": "editable" in seen}
 
 
 def tool_json(argv):
@@ -178,6 +195,57 @@ def number(value):
         return 0
 
 
+def swaps():
+    try:
+        with open("/proc/swaps") as handle:
+            rows = [line.split() for line in handle.readlines()[1:21]]
+    except OSError:
+        return None
+    return [{"dev": os.path.realpath(r[0]), "size": number(r[2]) * 1024} for r in rows if len(r) > 2]
+
+
+def fstab_swaps():
+    done = run(["findmnt", "--fstab", "--noheadings", "--types", "swap", "-o", "SOURCE"])
+    if done is None or done.returncode > 1:
+        return None
+    found = []
+    for source in done.stdout.split()[:20]:
+        if source.startswith(("UUID=", "LABEL=")):
+            resolved = run(["findfs", source])
+            source = resolved.stdout.strip() if resolved and not resolved.returncode else source
+        found.append({"dev": os.path.realpath(source) if source.startswith("/") else source})
+    return found
+
+
+def resolve(source):
+    """The kernel device behind an fstab source, where there is one."""
+    if source.startswith(("UUID=", "LABEL=")):
+        found = run(["findfs", source])
+        source = found.stdout.strip() if found and not found.returncode else source
+    return os.path.realpath(source) if source.startswith("/dev/") else source
+
+
+def table(*selector):
+    """Mounted (or configured) file systems that sit on block devices."""
+    done = tool_json(["findmnt", "--json", "--list", "--bytes", *selector, "-o", "TARGET,SOURCE,FSTYPE,OPTIONS"])
+    if done is None:
+        return None
+    rows = []
+    for entry in done.get("filesystems", [])[:60]:
+        source, target = entry.get("source") or "", entry.get("target") or ""
+        device = resolve(source.split("[")[0])
+        if not device.startswith("/dev/") and not source.startswith(("/dev/", "UUID=", "LABEL=")):
+            continue
+        row = {"dev": device, "source": source[:200], "target": target[:200], "fstype": entry.get("fstype") or "",
+               "options": (entry.get("options") or "")[:200], "size": 0, "used": 0}
+        if not selector and os.path.isdir(target):
+            info = os.statvfs(target)
+            row["size"] = info.f_blocks * info.f_frsize
+            row["used"] = (info.f_blocks - info.f_bfree) * info.f_frsize
+        rows.append(row)
+    return rows
+
+
 def storage():
     lvs = report("lvs", "vg_name,lv_name,lv_size,lv_uuid,lv_dm_path")
     vgs = report("vgs", "vg_name,vg_extent_size,vg_free,vg_uuid")
@@ -185,6 +253,7 @@ def storage():
     tree = tool_json(["lsblk", "--json", "--list", "--bytes", "-o",
                       "NAME,TYPE,SIZE,SERIAL,FSTYPE,PTTYPE,PKNAME"])
     return {
+        "swaps": swaps(), "fstab_swaps": fstab_swaps(), "mounts": table(), "fstab": table("--fstab"),
         "lvs": None if lvs is None else [
             {"vg": r["vg_name"], "lv": r["lv_name"], "size": number(r["lv_size"]), "uuid": r["lv_uuid"],
              "dm": os.path.realpath(r["lv_dm_path"])} for r in lvs],
@@ -210,8 +279,12 @@ def mount(point):
         found.update(mounted=True, source=source, device=os.path.realpath(source.split("[")[0]),
                      fstype=entry.get("fstype") or "", options=(entry.get("options") or "")[:200],
                      uuid=entry.get("uuid") or "", size=sizes.f_blocks * sizes.f_frsize)
-    listed = run(["findmnt", "--fstab", "--noheadings", "-o", "SOURCE", "--mountpoint", point])
-    found["fstab"] = bool(listed and listed.returncode == 0 and listed.stdout.strip())
+    listed = run(["findmnt", "--fstab", "--noheadings", "-o", "SOURCE,OPTIONS", "--mountpoint", point])
+    lines = listed.stdout.strip().splitlines() if listed and listed.returncode == 0 else []
+    found["fstab"] = bool(lines)
+    fields = lines[-1].split() if lines else []
+    found["fstab_source"] = fields[0][:200] if fields else ""
+    found["fstab_options"] = fields[1][:200] if len(fields) > 1 else ""
     return found
 
 
@@ -225,6 +298,7 @@ def collect():
              "users": {n: user(n) for n in PROBE.get("users", [])},
              "groups": {n: group(n) for n in PROBE.get("groups", [])},
              "paths": {p: path(p) for p in PROBE.get("paths", [])},
+             "parents": {p: parents(p) for p in PROBE.get("paths", [])},
              "access": {access_key(i): access(i) for i in PROBE.get("access", [])},
              "sandbox": {i["dir"]: dropbox(i) for i in PROBE.get("sandbox", [])},
              "mounts": {m: mount(m) for m in PROBE.get("mounts", [])}}

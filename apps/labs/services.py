@@ -29,6 +29,7 @@ ACTIONS = {
     "restore": {Status.STOPPED},
     "reset": {Status.STOPPED, Status.RUNNING, Status.PAUSED, Status.ERROR},
     "grade": {Status.RUNNING, Status.ERROR},
+    "observe": {Status.RUNNING, Status.ERROR},
     "recover": {Status.RUNNING, Status.ERROR, Status.STOPPED},
     "destroy": {Status.CREATING, Status.STOPPED, Status.RUNNING, Status.PAUSED, Status.ERROR},
 }

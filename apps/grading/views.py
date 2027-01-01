@@ -2,16 +2,18 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
 from apps.curriculum.models import Skill
 from apps.curriculum.services import active_version
+from apps.exercises import recall
 from apps.exercises import services as exercises
 from apps.exercises.families import FAMILIES
-from apps.exercises.models import Attempt
+from apps.exercises.models import Attempt, Note, RecallLog
 from apps.labs import services as labs
 
-from . import presenter, services
+from . import evidence, presenter, services
 from .models import Mistake, ReviewItem
 
 
@@ -26,8 +28,10 @@ def _back(attempt):
 @require_POST
 def submit(request, attempt_id):
     attempt = exercises.sync(_attempt(request, attempt_id))
+    rated = request.POST.get("confidence", "")
     try:
-        services.submit(request.user, attempt, request.POST.get("kind", ""))
+        services.submit(request.user, attempt, request.POST.get("kind", ""),
+                        confidence=int(rated) if rated in ("1", "2", "3", "4", "5") else None)
     except services.GradingError as exc:
         messages.error(request, str(exc))
     return _back(attempt)
@@ -93,12 +97,14 @@ def _skill_titles():
 def mistakes(request):
     titles = _skill_titles()
     found = list(Mistake.objects.filter(user=request.user))
+    notes = dict(Note.objects.filter(user=request.user, kind=Note.Kind.MISTAKE).values_list("key", "text"))
     for item in found:
         item.skill_titles = [(slug, titles.get(slug, slug)) for slug in item.skills]
         item.family_title = FAMILIES[item.family].TITLE if item.family in FAMILIES else item.family
+        item.note = notes.get(str(item.pk), "")
     return render(request, "grading/mistakes.html", {
-        "active": "mistakes", "open_items": [m for m in found if m.status == "open"],
-        "resolved": [m for m in found if m.status == "resolved"],
+        "active": "mistakes", "open_items": [m for m in found if m.status in Mistake.UNPROVEN],
+        "resolved": [m for m in found if m.status not in Mistake.UNPROVEN],
         "busy": bool(exercises.open_attempt(request.user) or labs.current_lab(request.user))})
 
 
@@ -106,7 +112,8 @@ def mistakes(request):
 def cause(request, mistake_id):
     mistake = get_object_or_404(Mistake, pk=mistake_id, user=request.user)
     mistake.cause = request.POST.get("cause", "").strip()[:1000]
-    mistake.save(update_fields=["cause"])
+    mistake.corrective_action = request.POST.get("corrective_action", "").strip()[:1000]
+    mistake.save(update_fields=["cause", "corrective_action"])
     return redirect("grading:mistakes")
 
 
@@ -119,11 +126,38 @@ def _exercise_for_skill(user, skill):
 @require_GET
 def reviews(request):
     titles, today = _skill_titles(), timezone.localdate()
-    items = list(ReviewItem.objects.filter(user=request.user))
+    items = sorted(ReviewItem.objects.filter(user=request.user), key=lambda i: evidence.priority(i, today))
     for item in items:
         item.title = titles.get(item.skill, item.skill)
         item.practice = _exercise_for_skill(request.user, item.skill)
         item.is_due = item.due <= today
     return render(request, "grading/reviews.html", {
-        "active": "reviews", "due": [i for i in items if i.is_due], "later": [i for i in items if not i.is_due],
+        "active": "reviews", "due": [i for i in items if i.is_due],
+        "later": sorted((i for i in items if not i.is_due), key=lambda i: (i.due, i.skill)),
+        "cards": recall.pick(request.user, {i.skill for i in items if i.is_due}),
         "busy": bool(exercises.open_attempt(request.user) or labs.current_lab(request.user))})
+
+
+@require_POST
+def recall_rate(request):
+    key, rating = request.POST.get("key", ""), request.POST.get("rating", "")
+    if key in {card[0] for card in recall.CARDS} and rating in ("1", "2", "3"):
+        RecallLog.objects.create(user=request.user, key=key, rating=int(rating))
+    return redirect(reverse("grading:reviews") + "#recall")
+
+
+@require_POST
+def note(request):
+    """Save or clear the learner's note on a skill, an exercise scenario or a mistake."""
+    kind, key = request.POST.get("kind", ""), request.POST.get("key", "")[:80]
+    text = request.POST.get("text", "").strip()[:4000]
+    if kind in Note.Kind.values and key:
+        if text:
+            Note.objects.update_or_create(user=request.user, kind=kind, key=key, defaults={"text": text})
+        else:
+            Note.objects.filter(user=request.user, kind=kind, key=key).delete()
+        messages.success(request, "Note saved." if text else "Note removed.")
+    back = request.POST.get("next", "")
+    if not url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()}) or not back.startswith("/"):
+        back = reverse("grading:mistakes")
+    return redirect(back)

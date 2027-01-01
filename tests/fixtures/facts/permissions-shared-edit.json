@@ -1,0 +1,261 @@
+{
+ "baseline": {
+  "access": {
+   "grace x /srv/handover-design ": true
+  },
+  "boot_id": "f0692c83-2021-4e05-9f0b-52f67d7a828e",
+  "groups": {},
+  "mounts": {},
+  "paths": {},
+  "sandbox": {
+   "/srv/handover-design": {
+    "created": false,
+    "group": "",
+    "other_deleted": false,
+    "other_renamed": false,
+    "other_writable": false,
+    "ran": true,
+    "second_created": false
+   }
+  },
+  "users": {
+   "devon": {
+    "exists": true,
+    "groups": [
+     "design",
+     "devon"
+    ],
+    "primary": "devon",
+    "uid": 1003
+   },
+   "grace": {
+    "exists": true,
+    "groups": [
+     "grace"
+    ],
+    "primary": "grace",
+    "uid": 1004
+   },
+   "hector": {
+    "exists": true,
+    "groups": [
+     "design",
+     "hector"
+    ],
+    "primary": "hector",
+    "uid": 1002
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 2,
+ "scenario": "shared-edit",
+ "seed": 7,
+ "states": {
+  "no default ACL": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {
+      "grace x /srv/handover-design ": false
+     },
+     "boot_id": "f0692c83-2021-4e05-9f0b-52f67d7a828e",
+     "groups": {},
+     "mounts": {},
+     "paths": {},
+     "sandbox": {
+      "/srv/handover-design": {
+       "created": true,
+       "group": "design",
+       "other_deleted": true,
+       "other_renamed": false,
+       "other_writable": false,
+       "ran": true,
+       "second_created": true
+      }
+     },
+     "users": {
+      "devon": {
+       "exists": true,
+       "groups": [
+        "design",
+        "devon"
+       ],
+       "primary": "devon",
+       "uid": 1003
+      },
+      "grace": {
+       "exists": true,
+       "groups": [
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1004
+      },
+      "hector": {
+       "exists": true,
+       "groups": [
+        "design",
+        "hector"
+       ],
+       "primary": "hector",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:grace x /srv/handover-design ": "pass",
+    "dropbox:create": "pass",
+    "dropbox:edit": "fail",
+    "dropbox:inherit": "pass",
+    "groups:devon": "pass",
+    "groups:grace": "pass",
+    "groups:hector": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {
+      "grace x /srv/handover-design ": false
+     },
+     "boot_id": "f0692c83-2021-4e05-9f0b-52f67d7a828e",
+     "groups": {},
+     "mounts": {},
+     "paths": {},
+     "sandbox": {
+      "/srv/handover-design": {
+       "created": true,
+       "group": "design",
+       "other_deleted": true,
+       "other_renamed": false,
+       "other_writable": true,
+       "ran": true,
+       "second_created": true
+      }
+     },
+     "users": {
+      "devon": {
+       "exists": true,
+       "groups": [
+        "design",
+        "devon"
+       ],
+       "primary": "devon",
+       "uid": 1003
+      },
+      "grace": {
+       "exists": true,
+       "groups": [
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1004
+      },
+      "hector": {
+       "exists": true,
+       "groups": [
+        "design",
+        "hector"
+       ],
+       "primary": "hector",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:grace x /srv/handover-design ": "pass",
+    "dropbox:create": "pass",
+    "dropbox:edit": "pass",
+    "dropbox:inherit": "pass",
+    "groups:devon": "pass",
+    "groups:grace": "pass",
+    "groups:hector": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "grace x /srv/handover-design ": true
+     },
+     "boot_id": "f0692c83-2021-4e05-9f0b-52f67d7a828e",
+     "groups": {},
+     "mounts": {},
+     "paths": {},
+     "sandbox": {
+      "/srv/handover-design": {
+       "created": false,
+       "group": "",
+       "other_deleted": false,
+       "other_renamed": false,
+       "other_writable": false,
+       "ran": true,
+       "second_created": false
+      }
+     },
+     "users": {
+      "devon": {
+       "exists": true,
+       "groups": [
+        "design",
+        "devon"
+       ],
+       "primary": "devon",
+       "uid": 1003
+      },
+      "grace": {
+       "exists": true,
+       "groups": [
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1004
+      },
+      "hector": {
+       "exists": true,
+       "groups": [
+        "design",
+        "hector"
+       ],
+       "primary": "hector",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:grace x /srv/handover-design ": "fail",
+    "dropbox:create": "fail",
+    "dropbox:edit": "fail",
+    "dropbox:inherit": "fail",
+    "groups:devon": "pass",
+    "groups:grace": "pass",
+    "groups:hector": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

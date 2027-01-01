@@ -8,7 +8,8 @@ class GradingConfig(AppConfig):
     def ready(self):
         from apps.labs import jobs
 
-        from . import services
+        from . import observe, services
 
         jobs.register("grade", services.run_grading, services.grading_failed)
         jobs.register("recover", services.run_recovery, services.recovery_failed)
+        jobs.register("observe", observe.run, observe.failed)

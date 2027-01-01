@@ -37,13 +37,14 @@ def _path(v):
         return False
     if not v["exists"]:
         return True
-    if not _shape(v, {"type": _text, "owner": _text, "group": _text, "mode": _int}, (("sha256", _text),)):
+    optional = (("sha256", _text), ("group_obj", _text))
+    if not _shape(v, {"type": _text, "owner": _text, "group": _text, "mode": _int}, optional):
         return False
     return v["type"] not in ("dir", "file") or _shape(v, {"acl": _texts, "default_acl": _texts})
 
 
 def _mount(v):
-    if not _shape(v, {"mounted": _bool, "fstab": _bool}):
+    if not _shape(v, {"mounted": _bool, "fstab": _bool}, (("fstab_source", _text), ("fstab_options", _text))):
         return False
     return not v["mounted"] or _shape(v, {"source": _text, "device": _text, "fstype": _text, "options": _text,
                                           "uuid": _text, "size": _int})
@@ -55,7 +56,7 @@ def _sandbox(v):
     if not v["ran"]:
         return _text(v.get("why"))
     return _shape(v, {"created": _bool, "group": _text, "second_created": _bool, "other_deleted": _bool,
-                      "other_renamed": _bool})
+                      "other_renamed": _bool}, (("other_writable", _bool),))
 
 
 def _rows(required):
@@ -65,7 +66,19 @@ def _rows(required):
     return check
 
 
+_MOUNT_ROW = {"dev": _text, "source": _text, "target": _text, "fstype": _text, "options": _text, "size": _int,
+              "used": _int}
+
+
+def _parents(v):
+    return isinstance(v, list) and len(v) <= 8 and all(_path(e) and _text(e.get("path")) for e in v)
+
+
 _STORAGE = {
+    "mounts": _rows(_MOUNT_ROW),
+    "fstab": _rows(_MOUNT_ROW),
+    "swaps": _rows({"dev": _text, "size": _int}),
+    "fstab_swaps": _rows({"dev": _text}),
     "lvs": _rows({"vg": _text, "lv": _text, "size": _int, "uuid": _text, "dm": _text}),
     "vgs": _rows({"vg": _text, "extent": _int, "free": _int, "uuid": _text}),
     "pvs": _rows({"pv": _text, "vg": _text}),
@@ -74,7 +87,7 @@ _STORAGE = {
 }
 _SECTIONS = {
     "users": _user, "groups": lambda v: _shape(v, {"exists": _bool}), "paths": _path, "mounts": _mount,
-    "access": lambda v: v is None or _bool(v), "sandbox": _sandbox,
+    "access": lambda v: v is None or _bool(v), "sandbox": _sandbox, "parents": _parents,
 }
 
 

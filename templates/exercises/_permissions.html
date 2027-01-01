@@ -1,0 +1,36 @@
+{% if not perm.objects %}<p class="muted small">None of the exercise's paths exist in this state: {{ perm.missing|join:", " }}</p>{% else %}
+<div class="vperms">
+{% for o in perm.objects %}<div class="vperm" data-path="{{ o.path }}"><p class="mono">{{ o.path }}</p>
+  <p class="small"><span class="mono" data-symbolic>{{ o.symbolic }}</span> · <span class="mono">{{ o.octal }}</span></p>
+  <table class="pmatrix small"><thead><tr><th scope="col">Class</th><th scope="col">r</th><th scope="col">w</th><th scope="col">x</th></tr></thead><tbody>
+    {% for row in o.rows %}<tr><th scope="row">{{ row.label }}{% if row.who %} <span class="muted">{{ row.who }}</span>{% endif %}</th>{% for on in row.bits %}<td class="{% if on %}is-on{% endif %}">{% if on %}yes{% else %}–{% endif %}</td>{% endfor %}</tr>{% endfor %}
+  </tbody></table>
+  {% for note in o.special %}<p class="small"><span class="badge badge-info">{{ note }}</span></p>{% endfor %}
+  {% if o.acl %}<p class="small">ACL: <span class="mono">{{ o.acl|join:", " }}</span>{% if o.mask %} · mask <span class="mono">{{ o.mask }}</span>{% endif %}</p>{% endif %}
+  <p class="help">{{ o.meaning }}</p></div>{% endfor %}
+</div>
+{% if perm.missing %}<p class="small muted">Not there: {{ perm.missing|join:", " }}</p>{% endif %}
+{% with s=perm.selected %}
+<form class="vask stack-form" method="get" action="{% url 'exercises:visual' attempt.pk %}" hx-get="{% url 'exercises:visual' attempt.pk %}" hx-trigger="change, submit" hx-target="#visual" hx-swap="outerHTML">
+  <input type="hidden" name="state" value="{{ state }}">
+  <h3>Who can do what</h3>
+  <label for="v-user">User</label><select id="v-user" name="user">{% for u in perm.users %}<option{% if u == s.user %} selected{% endif %}>{{ u }}</option>{% endfor %}</select>
+  <label for="v-path">Object</label><select id="v-path" name="path">{% for p in perm.paths %}<option{% if p == s.path %} selected{% endif %}>{{ p }}</option>{% endfor %}</select>
+  <label for="v-op">Action</label><select id="v-op" name="op">{% for key, label in perm.operations %}<option value="{{ key }}"{% if key == s.op %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <fieldset><legend class="small">What if? (the machine is not changed)</legend>
+    <label for="v-mode">Mode (octal)</label><input id="v-mode" name="mode" value="{{ query.mode }}" placeholder="{{ s.mode }}" maxlength="4" inputmode="numeric" autocomplete="off">
+    <label for="v-owner">Owner</label><input id="v-owner" name="owner" value="{{ query.owner }}" placeholder="{{ s.owner }}" maxlength="32" autocomplete="off">
+    <label for="v-group">Group</label><input id="v-group" name="group" value="{{ query.group }}" placeholder="{{ s.group }}" maxlength="32" autocomplete="off">
+  </fieldset>
+  <button class="btn" type="submit">Evaluate</button>
+</form>
+<div class="pmodel-result vverdict" role="status" data-verdict="{{ perm.verdict.allowed|yesno:'allowed,denied' }}">
+  <p><strong>{% if perm.changed %}Hypothetical{% else %}Predicted{% endif %}: {{ perm.verdict.allowed|yesno:"allowed,denied" }}.</strong> {{ perm.verdict.reason }}</p>
+  {% if perm.changed %}<p class="small">If {{ perm.changed|join:", " }}: {{ s.symbolic }} ({{ s.octal }}).</p>{% endif %}
+  <ol class="small">{% for step in perm.verdict.steps %}<li><span class="mono">{{ step.path }}</span> needs {{ step.needed }}: {{ step.class }} {{ step.bits }} → {{ step.ok|yesno:"yes,no" }}. <span class="muted">{{ step.why }}.</span></li>{% endfor %}</ol>
+  {% if perm.actual is not None %}<p class="small"><span class="badge badge-ok">Verified on the machine: {{ perm.actual|yesno:"allowed,denied" }}</span></p>{% endif %}
+  {% if perm.partial %}<p class="small muted">The directories above this path were not read in this observation.</p>{% endif %}
+  <p class="help">Predicted from ownership, mode and ACLs only. SELinux, mount options and file attributes can still refuse access.</p>
+</div>
+{% endwith %}
+{% endif %}

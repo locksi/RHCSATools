@@ -1,0 +1,296 @@
+{
+ "baseline": {
+  "access": {
+   "grace r /srv/handover-analytics/summary.txt ": true,
+   "grace w /srv/handover-analytics/summary.txt ": false,
+   "imani r /srv/handover-analytics ": false,
+   "imani r /srv/handover-analytics/summary.txt ": false,
+   "imani w /srv/handover-analytics/summary.txt ": false
+  },
+  "boot_id": "8fd1766b-3eb3-4688-bff8-6ff1dd0b7ebf",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/handover-analytics": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "analytics",
+    "mode": 488,
+    "owner": "devon",
+    "type": "dir"
+   },
+   "/srv/handover-analytics/summary.txt": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "analytics",
+    "mode": 416,
+    "owner": "devon",
+    "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "users": {
+   "grace": {
+    "exists": true,
+    "groups": [
+     "analytics",
+     "grace"
+    ],
+    "primary": "grace",
+    "uid": 1003
+   },
+   "imani": {
+    "exists": true,
+    "groups": [
+     "imani"
+    ],
+    "primary": "imani",
+    "uid": 1004
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 2,
+ "scenario": "acl-exception",
+ "seed": 7,
+ "states": {
+  "opened to other": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {
+      "grace r /srv/handover-analytics/summary.txt ": true,
+      "grace w /srv/handover-analytics/summary.txt ": false,
+      "imani r /srv/handover-analytics ": false,
+      "imani r /srv/handover-analytics/summary.txt ": true,
+      "imani w /srv/handover-analytics/summary.txt ": false
+     },
+     "boot_id": "8fd1766b-3eb3-4688-bff8-6ff1dd0b7ebf",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-analytics": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 489,
+       "owner": "devon",
+       "type": "dir"
+      },
+      "/srv/handover-analytics/summary.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 420,
+       "owner": "devon",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "grace": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "access:grace r /srv/handover-analytics/summary.txt ": "pass",
+    "access:grace w /srv/handover-analytics/summary.txt ": "pass",
+    "access:imani r /srv/handover-analytics ": "pass",
+    "access:imani r /srv/handover-analytics/summary.txt ": "pass",
+    "access:imani w /srv/handover-analytics/summary.txt ": "pass",
+    "groups:grace": "pass",
+    "groups:imani": "pass",
+    "no-other": "fail",
+    "owner:/srv/handover-analytics": "pass",
+    "owner:/srv/handover-analytics/summary.txt": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {
+      "grace r /srv/handover-analytics/summary.txt ": true,
+      "grace w /srv/handover-analytics/summary.txt ": false,
+      "imani r /srv/handover-analytics ": false,
+      "imani r /srv/handover-analytics/summary.txt ": true,
+      "imani w /srv/handover-analytics/summary.txt ": false
+     },
+     "boot_id": "8fd1766b-3eb3-4688-bff8-6ff1dd0b7ebf",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-analytics": {
+       "acl": [
+        "user:imani:--x",
+        "mask::r-x"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 488,
+       "owner": "devon",
+       "type": "dir"
+      },
+      "/srv/handover-analytics/summary.txt": {
+       "acl": [
+        "user:imani:r--",
+        "mask::r--"
+       ],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 416,
+       "owner": "devon",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "grace": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "access:grace r /srv/handover-analytics/summary.txt ": "pass",
+    "access:grace w /srv/handover-analytics/summary.txt ": "pass",
+    "access:imani r /srv/handover-analytics ": "pass",
+    "access:imani r /srv/handover-analytics/summary.txt ": "pass",
+    "access:imani w /srv/handover-analytics/summary.txt ": "pass",
+    "groups:grace": "pass",
+    "groups:imani": "pass",
+    "no-other": "pass",
+    "owner:/srv/handover-analytics": "pass",
+    "owner:/srv/handover-analytics/summary.txt": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "grace r /srv/handover-analytics/summary.txt ": true,
+      "grace w /srv/handover-analytics/summary.txt ": false,
+      "imani r /srv/handover-analytics ": false,
+      "imani r /srv/handover-analytics/summary.txt ": false,
+      "imani w /srv/handover-analytics/summary.txt ": false
+     },
+     "boot_id": "8fd1766b-3eb3-4688-bff8-6ff1dd0b7ebf",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-analytics": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 488,
+       "owner": "devon",
+       "type": "dir"
+      },
+      "/srv/handover-analytics/summary.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 416,
+       "owner": "devon",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "grace": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "grace"
+       ],
+       "primary": "grace",
+       "uid": 1003
+      },
+      "imani": {
+       "exists": true,
+       "groups": [
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1004
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "access:grace r /srv/handover-analytics/summary.txt ": "pass",
+    "access:grace w /srv/handover-analytics/summary.txt ": "pass",
+    "access:imani r /srv/handover-analytics ": "pass",
+    "access:imani r /srv/handover-analytics/summary.txt ": "fail",
+    "access:imani w /srv/handover-analytics/summary.txt ": "pass",
+    "groups:grace": "pass",
+    "groups:imani": "pass",
+    "no-other": "pass",
+    "owner:/srv/handover-analytics": "pass",
+    "owner:/srv/handover-analytics/summary.txt": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

@@ -3,7 +3,13 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.db import transaction
 from django.utils import timezone
 
-from .models import WEEKDAYS, LearnerProfile, Qualification, StudyAvailability
+from .models import (
+    WEEKDAYS,
+    LearnerProfile,
+    Qualification,
+    StudyAvailability,
+    parse_intervals,
+)
 from .services import minutes_by_weekday
 from .throttle import LoginThrottle
 
@@ -53,12 +59,22 @@ class PreferencesForm(forms.ModelForm):
     class Meta:
         model = LearnerProfile
         fields = ["theme", "default_session_minutes", "max_session_minutes",
-                  "focus_block_minutes", "break_minutes", "max_review_share"]
+                  "focus_block_minutes", "break_minutes", "max_review_share", "review_intervals"]
         labels = {"max_review_share": "Maximum share of a session spent on reviews (%)",
+                  "review_intervals": "Review intervals in days (rising, comma separated)",
                   "default_session_minutes": "Default session (minutes)",
                   "max_session_minutes": "Maximum session (minutes)",
                   "focus_block_minutes": "Focus block (minutes)",
                   "break_minutes": "Break (minutes)"}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["review_intervals"].required = False
+
+    def clean_review_intervals(self):
+        text = self.cleaned_data["review_intervals"].replace(" ", "") or self.instance.review_intervals
+        parse_intervals(text)
+        return text
 
     def clean(self):
         data = super().clean()

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}Curriculum coverage{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Curriculum coverage</h1>
+  <p>Computed from the exercise definitions. Mastery is "reachable" only when at least three distinct scenario types grade the skill, with a reboot where the skill needs one.</p></div></div>
+{% if not report %}<div class="empty"><strong>The curriculum has not been imported.</strong></div>{% else %}
+<div class="grid">
+  <section class="card stat span-4"><span class="label">Skills with practical exercises</span><span class="value">{{ report.totals.covered }}<small> / {{ report.totals.skills }}</small></span></section>
+  <section class="card stat span-4"><span class="label">Skills with mastery reachable</span><span class="value">{{ report.totals.achievable }}<small> / {{ report.totals.skills }}</small></span></section>
+  <section class="card stat span-4"><span class="label">Objectives fully reachable</span><span class="value">{{ report.totals.objectives_complete }}<small> / {{ report.totals.objectives }}</small></span><span class="muted small">{{ report.totals.objectives_covered }} have at least one exercise</span></section>
+</div>
+<section class="card"><h2>Implemented</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Implemented skills"><table><thead><tr><th>Skill</th><th>Objective</th><th>Scenario types</th><th>Levels</th><th>Graded</th><th>Retention</th><th>Transfer</th><th>Mastery</th><th>Missing</th></tr></thead><tbody>
+  {% for row in report.rows %}{% if row.graded %}<tr data-skill="{{ row.slug }}"><td><a href="{% url 'curriculum:skill' row.slug %}">{{ row.title }}</a></td><td>{{ row.objectives|join:", " }}</td><td class="small">{{ row.scenarios|join:", " }}</td><td>{{ row.levels|join:", " }}</td><td>{{ row.graded }}{% if row.reboot_verified %} ({{ row.reboot_verified }} after reboot){% endif %}</td><td>{{ row.retention|yesno:"Yes,No" }}</td><td>{{ row.transfer|yesno:"Yes,No" }}</td><td><span class="badge {% if row.achievable %}badge-ok{% else %}badge-warn{% endif %}">{{ row.achievable|yesno:"Reachable,Not yet" }}</span></td><td class="small">{{ row.missing|join:"; " }}</td></tr>{% endif %}{% endfor %}
+  </tbody></table></div></section>
+<details class="card"><summary><h2>Future curriculum coverage</h2></summary>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Skills without exercises"><table><thead><tr><th>Skill</th><th>Objective</th><th>Missing</th></tr></thead><tbody>
+  {% for row in report.rows %}{% if not row.graded %}<tr><td><a href="{% url 'curriculum:skill' row.slug %}">{{ row.title }}</a></td><td>{{ row.objectives|join:", " }}</td><td class="small">{{ row.missing|join:"; " }}</td></tr>{% endif %}{% endfor %}
+  </tbody></table></div></details>
+{% endif %}
+{% endblock %}

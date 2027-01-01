@@ -14,12 +14,14 @@ from apps.accounts.services import (
 )
 from apps.curriculum.models import ExaminationObjective
 from apps.curriculum.services import active_version, learning_path, recommended_skills, skill_states
-from apps.exercises import study
+from apps.exercises import coverage, study
 from apps.exercises.models import Attempt
 from apps.exercises.services import open_attempt
 from apps.grading import evidence
 from apps.grading.models import Evidence
 from apps.labs.services import current_lab
+
+from . import insights, planner
 
 
 def _curriculum_summary(user):
@@ -51,7 +53,16 @@ def dashboard(request):
     profile = get_profile(request.user)
     today = timezone.localdate()
     per_day = minutes_by_weekday(profile)
+    extra = {}
+    if active_version():
+        extra = {
+            "plan": planner.plan(request.user, todays_minutes(profile) or profile.default_session_minutes),
+            "calibration": insights.calibration(request.user), "funnel": insights.funnel(request.user),
+            "heatmap": insights.heatmap(request.user), "weak": insights.weakest(request.user),
+            "mistakes": insights.recurring(request.user), **insights.retention_and_transfer(request.user),
+        }
     return render(request, "analytics/dashboard.html", {
+        **extra,
         "active": "dashboard", "profile": profile, "today": today,
         "days_left": days_until_exam(profile, today),
         "study_hours": weeks_until_exam_hours(profile, today),
@@ -79,9 +90,20 @@ def today(request):
     except ValueError:
         pass
     return render(request, "analytics/today.html", {
-        "active": "today", "minutes": minutes,
-        "options": [n for n in (15, 25, 45, 60, 90, 120) if n <= profile.max_session_minutes],
+        "active": "today", "minutes": minutes, "profile": profile,
+        "options": [n for n in planner.PRESETS if n <= profile.max_session_minutes],
         "max_minutes": profile.max_session_minutes,
         "blocks": session_blocks(minutes, profile.focus_block_minutes, profile.break_minutes),
+        "plan": planner.plan(request.user, minutes) if minutes else None,
+        "days_left": days_until_exam(profile),
+        "weak": insights.weakest(request.user) if active_version() else [],
+        "mistakes": insights.recurring(request.user),
         **_curriculum_summary(request.user),
     })
+
+
+@require_GET
+def coverage_page(request):
+    version = active_version()
+    return render(request, "analytics/coverage.html", {
+        "active": "dashboard", "report": coverage.report(version) if version else None})

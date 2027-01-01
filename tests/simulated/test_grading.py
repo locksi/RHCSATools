@@ -124,8 +124,10 @@ def test_mistakes_are_not_duplicated(bench, user):
     b.submit("partial")
     assert Mistake.objects.count() == count > 0
     assert set(Mistake.objects.values_list("occurrences", "status")) == {(1, "open")}
-    assert b.submit("reference").passed  # fixed after feedback: still open until shown again
-    assert Mistake.objects.filter(status="open").count() == count
+    # Fixed after feedback: recorded as corrected (a 1E status), and still unproven until shown again.
+    assert b.submit("reference").passed
+    assert set(Mistake.objects.values_list("status", flat=True)) == {"corrected"}
+    assert Mistake.objects.filter(status__in=Mistake.UNPROVEN).count() == count
 
 
 def test_persistence_is_checked_after_a_real_restart_with_a_checkpoint(bench):

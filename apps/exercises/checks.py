@@ -36,6 +36,8 @@ class Check:
     mandatory: bool = True
     critical: bool = False
     stage: str = CURRENT
+    follows: tuple[str, ...] = ()  # a failure of one of these already explains a failure of this
+
 
 
 def probe_for(checks) -> dict:
@@ -228,6 +230,9 @@ def dropbox(directory, first, second, behaviour, group, **meta):
         "protect": (f"A member cannot delete or rename another member's file in {directory}",
                     "delete and rename are refused",
                     "Deleting and renaming are changes to the directory, not the file. The sticky bit limits them."),
+        "edit": (f"A member can change a new file that another member created in {directory}",
+                 "group members can write to each other's new files",
+                 "New files take their permissions from the creator's umask unless the directory has a default ACL."),
     }
 
     def test(facts, _):
@@ -243,13 +248,17 @@ def dropbox(directory, first, second, behaviour, group, **meta):
             return False, "no member could create a file to test with"
         if behaviour == "inherit":
             return seen["group"] == group, f"the new file belonged to group {seen['group']}"
+        if behaviour == "edit":
+            return seen["other_writable"], ("another member can change it" if seen["other_writable"]
+                                            else "another member cannot change it")
         ok = not seen["other_deleted"] and not seen["other_renamed"]
         return ok, "refused" if ok else "another member could remove or rename it"
 
     requirement, expected, explanation = texts[behaviour]
     return Check(key=f"dropbox:{behaviour}", requirement=requirement, expected=expected, test=test, needs=needs,
                  concept={"create": "directory permissions", "inherit": "SetGID on directories",
-                          "protect": "sticky bit"}[behaviour], explanation=explanation, **meta)
+                          "protect": "sticky bit", "edit": "default permissions"}[behaviour],
+                 explanation=explanation, **meta)
 
 
 # --- storage -----------------------------------------------------------------
@@ -296,6 +305,149 @@ def lv_size(group, volume, mib, **meta):
                  expected=_gib(mib * MIB), test=test, needs=STORE, concept="logical volume size",
                  explanation="lvcreate and lvextend work in whole extents; + adds to the current size, without "
                              "it the figure is the new total.", **meta)
+
+
+def lv_extents(group, volume, count, **meta):
+    def test(facts, _):
+        found = _lv(facts, group, volume)
+        if found is None:
+            return False, f"there is no logical volume {group}/{volume}"
+        extent = next((g["extent"] for g in _storage(facts, "vgs") if g["vg"] == group), 0)
+        if not extent:
+            raise Unknown
+        return found["size"] == count * extent, f"{found['size'] // extent} extents of {extent // MIB} MiB"
+
+    return Check(key="lv-extents", requirement=f"Logical volume {group}/{volume} is exactly {count} extents",
+                 expected=f"{count} extents", test=test, needs=STORE, concept="logical volume size",
+                 explanation="lvcreate -l counts extents; -L takes a size.", **meta)
+
+
+def lv_absent(group, volume, **meta):
+    def test(facts, _):
+        if not any(g["vg"] == group for g in _storage(facts, "vgs")):
+            return False, f"the volume group {group} is gone"
+        found = _lv(facts, group, volume)
+        return found is None, "removed" if found is None else "it still exists"
+
+    return Check(key=f"lv-absent:{volume}", requirement=f"Logical volume {group}/{volume} no longer exists",
+                 expected="removed", test=test, needs=STORE, concept="removing volumes",
+                 explanation="Removal works from the top down: unmount, take it out of fstab, then lvremove.",
+                 **meta)
+
+
+def unused_mount(mount, **meta):
+    def test(facts, _):
+        entry = facts["mounts"][mount]
+        left = [w for w, present in (("still mounted", entry["mounted"]), ("still in /etc/fstab", entry["fstab"]))
+                if present]
+        return not left, ", ".join(left) or "not mounted and not in fstab"
+
+    return Check(key=f"unused:{mount}", requirement=f"{mount} is neither mounted nor listed in /etc/fstab",
+                 expected="no mount and no fstab line", test=test, needs={"mounts": [mount]},
+                 concept="persistent mounts",
+                 explanation="A line in fstab for a volume that no longer exists stops the next boot.", **meta)
+
+
+def disk_released(serial, size_gib, **meta):
+    def test(facts, _):
+        disk = _disk(facts, serial)
+        if disk is None:
+            raise Unknown
+        held = [p["pv"] for p in _storage(facts, "pvs") if _on_disk(facts, p["pv"], disk)]
+        if held:
+            return False, f"still a physical volume: {', '.join(held)}"
+        return disk["fstype"] != "LVM2_member", "no longer used by LVM"
+
+    return Check(key="disk-released", requirement=f"The {size_gib} GiB disk is no longer used by LVM",
+                 expected="not a physical volume", test=test, needs=STORE, concept="physical volumes",
+                 explanation="pvmove empties a physical volume, vgreduce takes it out of the group, pvremove "
+                             "erases its label.", **meta)
+
+
+def swap_active(group, volume, key="swap-on", stage=CURRENT, **meta):
+    def test(facts, _):
+        found = _lv(facts, group, volume)
+        if found is None:
+            return False, f"there is no logical volume {group}/{volume}"
+        on = any(s["dev"] == found["dm"] for s in _storage(facts, "swaps"))
+        return on, "in use as swap" if on else "not in use as swap"
+
+    after = " again after a reboot" if stage == REBOOT else ""
+    return Check(key=key, requirement=f"{group}/{volume} is active as swap space{after}",
+                 expected=f"active swap{after}", test=test, needs=STORE, stage=stage,
+                 concept="persistent swap" if stage == REBOOT else "swap space",
+                 explanation="mkswap writes the signature, swapon uses it now, and /etc/fstab uses it at boot.",
+                 **meta)
+
+
+def swap_in_fstab(group, volume, **meta):
+    def test(facts, _):
+        found = _lv(facts, group, volume)
+        if found is None:
+            return False, f"there is no logical volume {group}/{volume}"
+        listed = any(s["dev"] == found["dm"] for s in _storage(facts, "fstab_swaps"))
+        return listed, "listed in /etc/fstab" if listed else "not listed in /etc/fstab"
+
+    return Check(key="swap-fstab", requirement=f"/etc/fstab activates {group}/{volume} as swap",
+                 expected="a swap line in fstab", test=test, needs=STORE, concept="persistent swap",
+                 explanation="Swap turned on by hand is off again after a reboot.", **meta)
+
+
+def _swap_part(facts, serial, mib, source):
+    disk = _disk(facts, serial)
+    if disk is None:
+        raise Unknown
+    parts = {d["name"]: d for d in _storage(facts, "disks") if d["type"] == "part" and d["parent"] == disk["name"]}
+    for entry in _storage(facts, source):
+        found = parts.get(entry["dev"].rsplit("/", 1)[-1])
+        if found and abs(found["size"] - mib * MIB) <= 16 * MIB:
+            return True
+    return False
+
+
+def swap_partition(serial, mib, key="swap-on", stage=CURRENT, **meta):
+    def test(facts, _):
+        on = _swap_part(facts, serial, mib, "swaps")
+        return on, "in use as swap" if on else "no partition of that size and disk is in use as swap"
+
+    after = " again after a reboot" if stage == REBOOT else ""
+    return Check(key=key, requirement=f"A {mib} MiB partition of the chosen disk is active swap{after}",
+                 expected=f"active swap partition{after}", test=test, needs=STORE, stage=stage,
+                 concept="persistent swap" if stage == REBOOT else "swap space",
+                 explanation="mkswap writes the signature, swapon uses it now, and /etc/fstab uses it at boot.",
+                 **meta)
+
+
+def swap_partition_fstab(serial, mib, **meta):
+    def test(facts, _):
+        listed = _swap_part(facts, serial, mib, "fstab_swaps")
+        return listed, "listed in /etc/fstab" if listed else "not listed in /etc/fstab"
+
+    return Check(key="swap-fstab", requirement="/etc/fstab activates the swap partition", test=test,
+                 expected="a swap line in fstab", needs=STORE, concept="persistent swap",
+                 explanation="Swap turned on by hand is off again after a reboot.", **meta)
+
+
+def same_volumes(group, volumes, **meta):
+    """The group and volumes are the ones that were there at the start."""
+    def ids(facts):
+        vg = next((g["uuid"] for g in _storage(facts, "vgs") if g["vg"] == group), None)
+        return [vg] + [(_lv(facts, group, v) or {}).get("uuid") for v in volumes]
+
+    def test(facts, baseline):
+        try:
+            was = ids(baseline)
+        except (KeyError, TypeError, Unknown):
+            return None, "the starting state was not recorded"
+        if None in was:
+            return None, "the starting state was not recorded"
+        same = ids(facts) == was
+        return same, "the original group and volumes" if same else "a group or volume was removed or recreated"
+
+    return Check(key="same-volumes", requirement="The volume group and its volumes were not recreated",
+                 expected="the same identifiers as at the start", test=test, needs=STORE,
+                 concept="data preservation", weight=0, critical=True,
+                 explanation="Recreating a volume discards what it held.", **meta)
 
 
 def extent_size(group, mib, **meta):
@@ -378,6 +530,8 @@ def only_disks(group, serials, **meta):
 
 
 def mounted(mount, fs, group, volume, key="mounted", stage=CURRENT, **meta):
+    if stage == REBOOT:  # if it was never set up, that is the one problem to report
+        meta.setdefault("follows", ("mounted", f"mounted:{mount}", "fstab", f"fstab:{mount}"))
     def test(facts, _):
         entry, found = facts["mounts"][mount], _lv(facts, group, volume)
         if not entry["mounted"]:
@@ -396,14 +550,59 @@ def mounted(mount, fs, group, volume, key="mounted", stage=CURRENT, **meta):
                  if stage == REBOOT else "A file system must be created on the volume and then mounted.", **meta)
 
 
-def in_fstab(mount, **meta):
+def in_fstab(mount, key="fstab", **meta):
     def test(facts, _):
         entry = facts["mounts"][mount]
         return entry["fstab"], "an fstab entry exists" if entry["fstab"] else "no fstab entry"
 
-    return Check(key="fstab", requirement=f"/etc/fstab has an entry for {mount}", expected="an fstab entry",
+    return Check(key=key, requirement=f"/etc/fstab has an entry for {mount}", expected="an fstab entry",
                  test=test, needs={"mounts": [mount]}, concept="persistent mounts",
                  explanation="Without an entry nothing mounts the file system at the next boot.", **meta)
+
+
+def fstab_options(mount, wanted=(), unwanted=(), **meta):
+    """Options written in /etc/fstab. Other options beside them are fine."""
+    def test(facts, _):
+        entry = facts["mounts"][mount]
+        if not entry["fstab"]:
+            return False, "no fstab entry"
+        have = set(entry["fstab_options"].split(","))
+        ok = set(wanted) <= have and not have & set(unwanted)
+        return ok, f"fstab options: {entry['fstab_options']}"
+
+    parts = ([f"includes {', '.join(wanted)}"] if wanted else []) + (
+        [f"does not include {', '.join(unwanted)}"] if unwanted else [])
+    return Check(key="fstab-options", requirement=f"The fstab options for {mount} {' and '.join(parts)}",
+                 expected=" and ".join(parts), test=test, needs={"mounts": [mount]}, concept="mount options",
+                 explanation="The fourth fstab field controls how the file system is mounted at boot.",
+                 follows=("fstab",), **meta)
+
+
+def live_options(mount, wanted, **meta):
+    def test(facts, _):
+        entry = facts["mounts"][mount]
+        if not entry["mounted"]:
+            return False, f"nothing is mounted on {mount}"
+        return set(wanted) <= set(entry["options"].split(",")), f"mounted with {entry['options']}"
+
+    return Check(key="live-options", requirement=f"{mount} is currently mounted with {', '.join(wanted)}",
+                 expected=", ".join(wanted), test=test, needs={"mounts": [mount]}, concept="mount options",
+                 explanation="Changing fstab does not change a file system that is already mounted; remount it.",
+                 follows=("mounted",), **meta)
+
+
+def fstab_by_uuid(mount, **meta):
+    def test(facts, _):
+        entry = facts["mounts"][mount]
+        if not entry["fstab"]:
+            return False, "no fstab entry"
+        source = entry["fstab_source"]
+        return source.startswith(("UUID=", "/dev/disk/by-uuid/")), f"fstab names {source}"
+
+    return Check(key="fstab-uuid", requirement=f"The fstab entry for {mount} identifies the file system by UUID",
+                 expected="UUID=...", test=test, needs={"mounts": [mount]}, concept="persistent mounts",
+                 explanation="A UUID belongs to the file system and does not change when device names do.",
+                 follows=("fstab",), **meta)
 
 
 def fs_fills(mount, group, volume, min_mib=0, **meta):
@@ -418,6 +617,7 @@ def fs_fills(mount, group, volume, min_mib=0, **meta):
         return (entry["size"] >= max(found["size"], min_mib * MIB) * 0.9,
                 f"the volume is {_gib(found['size'])}, the file system {_gib(entry['size'])}")
 
+    meta.setdefault("follows", ("mounted", f"mounted:{mount}"))
     wanted = f"is {_gib(min_mib * MIB)}, the whole volume" if min_mib else "uses the whole volume"
     return Check(key="fs-size", requirement=f"The file system on {mount} {wanted}",
                  expected="file system as large as the volume, less overhead", test=test,

@@ -59,6 +59,7 @@ class Attempt(models.Model):
     hint_level = models.PositiveSmallIntegerField(default=0)
     concept_viewed = models.BooleanField(default=False)
     solution_viewed = models.BooleanField(default=False)
+    visualizer_viewed = models.BooleanField(default=False)  # a picture of the machine is help too
     prediction = models.TextField(blank=True, max_length=2000)
     active_seconds = models.PositiveIntegerField(default=0)
     started_at = models.DateTimeField(default=timezone.now)
@@ -81,7 +82,7 @@ class Attempt(models.Model):
             return "solution viewed"
         if self.hint_level >= 3:
             return "substantial help"
-        if self.hint_level or self.concept_viewed or self.mode == self.Mode.GUIDED:
+        if self.hint_level or self.concept_viewed or self.visualizer_viewed or self.mode == self.Mode.GUIDED:
             return "some help"
         return "no help"
 
@@ -136,3 +137,29 @@ class StudyInterval(models.Model):
     class Meta:
         ordering = ["-ended_at"]
         indexes = [models.Index(fields=["user", "ended_at"])]
+
+
+class RecallLog(models.Model):
+    """The learner's own judgement of one recall answer. Practice, not evidence."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    key = models.CharField(max_length=30)
+    rating = models.PositiveSmallIntegerField(choices=Reflection.Rating)
+    at = models.DateTimeField(default=timezone.now)
+
+
+class Note(models.Model):
+    """The learner's own words about a skill, an exercise scenario or a mistake."""
+    class Kind(models.TextChoices):
+        SKILL = "skill", "Skill"
+        EXERCISE = "exercise", "Exercise"
+        MISTAKE = "mistake", "Mistake"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notes")
+    kind = models.CharField(max_length=8, choices=Kind)
+    key = models.CharField(max_length=80)
+    text = models.TextField(max_length=4000)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+        constraints = [models.UniqueConstraint(fields=["user", "kind", "key"], name="one_note_per_subject")]

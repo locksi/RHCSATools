@@ -1,0 +1,6 @@
+<form class="stack-form" method="post" action="{% url 'grading:note' %}">{% csrf_token %}
+  <input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="key" value="{{ key }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <label for="note-{{ kind }}-{{ key }}">Your note</label>
+  <textarea id="note-{{ kind }}-{{ key }}" name="text" rows="3" maxlength="4000">{{ text }}</textarea>
+  <button class="btn" type="submit">Save note</button>
+</form>

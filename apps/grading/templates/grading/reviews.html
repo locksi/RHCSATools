@@ -2,13 +2,21 @@
 {% block title %}Review Queue{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Review Queue</h1>
-  <p>Skills come back after 1, 3, 7, 14, 30 and 60 days, depending on your graded results. Review with a fresh variation and no help.</p></div></div>
+  <p>Skills come back at the intervals set in your <a href="{% url 'accounts:settings' %}">settings</a>, adjusted by your graded results, difficulty, help used and confidence. Review with a fresh variation and no help.</p></div></div>
 {% if not due and not later %}<div class="empty"><strong>Nothing scheduled.</strong><span>A skill is scheduled after its first graded submission.</span></div>{% endif %}
 {% if due %}<section class="card"><h2>Due now</h2><ul class="rows">
-  {% for item in due %}<li><div class="grow"><a href="{% url 'curriculum:skill' item.skill %}">{{ item.title }}</a><div class="muted small">{{ item.reason }} · due {{ item.due|date:"j M" }}</div></div>
+  {% for item in due %}<li><div class="grow"><a href="{% url 'curriculum:skill' item.skill %}">{{ item.title }}</a><div class="muted small">{{ item.reason }} · due {{ item.due|date:"j M" }}{% if item.confident_miss %} · <span class="badge badge-bad">Possible misconception</span>{% endif %}</div></div>
     {% if item.practice %}<form method="post" action="{% url 'exercises:start' %}">{% csrf_token %}<input type="hidden" name="family" value="{{ item.practice.0 }}"><input type="hidden" name="level" value="{{ item.practice.1 }}"><input type="hidden" name="mode" value="independent"><button class="btn btn-primary" type="submit"{% if busy %} disabled title="Finish your current exercise first"{% endif %}>Review</button></form>{% endif %}</li>{% endfor %}
 </ul></section>{% endif %}
 {% if later %}<section class="card"><h2>Scheduled</h2><ul class="rows">
   {% for item in later %}<li><div class="grow"><a href="{% url 'curriculum:skill' item.skill %}">{{ item.title }}</a><div class="muted small">{{ item.reason }}</div></div><span class="badge">{{ item.due|date:"j M" }}</span></li>{% endfor %}
 </ul></section>{% endif %}
+<section class="card" id="recall" aria-labelledby="recall-h"><h2 id="recall-h">Active recall</h2>
+  <p class="muted small">Mixed topics. Answer aloud or on paper, then reveal. You judge yourself, so this changes no skill state.</p>
+  {% for card in cards %}<div class="recall" data-card="{{ card.key }}"><p><span class="badge">{{ card.kind }}</span> {{ card.question }}</p>
+    <details><summary>Show answer</summary><p class="mono">{{ card.answer }}</p>
+      <form class="actions" method="post" action="{% url 'grading:recall' %}">{% csrf_token %}<input type="hidden" name="key" value="{{ card.key }}">
+        <button class="btn" name="rating" value="1" type="submit">I missed it</button><button class="btn" name="rating" value="2" type="submit">Partly</button><button class="btn" name="rating" value="3" type="submit">I had it</button></form></details></div>
+  {% empty %}<p class="muted">Nothing waiting. Questions come back after a day, or a week once you have them.</p>{% endfor %}
+</section>
 {% endblock %}

@@ -1,0 +1,240 @@
+{
+ "baseline": {
+  "access": {
+   "brian r /srv/rota-analytics/report.sh ": true,
+   "imani x /srv/rota-analytics/report.sh ": false,
+   "jonas x /srv/rota-analytics/report.sh ": false
+  },
+  "boot_id": "6f3d5995-acfe-4553-9cab-6eff266d7eaf",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/rota-analytics/report.sh": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "root",
+    "mode": 420,
+    "owner": "root",
+    "sha256": "775f24f581035979eb6674427e34a52aa050d16ec67c437c713c11fd25385017",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "users": {
+   "imani": {
+    "exists": true,
+    "groups": [
+     "analytics",
+     "imani"
+    ],
+    "primary": "imani",
+    "uid": 1003
+   },
+   "jonas": {
+    "exists": true,
+    "groups": [
+     "jonas"
+    ],
+    "primary": "jonas",
+    "uid": 1002
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 1,
+ "scenario": "script",
+ "seed": 7,
+ "states": {
+  "reference": {
+   "earned": 8,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/rota-analytics/report.sh ": false,
+      "imani x /srv/rota-analytics/report.sh ": true,
+      "jonas x /srv/rota-analytics/report.sh ": true
+     },
+     "boot_id": "6f3d5995-acfe-4553-9cab-6eff266d7eaf",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/rota-analytics/report.sh": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 488,
+       "owner": "jonas",
+       "sha256": "775f24f581035979eb6674427e34a52aa050d16ec67c437c713c11fd25385017",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "imani": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1003
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "access:brian r /srv/rota-analytics/report.sh ": "pass",
+    "access:imani x /srv/rota-analytics/report.sh ": "pass",
+    "access:jonas x /srv/rota-analytics/report.sh ": "pass",
+    "data:/srv/rota-analytics/report.sh": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "mode:/srv/rota-analytics/report.sh": "pass",
+    "owner:/srv/rota-analytics/report.sh": "pass"
+   },
+   "status": "graded"
+  },
+  "runnable by everyone": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/rota-analytics/report.sh ": true,
+      "imani x /srv/rota-analytics/report.sh ": true,
+      "jonas x /srv/rota-analytics/report.sh ": true
+     },
+     "boot_id": "6f3d5995-acfe-4553-9cab-6eff266d7eaf",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/rota-analytics/report.sh": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "analytics",
+       "mode": 493,
+       "owner": "jonas",
+       "sha256": "775f24f581035979eb6674427e34a52aa050d16ec67c437c713c11fd25385017",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "imani": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1003
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "access:brian r /srv/rota-analytics/report.sh ": "fail",
+    "access:imani x /srv/rota-analytics/report.sh ": "pass",
+    "access:jonas x /srv/rota-analytics/report.sh ": "pass",
+    "data:/srv/rota-analytics/report.sh": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "mode:/srv/rota-analytics/report.sh": "fail",
+    "owner:/srv/rota-analytics/report.sh": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/rota-analytics/report.sh ": true,
+      "imani x /srv/rota-analytics/report.sh ": false,
+      "jonas x /srv/rota-analytics/report.sh ": false
+     },
+     "boot_id": "6f3d5995-acfe-4553-9cab-6eff266d7eaf",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/rota-analytics/report.sh": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 420,
+       "owner": "root",
+       "sha256": "775f24f581035979eb6674427e34a52aa050d16ec67c437c713c11fd25385017",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "imani": {
+       "exists": true,
+       "groups": [
+        "analytics",
+        "imani"
+       ],
+       "primary": "imani",
+       "uid": 1003
+      },
+      "jonas": {
+       "exists": true,
+       "groups": [
+        "jonas"
+       ],
+       "primary": "jonas",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "access:brian r /srv/rota-analytics/report.sh ": "fail",
+    "access:imani x /srv/rota-analytics/report.sh ": "fail",
+    "access:jonas x /srv/rota-analytics/report.sh ": "fail",
+    "data:/srv/rota-analytics/report.sh": "pass",
+    "groups:imani": "pass",
+    "groups:jonas": "pass",
+    "mode:/srv/rota-analytics/report.sh": "fail",
+    "owner:/srv/rota-analytics/report.sh": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

@@ -30,7 +30,7 @@ Status = LabEnvironment.Status
 Job = LabJob.Status
 
 TIMEOUTS = {"create": 900, "reset": 900, "start": 420, "restart": 420, "stop": 240,
-            "checkpoint": 600, "restore": 600, "destroy": 300, "grade": 1800, "recover": 900}
+            "checkpoint": 600, "restore": 600, "destroy": 300, "grade": 1800, "recover": 900, "observe": 150}
 BUILDS = {"create", "reset"}
 #: Operations other applications add: name -> (run, on failure). They never mark the lab as broken.
 HANDLERS: dict = {}

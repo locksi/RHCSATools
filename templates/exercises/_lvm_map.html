@@ -1,0 +1,26 @@
+{% for warning in drawing.warnings %}<p class="grading-note vwarn" role="status">{{ warning }} The space is there, but files cannot use it until the file system is grown.</p>{% endfor %}
+<div class="vmap" tabindex="0" role="region" aria-label="Storage layers, scrollable">
+  <svg width="{{ drawing.width }}" height="{% widthratio drawing.height|add:24 1 1 %}" viewBox="0 0 {{ drawing.width }} {{ drawing.height|add:24 }}" role="group" aria-label="Storage layers from disks to mount points">
+    {% for x, name in drawing.columns %}<text class="vhead" x="{{ x }}" y="12">{{ name }}</text>{% endfor %}
+    <g transform="translate(0,24)">
+      {% for e in drawing.edges %}<path class="vedge" d="M{{ e.x1 }} {{ e.y1 }} C{{ e.x1|add:14 }} {{ e.y1 }} {{ e.x2|add:-14 }} {{ e.y2 }} {{ e.x2 }} {{ e.y2 }}"></path>{% endfor %}
+      {% for n in drawing.nodes %}
+      <g class="vnode vnode-{{ n.status|default:'plain' }}" transform="translate({{ n.x }},{{ n.y }})" tabindex="0" role="button" data-node="{{ forloop.counter }}" aria-label="{{ n.title }}: {{ n.lines|join:', ' }}. Show details">
+        <rect class="vbox" width="172" height="74" rx="8"></rect>
+        <text class="vtitle" x="8" y="17">{{ n.title|truncatechars:27 }}</text>
+        {% for line in n.lines %}<text x="8" y="{% if forloop.first %}33{% else %}48{% endif %}">{{ line|truncatechars:30 }}</text>{% endfor %}
+        {% if n.fill is not None %}<rect class="vtrack" x="8" y="58" width="156" height="8" rx="3"></rect><rect class="vfill" x="8" y="58" width="{{ n.fill }}" height="8" rx="3"></rect>{% if n.gap %}<rect class="vgap" x="{{ n.fill|add:8 }}" y="58" width="{{ n.gap }}" height="8"><title>Space the volume has and the file system does not</title></rect>{% endif %}{% endif %}
+      </g>
+      {% endfor %}
+    </g>
+  </svg>
+</div>
+<p class="help">Select a box for its properties and commands.</p>
+<div class="vinfos">
+  {% for n in drawing.nodes %}<details class="vinfo" data-info="{{ forloop.counter }}"><summary>{{ n.title }}</summary>
+    <p>{{ n.what }} {{ n.does }}</p>
+    <dl>{% for name, value in n.props %}<dt>{{ name }}</dt><dd>{{ value }}</dd>{% endfor %}
+      <dt>Commands</dt><dd class="mono">{{ n.commands }}</dd>
+      {% if n.depends %}<dt>Depends on</dt><dd>{{ n.depends|join:", " }}</dd>{% endif %}
+      <dt>Documentation</dt><dd class="mono">{{ n.docs }}</dd><dt>Common mistake</dt><dd>{{ n.mistakes }}</dd></dl></details>{% endfor %}
+</div>

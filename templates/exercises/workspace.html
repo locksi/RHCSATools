@@ -33,7 +33,7 @@
   <div class="ws-tabs" role="group" aria-label="Show panel">
     <button class="btn" type="button" data-pane="left" aria-pressed="false">Exercise</button>
     <button class="btn" type="button" data-pane="center" aria-pressed="true">Terminal</button>
-    <button class="btn" type="button" data-pane="right" aria-pressed="false">Help</button>
+    <button class="btn" type="button" data-pane="right" aria-pressed="false">Results and help</button>
   </div>
 
   <div class="ws-grid" data-show="center">
@@ -92,16 +92,28 @@
 
     <aside class="ws-pane ws-right" aria-label="Help and diagrams" data-study="review">
       <button class="btn btn-icon ws-collapse" type="button" data-collapse="right" aria-expanded="true" aria-label="Hide the help panel">{% icon "panel-left" %}</button>
-      <div class="ws-scroll" tabindex="0">
+      {% if exercise %}<div class="rtabs" role="tablist" aria-label="Results and help">
+        <button type="button" role="tab" class="term-tab" data-rtab="grading" id="rtab-grading" aria-controls="rpanel-grading">Grading</button>
+        {% if not exam %}<button type="button" role="tab" class="term-tab" data-rtab="visual" id="rtab-visual" aria-controls="rpanel-visual">Picture</button>{% endif %}
+        <button type="button" role="tab" class="term-tab" data-rtab="learn" id="rtab-learn" aria-controls="rpanel-learn">Learn</button>
+        <button class="btn btn-icon" type="button" id="ws-expand" aria-pressed="false" aria-label="Expand this panel">{% icon "maximize" %}</button>
+      </div>{% endif %}
+      <div class="ws-scroll" tabindex="0" data-default-tab="{% if submission or grading_active %}grading{% else %}learn{% endif %}">
       {% if exercise %}
-        {% include "grading/_panel.html" %}
-        <details{% if not submission and not grading_active %} open{% endif %}><summary>Concept diagram</summary>{% include "exercises/_diagram.html" %}</details>
-        {% if not exam %}<details{% if show_concept %} open{% endif %}><summary>Explanation</summary>{% include "exercises/_concept.html" %}</details>{% endif %}
-        <details><summary>Documentation</summary>
-          <p class="small">The exam gives you the manual pages inside the machine, and no internet. Find things with <code>man -k word</code>.</p>
-          {% if guided %}<p class="small muted">Worth reading for this exercise:</p><p class="chips">{% for page in exercise.manuals %}<span class="tag">man {{ page }}</span>{% endfor %}</p>{% endif %}
-        </details>
-        {% if not exam %}<details><summary>Recall checkpoints</summary>{% include "exercises/_prompts.html" %}</details>{% endif %}
+        <div class="rpanel stack" role="tabpanel" id="rpanel-grading" aria-labelledby="rtab-grading">{% include "grading/_panel.html" %}</div>
+        {% if not exam %}<div class="rpanel stack" role="tabpanel" id="rpanel-visual" aria-labelledby="rtab-visual">
+          <div id="visual" hx-get="{% url 'exercises:visual' attempt.pk %}" hx-trigger="rtab-visual once" hx-swap="outerHTML"><p class="muted small">Loading…</p></div></div>{% endif %}
+        <div class="rpanel stack" role="tabpanel" id="rpanel-learn" aria-labelledby="rtab-learn">
+          <details{% if not submission and not grading_active %} open{% endif %}><summary>Concept diagram</summary>{% include "exercises/_diagram.html" %}</details>
+          {% if not exam %}<details{% if show_concept %} open{% endif %}><summary>Explanation</summary>{% include "exercises/_concept.html" %}</details>{% endif %}
+          <details><summary>Documentation</summary>
+            <p class="small">The exam gives you the manual pages inside the machine, and no internet. Find things with <code>man -k word</code>.</p>
+            {% if guided %}<p class="small muted">Worth reading for this exercise:</p><p class="chips">{% for page in exercise.manuals %}<span class="tag">man {{ page }}</span>{% endfor %}</p>{% endif %}
+          </details>
+          {% if not exam %}<details><summary>Recall checkpoints</summary>{% include "exercises/_prompts.html" %}</details>
+          <details><summary>Reflect and transfer</summary>{% include "exercises/_loop.html" %}</details>
+          <details><summary>My note on this exercise</summary>{% include "partials/note.html" with kind="exercise" key=note_key text=exercise_note %}</details>{% endif %}
+        </div>
       {% else %}<p class="muted">Use <code>man</code> and <code>--help</code> inside the machine.</p>{% endif %}
       </div>
     </aside>
@@ -110,20 +122,25 @@
   <div class="ws-bottom" role="toolbar" aria-label="Attempt actions">
     {% if exercise %}
       {% if open %}
-      {% if not submit_refusal %}<form method="post" action="{% url 'grading:submit' attempt.pk %}"{% if exercise.needs_reboot %} data-confirm="Submit for grading? Your machine will be shut down and started again to check what persists. Save open files first; terminals will disconnect."{% elif exam %} data-confirm="Submit for grading? Under exam conditions there is only one submission."{% endif %}>{% csrf_token %}<input type="hidden" name="kind" value="final"><button class="btn btn-primary" type="submit"{% if grading_active %} disabled{% endif %}>{% icon "circle-check" %}Submit for grading</button></form>{% endif %}
-      {% if not check_refusal %}<form method="post" action="{% url 'grading:submit' attempt.pk %}">{% csrf_token %}<input type="hidden" name="kind" value="check"><button class="btn" type="submit"{% if grading_active %} disabled{% endif %}>{% icon "eye" %}Check current state</button></form>{% endif %}
+      {% if not submit_refusal %}<form method="post" action="{% url 'grading:submit' attempt.pk %}"{% if exercise.needs_reboot %} data-confirm="Submit for grading? Your machine will be shut down and started again to check what persists. Save open files first; terminals will disconnect."{% elif exam %} data-confirm="Submit for grading? Under exam conditions there is only one submission."{% endif %}>{% csrf_token %}<input type="hidden" name="kind" value="final"><label class="sr-only" for="confidence-final">How confident are you? Optional</label><select id="confidence-final" name="confidence" class="confidence"><option value="">Confidence?</option><option value="1">1 Guessing</option><option value="2">2 Unsure</option><option value="3">3 Somewhat</option><option value="4">4 Confident</option><option value="5">5 Very sure</option></select><button class="btn btn-primary" type="submit"{% if grading_active %} disabled{% endif %}>{% icon "circle-check" %}Submit for grading</button></form>{% endif %}
+      {% if not check_refusal %}<form method="post" action="{% url 'grading:submit' attempt.pk %}">{% csrf_token %}<input type="hidden" name="kind" value="check"><label class="sr-only" for="confidence-check">How confident are you? Optional</label><select id="confidence-check" name="confidence" class="confidence"><option value="">Confidence?</option><option value="1">1 Guessing</option><option value="2">2 Unsure</option><option value="3">3 Somewhat</option><option value="4">4 Confident</option><option value="5">5 Very sure</option></select><button class="btn" type="submit"{% if grading_active %} disabled{% endif %}>{% icon "eye" %}Check current state</button></form>{% endif %}
       {% endif %}
       {% if open and not exam %}<button class="btn" type="button" data-do="hint">{% icon "info" %}Request hint</button>
       <button class="btn" type="button" data-do="concept">{% icon "book-open" %}Explain concept</button>{% endif %}
+    {% endif %}
+    {% if attempt.mode == "independent" and attempt.level == 3 %}<span class="badge badge-info">Troubleshooting</span>{% endif %}
+    <span class="spacer"></span>
+    {% if exercise or open %}<details class="more"><summary class="btn">More</summary><div class="menu">
+    {% if exercise %}
       <form method="post" action="{% url 'exercises:control' attempt.pk 'retry' %}" data-confirm="Start this problem again on a new machine? The current machine is destroyed.">{% csrf_token %}<button class="btn" type="submit">{% icon "rotate-ccw" %}Retry</button></form>
       <form method="post" action="{% url 'exercises:control' attempt.pk 'variation' %}" data-confirm="Start a different version of this exercise? The current machine is destroyed.">{% csrf_token %}<button class="btn" type="submit">{% icon "repeat" %}Fresh variation</button></form>
     {% endif %}
     {% if open %}
       {% if lab %}<form method="post" action="{% url 'exercises:control' attempt.pk 'reset' %}" data-confirm="Rebuild the machine from the clean image? Everything you changed is lost.">{% csrf_token %}<button class="btn" type="submit">{% icon "undo-2" %}Reset environment</button></form>{% endif %}
-      <span class="spacer"></span>
       {% if exercise %}<form method="post" action="{% url 'exercises:control' attempt.pk 'finish' %}" data-confirm="{% if graded %}End the exercise? Your last submission decides the result, and the machine is destroyed.{% else %}End the exercise as finished? It is not graded, and the machine is destroyed.{% endif %}">{% csrf_token %}<button class="btn" type="submit">{% icon "circle-check" %}{% if graded %}Finish exercise{% else %}I have finished (not graded){% endif %}</button></form>{% endif %}
       <form method="post" action="{% url 'exercises:control' attempt.pk 'abandon' %}" data-confirm="End the exercise? The machine is destroyed.">{% csrf_token %}<button class="btn btn-danger" type="submit">{% icon "circle-x" %}End exercise</button></form>
     {% endif %}
+    </div></details>{% endif %}
   </div>
 </div>
 {% endblock %}

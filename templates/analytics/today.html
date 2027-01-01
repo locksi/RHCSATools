@@ -2,19 +2,41 @@
 {% load ui %}
 {% block title %}Today's session{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>Today's session</h1><p>Your time split into focus blocks.{% if show_roadmap %} The adaptive planner that fills them is Milestone 3.{% endif %}</p></div></div>
+<div class="page-head"><div><h1>Today's session</h1>
+  <p>Built from your graded results each time you open it. Finish something and it replans; miss a day and nothing piles up, but overdue reviews stay listed.</p></div></div>
 <section class="card">
   <div class="card-head"><h2>{% icon "timer" %}{% if minutes %}{{ minutes }} minutes{% else %}Rest day{% endif %}</h2>
     <div class="actions" role="group" aria-label="Session length">{% for option in options %}<a class="btn{% if option == minutes %} btn-primary{% endif %}" href="?minutes={{ option }}"{% if option == minutes %} aria-current="true"{% endif %}>{{ option }}</a>{% endfor %}</div></div>
   <form class="actions" method="get"><label for="minutes" class="sr-only">Custom length in minutes</label><input class="short" id="minutes" type="number" name="minutes" min="15" max="{{ max_minutes }}" placeholder="Custom" required><button class="btn" type="submit">Set length</button></form>
   {% if blocks %}<ol class="timeline">{% for kind, length in blocks %}<li class="{{ kind }}"><strong>{{ length }} min</strong><span class="small muted">{{ kind|capfirst }}</span></li>{% endfor %}</ol>
   {% else %}<div class="empty"><strong>No time set for today</strong><span>Choose a length above if you want to study anyway.</span></div>{% endif %}
+  {% if plan %}<p class="small muted" data-week>This week: {{ plan.week_done }} of {{ plan.week_target }} h done, {{ plan.week_left }} h left.{% if days_left is not None and days_left >= 0 %} {{ days_left }} days to your target date{% if profile.exam_date_provisional %} (provisional){% endif %}.{% endif %}</p>{% endif %}
 </section>
-{% if path %}
-<section class="card">
-  <div class="card-head"><h2>{% icon "arrow-right" %}What to do now</h2></div>
-  <p>Suggested order. Try each task in a practice lab before reading about it; nothing is graded or recorded yet. You can open any other skill at any time.</p>
-  <ul class="rows">{% for skill, state in path|slice:":3" %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a><div class="muted small mono">{{ skill.slug }}</div></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>
+{% if plan %}
+{% if plan.away_days %}<p class="grading-note" role="status">It has been {{ plan.away_days }} days. There is no backlog of sessions to catch up: this plan starts from where you are.{% if plan.overdue_count %} {{ plan.overdue_count }} overdue review{{ plan.overdue_count|pluralize }} come first, spread over as many sessions as they need.{% endif %}</p>{% endif %}
+<section class="card" aria-labelledby="plan-h">
+  <div class="card-head"><h2 id="plan-h">{% icon "arrow-right" %}Recommended activities</h2><span class="badge">about {{ plan.planned }} of {{ plan.minutes }} min</span></div>
+  {% if plan.items %}<ol class="rows plan">
+    {% for item in plan.items %}<li data-plan="{{ item.kind }}"><div class="grow">
+        <strong>{{ item.title }}</strong> <span class="badge {% if item.kind == 'review' or item.kind == 'resume' %}badge-warn{% elif item.kind == 'critical' %}badge-bad{% else %}badge-info{% endif %}">{{ item.priority }}</span>
+        <div class="muted small">{{ item.reason }}{% if item.skill_titles %} Skills: {{ item.skill_titles|join:"; " }}.{% endif %}</div></div>
+      <span class="badge">{% icon "clock" %}{{ item.minutes }} min</span>
+      {% if item.url %}<a class="btn" href="{{ item.url }}">Open</a>
+      {% else %}<form method="post" action="{% url 'exercises:start' %}">{% csrf_token %}<input type="hidden" name="family" value="{{ item.family }}"><input type="hidden" name="level" value="{{ item.level }}"><input type="hidden" name="scenario" value="{{ item.scenario }}"><input type="hidden" name="mode" value="independent"><button class="btn btn-primary" type="submit">Start</button></form>{% endif %}
+    </li>{% endfor %}</ol>
+  {% else %}<div class="empty"><strong>Nothing fits in this time.</strong><span>Choose a longer session.</span></div>{% endif %}
+  {% if plan.deferred %}<details><summary>{{ plan.deferred|length }} due review exercise{{ plan.deferred|length|pluralize }} for a later session</summary>
+    <ul class="rows small">{% for item in plan.deferred %}<li><span class="grow">{{ item.skill_titles|join:"; " }}</span><span class="muted">{{ item.reason }}</span></li>{% endfor %}</ul></details>{% endif %}
+  <p class="muted small">Times are estimates, from your own recorded times once there are some. A review counts only when you do it on a machine and it is graded.</p>
 </section>
+{% if weak or mistakes %}
+<section class="card" aria-labelledby="weak-h">
+  <h2 id="weak-h">{% icon "triangle-alert" %}Current weaknesses</h2>
+  <ul class="rows">
+    {% for item in mistakes %}<li><span class="grow"><a href="{% url 'grading:mistakes' %}">{{ item.concept|capfirst }}</a></span><span class="badge badge-warn">{{ item.get_status_display }}</span></li>{% endfor %}
+    {% for cell in weak %}<li><span class="grow"><a href="{% url 'curriculum:skill' cell.skill.slug %}">{{ cell.skill.title }}</a></span><span class="badge">{{ cell.label }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endif %}
 {% endblock %}

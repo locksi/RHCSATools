@@ -54,6 +54,8 @@ class Submission(models.Model):
     hint_level = models.PositiveSmallIntegerField(default=0)
     assistance = models.CharField(max_length=20)
     explained = models.BooleanField(default=False)  # explanations were asked for
+    # 1 (guessing) to 5 (very confident), given before the result was shown. It never earns anything.
+    confidence = models.PositiveSmallIntegerField(null=True, blank=True)
     active_seconds = models.PositiveIntegerField(default=0)
     engine_version = models.CharField(max_length=10)
     verification = models.CharField(max_length=40, default="guest-agent")
@@ -84,6 +86,8 @@ class Submission(models.Model):
             return "Not passed: critical failure"
         if self.kind == self.Kind.CHECK:
             return "Current state checked"
+        if not self.passed and self.results and not any(r["status"] == "fail" for r in self.results):
+            return "Not fully verified"
         return "Passed" if self.passed else "Not passed yet"
 
 
@@ -114,6 +118,7 @@ class Evidence(models.Model):
     delayed = models.BooleanField(default=False)  # independent, 7 or more days after the last success
     transfer = models.BooleanField(default=False)  # independent, on a kind of problem not met before
     persistence = models.CharField(max_length=12, blank=True)
+    confidence = models.PositiveSmallIntegerField(null=True, blank=True)
     active_seconds = models.PositiveIntegerField(default=0)
     verification = models.CharField(max_length=40)
     engine_version = models.CharField(max_length=10)
@@ -130,7 +135,15 @@ class Mistake(models.Model):
     """One unresolved misunderstanding, however often it is seen."""
     class Status(models.TextChoices):
         OPEN = "open", "Open"
+        PRACTISING = "practising", "Practising"
+        CORRECTED = "corrected", "Corrected"
+        VERIFIED = "verified", "Independently verified"
+        RECURRING = "recurring", "Recurring"
         RESOLVED = "resolved", "Resolved"
+
+    # Still asking for work. A critical one keeps blocking until it is resolved.
+    ACTIVE = (Status.OPEN, Status.PRACTISING, Status.RECURRING)
+    UNPROVEN = (*ACTIVE, Status.CORRECTED)
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="mistakes")
     key = models.CharField(max_length=80)  # exercise family and concept
@@ -143,8 +156,13 @@ class Mistake(models.Model):
     observed = models.CharField(max_length=300)  # observed: what was there instead
     explanation = models.CharField(max_length=400)
     cause = models.TextField(blank=True, max_length=1000)  # the learner's own account
+    corrective_action = models.TextField(blank=True, max_length=1000)  # the learner's own account
+    advice = models.CharField(max_length=400, blank=True)  # what the evidence supports reviewing
+    correction = models.CharField(max_length=300, blank=True)  # what was observed when it was put right
+    corrected_at = models.DateTimeField(null=True, blank=True)
+    verified_at = models.DateTimeField(null=True, blank=True)
     critical = models.BooleanField(default=False)
-    status = models.CharField(max_length=8, choices=Status, default=Status.OPEN)
+    status = models.CharField(max_length=10, choices=Status, default=Status.OPEN)
     occurrences = models.PositiveSmallIntegerField(default=1)  # attempts it appeared in
     recurrences = models.PositiveSmallIntegerField(default=0)  # times it came back after being resolved
     clean_passes = models.PositiveSmallIntegerField(default=0)
@@ -166,7 +184,24 @@ class ReviewItem(models.Model):
     due = models.DateField()
     last_reviewed = models.DateField()
     reason = models.CharField(max_length=120)
+    confident_miss = models.BooleanField(default=False)  # wrong while confident: look for a misconception
 
     class Meta:
         ordering = ["due", "skill"]
         constraints = [models.UniqueConstraint(fields=["user", "skill"], name="one_review_per_skill")]
+
+
+class Observation(models.Model):
+    """A read-only look at a lab machine, kept for the visualizers. Never evidence."""
+    class Kind(models.TextChoices):
+        OBSERVED = "observed", "Observed"
+        POST_REBOOT = "post_reboot", "After the grading reboot"
+
+    attempt = models.ForeignKey(Attempt, on_delete=models.CASCADE, related_name="observations")
+    kind = models.CharField(max_length=12, choices=Kind, default=Kind.OBSERVED)
+    generation = models.PositiveIntegerField()  # a reset or restore makes older ones stale
+    facts = models.JSONField()
+    taken_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ["-taken_at", "-id"]

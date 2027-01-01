@@ -234,3 +234,26 @@ input.short { width: 110px; }
 details.card > summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 details.card > summary h2 { display: inline-flex; gap: 8px; align-items: center; }
 textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+
+/* Charts, maps and plans (Milestone 1E) */
+.funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.funnel li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 4.5rem; gap: 10px; align-items: center; font-size: .85rem; }
+.chart { width: 100%; max-width: 460px; height: auto; font-size: 11px; }
+.chart text { fill: var(--muted); }
+.chart-track { fill: var(--surface-2); }
+.chart-bar { fill: var(--info); }
+.heatmap { display: grid; gap: 8px; }
+.heat-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 8px; align-items: start; }
+.heat-name { font-size: .8rem; color: var(--muted); text-transform: capitalize; padding-top: 6px; }
+.heat-row ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.heat { display: flex; flex-direction: column; min-width: 8rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); text-decoration: none; font-size: .82rem; }
+.heat small { color: var(--muted); font-size: .72rem; }
+.heat-practising, .heat-learning, .heat-introduced { background: var(--info-bg); border-color: var(--info); }
+.heat-independent, .heat-awaiting_retention { background: var(--ok-bg); border-color: var(--ok); border-style: dashed; }
+.heat-mastered { background: var(--ok-bg); border: 2px solid var(--ok); }
+.heat-review_due { background: var(--warn-bg); border-color: var(--warn); }
+.heat-needs_remediation { background: var(--bad-bg); border-color: var(--bad); }
+.heat-practising small, .heat-learning small, .heat-introduced small, .heat-independent small, .heat-awaiting_retention small, .heat-mastered small, .heat-review_due small, .heat-needs_remediation small { color: var(--text); }
+.plan > li { flex-wrap: wrap; }
+.recall { border-top: 1px solid var(--border); padding-top: 10px; }
+@media (max-width: 640px) { .funnel li { grid-template-columns: minmax(0, 1fr) 4.5rem; } .funnel li progress { grid-column: 1 / -1; order: 3; } .heat-row { grid-template-columns: minmax(0, 1fr); } }

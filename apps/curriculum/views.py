@@ -3,6 +3,10 @@ from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET
 
 from apps.core.states import SkillState
+from apps.exercises import coverage
+from apps.exercises.models import Note
+from apps.grading import evidence
+from apps.grading.models import Evidence, Mistake
 
 from .models import ExaminationObjective, Skill
 from .services import active_version, graph_data, recommended_skills, skill_states
@@ -18,6 +22,16 @@ MASTERY_GATES = [
     "Reboot verification, where the skill has persistent state",
     "No unresolved critical misconception",
 ]
+
+
+def _gate_status(user, skill):
+    """Each mastery gate with whether this learner's evidence meets it."""
+    rows = list(Evidence.objects.filter(user=user, skill=skill.slug))
+    critical = any(skill.slug in m.skills for m in Mistake.objects.filter(user=user, critical=True).exclude(
+        status=Mistake.Status.RESOLVED))
+    met = evidence.gates(rows, critical, "reboot" in skill.evidence)
+    met["G8"] = met["G8"] and bool(rows)  # nothing is "met" before there is any evidence
+    return list(zip(MASTERY_GATES, met.values(), strict=True))
 
 
 @require_GET
@@ -66,7 +80,8 @@ def skill_detail(request, slug):
         "objectives": skill.objectives.select_related("category"),
         "prerequisites": [(s, states[s.pk]) for s in skill.prerequisites.all()],
         "dependents": [(s, states[s.pk]) for s in skill.dependents.all()],
-        "gates": MASTERY_GATES,
+        "gates": _gate_status(request.user, skill), "coverage": coverage.scenarios_for(skill.slug),
+        "note": Note.objects.filter(user=request.user, kind=Note.Kind.SKILL, key=skill.slug).first(),
         "lab_template": "storage" if any(
             o.category.title.lower().find("storage") >= 0 or o.category.title.lower().find("file system") >= 0
             for o in skill.objectives.select_related("category")) else "single",

@@ -97,7 +97,50 @@
         && !event.target.closest?.(".term-screen")) focusButton.click();
   });
 
+  /* ---------- results, picture and learning tabs ---------- */
+  const rtabs = $$("[data-rtab]");
+  function showTab(name) {
+    rtabs.forEach((tab) => {
+      const on = tab.dataset.rtab === name;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      $(`#rpanel-${tab.dataset.rtab}`).hidden = !on;
+    });
+    if (name === "visual") { const box = $("#visual"); if (box) window.htmx?.trigger(box, "rtab-visual"); }
+  }
+  rtabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => showTab(tab.dataset.rtab));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      const next = rtabs[(index + step + rtabs.length) % rtabs.length];
+      showTab(next.dataset.rtab);
+      next.focus();
+    });
+  });
+  if (rtabs.length) showTab($(".ws-right > .ws-scroll").dataset.defaultTab);
+  $("#ws-expand")?.addEventListener("click", (event) => {
+    const on = !ws.classList.contains("expanded");
+    ws.classList.toggle("expanded", on);
+    event.currentTarget.setAttribute("aria-pressed", String(on));
+    fitSoon();
+  });
+
+  /* A box in the storage map opens its description. */
+  const openNode = (node) => {
+    const info = $(`[data-info="${node.dataset.node}"]`);
+    if (!info) return;
+    $$(".vinfo").forEach((d) => { d.open = d === info; });
+    info.scrollIntoView({ block: "nearest" });
+  };
+  ws.addEventListener("click", (event) => { const node = event.target.closest(".vnode"); if (node) openNode(node); });
+  ws.addEventListener("keydown", (event) => {
+    const node = event.target.closest?.(".vnode");
+    if (node && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); openNode(node); }
+  });
+
   if (location.hash === "#grading" && $("#grading")) {
+    showTab("grading");
     // After a submission: bring the results into view without covering the terminal.
     if (ws.classList.contains("right-collapsed")) setCollapsed("right", false);
     $('[data-pane="right"]').click();
@@ -115,6 +158,8 @@
   function reveal(pane, element) {
     if (ws.classList.contains(`${pane}-collapsed`)) setCollapsed(pane, false);
     $(`[data-pane="${pane}"]`).click();
+    const panel = element.closest(".rpanel");
+    if (panel) showTab(panel.id.replace("rpanel-", ""));
     element.closest("details")?.setAttribute("open", "");
     element.scrollIntoView({ block: "nearest" });
   }

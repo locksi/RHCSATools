@@ -7,15 +7,20 @@
 {% for item in open_items %}
 <section class="card" data-mistake="{{ item.key }}" aria-labelledby="m{{ item.pk }}">
   <div class="card-head"><h2 id="m{{ item.pk }}">{{ item.concept|capfirst }}</h2>
-    <span class="chips">{% if item.critical %}<span class="badge badge-bad">Critical</span>{% endif %}<span class="badge badge-warn">Open</span><span class="badge">Seen in {{ item.occurrences }} attempt{{ item.occurrences|pluralize }}</span>{% if item.recurrences %}<span class="badge badge-bad">Came back {{ item.recurrences }}×</span>{% endif %}</span></div>
-  <p class="muted small">{{ item.family_title }} · level {{ item.level }} · last seen {{ item.last_seen|date:"j M, H:i" }} · review: {{ item.area }}</p>
+    <span class="chips">{% if item.critical %}<span class="badge badge-bad">Critical</span>{% endif %}<span class="badge badge-warn" data-status="{{ item.status }}">{{ item.get_status_display }}</span><span class="badge">Seen in {{ item.occurrences }} attempt{{ item.occurrences|pluralize }}</span>{% if item.recurrences %}<span class="badge badge-bad">Came back {{ item.recurrences }}×</span>{% endif %}</span></div>
+  <p class="muted small">{{ item.family_title }} · level {{ item.level }} · first seen {{ item.first_seen|date:"j M" }} · last seen {{ item.last_seen|date:"j M, H:i" }} · review: {{ item.area }}</p>
   <p><strong>Observed:</strong> {{ item.requirement }} — {{ item.observed }}</p>
+  {% if item.advice %}<p><strong>What to review:</strong> {{ item.advice }}</p>{% endif %}
   <p class="muted">{{ item.explanation }}</p>
+  {% if item.correction %}<p class="small"><strong>Put right{% if item.corrected_at %} {{ item.corrected_at|date:"j M" }}{% endif %}:</strong> {{ item.correction }}. Not yet proven on a fresh exercise without help.</p>{% endif %}
   <p class="chips">{% for slug, title in item.skill_titles %}<a class="chip" href="{% url 'curriculum:skill' slug %}">{{ title }}</a>{% endfor %}</p>
   <form class="stack-form" method="post" action="{% url 'grading:cause' item.pk %}">{% csrf_token %}
     <label for="cause{{ item.pk }}">What do you think caused it?</label>
     <textarea id="cause{{ item.pk }}" name="cause" rows="2" maxlength="1000">{{ item.cause }}</textarea>
-    <button class="btn" type="submit">Save note</button></form>
+    <label for="fix{{ item.pk }}">What did you do to correct it?</label>
+    <textarea id="fix{{ item.pk }}" name="corrective_action" rows="2" maxlength="1000">{{ item.corrective_action }}</textarea>
+    <button class="btn" type="submit">Save</button></form>
+  <details><summary>Personal note{% if item.note %} ✓{% endif %}</summary>{% include "partials/note.html" with kind="mistake" key=item.pk text=item.note %}</details>
   <form method="post" action="{% url 'exercises:start' %}">{% csrf_token %}
     <input type="hidden" name="family" value="{{ item.family }}"><input type="hidden" name="level" value="{{ item.level }}"><input type="hidden" name="mode" value="independent">
     <button class="btn btn-primary" type="submit"{% if busy %} disabled title="Finish your current exercise first"{% endif %}>Practise a fresh variation</button>
@@ -23,6 +28,6 @@
 </section>
 {% endfor %}
 {% if resolved %}
-<section class="card"><h2>Resolved</h2><ul class="rows">{% for item in resolved %}<li><span class="grow">{{ item.concept|capfirst }} <span class="muted small">{{ item.family_title }}</span></span><span class="badge badge-ok">Resolved {{ item.resolved_at|date:"j M" }}</span></li>{% endfor %}</ul></section>
+<section class="card"><h2>Verified and resolved</h2><ul class="rows">{% for item in resolved %}<li><span class="grow">{{ item.concept|capfirst }} <span class="muted small">{{ item.family_title }} · {{ item.occurrences }} occurrence{{ item.occurrences|pluralize }}</span></span><span class="badge badge-ok" data-status="{{ item.status }}">{{ item.get_status_display }} {% if item.resolved_at %}{{ item.resolved_at|date:"j M" }}{% else %}{{ item.verified_at|date:"j M" }}{% endif %}</span></li>{% endfor %}</ul></section>
 {% endif %}
 {% endblock %}

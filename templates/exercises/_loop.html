@@ -1,0 +1,10 @@
+<div id="loop" class="stack">
+  <p class="small muted">Optional: predict, execute, observe, explain, repeat, transfer. Nothing here is marked.</p>
+  {% if error %}<p class="grading-note" role="alert">{{ error }}</p>{% endif %}
+  {% for key, question, text in loop %}
+  <form class="stack-form" method="post" action="{% url 'exercises:help' attempt.pk 'reflect' %}" hx-post="{% url 'exercises:help' attempt.pk 'reflect' %}" hx-target="#loop" hx-swap="outerHTML">{% csrf_token %}<input type="hidden" name="key" value="{{ key }}">
+    <label for="{{ key }}">{{ question }}{% if text %} <span class="badge badge-ok">saved</span>{% endif %}</label><textarea id="{{ key }}" name="response" rows="2" maxlength="2000">{{ text }}</textarea><button class="btn" type="submit">Save</button></form>
+  {% endfor %}
+  {% if transfer %}<p class="small">Try the same idea somewhere new: <strong>{{ transfer.title }}</strong>{% if open %} (end this exercise first){% endif %}.</p>
+    {% if not open %}<form method="post" action="{% url 'exercises:start' %}">{% csrf_token %}<input type="hidden" name="family" value="{{ transfer.family }}"><input type="hidden" name="level" value="{{ transfer.level }}"><input type="hidden" name="scenario" value="{{ transfer.scenario }}"><input type="hidden" name="mode" value="independent"><button class="btn" type="submit">Start it</button></form>{% endif %}{% endif %}
+</div>

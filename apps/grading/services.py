@@ -13,8 +13,8 @@ from apps.labs import services as labs
 from apps.labs.models import LabEnvironment, LabSnapshot
 from apps.labs.providers.base import ProviderError, VMRef, VMState
 
-from . import engine, evidence, schema
-from .models import Submission
+from . import engine, evidence, observe, schema
+from .models import Observation, Submission
 
 logger = logging.getLogger(__name__)
 Status = Submission.Status
@@ -51,7 +51,7 @@ def refusal(attempt, kind) -> str:
     return ""
 
 
-def submit(user, attempt, kind) -> Submission:
+def submit(user, attempt, kind, confidence=None) -> Submission:
     if kind not in Submission.Kind.values or attempt.user_id != user.id:
         raise GradingError("Unknown request.")
     reason = refusal(attempt, kind)
@@ -67,6 +67,7 @@ def submit(user, attempt, kind) -> Submission:
                 user=user, attempt=attempt, number=number, kind=kind, progress="Waiting to start",
                 lab_id=lab.pk, machine_id=machine.pk, generation=lab.generation, mode=attempt.mode,
                 hint_level=attempt.hint_level, assistance=attempt.assistance,
+                confidence=confidence if confidence in (1, 2, 3, 4, 5) else None,
                 active_seconds=attempt.active_seconds, engine_version=engine.VERSION)
     except IntegrityError:
         raise GradingError("Grading is already running for this exercise.") from None
@@ -143,6 +144,8 @@ def run_grading(lab, job, provider, context):
     submission.save(update_fields=["results", "persistence"])
 
     message = ""
+    if facts is not None and submission.mode != Attempt.Mode.EXAM:
+        observe.keep(submission.attempt, facts, lab.generation)  # for the visualizers
     if reboot and facts is not None:
         message = _verify_after_reboot(submission, provider, ref, lab, context, exercise, checks, facts)
 
@@ -211,6 +214,8 @@ def _verify_after_reboot(submission, provider, ref, lab, context, exercise, chec
             return ("The machine could not be examined after the reboot. Nothing was counted against you."
                     if facts is None else "The machine did not actually reboot. Submit again.")
         submission.persistence = engine.reboot_stage(checks, results, facts, lab.baseline)
+        if submission.mode != Attempt.Mode.EXAM:
+            observe.keep(submission.attempt, facts, lab.generation, Observation.Kind.POST_REBOOT)
     except ProviderError as exc:
         logger.warning("Reboot verification failed for lab %s: %s", lab.pk, exc)
         submission.persistence = engine.reboot_without_evidence(results, boot_failed=False)

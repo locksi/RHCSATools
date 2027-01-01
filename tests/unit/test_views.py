@@ -23,7 +23,7 @@ SAMPLE_ARGS = {
     "labs:cancel_job": ["00000000-0000-0000-0000-000000000000"],
     "labs:retry_job": ["00000000-0000-0000-0000-000000000000"],
     "exercises:workspace": [1], "exercises:status": [1],
-    "exercises:help": [1, "hint"], "exercises:control": [1, "reset"],
+    "exercises:help": [1, "hint"], "exercises:visual": [1], "exercises:observe": [1], "exercises:control": [1, "reset"],
     "grading:submit": [1], "grading:cancel": [1], "grading:recover": [1],
     "grading:explain": [1, 1], "grading:cause": [1],
 }

@@ -34,6 +34,53 @@
   <section class="card stat span-4" data-stat="mastery"><span class="label">Long-term mastery</span><span class="value">{{ evidence.mastered }}<small> / {{ skill_count }}</small></span><progress aria-label="Long-term mastery" max="{{ skill_count }}" value="{{ evidence.mastered }}">{{ evidence.mastered }}</progress><span class="muted small">All mastery gates met. One pass is never enough.</span></section>
   <section class="card stat span-8" aria-labelledby="ready-h"><span class="label" id="ready-h">Examination readiness</span><span class="value value-text">Insufficient evidence</span><span class="muted small">An estimate needs at least two full mock exams and 80% of skills assessed.</span></section>
 
+  <section class="card span-7" aria-labelledby="rec-h">
+    <div class="card-head"><h2 id="rec-h">{% icon "arrow-right" %}Today's recommended session</h2><a class="small" href="{% url 'analytics:today' %}">Full plan</a></div>
+    <ol class="rows">{% for item in plan.items|slice:":4" %}<li><div class="grow"><strong>{{ item.title }}</strong><div class="muted small">{{ item.priority }}: {{ item.reason }}</div></div><span class="badge">{{ item.minutes }} min</span></li>{% empty %}<li><span class="muted">Nothing to recommend yet.</span></li>{% endfor %}</ol>
+    {% if plan.next %}<p class="small">Recommended next exercise: <strong>{{ plan.next.title }}</strong></p>{% endif %}
+  </section>
+  <section class="card span-5" aria-labelledby="due-h">
+    <div class="card-head"><h2 id="due-h">{% icon "repeat" %}Reviews and target</h2><a class="small" href="{% url 'grading:reviews' %}">Review queue</a></div>
+    <p><strong>{{ plan.due_count }}</strong> due, of which <strong>{{ plan.overdue_count }}</strong> overdue.</p>
+    <label for="week-progress">Weekly study: {{ plan.week_done }} of {{ plan.week_target }} h (active time)</label>
+    <progress id="week-progress" max="{{ plan.week_target }}" value="{{ plan.week_done }}">{{ plan.week_done }}</progress>
+    <p class="small">Retention: {% if retention.total %}{{ retention.successes }} of {{ retention.total }} delayed answers correct ({{ retention.percent }}%){% else %}no delayed retrieval yet{% endif %}.</p>
+    <p class="small">Transfer: {% if transfer.total %}{{ transfer.successes }} of {{ transfer.total }} unfamiliar problems solved unaided ({{ transfer.percent }}%){% else %}no transfer attempt yet{% endif %}.</p>
+  </section>
+
+  <section class="card span-6" aria-labelledby="funnel-h">
+    <div class="card-head"><h2 id="funnel-h">{% icon "book-open" %}Objectives, stage by stage</h2><a class="small" href="{% url 'analytics:coverage' %}">Coverage report</a></div>
+    <ul class="funnel">{% for label, count, total in funnel %}<li><span>{{ label }}</span><progress max="{{ total }}" value="{{ count }}" aria-label="{{ label }}">{{ count }}</progress><span>{{ count }} / {{ total }}</span></li>{% endfor %}</ul>
+    <p class="muted small">Readiness cannot be estimated while most objectives have no exercise.</p>
+  </section>
+  <section class="card span-6" aria-labelledby="cal-h" id="calibration">
+    <div class="card-head"><h2 id="cal-h">{% icon "target" %}Confidence and performance</h2><span class="badge">{{ calibration.total }} rated</span></div>
+    {% if calibration.total %}
+    <svg class="chart" viewBox="0 0 360 140" role="img" aria-label="Share of fully correct first submissions at each confidence level; the table below holds the same numbers">
+      {% for row in calibration.rows %}<g transform="translate(0,{% widthratio forloop.counter0 1 28 %})">
+        <text x="0" y="15">{{ row.label }}</text><rect class="chart-track" x="105" y="4" width="{{ calibration.bar }}" height="14" rx="3"></rect>
+        <rect class="chart-bar" x="105" y="4" width="{{ row.width }}" height="14" rx="3"><title>{{ row.correct }} of {{ row.total }} correct</title></rect>
+        <text x="330" y="15">{% if row.total %}{{ row.percent }}%{% else %}–{% endif %}</text></g>{% endfor %}
+    </svg>
+    <details><summary>Numbers</summary><table class="small"><thead><tr><th>Confidence</th><th>Correct</th><th>Rated</th></tr></thead><tbody>{% for row in calibration.rows %}<tr><td>{{ row.label }}</td><td>{{ row.correct }}</td><td>{{ row.total }}</td></tr>{% endfor %}</tbody></table></details>
+    <ul class="small">{% for finding in calibration.findings %}<li>{{ finding }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty"><strong>No ratings yet</strong><span>Rate your confidence when you submit. It never changes a mark.</span></div>{% endif %}
+  </section>
+
+  <section class="card span-12" aria-labelledby="heat-h">
+    <div class="card-head"><h2 id="heat-h">{% icon "route" %}Skill mastery map</h2><span class="muted small">Skills that have practical exercises</span></div>
+    <div class="heatmap">{% for group in heatmap %}<div class="heat-row"><span class="heat-name">{{ group.name }}</span><ul>{% for cell in group.cells %}<li><a class="heat heat-{{ cell.state }}" href="{% url 'curriculum:skill' cell.skill.slug %}" title="{{ cell.skill.title }}: {{ cell.label }}"><span>{{ cell.short }}</span><small>{{ cell.label }}</small></a></li>{% endfor %}</ul></div>{% endfor %}</div>
+  </section>
+
+  <section class="card span-6" aria-labelledby="weak-h">
+    <div class="card-head"><h2 id="weak-h">{% icon "triangle-alert" %}Weakest skills</h2></div>
+    <ul class="rows">{% for cell in weak %}<li><span class="grow"><a href="{% url 'curriculum:skill' cell.skill.slug %}">{{ cell.skill.title }}</a></span><span class="badge">{{ cell.label }}</span></li>{% empty %}<li><span class="muted">Nothing weak recorded.</span></li>{% endfor %}</ul>
+  </section>
+  <section class="card span-6" aria-labelledby="rec-m-h">
+    <div class="card-head"><h2 id="rec-m-h">{% icon "repeat" %}Recurring mistakes</h2><a class="small" href="{% url 'grading:mistakes' %}">Journal</a></div>
+    <ul class="rows">{% for item in mistakes %}<li><span class="grow">{{ item.concept|capfirst }} <span class="muted small">{{ item.occurrences }} attempt{{ item.occurrences|pluralize }}{% if item.recurrences %}, came back {{ item.recurrences }}×{% endif %}</span></span><span class="badge badge-warn">{{ item.get_status_display }}</span></li>{% empty %}<li><span class="muted">None open.</span></li>{% endfor %}</ul>
+  </section>
+
   <section class="card span-7" aria-labelledby="path-h">
     <div class="card-head"><h2 id="path-h">{% icon "route" %}Current learning path</h2><a class="small" href="{% url 'curriculum:map' %}">Open knowledge map</a></div>
     <ul class="rows">{% for skill, state in path %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a><div class="muted small mono">{{ skill.slug }}</div></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>

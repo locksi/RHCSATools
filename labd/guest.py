@@ -18,6 +18,9 @@ ACCOUNT = re.compile(r"[a-z][a-z0-9_-]{0,30}\Z")
 PATH = re.compile(r"/(srv|data|mnt|opt/lab|var/lab)(/[a-z0-9][a-z0-9._-]{0,40}){1,5}\Z")
 MODE = re.compile(r"[0-7]{3,4}\Z")
 COMMAND = re.compile(r"[a-z][a-z0-9._-]{0,30}\Z")
+ACL = re.compile(r"(d:)?(([ug]:[a-z][a-z0-9_-]{0,30}:)|m::)[r-][w-][x-]\Z")
+MARKER = re.compile(r"[a-z0-9-]{1,30}\Z")
+ENTRIES = ("none", "uuid", "path", "wrong-fs", "read-only")
 RESERVED = {"root", "student", "wheel", "sudo", "bin", "daemon", "adm", "mail", "sshd", "nobody", "users"}
 MAX_CONTENT = 4000
 PORTS = {"serial": "ttyS0", "tab1": "hvc0", "tab2": "hvc1"}
@@ -101,7 +104,8 @@ def _number(value, low, high, what):
 
 def setup_script(spec: dict, disks: list[str]) -> str:
     """Render a validated description into the script that prepares the machine."""
-    if not isinstance(spec, dict) or not set(spec) <= {"requires", "groups", "users", "dirs", "files", "volumes"}:
+    known = {"requires", "groups", "users", "dirs", "files", "volumes", "swaps"}
+    if not isinstance(spec, dict) or not set(spec) <= known:
         _bad("unknown section")
     lines = []
     for command in _list(spec, "requires", 30):
@@ -116,7 +120,7 @@ def setup_script(spec: dict, disks: list[str]) -> str:
         lines.append(f"useradd -m{extra} {_account(user['name'], 'user name')}")
     for kind in ("dirs", "files"):
         for item in _list(spec, kind):
-            _keys(item, ("path", "owner", "group", "mode"), ("content",) if kind == "files" else ())
+            _keys(item, ("path", "owner", "group", "mode"), ("content", "acl") if kind == "files" else ("acl",))
             path = _match(PATH, item["path"], "path")
             owner = _account(item["owner"], "owner", allow_root=True)
             group = _account(item["group"], "group", allow_root=True)
@@ -132,7 +136,20 @@ def setup_script(spec: dict, disks: list[str]) -> str:
                 lines.append(f"printf %s '{encoded}' | base64 -d > {path}")
             lines.append(f"chown {owner}:{group} {path}")
             lines.append(f"chmod {int(mode, 8):05o} {path}")
+            entries = [_match(ACL, e, "ACL entry") for e in _list(item, "acl", 6)]
+            for entry in entries:  # names a person, so the same rules as other accounts
+                if not entry.removeprefix("d:").startswith("m::"):
+                    _account(entry.removeprefix("d:").split(":")[1], "ACL name")
+            if entries:
+                lines.append(f"setfacl -m {','.join(entries)} {path}")
     lines += _volumes(spec.get("volumes", {}), disks)
+    for item in _list(spec, "swaps", 2):  # a swap volume that is made ready but not used
+        _keys(item, ("group", "name", "size_mib"))
+        group = _account(item["group"], "volume group name")
+        name = _account(item["name"], "volume name")
+        size = _number(item["size_mib"], 32, 4000, "swap size")
+        lines.append(f"lvcreate -q -y -W y -n {name} -L {size}M {group}")
+        lines.append(f"mkswap -q /dev/{group}/{name}")
     body = "\n".join(lines)
     return f"""#!/usr/bin/bash
 set -Eeuo pipefail
@@ -150,8 +167,9 @@ def _volumes(spec, disks):
     if not isinstance(spec, dict) or not set(spec) <= {"groups", "volumes", "extend"}:
         _bad("volumes")
     lines = []
+    inactive = []
     for group in _list(spec, "groups", 4):
-        _keys(group, ("name", "disks"))
+        _keys(group, ("name", "disks"), ("active",))
         name = _account(group["name"], "volume group name")
         devices = []
         for disk in _list(group, "disks", 4):
@@ -162,8 +180,10 @@ def _volumes(spec, disks):
             _bad("a volume group needs a disk")
         lines.append(f"pvcreate -q {' '.join(devices)}")
         lines.append(f"vgcreate -q {name} {' '.join(devices)}")
+        if not group.get("active", True):
+            inactive.append(name)
     for volume in _list(spec, "volumes", 6):
-        _keys(volume, ("group", "name", "size_mib", "fs", "mount", "persist"))
+        _keys(volume, ("group", "name", "size_mib", "fs", "mount", "persist"), ("mounted", "entry", "marker"))
         group = _account(volume["group"], "volume group name")
         name = _account(volume["name"], "volume name")
         size = _number(volume["size_mib"], 32, 20000, "volume size")
@@ -171,21 +191,35 @@ def _volumes(spec, disks):
         if fs not in ("xfs", "ext4"):
             _bad("file system")
         mount = _match(PATH, volume["mount"], "mount point")
+        entry = volume.get("entry", "uuid" if volume["persist"] else "none")
+        if entry not in ENTRIES:
+            _bad("fstab entry")
+        marker = _match(MARKER, volume["marker"], "marker") if "marker" in volume else ""
         device = f"/dev/{group}/{name}"
         lines.append(f"lvcreate -q -y -W y -n {name} -L {size}M {group}")
         lines.append(f"mkfs.{fs} -q {device}")
         lines.append(f"mkdir -p {mount}")
-        if volume["persist"]:
-            lines.append(f"echo \"UUID=$(blkid -s UUID -o value {device}) {mount} {fs} defaults 0 0\" >> /etc/fstab")
+        if entry != "none":
+            source = device if entry == "path" else f"UUID=$(blkid -s UUID -o value {device})"
+            kind = {"xfs": "ext4", "ext4": "xfs"}[fs] if entry == "wrong-fs" else fs
+            options = "ro" if entry == "read-only" else "defaults"
+            lines.append(f"echo \"{source} {mount} {kind} {options} 0 0\" >> /etc/fstab")
             lines.append("systemctl daemon-reload")
         lines.append(f"mount {device} {mount}")
         lines.append(f"echo 'Exercise data: keep me.' > {mount}/important.txt")
+        if marker:
+            lines.append(f"echo 'Belongs to: {marker}' >> {mount}/important.txt")
+        if not volume.get("mounted", True):
+            lines.append(f"umount {mount}")
+        elif entry == "read-only":
+            lines.append(f"mount -o remount,ro {mount}")
     for extension in _list(spec, "extend", 4):
         _keys(extension, ("group", "name", "add_mib"))
         group = _account(extension["group"], "volume group name")
         name = _account(extension["name"], "volume name")
         add = _number(extension["add_mib"], 32, 20000, "extension size")
         lines.append(f"lvextend -q -L +{add}M /dev/{group}/{name}")
+    lines += [f"vgchange -q -an {name}" for name in inactive]
     return lines
 
 
