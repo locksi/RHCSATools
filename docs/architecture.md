@@ -1,5 +1,20 @@
 # Architecture
 
+## Added in Milestone 1E: adaptive learning and visualizers
+
+- **Planner, analytics, coverage and recall are computed on request** from evidence, reviews, mistakes and
+  the exercise definitions (`apps/analytics/planner.py`, `insights.py`, `apps/exercises/coverage.py`).
+  No plan is stored, so there is nothing to go stale or to catch up.
+- **Observing a machine is a lab job** (`observe`), so it cannot overlap grading, reset or restore. It
+  reuses `collect_facts` without the behaviour tests, at most every 5 s, and keeps 6 rows per attempt
+  (`grading.Observation`). The lab's generation number marks rows stale after a reset or restore.
+- **Drawings are server-rendered SVG and tables** (`apps/grading/visual.py`, `apps/exercises/dac.py`):
+  no chart or graph library was added, the content security policy is unchanged, and the logic is tested
+  in Python. What-if questions are GET requests evaluated on the server; nothing is sent to the guest.
+- The collector now also reports the mount table, `/etc/fstab`, swap areas and parent directories. labd
+  must be reinstalled on upgrade.
+- Migrations: `accounts 0002`, `exercises 0003` and `0004`, `grading 0002` and `0003`.
+
 ## Added in Milestone 1D: grading
 
 A new `grading` app turns guest facts into results and results into evidence; [grading](grading.md) has

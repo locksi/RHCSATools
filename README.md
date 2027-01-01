@@ -61,6 +61,7 @@ Everything else in these documents is a design proposal.
 | [Testing](docs/testing-report.md) | How to test, results, integration package |
 | [Progress](docs/progress.md) | Status by area, next milestone, decisions |
 | [Curriculum coverage](docs/curriculum-coverage.md) | Official objectives, skills, prerequisites |
+| [Exercise coverage and mastery reachability](docs/coverage.md) | Generated report |
 | [Learning design](docs/learning-design.md) | Methodology, algorithms, metrics |
 | [Database design](docs/database-design.md) | Entities |
 | [Virtualization and security](docs/virtualization-security.md) | Providers, labs, grading, isolation |

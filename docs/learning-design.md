@@ -2,6 +2,39 @@
 
 All thresholds are configurable instructional defaults, not validated predictors of passing.
 
+## Built in 1E
+
+Where this differs from the proposals below, this section describes the code.
+
+**Reviews.** Intervals are a setting (default 1, 3, 7, 14, 30, 60 days). Only the first retrieval of a
+skill on a date moves the ladder. A failure goes back to the start and counts a lapse (each lapse shortens
+intervals by 15 %); a failure rated confident is reviewed first as a possible misconception; an unaided
+pass moves up (x0.85 at level 1, x1.15 at level 3); an unaided pass rated unsure stays; a pass with help
+moves down. An exam date caps the interval at a third of the time left. The 7-day retention gate does not
+change with the setting.
+
+**Confidence** (optional, 1 to 5) is compared with the first graded result of each attempt. It affects
+review order and timing only. It awards no mark, evidence or mastery.
+
+**Planner.** Resume an open exercise; then overdue and due reviews, critical mistakes, open mistakes, weak
+skills, skills passed only with help, transfer, new skills in prerequisite order, maintenance. Reviews
+are held to the configured share of a session (at least half when there is a backlog) and, from 45
+minutes, room is kept for something new. Overdue reviews that do not fit are listed, never dropped. Left
+over minutes are filled with recall questions. Times are the learner's median per family and level once
+known. A scenario is chosen by what was met longest ago.
+
+**Recall** is 24 questions (command, prediction, troubleshooting, concept), taken in turn by kind,
+self-rated. It changes no skill state.
+
+**Learning loop** (optional): predict before, observe with the picture, answer six reflection prompts,
+keep notes, then take the suggested problem that uses the same skills differently.
+
+**Help.** Opening the picture of the machine is help: that attempt is "some help" and not independent.
+Exam conditions have no hints, pictures, prompts or notes.
+
+**Mistakes** move open → practising → corrected → independently verified (unaided, another exercise) →
+resolved (verified again on a later date, or at once for a critical one); a return is "recurring".
+
 ## Built in 1C
 
 - Three modes: **guided** (concept and worked example first), **independent** (problem first, help only on
@@ -11,7 +44,7 @@ All thresholds are configurable instructional defaults, not validated predictors
   viewed. After substantial help, take a fresh variation.
 - Recall checkpoints: answer first, then see the model answer and a rubric, and rate yourself. The first
   answer stands. No keyword matching, no AI service.
-- Two families, three levels each, two scenarios per level with randomised names and sizes.
+- Two families, three levels each (33 scenario types since 1E; see [coverage](coverage.md)).
 - Since 1D, attempts are graded; [grading](grading.md) says how sections 2 to 4 below are applied and
   where they are not yet.
 

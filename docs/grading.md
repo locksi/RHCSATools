@@ -126,16 +126,23 @@ method, engine version and date. Submissions themselves are all kept.
 | Transfer | An independent pass on a scenario never met before, after one on another scenario |
 | Mastery | All gates in [learning design §3](learning-design.md) |
 
-"Problem family" in the gates means a **scenario** (for example `add-disk`). The current library has two
-scenarios per level, so most skills cannot yet reach the three families mastery requires. That is
-intended: it is not reached by repetition.
+"Problem family" in the gates means a **scenario** (for example `add-disk`). Since 1E every covered
+skill has at least three ([coverage report](coverage.md)); it is still not reached by repetition.
+Reviews at "20 minutes later" are not scheduled.
 
-Differences from the proposal: no confidence rating is collected yet, so the review ladder moves on
-the result alone; reviews at "20 minutes later" are not scheduled.
+A failed requirement opens one journal entry per exercise family and concept; repeats update it. Its
+states and the review ladder are described in [learning design](learning-design.md). Your own notes are
+stored separately from what was observed, and advice is given only as far as the observations support it.
 
-A failed requirement opens one journal entry per exercise family and concept; repeats update it. It is
-resolved by a **later** passed exercise covering the same concept (two unaided ones if critical), and
-reopens if it returns. Your own note on the cause is stored separately from what was observed.
+## Engine 1.1 (1E)
+
+- A pass needs every mandatory **and critical** requirement seen to hold. A result with unjudged parts is
+  labelled "Not fully verified" or partial, and with nothing judged there is no percentage.
+- A mount that worked before the reboot keeps its pass; the persistence failure is recorded separately.
+- A failure explained by another one (for example "not persisted" when there is no `fstab` line) costs no
+  extra marks and opens no second mistake.
+- `fstab` options are judged only where the exercise asks for them.
+- A submission made after an earlier one showed failures is not independent.
 
 ## Trust boundaries and limits
 

@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Added (Milestone 1E)
+- 33 practical scenario types in two families, including swap, partitioning, repair and ACL problems.
+- Adaptive Today's Session, configurable review intervals, confidence ratings, recall questions,
+  reflection prompts and personal notes.
+- LVM storage map and permissions explorer from observed guest facts, with what-if questions.
+- Curriculum coverage page and `coverage_report` command; dashboard charts and mastery map.
+- `tools/preflight.py`; upgrade and rollback instructions.
+
+### Changed
+- Grading engine 1.1: critical requirements block a pass, no double penalty, pre-reboot evidence kept.
+- Mistake statuses replace open/resolved.
+- Workspace: Grading, Picture and Learn tabs; one form for submit and check; other actions under "More".
+- Opening the picture makes an attempt assisted.
+
 ### Added (Milestone 1D)
 - Grading of the real guest state for all permissions and LVM scenarios, with weighted, mandatory,
   guard and critical requirements, partial credit and per-requirement feedback by mode.
