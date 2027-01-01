@@ -3,6 +3,7 @@ import copy
 import pytest
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
+from django.utils import timezone
 
 from apps.core.states import SATISFIES_PREREQUISITE, SkillState, prerequisites_met
 from apps.curriculum import data
@@ -47,6 +48,40 @@ def test_new_version_keeps_the_old_one(curriculum):
     curriculum.refresh_from_db()
     assert newer.is_active and not curriculum.is_active
     assert Skill.objects.filter(version=curriculum).count() == len(skills)
+
+
+def test_earned_evidence_survives_a_new_version(user):
+    """Evidence names a skill by its id, so a later curriculum version must keep every id."""
+    from apps.core.states import SkillState as State
+    from apps.exercises.models import Attempt
+    from apps.grading.models import Evidence
+
+    older, newer = data.versions()[-2:]
+    first, _ = import_curriculum(*data.load(older))
+    assert {s["id"] for s in data.load(older)[1]} <= {s["id"] for s in data.load(newer)[1]}
+    attempt = Attempt.objects.create(user=user, mode="independent", title="x", family="permissions", level=1)
+    Evidence.objects.create(
+        user=user, attempt=attempt, skill="perms.change", family="permissions", level=1, difficulty="Foundation",
+        scenario="build", seed=1, mode="independent", first_outcome="passed", independent=True,
+        assistance="no help", verification="live", engine_version="1.1", local_date=timezone.localdate())
+    before = {Skill.objects.get(pk=pk).slug: state for pk, state in skill_states(first, user).items()}
+    second, _ = import_curriculum(*data.load(newer))
+    after = {Skill.objects.get(pk=pk).slug: state for pk, state in skill_states(second, user).items()}
+    assert second.is_active and before["perms.change"] != State.NOT_ASSESSED
+    assert {k: after[k] for k in before} == before
+
+
+def test_the_official_wording_is_untouched_since_the_last_retrieval():
+    wording = [[(c["title"], [(o["id"], o["text"]) for o in c["objectives"]]) for c in data.load(v)[0]["categories"]]
+               for v in data.versions()]
+    assert all(w == wording[0] for w in wording)
+
+
+def test_professional_skills_never_count_towards_an_objective():
+    source, skills = data.load()
+    skills = copy.deepcopy(skills)
+    next(s for s in skills if s["id"] == "perms.acl")["objectives"] = ["SE-02"]
+    assert any("perms.acl" in problem for problem in data.validate(source, skills))
 
 
 def test_invalid_data_imports_nothing():
@@ -98,7 +133,8 @@ def test_demonstrated_skills_move_the_recommendation_on_without_awarding_others(
 def test_graph_data(curriculum):
     graph = graph_data(curriculum)
     ids = {n["id"] for n in graph["nodes"]}
-    assert len(ids) == 97
+    assert len(ids) == len(data.load()[1])
+    assert all(n["category"] for n in graph["nodes"])  # also for a skill that no objective asks for
     assert all(e["source"] in ids and e["target"] in ids for e in graph["edges"])
 
 

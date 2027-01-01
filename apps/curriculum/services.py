@@ -49,7 +49,8 @@ def import_curriculum(curriculum=None, skills=None, activate=True):
         slug=slug, exam_code=curriculum["exam_code"], rhel_major=curriculum["rhel_major"],
         source_url=curriculum["source_url"],
         verified_on=dt.date.fromisoformat(curriculum["verified_on"]),
-        persistence_statement=curriculum["persistence_statement"], content_hash=digest)
+        persistence_statement=curriculum["persistence_statement"], content_hash=digest,
+        details={k: curriculum[k] for k in ("retrieved_at", "changes", "exam") if k in curriculum})
 
     objectives = {}
     for category_order, entry in enumerate(curriculum["categories"]):
@@ -57,14 +58,16 @@ def import_curriculum(curriculum=None, skills=None, activate=True):
             version=version, code=entry["code"], title=entry["title"], order=category_order)
         for order, item in enumerate(entry["objectives"]):
             objectives[item["id"]] = ExaminationObjective.objects.create(
-                category=category, code=item["id"], text=item["text"], order=order)
+                category=category, code=item["id"], text=item["text"], order=order,
+                environment=item.get("env", ""), verification=item.get("verify", ""))
 
     depth = data.depth_by_skill(skills)
     created = {}
     for order, item in enumerate(skills):
         skill = Skill.objects.create(
             version=version, slug=item["id"], title=item["title"], evidence=item["evidence"],
-            order=order, depth=depth[item["id"]])
+            order=order, depth=depth[item["id"]], kind=item.get("kind", Skill.Kind.OFFICIAL),
+            area=item.get("area", ""))
         skill.objectives.set([objectives[code] for code in item["objectives"]])
         created[item["id"]] = skill
     SkillPrerequisite.objects.bulk_create(
@@ -122,16 +125,18 @@ def graph_data(version, user=None):
     skills = Skill.objects.filter(version=version).prefetch_related(
         "objectives__category", "requirement_links")
     suggested = recommended_skills(version, states=states)
+    areas = {c.code: c for c in version.categories.all()}
     nodes, edges = [], []
     for skill in skills:
-        category = min((o.category for o in skill.objectives.all()), key=lambda c: c.order)
+        category = min((o.category for o in skill.objectives.all()), key=lambda c: c.order,
+                       default=areas.get(skill.area))
         state = states[skill.pk]
         nodes.append({
             "id": skill.pk, "slug": skill.slug, "title": skill.title, "depth": skill.depth,
             "category": category.code, "categoryOrder": category.order, "order": skill.order,
-            "state": state.value, "stateLabel": state.label,
+            "state": state.value, "stateLabel": state.label, "kind": skill.kind,
         })
         edges += [{"source": link.requires_id, "target": skill.pk} for link in skill.requirement_links.all()]
-    categories = [{"code": c.code, "title": c.title, "order": c.order} for c in version.categories.all()]
+    categories = [{"code": c.code, "title": c.title, "order": c.order} for c in areas.values()]
     return {"nodes": nodes, "edges": edges, "categories": categories,
             "recommended": suggested[0].pk if suggested else None}

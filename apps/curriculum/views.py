@@ -8,6 +8,7 @@ from apps.exercises.models import Note
 from apps.grading import evidence
 from apps.grading.models import Evidence, Mistake
 
+from .data import ENVIRONMENTS
 from .models import ExaminationObjective, Skill
 from .services import active_version, graph_data, recommended_skills, skill_states
 
@@ -51,8 +52,13 @@ def browser(request):
                     | Q(skills__title__icontains=query) | Q(skills__slug__icontains=query)).distinct()
             if objectives:
                 groups.append((entry, list(objectives)))
+    beyond = Skill.objects.none()
+    if version:
+        beyond = version.skills.filter(kind=Skill.Kind.PROFESSIONAL).order_by("order")
+        beyond = beyond.filter(area=category) if category else beyond
+        beyond = beyond.filter(title__icontains=query) if query else beyond
     context = {
-        "active": "path", "version": version, "groups": groups, "query": query,
+        "active": "path", "version": version, "groups": groups, "query": query, "beyond": beyond,
         "selected": category, "result_count": sum(len(items) for _, items in groups),
     }
     partial = request.headers.get("HX-Request") == "true"
@@ -67,7 +73,9 @@ def objective_detail(request, code):
     states = skill_states(objective.category.version, request.user)
     return render(request, "curriculum/objective.html", {
         "active": "path", "objective": objective,
-        "skills": [(skill, states[skill.pk]) for skill in objective.skills.all()],
+        "environment": ENVIRONMENTS.get(objective.environment, ""),
+        "skills": [(skill, states[skill.pk], len(coverage.scenarios_for(skill.slug)))
+                   for skill in objective.skills.all()],
     })
 
 

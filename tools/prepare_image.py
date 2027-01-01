@@ -2,8 +2,9 @@
 """Add the packages the exercises need to a copy of an EL10 cloud image.
 
 Boots a throwaway builder VM from an overlay of SOURCE (which is never written),
-installs packages with dnf, removes per-machine identity and writes a flattened
-OUTPUT image plus OUTPUT.packages (the installed package manifest).
+installs packages with dnf, builds the offline package repositories (guest_content.sh),
+removes per-machine identity and writes a flattened OUTPUT image plus OUTPUT.packages
+(the installed package manifest).
 
     python3 tools/prepare_image.py AlmaLinux-10-GenericCloud.qcow2 alma10-rhcsa.qcow2
 
@@ -20,11 +21,15 @@ import sys
 import tempfile
 from pathlib import Path
 
-PACKAGES = ("lvm2 xfsprogs e2fsprogs util-linux shadow-utils coreutils acl sudo vim-enhanced nano less man-db "
-            "man-pages bash-completion parted psmisc procps-ng policycoreutils-python-utils firewalld autofs "
-            "flatpak").split()
-COMMANDS = ("lvcreate pvcreate vgcreate mkfs.xfs mkfs.ext4 lsblk findmnt useradd setfacl sudo vim nano less man "
-            "top stty runuser semanage firewall-cmd").split()
+PACKAGES = ("lvm2 xfsprogs e2fsprogs dosfstools util-linux shadow-utils coreutils acl sudo vim-enhanced nano less "
+            "man-db man-pages info bash-completion parted psmisc procps-ng lsof tar gzip bzip2 xz "
+            "policycoreutils-python-utils setools-console setroubleshoot-server selinux-policy-doc audit "
+            "firewalld nfs-utils autofs chrony at cronie tuned rsyslog rsync openssh-server openssh-clients httpd "
+            "bind-utils dnsmasq traceroute nmap-ncat tcpdump flatpak dnf-plugins-core createrepo_c gnupg2").split()
+COMMANDS = ("lvcreate pvcreate vgcreate mkfs.xfs mkfs.ext4 mkfs.vfat lsblk findmnt useradd setfacl sudo vim nano less "
+            "man info top stty runuser semanage sesearch sealert ausearch firewall-cmd exportfs automount chronyc at "
+            "crontab tuned-adm rsync httpd dig dnsmasq nc flatpak createrepo_c bzip2 lsof").split()
+CONTENT = Path(__file__).with_name("guest_content.sh")
 
 SCRIPT = r"""#!/bin/bash
 exec > /dev/ttyS0 2>&1
@@ -33,13 +38,14 @@ rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-* || true
 dnf -y __REPOS__ install __PACKAGES__ || fail "dnf"
 for c in __COMMANDS__; do command -v "$c" >/dev/null || fail "missing $c"; done
 systemctl enable firewalld || fail "firewalld"
+DNF_OPTIONS="__REPOS__" bash /var/log/rhcsa-content.sh || fail "offline content"
 rpm -qa --qf 'RHCSA-PKG %{NAME} %{VERSION}-%{RELEASE}\n'
 . /etc/os-release
 echo "RHCSA-OS $ID $VERSION_ID"
 dnf clean all
 cloud-init clean --logs
 truncate -s 0 /etc/machine-id
-rm -f /etc/ssh/ssh_host_* /var/log/rhcsa-prep.sh
+rm -f /etc/ssh/ssh_host_* /var/log/rhcsa-prep.sh /var/log/rhcsa-content.sh
 sync
 echo RHCSA-PREP-OK
 poweroff
@@ -54,12 +60,14 @@ def seed(directory: Path, repo_base: str) -> Path:
     repos = ""
     if repo_base:
         base = repo_base.rstrip("/")
-        repos = ("--disablerepo='*' "
+        repos = ("--disablerepo=* "
                  f"--repofrompath=b,{base}/BaseOS/x86_64/os/ --repofrompath=a,{base}/AppStream/x86_64/os/ "
                  "--enablerepo=b,a")
     script = (SCRIPT.replace("__REPOS__", repos).replace("__PACKAGES__", " ".join(PACKAGES))
               .replace("__COMMANDS__", " ".join(COMMANDS)))
-    user_data = {"write_files": [{"path": "/var/log/rhcsa-prep.sh", "permissions": "0700", "content": script}],
+    user_data = {"write_files": [{"path": "/var/log/rhcsa-prep.sh", "permissions": "0700", "content": script},
+                                 {"path": "/var/log/rhcsa-content.sh", "permissions": "0700",
+                                  "content": CONTENT.read_text()}],
                  "runcmd": [["bash", "/var/log/rhcsa-prep.sh"]]}
     (directory / "user-data").write_text("#cloud-config\n" + json.dumps(user_data))
     (directory / "meta-data").write_text(json.dumps({"instance-id": "rhcsa-prep", "local-hostname": "builder"}))

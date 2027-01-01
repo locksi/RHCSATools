@@ -1,20 +1,44 @@
 # Development progress
 
-**Milestone 1E: delivered, awaiting approval** (tested under software emulation; not validated on a real host).
-**Milestone 1D: approved.** **Milestone 1C: approved.**
+**Milestone 2: in progress** (see the checkpoint below).
+**Milestones 1E, 1D and 1C: approved.** They were tested under software emulation, not on a real host.
 **Milestone 1B: IMPLEMENTED — AWAITING REAL HOST VALIDATION.**
+
+## Milestone 2 checkpoint
+
+Resume from the first row that is not done. Numbers come from `python manage.py curriculum_audit`.
+
+| Part | State | What exists |
+|---|---|---|
+| 2A Curriculum audit | Done | Objectives retrieved again on 2027-01-01 and unchanged; 62 objectives mapped to 86 official and 19 supporting skills, plus 6 beyond the exam; environment and verification method for each objective; `curriculum_audit` and the generated [coverage matrix](curriculum-coverage.md) |
+| 2B Academy | Not started | |
+| 2C Commands | Not started | |
+| 2D Essential tools and scripting | Not started | |
+| 2E Users, groups and access | Not started | |
+| 2F Running systems | Not started | |
+| 2G Storage and file systems | Not started | |
+| 2H Networking and security | Not started | |
+| 2I Packages and automation | Not started | |
+| 2J Diagnostic and mock exam | Not started | |
+
+### Decisions made in 2A
+
+- Every skill id from the earlier version is kept, because earned evidence refers to it. A test checks this.
+- "Supporting" and "professional" skills are labelled, and professional ones never count as coverage.
+- The official page does not state the exam's duration. The default is 150 minutes, marked unconfirmed.
+- Registering a system with Red Hat cannot be practised on AlmaLinux without a Red Hat account.
 
 ## Status by area
 
 | Status | Items |
 |---|---|
-| **Implemented and tested** | Everything through 1D. 1E: 33 scenario types; planner; review scheduling; confidence; mistake journal states; recall, prediction, reflection and notes; LVM and permissions visualizers; coverage report; dashboard. Guest behaviour on real AlmaLinux 10.3 under emulation, see [testing](testing-report.md). Long-term behaviour with a controlled clock only |
+| **Implemented and tested** | Everything through 1E, and the parts of Milestone 2 marked done above |
 | **Implemented, awaiting integration testing** | KVM; Fedora installer, systemd units, SELinux labels; Nginx WebSocket proxying; RHEL 10 images; `tools/virtualization_test.sh`; `tools/preflight.py` on a Fedora host; installation-media Kickstart |
-| **Partially implemented** | Curriculum: 19 of 97 skills (12 of 62 objectives) have practical exercises; preflight does not test the guest agent or checkpoints without `--integration`; multi-machine exercises; installation-media repositories; remote hosts |
-| **Planned** | Exercises for the other categories; diagnostic; timed mock exams; topologies C and D |
+| **Partially implemented** | Practical coverage of the curriculum; preflight does not test the guest agent or checkpoints without `--integration`; remote hosts |
+| **Planned** | The parts of Milestone 2 not started above |
 | **Blocked** | Real-host validation: needs your Fedora machine |
 
-## Milestone 1E (2027-01-01, awaiting approval)
+## Milestone 1E (2027-01-01, approved)
 
 Screenshots are in [screenshots/](screenshots/), prefixed `1e-`. Names ending `real-guest` show a real
 AlmaLinux VM. Names ending `timecontrolled` use simulated dates and replayed guest answers.

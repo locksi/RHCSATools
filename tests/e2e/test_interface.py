@@ -6,6 +6,7 @@ from django.urls import reverse
 from playwright.sync_api import expect
 
 from apps.core.navigation import NAV
+from apps.curriculum import data
 
 from .conftest import DESKTOP, MOBILE
 
@@ -137,7 +138,7 @@ def test_knowledge_map_views(make_page, viewport):
         page.get_by_role("button", name=name, exact=True).click()
         assert overflow(page) <= 0, name
     assert page.locator("#map-list").is_visible()
-    assert page.locator("#map-list a").count() == 97
+    assert page.locator("#map-list a").count() == len(data.load()[1])
     assert page.problems == []
 
 

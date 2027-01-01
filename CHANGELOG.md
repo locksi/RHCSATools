@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added (Milestone 2)
+- Curriculum version 2027-01-01: lab environment and verification method per objective, 14 more skills,
+  and a kind for each skill (official, supporting, beyond the exam). Earlier evidence is kept.
+- `curriculum_audit` finds gaps in content and regenerates the coverage documents.
+- The lab image carries offline package and Flatpak repositories and shows the boot menu on the console.
+
 ### Added (Milestone 1E)
 - 33 practical scenario types in two families, including swap, partitioning, repair and ACL problems.
 - Adaptive Today's Session, configurable review intervals, confidence ratings, recall questions,

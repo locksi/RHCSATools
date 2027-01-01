@@ -3,7 +3,7 @@ import hashlib
 import random
 
 from .. import checks as c
-from .base import Exercise, Prompt, complete_solution
+from .base import Exercise, Prompt, complete_solution, early
 
 KEY = "lvm"
 TITLE = "Logical volume management"
@@ -93,7 +93,8 @@ def generate(level: int, scenario: str, seed: int) -> Exercise:
     return Exercise(
         family=KEY, level=level, scenario_key=scenario, seed=seed, reference=tuple(reference), hints=hints,
         difficulty={1: "Foundation", 2: "Intermediate", 3: "Challenging"}[level], concept=CONCEPT,
-        prompts=PROMPTS, template="storage", example=EXAMPLE,
+        prompts=PROMPTS, template="storage", example=EXAMPLE, minutes={1: 15, 2: 20, 3: 25}[level],
+        wrong=parts.pop("wrong", None) or early(reference),
         manuals=("lsblk(8)", "lvm(8)", "vgextend(8)", "lvextend(8)", "xfs_growfs(8)", "resize2fs(8)", "fstab(5)",
                  "pvmove(8)", "lvremove(8)", "mkswap(8)", "mount(8)"),
         requires=("sudo", "pvcreate", "vgcreate", "lvcreate", "mkfs.xfs", "mkfs.ext4", "parted", "findmnt"),

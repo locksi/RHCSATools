@@ -2,7 +2,7 @@
 
 A self-hosted application that plans, delivers, grades and schedules RHCSA (EX200) practice.
 
-**Current state: Milestone 1D.** Practise permissions and LVM problems in a browser terminal on a
+**Current state: Milestone 2 in progress.** Practise permissions and LVM problems in a browser terminal on a
 disposable VM, then submit: the resulting system state is graded, with a reboot where the work must
 persist, and recorded as evidence, mistakes and reviews. See [grading](docs/grading.md) for what that
 evidence can and cannot prove. It has run on real AlmaLinux guests only under software emulation; KVM and
@@ -29,9 +29,9 @@ The hard parts are not the Django pages. They are:
 
 ## Verified facts and proposals
 
-| Verified on 2026-12-29 from the official EX200 page | Not stated on that page (configurable, unverified) |
+| Verified on 2027-01-01 from the official EX200 page | Not stated on that page (configurable, unverified) |
 |---|---|
-| Exam is based on RHEL 10 | Duration (search results suggest 2.5 h; some third parties say 3 h) |
+| Exam is based on RHEL 10 | Duration (150 minutes is assumed, unconfirmed; third parties say 2.5 or 3 h) |
 | 62 study points in 10 categories | Pass mark (third parties report 210/300) |
 | Hands-on, performance-based | Number of tasks and machines |
 | No internet, notes or books | Objective weighting |

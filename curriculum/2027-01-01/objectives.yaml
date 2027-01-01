@@ -1,0 +1,178 @@
+# Official EX200 objectives, extracted verbatim from the source page (runs of spaces collapsed).
+# Do not reword. A new curriculum version goes in a new directory; older ones stay as they are.
+#
+# env and verify are this project's own: the lab the objective needs and how the result is checked.
+#   single  one machine                  storage  one machine with empty disks
+#   pair    a server and a second host   console  the boot menu or the console is needed
+curriculum_version: "ex200-rhel10-2027-01-01"
+exam_code: EX200
+rhel_major: 10
+source_url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
+verified_on: "2027-01-01"
+persistence_statement: "As with all Red Hat performance-based exams, configurations must persist after reboot without intervention."
+retrieved_at: "2027-01-01T23:04:27Z"
+changes: "None. Every objective and category title is identical to the retrieval of 2026-12-29."
+exam:
+  format: "Hands-on tasks on real systems, without internet access or outside material."
+  documentation: "For most exams, the documentation that ships with the product is available during the exam."
+  duration_minutes: 150
+  duration_confirmed: false
+  duration_note: >-
+    Red Hat's current exam page does not state a duration. 2 hours 30 minutes is what search results quote from
+    another copy of the page, which could not be opened from the development environment. Check the exam
+    page or your booking before relying on it.
+categories:
+  - code: ET
+    title: "Understand and use essential tools"
+    objectives:
+      - {id: ET-01, text: "Access a shell prompt and issue commands with correct syntax", env: single,
+         verify: "Behaviour of a script and contents of answer files that only correct syntax and quoting produce"}
+      - {id: ET-02, text: "Use input-output redirection (>, >>, |, 2>, etc.)", env: single,
+         verify: "Separate output and error files compared with known content; overwrite and append told apart"}
+      - {id: ET-03, text: "Use grep and regular expressions to analyze text", env: single,
+         verify: "Exact set of selected lines; patterns are also run against data the learner has not seen"}
+      - {id: ET-04, text: "Access remote systems using SSH", env: pair,
+         verify: "Files created on the second machine as the remote user, and its login records"}
+      - {id: ET-05, text: "Log in and switch users in multi-user targets", env: single,
+         verify: "Files owned by the other account and the journal's record of the session"}
+      - {id: ET-06, text: "Archive, compress, unpack, and uncompress files using tar, gzip, and bzip2", env: single,
+         verify: "Archive type, member list and contents; restored files compared by checksum"}
+      - {id: ET-07, text: "Create and edit text files", env: single,
+         verify: "Exact file contents, with the lines that had to stay unchanged"}
+      - {id: ET-08, text: "Create, delete, copy, and move files and directories", env: single,
+         verify: "Presence, absence, type and checksum of files and directories"}
+      - {id: ET-09, text: "Create hard and soft links", env: single,
+         verify: "Inode numbers, link counts and link targets"}
+      - {id: ET-10, text: "List, set, and change standard ugo/rwx permissions", env: single,
+         verify: "Owner, group and all twelve mode bits; access tested as real users"}
+      - {id: ET-11, text: "Locate, read, and use system documentation including man, info, and files in /usr/share/doc", env: single,
+         verify: "Facts that can only be found in the installed manual pages and package documentation"}
+  - code: SW
+    title: "Manage software"
+    objectives:
+      - {id: SW-01, text: "Configure access to RPM repositories", env: pair,
+         verify: "Enabled repositories, their addresses and signature checking; a metadata query against them"}
+      - {id: SW-02, text: "Install and remove RPM software packages", env: single,
+         verify: "The RPM database"}
+      - {id: SW-03, text: "Configure access to Flatpak repositories", env: pair,
+         verify: "Configured Flatpak remotes, scope and signature checking"}
+      - {id: SW-04, text: "Install and remove Flatpak software packages", env: single,
+         verify: "Installed Flatpak applications and runtimes"}
+  - code: SH
+    title: "Create simple shell scripts"
+    objectives:
+      - {id: SH-01, text: "Conditionally execute code (use of: if, test, [], etc.)", env: single,
+         verify: "The script is run with several inputs; output and exit status are compared"}
+      - {id: SH-02, text: "Use Looping constructs (for, etc.) to process file, command line input", env: single,
+         verify: "The script is run with different numbers of arguments and lines; its source is checked for a loop"}
+      - {id: SH-03, text: "Process script inputs ($1, $2, etc.)", env: single,
+         verify: "The script is run with right, wrong and missing arguments"}
+      - {id: SH-04, text: "Processing output of shell commands within a script", env: single,
+         verify: "The script is run on changing input; its source is checked for command substitution"}
+  - code: RS
+    title: "Operate running systems"
+    objectives:
+      - {id: RS-01, text: "Boot, reboot, and shut down a system normally", env: single,
+         verify: "Boot identifier changes and the journal shows an orderly shutdown"}
+      - {id: RS-02, text: "Boot systems into different targets manually", env: console,
+         verify: "The active target, and the journal of the boot that reached it"}
+      - {id: RS-03, text: "Interrupt the boot process in order to gain access to a system", env: console,
+         verify: "The new root password is accepted, the system boots normally and labels are intact"}
+      - {id: RS-04, text: "Identify CPU/memory intensive processes and kill processes", env: single,
+         verify: "The offending process is gone, the ones that must stay are running"}
+      - {id: RS-05, text: "Adjust process scheduling", env: single,
+         verify: "Nice value of the running process, now and after a reboot where asked"}
+      - {id: RS-06, text: "Manage tuning profiles", env: single,
+         verify: "The active tuned profile, again after a reboot"}
+      - {id: RS-07, text: "Locate and interpret system log files and journals", env: single,
+         verify: "Answers that are only in the journal or log files of that machine"}
+      - {id: RS-08, text: "Preserve system journals", env: single,
+         verify: "Journal entries from before the reboot are still readable after it"}
+      - {id: RS-09, text: "Start, stop, and check the status of network services", env: single,
+         verify: "Unit state, and a connection to the port the service listens on"}
+      - {id: RS-10, text: "Securely transfer files between systems", env: pair,
+         verify: "Checksums, ownership and times of the files on both machines"}
+  - code: ST
+    title: "Configure local storage"
+    objectives:
+      - {id: ST-01, text: "List, create, and delete partitions on GPT disks", env: storage,
+         verify: "The kernel's view of the GPT partition table: count, size and type"}
+      - {id: ST-02, text: "Create and remove physical volumes", env: storage,
+         verify: "LVM's own report"}
+      - {id: ST-03, text: "Assign physical volumes to volume groups", env: storage,
+         verify: "LVM's own report"}
+      - {id: ST-04, text: "Create and delete logical volumes", env: storage,
+         verify: "LVM's own report: size in extents and volume group"}
+      - {id: ST-05, text: "Configure systems to mount file systems at boot by universally unique ID (UUID) or label", env: storage,
+         verify: "fstab source form, then the mount after a reboot"}
+      - {id: ST-06, text: "Add new partitions and logical volumes, and swap to a system non-destructively", env: storage,
+         verify: "Existing data and identifiers unchanged; new capacity present after a reboot"}
+  - code: FS
+    title: "Create and configure file systems"
+    objectives:
+      - {id: FS-01, text: "Create, mount, unmount, and use VFAT, ext4, and XFS file systems", env: storage,
+         verify: "File system type, mount state and a write test"}
+      - {id: FS-02, text: "Mount and unmount network file systems using NFS", env: pair,
+         verify: "The mounted export, its contents and a write test from the client; again after a reboot"}
+      - {id: FS-03, text: "Configure autofs", env: pair,
+         verify: "Entering the directory mounts the export; again after a reboot"}
+      - {id: FS-04, text: "Extend existing logical volumes", env: storage,
+         verify: "Volume and file system size; same identifiers and data"}
+      - {id: FS-05, text: "Diagnose and correct file permission problems", env: single,
+         verify: "Access tested as each real user, both what must work and what must fail"}
+  - code: DP
+    title: "Deploy, configure, and maintain systems"
+    objectives:
+      - {id: DP-01, text: "Schedule tasks using at, cron and systemd timer units", env: single,
+         verify: "Job definitions, the next run time, and the result of a job that has run"}
+      - {id: DP-02, text: "Start and stop services and configure services to start automatically at boot", env: single,
+         verify: "Unit state now, and again after a reboot"}
+      - {id: DP-03, text: "Configure systems to boot into a specific target automatically", env: single,
+         verify: "The configured and the reached target after a reboot"}
+      - {id: DP-04, text: "Configure time service clients", env: pair,
+         verify: "chrony's sources and synchronisation with the lab's time server"}
+      - {id: DP-05, text: "Install and update software packages from Red Hat Content Delivery Network, a remote repository, or from the local file system", env: pair,
+         verify: "RPM database and repository of origin. Registration with Red Hat cannot be practised in the lab"}
+      - {id: DP-06, text: "Modify the system bootloader", env: console,
+         verify: "Kernel command line of the running system and the default for the next kernel, after a reboot"}
+  - code: NW
+    title: "Manage basic networking"
+    objectives:
+      - {id: NW-01, text: "Configure IPv4 and IPv6 addresses", env: pair,
+         verify: "Addresses and routes of the live interface and the saved profile; traffic to the second machine"}
+      - {id: NW-02, text: "Configure hostname resolution", env: pair,
+         verify: "Name lookups through the system resolver, static host name, after a reboot"}
+      - {id: NW-03, text: "Configure network services to start automatically at boot", env: pair,
+         verify: "Service and connection state after a reboot, tested from the second machine"}
+      - {id: NW-04, text: "Restrict network access using firewalld and firewall-cmd", env: pair,
+         verify: "Connections from the second machine, allowed and refused; permanent rules; after a reboot"}
+  - code: UG
+    title: "Manage users and groups"
+    objectives:
+      - {id: UG-01, text: "Create, delete, and modify local user accounts", env: single,
+         verify: "The account database: UID, home, shell, comment; home directory ownership"}
+      - {id: UG-02, text: "Change passwords and adjust password aging for local user accounts", env: single,
+         verify: "Aging and expiry fields and lock state. Hashes never leave the machine"}
+      - {id: UG-03, text: "Create, delete, and modify local groups and group memberships", env: single,
+         verify: "Group database and complete membership lists"}
+      - {id: UG-04, text: "Configure privileged access", env: single,
+         verify: "sudo's own answer for what each user may run, and the validity of its files"}
+  - code: SE
+    title: "Manage security"
+    objectives:
+      - {id: SE-01, text: "Configure firewall settings using firewall-cmd/firewalld", env: pair,
+         verify: "Runtime and permanent rules, and connections from the second machine"}
+      - {id: SE-02, text: "Manage default file permissions", env: single,
+         verify: "The umask of a fresh login, and the mode of a file it creates"}
+      - {id: SE-03, text: "Configure key-based authentication for SSH", env: pair,
+         verify: "A login from the second machine with the key and without a password"}
+      - {id: SE-04, text: "Set enforcing and permissive modes for SELinux", env: single,
+         verify: "Current and configured mode, again after a reboot"}
+      - {id: SE-05, text: "List and identify SELinux file and process context", env: single,
+         verify: "Recorded contexts compared with the labels the kernel reports"}
+      - {id: SE-06, text: "Restore default file contexts", env: single,
+         verify: "File labels against the policy's default, and the service working again"}
+      - {id: SE-07, text: "Manage SELinux port labels", env: single,
+         verify: "The policy's port list, and the service listening"}
+      - {id: SE-08, text: "Use Boolean settings to modify system SELinux settings", env: single,
+         verify: "Boolean value now and in the stored policy"}

@@ -3,18 +3,18 @@
 {% block title %}{{ skill.title }}{% endblock %}
 {% block content %}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'curriculum:browser' %}">Learning path</a>{% icon "chevron-right" %}<span>{{ skill.title }}</span></nav>
-<div class="page-head"><div><h1>{{ skill.title }}</h1><p class="small mono">{{ skill.slug }}</p></div>{% include "partials/state.html" %}</div>
+<div class="page-head"><div><h1>{{ skill.title }}</h1><p class="small">{{ skill.get_kind_display }}</p></div>{% include "partials/state.html" %}</div>
 <div class="grid">
   <section class="card span-6"><h2>{% icon "book-open" %}Official objectives</h2>
-    <ul class="rows">{% for o in objectives %}<li><span class="tag">{{ o.code }}</span><a class="grow" href="{% url 'curriculum:objective' o.code %}">{{ o.text }}</a></li>{% endfor %}</ul>
+    <ul class="rows">{% for o in objectives %}<li><span class="tag">{{ o.code }}</span><a class="grow" href="{% url 'curriculum:objective' o.code %}">{{ o.text }}</a></li>{% empty %}<li class="muted">None. This is ordinary administration beyond the exam and never counts as exam coverage.</li>{% endfor %}</ul>
     <h3>Evidence required</h3>
     <div class="chips"><span class="badge">Live system state</span>{% if "reboot" in skill.evidence %}<span class="badge badge-info">Survives a reboot</span>{% endif %}{% if "two_hosts" in skill.evidence %}<span class="badge badge-info">Two machines</span>{% endif %}{% if "console" in skill.evidence %}<span class="badge badge-info">Boot console</span>{% endif %}</div>
   </section>
   <section class="card span-6"><h2>{% icon "waypoints" %}Dependencies</h2>
     <h3>Recommended before this</h3>
-    <ul class="rows">{% for s, state in prerequisites %}<li><div class="grow"><a href="{% url 'curriculum:skill' s.slug %}">{{ s.title }}</a><div class="muted small mono">{{ s.slug }}</div></div>{% include "partials/state.html" %}</li>{% empty %}<li class="muted">Nothing</li>{% endfor %}</ul>
+    <ul class="rows">{% for s, state in prerequisites %}<li><div class="grow"><a href="{% url 'curriculum:skill' s.slug %}">{{ s.title }}</a></div>{% include "partials/state.html" %}</li>{% empty %}<li class="muted">Nothing</li>{% endfor %}</ul>
     <h3>Leads to</h3>
-    <div class="chips">{% for s, state in dependents %}<a class="chip" href="{% url 'curriculum:skill' s.slug %}" title="{{ s.slug }}">{{ s.title }}</a>{% empty %}<span class="muted small">Nothing builds on this skill</span>{% endfor %}</div>
+    <div class="chips">{% for s, state in dependents %}<a class="chip" href="{% url 'curriculum:skill' s.slug %}">{{ s.title }}</a>{% empty %}<span class="muted small">Nothing builds on this skill</span>{% endfor %}</div>
     <p class="muted small">These guide the suggested order. They never lock a skill, and skipping one awards nothing for it.</p>
   </section>
   <section class="card span-6"><h2>{% icon "target" %}To reach Mastered</h2>

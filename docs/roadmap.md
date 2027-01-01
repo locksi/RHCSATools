@@ -26,28 +26,14 @@ Approved 2026-12-29; sequence revised the same day with the 1B instructions.
 | 1B Virtualization infrastructure | labd, libvirt provider, jobs, topologies A and B, checkpoints, isolation, Fedora package | Implemented, awaiting real host validation |
 | 1C Browser terminal and practical exercises | Console terminals; permissions and LVM exercises; attempts, hints, study time | Approved |
 | 1D Automated grading | Fact collection, checks, reboot verification, evidence, mistakes, reviews | Approved |
-| 1E Adaptive learning and visualization | 33 scenarios, planner, spaced review, confidence, LVM and permission visualizers, preflight | Awaiting review |
-| 2 Core learning and exercise engine | Templates, variations, challenge and diagnostic | Planned |
-| 3 Adaptive learning and spaced repetition | Mastery, reviews, mistake journal, planner | Planned |
-| 4 Practical exercise library | Templates across categories; topologies C and D | Planned |
-| 5 Mock examinations | Timed exams and analysis | Planned |
-| 6 Advanced visualizations | Models fed from lab facts | Planned |
-| 7 Curriculum and troubleshooting | All 62 objectives, fault scenarios | Planned |
-| 8 Analytics and readiness | Metrics and estimate | Planned |
-| 9 Production hardening | Security review, backup, installer | Planned |
+| 1E Adaptive learning and visualization | 33 scenarios, planner, spaced review, confidence, LVM and permission visualizers, preflight | Approved |
+| 2 Academy, curriculum and laboratory | Lessons, command reference, exercises for every domain, several machines, visualizers, diagnostic, first mock exam | In progress, see [progress](progress.md) |
+| 3 | Proposed at the end of Milestone 2 | Not started |
+
+Milestone 2 absorbs what earlier plans listed as milestones 2 to 7.
 
 Essential visual explanations, problem-first tasks and recall practice arrive with the exercises from 1C,
 not after them.
-
-### Proposed Milestone 2 (not started)
-
-Coverage of the exam is now the gap: 12 of 62 objectives have a practical exercise.
-
-1. Run `tools/preflight.py --integration` on the Fedora machine and fix what it finds.
-2. Exercise families for users and groups, services and boot targets (including root password
-   recovery), and SELinux contexts, booleans and ports, each to the 1E standard.
-3. Then networking, firewall, scheduling, packages and logs, in that order.
-4. A diagnostic that samples every covered skill, and a first timed multi-task mock exam.
 
 ### February 2027 target
 

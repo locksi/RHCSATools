@@ -5,9 +5,16 @@
   <div class="table-wrap"><table class="stack"><thead><tr><th>ID</th><th>Objective</th><th>Skills</th></tr></thead><tbody>
     {% for objective in objectives %}<tr><td><span class="tag">{{ objective.code }}</span></td>
       <td><a href="{% url 'curriculum:objective' objective.code %}">{{ objective.text }}</a></td>
-      <td><span class="chips">{% for skill in objective.skills.all %}<a class="chip" href="{% url 'curriculum:skill' skill.slug %}" title="{{ skill.slug }}">{{ skill.title }}</a>{% endfor %}</span></td></tr>{% endfor %}
+      <td><span class="chips">{% for skill in objective.skills.all %}<a class="chip" href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a>{% endfor %}</span></td></tr>{% endfor %}
   </tbody></table></div>
 </section>
-{% empty %}
+{% empty %}{% if not beyond %}
 <section class="card"><div class="empty"><strong>No objective matches</strong><span>Try a shorter search or choose all categories.</span></div></section>
-{% endfor %}
+{% endif %}{% endfor %}
+{% if beyond %}
+<section class="card category">
+  <div class="card-head"><h2>Beyond the exam</h2><span class="badge">{{ beyond|length }}</span></div>
+  <p class="muted small">Ordinary administration that no official objective asks for. It never counts as exam coverage.</p>
+  <div class="chips">{% for skill in beyond %}<a class="chip" href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a>{% endfor %}</div>
+</section>
+{% endif %}

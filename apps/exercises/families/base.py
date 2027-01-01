@@ -46,6 +46,13 @@ class Exercise:
     example: str = ""  # a worked example with other names and values, offered in guided mode
     manuals: tuple[str, ...] = ()  # manual pages worth reading, listed in guided mode
     checks: tuple = field(repr=False, default=())  # graded requirements; server-side only
+    others: dict = field(repr=False, default_factory=dict)  # further machine: its starting state
+    minutes: int = 20  # a planning estimate for a learner who knows the topic
+    recovery: str = "Use Reset: it builds a clean machine and prepares the same problem again."
+    console: bool = False  # needs the boot menu or the console itself
+    # For the test suite: other correct solutions, and wrong or partial ones with what must then fail.
+    alternatives: tuple = field(repr=False, default=())  # (label, commands)
+    wrong: tuple = field(repr=False, default=())  # (label, commands, prefixes of the keys that must fail)
 
     @property
     def probe(self) -> dict:
@@ -58,3 +65,8 @@ class Exercise:
 
 def complete_solution(reference) -> str:
     return "One correct solution:\n" + "\n".join(reference)
+
+
+def early(reference, drop=1):
+    """The plainest partial solution: everything except the last step. It must not pass."""
+    return (("stopped before the last step", tuple(reference[:-drop]), ()),)

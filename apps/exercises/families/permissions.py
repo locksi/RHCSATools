@@ -3,7 +3,7 @@ import hashlib
 import random
 
 from .. import checks as c
-from .base import Exercise, Prompt, complete_solution
+from .base import Exercise, Prompt, complete_solution, early
 
 KEY = "permissions"
 TITLE = "File permissions"
@@ -109,7 +109,8 @@ def generate(level: int, scenario: str, seed: int) -> Exercise:
     return Exercise(
         family=KEY, level=level, scenario_key=scenario, seed=seed, reference=tuple(reference), hints=hints,
         difficulty={1: "Foundation", 2: "Intermediate", 3: "Challenging"}[level],
-        skills=parts.pop("skills", SKILLS[level]),
+        skills=parts.pop("skills", SKILLS[level]), minutes={1: 10, 2: 15, 3: 20}[level],
+        wrong=parts.pop("wrong", None) or early(reference),
         prediction=PREDICTIONS[level], concept=CONCEPT, prompts=PROMPTS, template="single", example=EXAMPLE,
         manuals=("chmod(1)", "chown(1)", "stat(1)", "namei(1)", "path_resolution(7)", "usermod(8)",
                  "setfacl(1)", "acl(5)"),
@@ -497,7 +498,7 @@ def _publish(*, users, group, directory, file_name, **_):
 
 def _acl_exception(*, users, group, directory, path, file_name, **_):
     owner, member, auditor = users
-    skills = ("perms.directory", "perms.change")
+    skills = ("perms.directory", "perms.change", "perms.acl")
     return {
         "title": f"Let {auditor} read one file",
         "scenario": f"{auditor}, an auditor who is not in {group}, needs to read {path} for a month. Nobody "
@@ -597,8 +598,10 @@ def _shared_edit(*, users, group, directory, **_):
                     f"test -w {directory}/check"), _can(outsider, "-x", directory, False)),
         "checks": (
             c.dropbox(directory, first, second, "create", group, area="Directory permissions", skills=behaviour),
-            c.dropbox(directory, first, second, "inherit", group, area="SetGID on directories", skills=behaviour),
-            c.dropbox(directory, first, second, "edit", group, area="Default ACLs", skills=behaviour),
+            c.dropbox(directory, first, second, "inherit", group, area="SetGID on directories",
+                      skills=behaviour),
+            c.dropbox(directory, first, second, "edit", group, area="Default ACLs",
+                      skills=(*behaviour, "perms.acl")),
             c.can(outsider, "x", directory, False, area="Restricting others", skills=("perms.directory",)),
             *_guard_members([(first, [first, group]), (second, [second, group]), (outsider, [outsider])],
                             ("perms.change",))),
@@ -611,7 +614,7 @@ def _shared_edit(*, users, group, directory, **_):
 
 def _acl_mask(*, users, fourth, group, directory, path, file_name, **_):
     writer, reader, member = users
-    skills = ("perms.diagnose", "perms.directory")
+    skills = ("perms.diagnose", "perms.directory", "perms.acl")
     return {
         "title": f"The grant to {reader} stopped working",
         "scenario": f"{reader} was granted access to {path} last month. Today {reader} and the {group} team "
