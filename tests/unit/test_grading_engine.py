@@ -125,7 +125,7 @@ def test_the_collector_reads_without_changing(tmp_path):
 
 
 def test_data_on_an_unmounted_volume_is_not_called_destroyed():
-    check = checks.contents("/srv/x/f", "abc", volume=("/srv/x", "vg", "lv"))
+    check = checks.contents("/srv/x/f", "abc", volume=("/srv/x", "vg", "lv"), area="Preserving data", skills=())
     volume = {"vg": "vg", "lv": "lv", "dm": "/dev/dm-0"}
 
     def judge(lvs, mounted, device="/dev/dm-0", entry=None):
