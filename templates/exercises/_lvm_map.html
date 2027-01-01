@@ -5,11 +5,11 @@
     <g transform="translate(0,24)">
       {% for e in drawing.edges %}<path class="vedge" d="M{{ e.x1 }} {{ e.y1 }} C{{ e.x1|add:14 }} {{ e.y1 }} {{ e.x2|add:-14 }} {{ e.y2 }} {{ e.x2 }} {{ e.y2 }}"></path>{% endfor %}
       {% for n in drawing.nodes %}
-      <g class="vnode vnode-{{ n.status|default:'plain' }}" transform="translate({{ n.x }},{{ n.y }})" tabindex="0" role="button" data-node="{{ forloop.counter }}" aria-label="{{ n.title }}: {{ n.lines|join:', ' }}. Show details">
+      <g class="vnode vnode-{{ n.status|default:'plain' }}" transform="translate({{ n.x }},{{ n.y }})" tabindex="0" role="button" data-node="{{ forloop.counter }}">
         <rect class="vbox" width="172" height="74" rx="8"></rect>
         <text class="vtitle" x="8" y="17">{{ n.title|truncatechars:27 }}</text>
         {% for line in n.lines %}<text x="8" y="{% if forloop.first %}33{% else %}48{% endif %}">{{ line|truncatechars:30 }}</text>{% endfor %}
-        {% if n.fill is not None %}<rect class="vtrack" x="8" y="58" width="156" height="8" rx="3"></rect><rect class="vfill" x="8" y="58" width="{{ n.fill }}" height="8" rx="3"></rect>{% if n.gap %}<rect class="vgap" x="{{ n.fill|add:8 }}" y="58" width="{{ n.gap }}" height="8"><title>Space the volume has and the file system does not</title></rect>{% endif %}{% endif %}
+        {% if n.fill is not None %}<rect class="vtrack" x="8" y="58" width="156" height="8" rx="3"></rect><rect class="vfill" x="8" y="58" width="{{ n.fill }}" height="8" rx="3"></rect>{% if n.gap %}<rect class="vgap" x="{{ n.fill|add:8 }}" y="58" width="{{ n.gap }}" height="8"></rect>{% endif %}{% endif %}
       </g>
       {% endfor %}
     </g>

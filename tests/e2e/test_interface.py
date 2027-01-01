@@ -20,6 +20,7 @@ def pages():
         reverse("curriculum:objective", args=["ST-05"]),
         reverse("curriculum:skill", args=["fs.grow"]),
         reverse("labs:host"), reverse("labs:platform"), reverse("accounts:profile"), reverse("accounts:password"),
+        reverse("analytics:coverage"),
     ]
 
 

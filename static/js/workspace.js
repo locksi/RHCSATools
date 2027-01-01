@@ -397,7 +397,7 @@
       paintScreens();
     });
     new ResizeObserver(fitSoon).observe($(".term-screens"));
-    const tabs = $$(".term-tab");
+    const tabs = $$(".term-tab[data-port]");
     const select = (tab) => {
       currentPort = tab.dataset.port;
       tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));

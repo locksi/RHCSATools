@@ -116,6 +116,7 @@ blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--border-s
 
 /* Right-hand tabs, visualizers and the action menu */
 .rtabs { display: flex; gap: 2px; padding: 6px 40px 0 8px; align-items: center; flex-wrap: wrap; }
+.rtablist { display: flex; gap: 2px; }
 .rtabs .btn-icon { margin-left: auto; width: 34px; min-width: 34px; }
 .rpanel[hidden] { display: none; }
 .ws-right.is-collapsed > .rtabs { display: none; }

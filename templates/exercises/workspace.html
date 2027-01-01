@@ -92,10 +92,11 @@
 
     <aside class="ws-pane ws-right" aria-label="Help and diagrams" data-study="review">
       <button class="btn btn-icon ws-collapse" type="button" data-collapse="right" aria-expanded="true" aria-label="Hide the help panel">{% icon "panel-left" %}</button>
-      {% if exercise %}<div class="rtabs" role="tablist" aria-label="Results and help">
+      {% if exercise %}<div class="rtabs"><div class="rtablist" role="tablist" aria-label="Results and help">
         <button type="button" role="tab" class="term-tab" data-rtab="grading" id="rtab-grading" aria-controls="rpanel-grading">Grading</button>
         {% if not exam %}<button type="button" role="tab" class="term-tab" data-rtab="visual" id="rtab-visual" aria-controls="rpanel-visual">Picture</button>{% endif %}
         <button type="button" role="tab" class="term-tab" data-rtab="learn" id="rtab-learn" aria-controls="rpanel-learn">Learn</button>
+        </div>
         <button class="btn btn-icon" type="button" id="ws-expand" aria-pressed="false" aria-label="Expand this panel">{% icon "maximize" %}</button>
       </div>{% endif %}
       <div class="ws-scroll" tabindex="0" data-default-tab="{% if submission or grading_active %}grading{% else %}learn{% endif %}">

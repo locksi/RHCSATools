@@ -1,0 +1,290 @@
+{
+ "baseline": {
+  "access": {
+   "brian r /srv/handover-platform/runbook.md ": false,
+   "brian w /srv/handover-platform/runbook.md ": false,
+   "carla r /srv/handover-platform/runbook.md ": false,
+   "elena w /srv/handover-platform ": false,
+   "elena w /srv/handover-platform/runbook.md ": false
+  },
+  "boot_id": "fc9fbb85-b0d5-444d-86d6-08d66817136d",
+  "groups": {},
+  "mounts": {},
+  "paths": {
+   "/srv/handover-platform": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "root",
+    "mode": 488,
+    "owner": "root",
+    "type": "dir"
+   },
+   "/srv/handover-platform/runbook.md": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "root",
+    "mode": 416,
+    "owner": "root",
+    "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "users": {
+   "brian": {
+    "exists": true,
+    "groups": [
+     "brian",
+     "platform"
+    ],
+    "primary": "brian",
+    "uid": 1003
+   },
+   "elena": {
+    "exists": true,
+    "groups": [
+     "elena"
+    ],
+    "primary": "elena",
+    "uid": 1002
+   }
+  },
+  "v": 1
+ },
+ "family": "permissions",
+ "level": 3,
+ "scenario": "wrong-owner",
+ "seed": 7,
+ "states": {
+  "opened instead of repaired": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-platform/runbook.md ": true,
+      "brian w /srv/handover-platform/runbook.md ": true,
+      "carla r /srv/handover-platform/runbook.md ": true,
+      "elena w /srv/handover-platform ": true,
+      "elena w /srv/handover-platform/runbook.md ": true
+     },
+     "boot_id": "fc9fbb85-b0d5-444d-86d6-08d66817136d",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-platform": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 511,
+       "owner": "root",
+       "type": "dir"
+      },
+      "/srv/handover-platform/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 438,
+       "owner": "root",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian",
+        "platform"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "elena": {
+       "exists": true,
+       "groups": [
+        "elena"
+       ],
+       "primary": "elena",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:brian r /srv/handover-platform/runbook.md ": "pass",
+    "access:brian w /srv/handover-platform/runbook.md ": "fail",
+    "access:carla r /srv/handover-platform/runbook.md ": "fail",
+    "access:elena w /srv/handover-platform ": "pass",
+    "access:elena w /srv/handover-platform/runbook.md ": "pass",
+    "data:/srv/handover-platform/runbook.md": "pass",
+    "groups:brian": "pass",
+    "groups:elena": "pass",
+    "mode:/srv/handover-platform": "fail",
+    "mode:/srv/handover-platform/runbook.md": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-platform/runbook.md ": true,
+      "brian w /srv/handover-platform/runbook.md ": false,
+      "carla r /srv/handover-platform/runbook.md ": false,
+      "elena w /srv/handover-platform ": true,
+      "elena w /srv/handover-platform/runbook.md ": true
+     },
+     "boot_id": "fc9fbb85-b0d5-444d-86d6-08d66817136d",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-platform": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "platform",
+       "mode": 488,
+       "owner": "elena",
+       "type": "dir"
+      },
+      "/srv/handover-platform/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "platform",
+       "mode": 416,
+       "owner": "elena",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian",
+        "platform"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "elena": {
+       "exists": true,
+       "groups": [
+        "elena"
+       ],
+       "primary": "elena",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:brian r /srv/handover-platform/runbook.md ": "pass",
+    "access:brian w /srv/handover-platform/runbook.md ": "pass",
+    "access:carla r /srv/handover-platform/runbook.md ": "pass",
+    "access:elena w /srv/handover-platform ": "pass",
+    "access:elena w /srv/handover-platform/runbook.md ": "pass",
+    "data:/srv/handover-platform/runbook.md": "pass",
+    "groups:brian": "pass",
+    "groups:elena": "pass",
+    "mode:/srv/handover-platform": "pass",
+    "mode:/srv/handover-platform/runbook.md": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {
+      "brian r /srv/handover-platform/runbook.md ": false,
+      "brian w /srv/handover-platform/runbook.md ": false,
+      "carla r /srv/handover-platform/runbook.md ": false,
+      "elena w /srv/handover-platform ": false,
+      "elena w /srv/handover-platform/runbook.md ": false
+     },
+     "boot_id": "fc9fbb85-b0d5-444d-86d6-08d66817136d",
+     "groups": {},
+     "mounts": {},
+     "paths": {
+      "/srv/handover-platform": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 488,
+       "owner": "root",
+       "type": "dir"
+      },
+      "/srv/handover-platform/runbook.md": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "mode": 416,
+       "owner": "root",
+       "sha256": "b3ba040576af024f7829016707dd8ecb9aa94803617a76526c0d7924c9903efa",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "users": {
+      "brian": {
+       "exists": true,
+       "groups": [
+        "brian",
+        "platform"
+       ],
+       "primary": "brian",
+       "uid": 1003
+      },
+      "elena": {
+       "exists": true,
+       "groups": [
+        "elena"
+       ],
+       "primary": "elena",
+       "uid": 1002
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "check",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "access:brian r /srv/handover-platform/runbook.md ": "fail",
+    "access:brian w /srv/handover-platform/runbook.md ": "pass",
+    "access:carla r /srv/handover-platform/runbook.md ": "pass",
+    "access:elena w /srv/handover-platform ": "fail",
+    "access:elena w /srv/handover-platform/runbook.md ": "fail",
+    "data:/srv/handover-platform/runbook.md": "pass",
+    "groups:brian": "pass",
+    "groups:elena": "pass",
+    "mode:/srv/handover-platform": "pass",
+    "mode:/srv/handover-platform/runbook.md": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}
