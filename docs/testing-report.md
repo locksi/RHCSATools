@@ -57,6 +57,39 @@ Without an installed labd (as root, throwaway service):
 RHCSA_VIRT_TESTS=1 RHCSA_VIRT_IMAGE_FILE=/path/to/image.qcow2 .venv/bin/python -m pytest tests/virtualization -s
 ```
 
+## Results for 1E, 2027-01-01 (same container; software emulation, no KVM)
+
+| Run | Result |
+|---|---|
+| All tests except virtualization, SQLite | 552 passed, 4 PostgreSQL-only skipped (before the last two small fixes) |
+| All tests except virtualization, PostgreSQL | 557 passed |
+| `ruff check .`, `makemigrations --check` | clean |
+| Every scenario on a real AlmaLinux 10.3 guest: untouched fails, partial or wrong states fail, reference passes | 33 of 33 (12 original, 21 new), over several runs |
+| Browser with real guests: grading; terminal | 1 passed; 1 passed |
+| Browser with real guests: visualizers | 1 passed: observed LVM mismatch and repair, view after reboot, predicted access equal to the guest's own answers, mobile width |
+| Preflight inside the development container | 17 pass, 8 fail, 11 warning, 10 not tested; there are no Fedora services here |
+
+Simulated or time-controlled only: the ten-step learner journey, review scheduling and mastery gates.
+The guest answers in those tests are replays of facts recorded from real guests (`tests/fixtures/facts`).
+
+### Faults found by real guests and browsers, and fixed
+
+| Fault | Found by |
+|---|---|
+| Untouched machine reported as "data destroyed" when the volume was only unmounted (four scenarios) | Real guests |
+| Workspace reloaded, leaving the Picture tab, after looking at the machine | Real-guest browser test |
+| The explorer never showed the machine's own access answer (wrong lookup key) | Real-guest browser test |
+| htmx copied `style` attributes on swaps, which the security policy refused | Real-guest browser test |
+| New terminal error from two tab groups sharing a class; accessibility faults in the tabs and drawing | Browser and axe tests |
+| Two identical confidence menus; identical titles in Today's session | Screenshot review |
+
+### Test changes in 1E
+
+- The mistake-journal assertion expects "corrected", a status that did not exist before.
+- Browser tests open the "More" menu (end, reset, finish moved there) and select the Grading tab.
+- Fixtures were recorded again because the collector and several scenarios changed.
+- No threshold or assertion was relaxed to make a run pass.
+
 ## Results for 1D, 2026-12-29 (same container; software emulation, no KVM)
 
 | Kind | What ran | Result |

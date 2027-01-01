@@ -142,6 +142,8 @@ stored separately from what was observed, and advice is given only as far as the
 - A failure explained by another one (for example "not persisted" when there is no `fstab` line) costs no
   extra marks and opens no second mistake.
 - `fstab` options are judged only where the exercise asks for them.
+- Data on its own file system is judged only while that volume is mounted where it belongs. A removed
+  volume is a loss; an unmounted one is unverifiable, which also blocks a pass.
 - A submission made after an earlier one showed failures is not independent.
 
 ## Trust boundaries and limits

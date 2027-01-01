@@ -1,18 +1,39 @@
 # Development progress
 
-**Milestone 1D: approved (implemented and tested under software emulation; not validated on a real host).**
-**Milestone 1C: approved.**
+**Milestone 1E: delivered, awaiting approval** (tested under software emulation; not validated on a real host).
+**Milestone 1D: approved.** **Milestone 1C: approved.**
 **Milestone 1B: IMPLEMENTED — AWAITING REAL HOST VALIDATION.**
 
 ## Status by area
 
 | Status | Items |
 |---|---|
-| **Implemented and tested** | Everything from 1A; job queue, lab limits, ownership, topologies A and B; browser terminal (serial and two virtio consoles) with authorization and revocation; permissions and LVM exercises; practice modes, hints, recall checkpoints, attempt history, study time; workspace; grading of guest state with reboot verification, evidence, mistakes and reviews. Guest behaviour on real AlmaLinux 10.3 under emulation, see [testing](testing-report.md) |
-| **Implemented, awaiting integration testing** | KVM; Fedora installer, systemd units, SELinux labels; Nginx WebSocket proxying; RHEL 10 images; `tools/virtualization_test.sh`; installation-media Kickstart |
-| **Partially implemented** | Today's session (no adaptive plan); storage visualization (conceptual, not live); multi-machine exercises (terminals support several machines; no exercise uses them); installation-media repositories; remote hosts |
-| **Planned** | Adaptive planning, live visualizers, timed mock exams, analytics; grading for other categories; topologies C and D |
+| **Implemented and tested** | Everything through 1D. 1E: 33 scenario types; planner; review scheduling; confidence; mistake journal states; recall, prediction, reflection and notes; LVM and permissions visualizers; coverage report; dashboard. Guest behaviour on real AlmaLinux 10.3 under emulation, see [testing](testing-report.md). Long-term behaviour with a controlled clock only |
+| **Implemented, awaiting integration testing** | KVM; Fedora installer, systemd units, SELinux labels; Nginx WebSocket proxying; RHEL 10 images; `tools/virtualization_test.sh`; `tools/preflight.py` on a Fedora host; installation-media Kickstart |
+| **Partially implemented** | Curriculum: 19 of 97 skills (12 of 62 objectives) have practical exercises; preflight does not test the guest agent or checkpoints without `--integration`; multi-machine exercises; installation-media repositories; remote hosts |
+| **Planned** | Exercises for the other categories; diagnostic; timed mock exams; topologies C and D |
 | **Blocked** | Real-host validation: needs your Fedora machine |
+
+## Milestone 1E (2027-01-01, awaiting approval)
+
+Screenshots are in [screenshots/](screenshots/), prefixed `1e-`. Names ending `real-guest` show a real
+AlmaLinux VM. Names ending `timecontrolled` use simulated dates and replayed guest answers.
+
+### Limitations
+
+- 50 of 62 objectives have no practical exercise, so no readiness estimate is given.
+- Mastery, retention and scheduling have been exercised with a controlled clock, not over real weeks.
+- Intervals, priorities and time estimates are instructional defaults, not validated.
+- The visualizers refresh on request, not continuously. Their access prediction covers mode bits, ACLs and
+  directory traversal, not SELinux, read-only mounts or file attributes.
+- Recall answers are self-rated. Confidence is optional, so calibration may rest on few answers.
+- Rules about how you work (for example "do not reboot before testing fstab") cannot be verified.
+- Guest evidence is not tamper-proof. Persistence is checked with one reboot.
+- Exam conditions cover one exercise, not a timed multi-task exam.
+- Real touch devices, screen readers and browsers other than Chromium are untested.
+- Not validated on KVM, Fedora, host SELinux or RHEL.
+
+The proposed next milestone is in the [roadmap](roadmap.md).
 
 ## Milestone 1D (2026-12-29, approved)
 
@@ -28,13 +49,6 @@ real AlmaLinux guest.
 - Exam conditions cover one exercise, not a timed multi-task exam.
 - Grading an LVM exercise takes minutes under emulation; on KVM it has not been timed.
 - Not validated on KVM, Fedora, host SELinux or RHEL.
-
-## Proposed plan for Milestone 1E (not started)
-
-1. Run the outstanding real-host validation on your Fedora machine and fix what it finds.
-2. A third scenario for each permissions and LVM level, so that mastery is reachable.
-3. Today's session: offer due reviews and unresolved mistakes first, then the next skill on the path.
-4. Confidence rating at submission, feeding the review ladder.
 
 ## Milestone 1C (2026-12-29, approved)
 
