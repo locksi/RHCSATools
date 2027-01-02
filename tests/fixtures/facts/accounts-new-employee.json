@@ -1,0 +1,261 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {
+   "gwen": {
+    "exists": false
+   }
+  },
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 1,
+ "scenario": "new-employee",
+ "seed": 11,
+ "states": {
+  "no options": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "gwen": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "gwen"
+       ],
+       "home": "/home/gwen",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "gwen",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "comment:gwen": "fail",
+    "groups:gwen": "fail",
+    "shell:gwen": "pass",
+    "uid:gwen": "fail",
+    "uid:gwen:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 9,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "gwen": {
+       "changed": 20820,
+       "comment": "Gwen Okafor",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "gwen",
+        "research"
+       ],
+       "home": "/home/gwen",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "gwen",
+       "shell": "/bin/bash",
+       "uid": 2172,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "72b4806b-d623-48ed-87f2-4a0d24e2832c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "gwen": {
+       "changed": 20820,
+       "comment": "Gwen Okafor",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "gwen",
+        "research"
+       ],
+       "home": "/home/gwen",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "gwen",
+       "shell": "/bin/bash",
+       "uid": 2172,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 9,
+   "results": {
+    "comment:gwen": "pass",
+    "groups:gwen": "pass",
+    "shell:gwen": "pass",
+    "uid:gwen": "pass",
+    "uid:gwen:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "gwen": {
+       "exists": false
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "comment:gwen": "fail",
+    "groups:gwen": "fail",
+    "shell:gwen": "fail",
+    "uid:gwen": "fail",
+    "uid:gwen:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

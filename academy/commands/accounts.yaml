@@ -1,0 +1,417 @@
+- name: useradd
+  topic: Users
+  summary: Create a user.
+  purpose: Adds an account and its home.
+  syntax: useradd [OPTION]... NAME
+  args:
+  - - NAME
+    - required
+    - Login name.
+  flags:
+  - - -u UID
+    - Choose the number.
+  - - -G GROUPS
+    - Supplementary groups.
+  - - -s SHELL
+    - Login shell.
+  - - -c TEXT
+    - Full name.
+  examples:
+  - run: $ sudo useradd -s /sbin/nologin svc
+    output: '-'
+    read: A service account.
+  breakdown:
+    command: useradd -u 2500 -G web mia
+    parts:
+    - - useradd
+      - Create.
+      - '`usermod` changes.'
+    - - -u 2500
+      - UID.
+      - Otherwise the next free.
+    - - -G web
+      - Extra group.
+      - Must exist.
+    - - mia
+      - Name.
+      - Cannot exist already.
+  errors:
+  - - user already exists
+    - Choose another name.
+  related:
+  - usermod
+  man:
+  - useradd(8)
+  verify: id NAME
+  undo: userdel -r NAME
+  danger: changes
+  skills:
+  - users.create
+  drills:
+  - kind: recall
+    ask: Create user max with shell /sbin/nologin.
+    why: '`-s`.'
+    accept:
+    - sudo useradd -s /sbin/nologin max
+- name: usermod
+  topic: Users
+  summary: Change a user.
+  purpose: Modifies an existing account.
+  syntax: usermod [OPTION]... NAME
+  args:
+  - - NAME
+    - required
+    - The account.
+  flags:
+  - - -aG GROUPS
+    - Add to groups.
+  - - -G GROUPS
+    - Replace groups.
+  - - -L
+    - Lock the password.
+  - - -U
+    - Unlock.
+  - - -s SHELL
+    - Change shell.
+  - - -u UID
+    - Change number.
+  examples:
+  - run: $ sudo usermod -aG web mia
+    output: '-'
+    read: mia joins web.
+  breakdown:
+    command: usermod -aG web mia
+    parts:
+    - - usermod
+      - Modify.
+      - '`useradd` creates.'
+    - - -aG
+      - Append groups.
+      - Without -a the list is replaced.
+    - - web
+      - The group.
+      - Comma separated for more.
+    - - mia
+      - The user.
+      - Must exist.
+  errors:
+  - - group does not exist
+    - Create it first.
+  related:
+  - useradd
+  - passwd
+  man:
+  - usermod(8)
+  verify: id NAME
+  undo: gpasswd -d USER GROUP
+  danger: changes
+  skills:
+  - users.modify
+  - groups.membership
+  drills:
+  - kind: fix
+    ask: 'mia must join web and keep her groups: usermod -G web mia'
+    why: Add -a.
+    accept:
+    - sudo usermod -aG web mia
+    - usermod -aG web mia
+- name: groupadd
+  topic: Users
+  summary: Create a group.
+  purpose: Adds a group.
+  syntax: groupadd [-g GID] NAME
+  args:
+  - - NAME
+    - required
+    - Group name.
+  flags:
+  - - -g GID
+    - Choose the number.
+  examples:
+  - run: $ sudo groupadd -g 3000 web
+    output: '-'
+    read: A new group.
+  breakdown:
+    command: groupadd -g 3000 web
+    parts:
+    - - groupadd
+      - Create.
+      - '`groupmod` changes.'
+    - - -g 3000
+      - GID.
+      - Otherwise next free.
+    - - web
+      - Name.
+      - Must be new.
+  errors:
+  - - group already exists
+    - Use another name.
+  related:
+  - useradd
+  man:
+  - groupadd(8)
+  verify: getent group NAME
+  undo: groupdel NAME
+  danger: changes
+  skills:
+  - groups.manage
+  drills:
+  - kind: recall
+    ask: Create the group dev with GID 3500.
+    why: '`-g`.'
+    accept:
+    - sudo groupadd -g 3500 dev
+- name: getent
+  topic: Users
+  summary: Look up accounts and other databases.
+  purpose: Reads passwd, group, hosts and more the way the system does.
+  syntax: getent DATABASE [KEY]
+  args:
+  - - DATABASE
+    - required
+    - passwd, group, hosts.
+  - - KEY
+    - optional
+    - One entry.
+  flags:
+  - - -s NAME
+    - Use one source.
+  examples:
+  - run: $ getent group wheel
+    output: wheel:x:10:student
+    read: Members of wheel.
+  breakdown:
+    command: getent passwd mia
+    parts:
+    - - getent
+      - Lookup.
+      - '`cat /etc/passwd` misses network sources.'
+    - - passwd
+      - Database.
+      - group, hosts also work.
+    - - mia
+      - Key.
+      - Without it all entries.
+  errors:
+  - - No output
+    - The entry does not exist.
+  related:
+  - id
+  man:
+  - getent(1)
+  verify: echo $?
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - users.ids
+  drills:
+  - kind: recall
+    ask: Show the passwd entry of mia.
+    why: '`getent passwd`.'
+    accept:
+    - getent passwd mia
+- name: passwd
+  topic: Users
+  summary: Set or inspect passwords.
+  purpose: Changes a password, or shows its state.
+  syntax: passwd [OPTION] [USER]
+  args:
+  - - USER
+    - optional
+    - Yourself if omitted.
+  flags:
+  - - -S
+    - Status.
+  - - -l
+    - Lock.
+  - - -u
+    - Unlock.
+  - - -d
+    - Delete the password.
+  examples:
+  - run: $ sudo passwd -S mia
+    output: mia P 2027-01-02 0 90 7 -1
+    read: Set, with ageing values.
+  breakdown:
+    command: passwd -S mia
+    parts:
+    - - passwd
+      - Passwords.
+      - '`chpasswd` reads them from input.'
+    - - -S
+      - Status.
+      - Without it you set a new one.
+    - - mia
+      - User.
+      - Needs root.
+  errors:
+  - - Authentication token manipulation error
+    - Run as root.
+  related:
+  - chage
+  man:
+  - passwd(1)
+  verify: passwd -S USER
+  undo: passwd USER again
+  danger: changes
+  skills:
+  - users.password
+  drills:
+  - kind: recall
+    ask: Show whether mia's password is locked.
+    why: '`-S`.'
+    accept:
+    - sudo passwd -S mia
+- name: chage
+  topic: Users
+  summary: Password ageing and expiry.
+  purpose: Reads and sets when passwords and accounts expire.
+  syntax: chage [OPTION] USER
+  args:
+  - - USER
+    - required
+    - The account.
+  flags:
+  - - -l
+    - List.
+  - - -M DAYS
+    - Maximum age.
+  - - -W DAYS
+    - Warning.
+  - - -d 0
+    - Force change.
+  - - -E DATE
+    - Account expiry, -1 for none.
+  examples:
+  - run: $ sudo chage -d 0 mia
+    output: '-'
+    read: mia must change the password at next login.
+  breakdown:
+    command: chage -M 90 mia
+    parts:
+    - - chage
+      - Ageing.
+      - '`passwd -S` shows a summary.'
+    - - -M 90
+      - 90 days.
+      - '`-m` is the minimum.'
+    - - mia
+      - User.
+      - Root for others.
+  errors:
+  - - user does not exist
+    - Check the name.
+  related:
+  - passwd
+  man:
+  - chage(1)
+  verify: chage -l USER
+  undo: set the old values again
+  danger: changes
+  skills:
+  - users.aging
+  drills:
+  - kind: recall
+    ask: Expire mia's account immediately.
+    why: '`-E 0`.'
+    accept:
+    - sudo chage -E 0 mia
+- name: sudo
+  topic: Privilege
+  summary: Run a command as another user.
+  purpose: Runs what the rules allow.
+  syntax: sudo [OPTION] COMMAND
+  args:
+  - - COMMAND
+    - optional
+    - What to run.
+  flags:
+  - - -l
+    - List rules.
+  - - -i
+    - Root login shell.
+  - - -U USER
+    - List for another user.
+  examples:
+  - run: $ sudo -l
+    output: '-'
+    read: What you may run.
+  breakdown:
+    command: sudo -l -U mia
+    parts:
+    - - sudo
+      - Privileges.
+      - '`su` needs the other password.'
+    - - -l
+      - List.
+      - Runs nothing.
+    - - -U mia
+      - Another user.
+      - Yourself otherwise.
+  errors:
+  - - is not in the sudoers file
+    - No rule allows it.
+  related:
+  - visudo
+  man:
+  - sudo(8)
+  - sudoers(5)
+  verify: sudo -l
+  undo: Nothing to undo.
+  danger: changes
+  skills:
+  - sudo.grant
+  drills:
+  - kind: recall
+    ask: List what mia may run.
+    why: '`-l -U`.'
+    accept:
+    - sudo -l -U mia
+- name: visudo
+  topic: Privilege
+  summary: Edit sudo rules safely.
+  purpose: Checks syntax before saving sudoers files.
+  syntax: visudo [-c] [-f FILE]
+  args:
+  - - FILE
+    - optional
+    - A drop-in.
+  flags:
+  - - -c
+    - Check only.
+  - - -f FILE
+    - Edit that file.
+  examples:
+  - run: $ sudo visudo -c
+    output: '/etc/sudoers: parsed OK'
+    read: All files are valid.
+  breakdown:
+    command: visudo -f /etc/sudoers.d/ops
+    parts:
+    - - visudo
+      - Safe editor.
+      - A normal editor does not check.
+    - - -f
+      - A specific file.
+      - Without it the main file.
+    - - /etc/sudoers.d/ops
+      - The drop-in.
+      - Name without dots.
+  errors:
+  - - syntax error
+    - Choose to edit again.
+  related:
+  - sudo
+  man:
+  - visudo(8)
+  verify: visudo -c
+  undo: Delete the file.
+  danger: changes
+  skills:
+  - sudo.grant
+  drills:
+  - kind: recall
+    ask: Check all sudoers syntax.
+    why: '`-c`.'
+    accept:
+    - sudo visudo -c

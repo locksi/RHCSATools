@@ -1,0 +1,316 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {
+   "/etc/skel/welcome.txt": {
+    "exists": false
+   },
+   "/home/gwen/welcome.txt": {
+    "exists": false
+   }
+  },
+  "umasks": {},
+  "users": {
+   "gwen": {
+    "exists": false
+   }
+  },
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 2,
+ "scenario": "skeleton",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/etc/skel/welcome.txt": {
+       "exists": true,
+       "lines": [
+        "Read the platform handbook.",
+        ""
+       ],
+       "whole": true
+      },
+      "/home/gwen/welcome.txt": {
+       "exists": true,
+       "lines": [
+        "Read the platform handbook.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {
+      "gwen": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "gwen"
+       ],
+       "home": "/home/gwen",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "gwen",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d476d3d1-0490-4ff6-a1ff-789d17c86533",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/etc/skel/welcome.txt": {
+       "exists": true,
+       "lines": [
+        "Read the platform handbook.",
+        ""
+       ],
+       "whole": true
+      },
+      "/home/gwen/welcome.txt": {
+       "exists": true,
+       "lines": [
+        "Read the platform handbook.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {
+      "gwen": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "gwen"
+       ],
+       "home": "/home/gwen",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "gwen",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "copied": "pass",
+    "shell:gwen": "pass",
+    "text:welcome.txt": "pass",
+    "text:welcome.txt:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/etc/skel/welcome.txt": {
+       "exists": false
+      },
+      "/home/gwen/welcome.txt": {
+       "exists": false
+      }
+     },
+     "umasks": {},
+     "users": {
+      "gwen": {
+       "exists": false
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "copied": "fail",
+    "shell:gwen": "fail",
+    "text:welcome.txt": "fail",
+    "text:welcome.txt:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "user made first": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/etc/skel/welcome.txt": {
+       "exists": true,
+       "lines": [
+        "Read the platform handbook.",
+        ""
+       ],
+       "whole": true
+      },
+      "/home/gwen/welcome.txt": {
+       "exists": false
+      }
+     },
+     "umasks": {},
+     "users": {
+      "gwen": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "gwen"
+       ],
+       "home": "/home/gwen",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "gwen",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "copied": "fail",
+    "shell:gwen": "pass",
+    "text:welcome.txt": "pass",
+    "text:welcome.txt:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

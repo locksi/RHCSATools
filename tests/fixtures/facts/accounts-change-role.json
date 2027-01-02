@@ -1,0 +1,292 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {
+   "bilal": {
+    "changed": 20820,
+    "comment": "",
+    "exists": true,
+    "expires": -1,
+    "groups": [
+     "audit",
+     "bilal",
+     "support"
+    ],
+    "home": "/home/bilal",
+    "inactive": -1,
+    "max_days": 99999,
+    "min_days": 0,
+    "password": "none",
+    "primary": "bilal",
+    "shell": "/bin/bash",
+    "uid": 1002,
+    "warn_days": 7
+   }
+  },
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 2,
+ "scenario": "change-role",
+ "seed": 11,
+ "states": {
+  "lost audit": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "bilal": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "bilal",
+        "ops"
+       ],
+       "home": "/home/bilal",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "bilal",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "groups:bilal": "fail",
+    "groups:bilal:after-reboot": "not_run",
+    "notin:bilal": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "bilal": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "audit",
+        "bilal",
+        "ops"
+       ],
+       "home": "/home/bilal",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "bilal",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "4dd5374c-708c-4667-9d1c-8ae57238f0ef",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "bilal": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "audit",
+        "bilal",
+        "ops"
+       ],
+       "home": "/home/bilal",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "bilal",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "groups:bilal": "pass",
+    "groups:bilal:after-reboot": "pass",
+    "notin:bilal": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "bilal": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "audit",
+        "bilal",
+        "support"
+       ],
+       "home": "/home/bilal",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "bilal",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "groups:bilal": "pass",
+    "groups:bilal:after-reboot": "not_run",
+    "notin:bilal": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

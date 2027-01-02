@@ -1,0 +1,296 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {
+   "amara": false
+  },
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {
+   "amara": {
+    "changed": 20820,
+    "comment": "",
+    "exists": true,
+    "expires": 10957,
+    "groups": [
+     "amara"
+    ],
+    "home": "/home/amara",
+    "inactive": -1,
+    "max_days": 99999,
+    "min_days": 0,
+    "password": "locked",
+    "primary": "amara",
+    "shell": "/sbin/nologin",
+    "uid": 1002,
+    "warn_days": 7
+   }
+  },
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 3,
+ "scenario": "locked-out",
+ "seed": 11,
+ "states": {
+  "password only": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {
+      "amara": true
+     },
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "amara": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": 10957,
+       "groups": [
+        "amara"
+       ],
+       "home": "/home/amara",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "set",
+       "primary": "amara",
+       "shell": "/sbin/nologin",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "expires:amara": "fail",
+    "password:amara": "pass",
+    "password:amara:after-reboot": "not_run",
+    "shell:amara": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 9,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {
+      "amara": true
+     },
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "amara": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "amara"
+       ],
+       "home": "/home/amara",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "set",
+       "primary": "amara",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "859581eb-98ab-445b-80c6-af350e4440c6",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {
+      "amara": true
+     },
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "amara": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "amara"
+       ],
+       "home": "/home/amara",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "set",
+       "primary": "amara",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 9,
+   "results": {
+    "expires:amara": "pass",
+    "password:amara": "pass",
+    "password:amara:after-reboot": "pass",
+    "shell:amara": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {
+      "amara": false
+     },
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "amara": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": 10957,
+       "groups": [
+        "amara"
+       ],
+       "home": "/home/amara",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "locked",
+       "primary": "amara",
+       "shell": "/sbin/nologin",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "expires:amara": "fail",
+    "password:amara": "fail",
+    "password:amara:after-reboot": "not_run",
+    "shell:amara": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

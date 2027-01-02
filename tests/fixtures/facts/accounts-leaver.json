@@ -1,0 +1,286 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {
+   "hiro": {
+    "changed": 20820,
+    "comment": "",
+    "exists": true,
+    "expires": -1,
+    "groups": [
+     "hiro"
+    ],
+    "home": "/home/hiro",
+    "inactive": -1,
+    "max_days": 99999,
+    "min_days": 0,
+    "password": "set",
+    "primary": "hiro",
+    "shell": "/bin/bash",
+    "uid": 1002,
+    "warn_days": 7
+   }
+  },
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 3,
+ "scenario": "leaver",
+ "seed": 11,
+ "states": {
+  "only locked": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "hiro": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "hiro"
+       ],
+       "home": "/home/hiro",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "locked",
+       "primary": "hiro",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "expired:hiro": "fail",
+    "password:hiro": "pass",
+    "password:hiro:after-reboot": "not_run",
+    "shell:hiro": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "hiro": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": 0,
+       "groups": [
+        "hiro"
+       ],
+       "home": "/home/hiro",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "locked",
+       "primary": "hiro",
+       "shell": "/sbin/nologin",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "53e3137c-a132-40cd-a0bf-caeb45081bd9",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "hiro": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": 0,
+       "groups": [
+        "hiro"
+       ],
+       "home": "/home/hiro",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "locked",
+       "primary": "hiro",
+       "shell": "/sbin/nologin",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "expired:hiro": "pass",
+    "password:hiro": "pass",
+    "password:hiro:after-reboot": "pass",
+    "shell:hiro": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "hiro": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "hiro"
+       ],
+       "home": "/home/hiro",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "set",
+       "primary": "hiro",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "expired:hiro": "fail",
+    "password:hiro": "fail",
+    "password:hiro:after-reboot": "not_run",
+    "shell:hiro": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

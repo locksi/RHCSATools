@@ -1,10 +1,10 @@
 """The exercise families and the only way to create an exercise: family, level, scenario, seed."""
 import secrets
 
-from . import lvm, permissions, tools
+from . import accounts, lvm, permissions, tools
 from .base import LEVELS, Exercise
 
-FAMILIES = {tools.KEY: tools, permissions.KEY: permissions, lvm.KEY: lvm}
+FAMILIES = {tools.KEY: tools, permissions.KEY: permissions, lvm.KEY: lvm, accounts.KEY: accounts}
 
 __all__ = ["FAMILIES", "LEVELS", "Exercise", "generate", "generate_named", "new_variation"]
 

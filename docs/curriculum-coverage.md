@@ -16,11 +16,11 @@
 ## Totals
 
 - Official objectives: **62** in 10 domains
-- Objectives with at least one graded exercise: **19**
-- Objectives whose every mapped skill can reach mastery: **13**
+- Objectives with at least one graded exercise: **23**
+- Objectives whose every mapped skill can reach mastery: **18**
 - Skills: 111 (86 official, 19 supporting, 6 professional)
-- Exam skills with reachable mastery: **32** of 105
-- Distinct graded scenarios: **51**
+- Exam skills with reachable mastery: **41** of 105
+- Distinct graded scenarios: **69**
 
 Objective text is verbatim. The skills, the lab each objective needs and the way it is checked are this
 project's own design. *Official* skills are part of an objective as worded; *supporting* ones are
@@ -122,17 +122,17 @@ they are listed separately and never count as coverage. An objective is complete
 
 | ID | Official objective | Skills (scenarios) | Lab | How it is checked | Status | Missing |
 |---|---|---|---|---|---|---|
-| UG-01 | Create, delete, and modify local user accounts | Explain UIDs, GIDs and primary versus supplementary groups (3), Create users with required UID, home and shell (0), Modify and remove user accounts (0), Set defaults applied to new accounts (0) | one machine | The account database: UID, home, shell, comment; home directory ownership | Partial | Create users with required UID, home and shell: No graded practical exercise yet; Modify and remove user accounts: No graded practical exercise yet; Set defaults applied to new accounts: No graded practical exercise yet |
-| UG-02 | Change passwords and adjust password aging for local user accounts | Set passwords and control account locking (0), Configure password aging and account expiry (0), Set defaults applied to new accounts (0) | one machine | Aging and expiry fields and lock state. Hashes never leave the machine | Missing | Set passwords and control account locking: No graded practical exercise yet; Configure password aging and account expiry: No graded practical exercise yet; Set defaults applied to new accounts: No graded practical exercise yet |
-| UG-03 | Create, delete, and modify local groups and group memberships | Create, modify and delete groups (0), Manage memberships without dropping existing ones (0) | one machine | Group database and complete membership lists | Missing | Create, modify and delete groups: No graded practical exercise yet; Manage memberships without dropping existing ones: No graded practical exercise yet |
-| UG-04 | Configure privileged access | Grant scoped privilege through sudoers drop-in files and validate them (0) | one machine | sudo's own answer for what each user may run, and the validity of its files | Missing | Grant scoped privilege through sudoers drop-in files and validate them: No graded practical exercise yet |
+| UG-01 | Create, delete, and modify local user accounts | Explain UIDs, GIDs and primary versus supplementary groups (6), Create users with required UID, home and shell (3), Modify and remove user accounts (4), Set defaults applied to new accounts (3) | one machine | The account database: UID, home, shell, comment; home directory ownership | Complete | - |
+| UG-02 | Change passwords and adjust password aging for local user accounts | Set passwords and control account locking (4), Configure password aging and account expiry (4), Set defaults applied to new accounts (3) | one machine | Aging and expiry fields and lock state. Hashes never leave the machine | Complete | - |
+| UG-03 | Create, delete, and modify local groups and group memberships | Create, modify and delete groups (3), Manage memberships without dropping existing ones (6) | one machine | Group database and complete membership lists | Complete | - |
+| UG-04 | Configure privileged access | Grant scoped privilege through sudoers drop-in files and validate them (3) | one machine | sudo's own answer for what each user may run, and the validity of its files | Complete | - |
 
 ## Manage security
 
 | ID | Official objective | Skills (scenarios) | Lab | How it is checked | Status | Missing |
 |---|---|---|---|---|---|---|
 | SE-01 | Configure firewall settings using firewall-cmd/firewalld | Explain zones and runtime versus permanent configuration (0), Open and close services and ports permanently (0) | a server and a second host | Runtime and permanent rules, and connections from the second machine | Missing | Explain zones and runtime versus permanent configuration: No graded practical exercise yet; Open and close services and ports permanently: No graded practical exercise yet |
-| SE-02 | Manage default file permissions | Predict and set default permissions with umask (0) | one machine | The umask of a fresh login, and the mode of a file it creates | Missing | Predict and set default permissions with umask: No graded practical exercise yet |
+| SE-02 | Manage default file permissions | Predict and set default permissions with umask (3) | one machine | The umask of a fresh login, and the mode of a file it creates | Complete | - |
 | SE-03 | Configure key-based authentication for SSH | Set up key-based authentication including file permissions (0) | a server and a second host | A login from the second machine with the key and without a password | Missing | Set up key-based authentication including file permissions: No graded practical exercise yet |
 | SE-04 | Set enforcing and permissive modes for SELinux | Query and set enforcing or permissive, now and at boot (0) | one machine | Current and configured mode, again after a reboot | Missing | Query and set enforcing or permissive, now and at boot: No graded practical exercise yet |
 | SE-05 | List and identify SELinux file and process context | Read file and process contexts (0), Attribute a denial to label, port or boolean from the audit trail (0) | one machine | Recorded contexts compared with the labels the kernel reports | Missing | Read file and process contexts: No graded practical exercise yet; Attribute a denial to label, port or boolean from the audit trail: No graded practical exercise yet |

@@ -1,0 +1,218 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {
+   "bilal": [],
+   "hiro": []
+  },
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 2,
+ "scenario": "sudo-scoped",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {
+      "bilal": [
+       "(root) /usr/bin/systemctl restart chronyd"
+      ],
+      "hiro": [
+       "(root) /usr/bin/systemctl restart chronyd"
+      ]
+     },
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "43f2f5c3-697a-48be-997c-63cfd36e8971",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {
+      "bilal": [
+       "(root) /usr/bin/systemctl restart chronyd"
+      ],
+      "hiro": [
+       "(root) /usr/bin/systemctl restart chronyd"
+      ]
+     },
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "sudo:bilal:systemctl restart chronyd:True": "pass",
+    "sudo:hiro:systemctl restart chronyd:True": "pass",
+    "sudo:hiro:systemctl restart chronyd:True:after-reboot": "pass",
+    "sudo:hiro:systemctl:False": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {
+      "bilal": [],
+      "hiro": []
+     },
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "sudo:bilal:systemctl restart chronyd:True": "fail",
+    "sudo:hiro:systemctl restart chronyd:True": "fail",
+    "sudo:hiro:systemctl restart chronyd:True:after-reboot": "not_run",
+    "sudo:hiro:systemctl:False": "pass"
+   },
+   "status": "graded"
+  },
+  "whole systemctl": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {
+      "bilal": [
+       "(root) /usr/bin/systemctl"
+      ],
+      "hiro": [
+       "(root) /usr/bin/systemctl"
+      ]
+     },
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "sudo:bilal:systemctl restart chronyd:True": "fail",
+    "sudo:hiro:systemctl restart chronyd:True": "fail",
+    "sudo:hiro:systemctl restart chronyd:True:after-reboot": "not_run",
+    "sudo:hiro:systemctl:False": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

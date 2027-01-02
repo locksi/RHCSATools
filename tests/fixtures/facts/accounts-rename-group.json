@@ -1,0 +1,288 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {
+   "elif": {
+    "changed": 20820,
+    "comment": "",
+    "exists": true,
+    "expires": -1,
+    "groups": [
+     "elif",
+     "support"
+    ],
+    "home": "/home/elif",
+    "inactive": -1,
+    "max_days": 99999,
+    "min_days": 0,
+    "password": "none",
+    "primary": "elif",
+    "shell": "/bin/bash",
+    "uid": 1002,
+    "warn_days": 7
+   }
+  },
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 3,
+ "scenario": "rename-group",
+ "seed": 11,
+ "states": {
+  "new empty group": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "elif": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "elif",
+        "support"
+       ],
+       "home": "/home/elif",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "elif",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "groups:elif": "fail",
+    "groups:elif:after-reboot": "not_run",
+    "notin:elif": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "elif": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "elif",
+        "platform"
+       ],
+       "home": "/home/elif",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "elif",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "586205e1-cdf5-40ae-9e60-51575df0bbd1",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "elif": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "elif",
+        "platform"
+       ],
+       "home": "/home/elif",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "elif",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "groups:elif": "pass",
+    "groups:elif:after-reboot": "pass",
+    "notin:elif": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "810326a8-50de-4699-ad7f-13cc5730c9cb",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "elif": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "elif",
+        "support"
+       ],
+       "home": "/home/elif",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "elif",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "groups:elif": "fail",
+    "groups:elif:after-reboot": "not_run",
+    "notin:elif": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

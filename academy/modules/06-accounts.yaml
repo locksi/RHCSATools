@@ -1,0 +1,160 @@
+id: accounts
+title: Users and groups
+summary: Accounts, groups, password rules, sudo and default permissions.
+lessons:
+  - id: users-and-groups
+    title: Creating users and groups
+    minutes: 30
+    skills: [users.ids, users.create, users.modify, groups.manage, groups.membership]
+    requires: []
+    goals: ["Create users with a chosen UID, shell and name", "Add people to groups without removing others", "Change and remove accounts"]
+    explain: |
+      Each account is one line in `/etc/passwd`: name, UID, primary group, comment, home, shell. Each group is a line in `/etc/group`.
+
+      A user has one **primary group** and any number of **supplementary** groups. `useradd` creates an account, `usermod` changes it, `userdel` removes it. `groupadd`, `groupmod` and `groupdel` do the same for groups.
+
+      The dangerous option is `usermod -G`: it **replaces** the supplementary groups. Use `-aG` to add.
+    why: "Access is granted through groups, so a wrong membership is a security fault."
+    scene: "A new colleague starts on Monday and needs the team's folders but nothing else."
+    commands: [useradd, usermod, groupadd, id, getent]
+    files:
+      - [/etc/passwd, "Accounts."]
+      - [/etc/group, "Groups and their supplementary members."]
+    syntax:
+      command: "useradd -u 2500 -s /bin/bash -G web2 mia"
+      parts:
+        - ["useradd", "Create an account and home directory.", "`adduser` is the same command here."]
+        - ["-u 2500", "Choose the UID.", "Without it the next free one is used."]
+        - ["-s /bin/bash", "The login shell.", "`/sbin/nologin` blocks interactive logins."]
+        - ["-G web2", "Supplementary groups.", "The group must exist."]
+        - ["mia", "The name.", "The primary group of the same name is created too."]
+    examples:
+      - say: Create and check.
+        run: "$ sudo groupadd web2\n$ sudo useradd -u 2500 -s /bin/bash -G web2 mia\n$ id mia\n$ getent passwd mia"
+        output: "uid=2500(mia) gid=2500(mia) groups=2500(mia),1009(web2)\nmia:x:2500:2500::/home/mia:/bin/bash"
+        read: "The last two fields are the home directory and the shell."
+    mistakes:
+      - ["`usermod -G` without `-a`", "The user loses every other supplementary group."]
+      - ["Expecting the new group to work at once", "The user must log in again."]
+    trouble:
+      - ["useradd: UID is not unique", "Another account has it: `getent passwd UID`."]
+      - ["userdel: user is currently used", "A process still runs as that user."]
+    verify:
+      - ["id USER", "UID and groups."]
+      - ["getent group NAME", "The group and its members."]
+    undo:
+      - ["Remove a test user", "`userdel -r USER` also removes the home. The files elsewhere keep the old number."]
+    docs:
+      - ["useradd(8)", "`-u`, `-g`, `-G`, `-s`, `-c`."]
+      - ["usermod(8)", "`-aG`, `-s`, `-l`, `-u`."]
+    recall:
+      - ["Which option adds a group without replacing the others?", "`usermod -aG`."]
+      - ["Where is a user's login shell recorded?", "The last field of `/etc/passwd`."]
+    explain_it: Explain what makes a user a member of a group.
+    points: ["The primary group is in /etc/passwd", "Supplementary ones are listed in /etc/group", "Groups are read at login"]
+    practice: {guided: accounts/new-group, solo: accounts/new-employee, transfer: accounts/onboard}
+    advanced: |
+      System accounts use lower UIDs (`useradd -r`). `usermod -l NEW OLD` renames an account, but not its home directory.
+
+  - id: passwords-and-ageing
+    title: Passwords, locking and expiry
+    minutes: 25
+    skills: [users.password, users.aging]
+    requires: [users-and-groups]
+    goals: ["Set and lock passwords", "Force a change at next login", "Expire an account"]
+    explain: |
+      Password hashes and ageing live in `/etc/shadow`. `passwd USER` sets a password, `usermod -L` locks it. `chage` sets the rules: how long it lasts, when to warn, whether the account expires.
+
+      Locking a password does not stop other ways of logging in. To disable an account, expire it.
+    why: "Leavers and policy audits are routine."
+    scene: "Security asks that passwords last 90 days and that everyone changes theirs today."
+    commands: [passwd, chage]
+    files:
+      - [/etc/shadow, "Hashes and ageing. Readable only by root."]
+    syntax:
+      command: "chage -M 90 -W 7 mia"
+      parts:
+        - ["chage", "Change password ageing.", "`chage -l` only lists it."]
+        - ["-M 90", "Change at least every 90 days.", "`-m` is the minimum."]
+        - ["-W 7", "Warn 7 days before.", "Without it the default applies."]
+        - ["mia", "The user.", "Root is needed for others."]
+    examples:
+      - say: Read the rules.
+        run: "$ sudo chage -l mia"
+        output: "Last password change\t\t\t\t\t: Jan 02, 2027\nPassword expires\t\t\t\t\t: Apr 02, 2027\nPassword inactive\t\t\t\t\t: never\nAccount expires\t\t\t\t\t\t: never\nMinimum number of days between password change\t\t: 0\nMaximum number of days between password change\t\t: 90\nNumber of days of warning before password expires\t: 7"
+        read: "Check this after every change."
+      - say: Short status.
+        run: "$ sudo passwd -S mia"
+        output: "mia P 2027-01-02 0 90 7 -1"
+        read: "P means a password is set, L locked, NP none."
+    mistakes:
+      - ["Locking instead of expiring", "SSH keys still work. Use `chage -E 0` as well."]
+      - ["`chage -E 2027-01-01` to remove expiry", "Use `-1` to remove it."]
+    trouble:
+      - ["Login refused", "Look at `passwd -S`, `chage -l` and the shell."]
+    verify:
+      - ["chage -l USER", "Every ageing value."]
+    undo:
+      - ["Unlock", "`usermod -U USER`."]
+      - ["Remove expiry", "`chage -E -1 USER`."]
+    docs:
+      - ["chage(1)", "`-d 0`, `-E`, `-M`, `-W`."]
+      - ["shadow(5)", "The fields."]
+    recall:
+      - ["Force a password change at next login.", "`chage -d 0 USER`."]
+      - ["Which file holds password hashes?", "`/etc/shadow`."]
+    explain_it: Explain the difference between locking a password and expiring an account.
+    points: ["Locking blocks password logins only", "Expiry blocks the account", "Both are reversible"]
+    practice: {guided: accounts/set-password, solo: accounts/aging, transfer: accounts/locked-out}
+    advanced: |
+      Defaults for new accounts come from `/etc/login.defs`; changing it does not affect existing users.
+
+  - id: sudo-and-defaults
+    title: sudo and default permissions
+    minutes: 30
+    skills: [sudo.grant, users.defaults, perms.umask, users.switch]
+    requires: [users-and-groups]
+    goals: ["Grant one command with sudo", "Set what new accounts and new files get"]
+    explain: |
+      `sudo` runs a command as root if a rule allows it. Rules are in `/etc/sudoers` and in files in `/etc/sudoers.d/`: `user ALL=(root) /usr/bin/systemctl`. A group is written `%name`. `visudo -c` checks the syntax.
+
+      New files get their mode from the **umask**: 022 gives `rw-r--r--`, 027 hides them from others. `/etc/login.defs` and `/etc/skel` shape new accounts.
+    why: "Least privilege: give exactly the command that is needed."
+    scene: "On-call staff may restart one service, nothing else."
+    visual: {kind: umask, title: "What the umask takes away", value: "027"}
+    commands: [sudo, visudo]
+    files:
+      - [/etc/sudoers.d, "Drop-in rule files, mode 0440."]
+      - [/etc/login.defs, "PASS_MAX_DAYS, UMASK and more for new accounts."]
+    syntax:
+      command: "sudo -l -U mia"
+      parts:
+        - ["sudo", "Run with privileges.", "The first `sudo` asks for your own password."]
+        - ["-l", "List what is allowed.", "Without a command you would run one instead."]
+        - ["-U mia", "For another user.", "Without it, yourself."]
+    examples:
+      - say: Write a rule, check it, list it.
+        run: "$ echo 'mia ALL=(root) /usr/bin/systemctl' | sudo tee /etc/sudoers.d/mia\n$ sudo visudo -c\n$ sudo -l -U mia"
+        output: "/etc/sudoers: parsed OK\n/etc/sudoers.d/mia: parsed OK\nUser mia may run the following commands on server:\n    (root) /usr/bin/systemctl"
+        read: "The last line is what the rule grants."
+    mistakes:
+      - ["Editing `/etc/sudoers` with a plain editor", "A syntax error locks everyone out of sudo."]
+      - ["Granting `ALL` to save time", "The user becomes root."]
+    trouble:
+      - ["command not allowed", "Compare with the full path shown by `command -v`."]
+    verify:
+      - ["visudo -c", "Syntax of every file."]
+      - ["sudo -l -U USER", "Effective rules."]
+    undo:
+      - ["Remove a grant", "Delete the drop-in file."]
+    docs:
+      - ["sudoers(5)", "User_Spec and Cmnd_List."]
+      - ["login.defs(5)", "UMASK and PASS_ values."]
+    recall:
+      - ["How is a group written in a sudo rule?", "`%group`."]
+      - ["Which umask removes all access for others and write for the group?", "027."]
+    explain_it: Explain why a command with arguments in a rule is safer than the command alone.
+    points: ["It allows only that use", "Wider rules give more power than needed"]
+    practice: {guided: accounts/sudo-one, solo: accounts/sudo-scoped, transfer: accounts/umask-policy}
+    advanced: |
+      `su - user` starts a login shell with that user's environment; `su user` keeps most of yours.

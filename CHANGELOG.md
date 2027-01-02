@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added (Milestone 2)
+- 18 users and groups exercises (accounts, memberships, password ageing, locking, sudo, umask,
+  skeleton files) with lessons. The collector reports password state, never the hash.
 - 18 essential tools exercises (files, redirection, text, regular expressions, find, links, archives,
   manual pages) with lessons. Grading reads file text, link details and archive listings.
 - Academy (navigation: Academy and Command Library): lessons with worked examples, interactive models,

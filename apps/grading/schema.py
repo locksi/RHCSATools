@@ -18,6 +18,10 @@ def _bool(value):
     return isinstance(value, bool)
 
 
+def _signed(value):
+    return isinstance(value, int) and not isinstance(value, bool) and -2 <= value < 2 ** 31
+
+
 def _texts(value):
     return isinstance(value, list) and len(value) <= 60 and all(_text(v) for v in value)
 
@@ -29,7 +33,12 @@ def _shape(value, required, optional=()):
 
 
 def _user(v):
-    return _shape(v, {"exists": _bool}) and (not v["exists"] or _shape(v, {"groups": _texts, "primary": _text}))
+    if not _shape(v, {"exists": _bool}):
+        return False
+    numbers = ("changed", "min_days", "max_days", "warn_days", "inactive", "expires")
+    return not v["exists"] or _shape(v, {"groups": _texts, "primary": _text}, (
+        ("uid", _int), ("home", _text), ("shell", _text), ("comment", _text), ("password", _text),
+        *((n, _signed) for n in numbers)))
 
 
 def _path(v):
@@ -101,6 +110,8 @@ _SECTIONS = {
     "users": _user, "groups": lambda v: _shape(v, {"exists": _bool}), "paths": _path, "mounts": _mount,
     "access": lambda v: v is None or _bool(v), "sandbox": _sandbox, "parents": _parents,
     "texts": _file_text, "archives": _archive,
+    "sudo": lambda v: v is None or _texts(v), "umasks": lambda v: v is None or _text(v),
+    "passwords": lambda v: v is None or _bool(v),
 }
 
 
@@ -113,6 +124,8 @@ def clean(facts) -> dict:
         values = facts.get(section)
         result[section] = {k: v for k, v in values.items() if _text(k) and check(v)} if isinstance(
             values, dict) else {}
+    found = facts.get("defaults")
+    result["defaults"] = {k: v for k, v in found.items() if _text(k) and _text(v)} if isinstance(found, dict) else None
     storage = facts.get("storage")
     storage = storage if isinstance(storage, dict) else {}
     result["storage"] = {k: storage[k] if check(storage.get(k)) else None for k, check in _STORAGE.items()}

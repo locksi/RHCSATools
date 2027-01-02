@@ -42,7 +42,78 @@ def user(name):
         return {"exists": False}
     groups = [name_of(grp.getgrgid, g) for g in os.getgrouplist(name, entry.pw_gid)]
     return {"exists": True, "uid": entry.pw_uid, "primary": name_of(grp.getgrgid, entry.pw_gid),
-            "groups": sorted(set(groups))}
+            "groups": sorted(set(groups)), "home": entry.pw_dir, "shell": entry.pw_shell,
+            "comment": entry.pw_gecos[:100], **ageing(name)}
+
+
+def shadow(name):
+    try:
+        with open("/etc/shadow") as handle:
+            for line in handle:
+                fields = line.rstrip("\n").split(":")
+                if fields[0] == name and len(fields) >= 8:
+                    return fields
+    except OSError:
+        pass
+    return None
+
+
+def ageing(name):
+    """Numbers and a word about the password. The hash itself stays here."""
+    fields = shadow(name)
+    if fields is None:
+        return {}
+    secret = fields[1]
+    state = ("locked" if secret.startswith("!") and len(secret) > 2 else "empty" if secret == ""
+             else "none" if secret.startswith(("!", "*")) else "set")
+    number = lambda v: int(v) if v.isdigit() else -1
+    return {"password": state, "changed": number(fields[2]), "min_days": number(fields[3]),
+            "max_days": number(fields[4]), "warn_days": number(fields[5]), "inactive": number(fields[6]),
+            "expires": number(fields[7])}
+
+
+def password_matches(item):
+    fields = shadow(item["user"])
+    if fields is None or not fields[1].lstrip("!").startswith("$"):
+        return False
+    try:
+        import crypt
+    except ImportError:
+        return None
+    secret = fields[1].lstrip("!")
+    return crypt.crypt(item["password"], secret) == secret
+
+
+def sudo_rules(name):
+    done = run(["sudo", "-n", "-l", "-U", name])
+    if done is None or done.returncode:
+        return None
+    rules = []
+    listing = False
+    for line in done.stdout.splitlines():
+        if line.startswith("User ") and "may run" in line:
+            listing = True
+        elif listing and line.strip():
+            rules.append(line.strip()[:200])
+    return rules[:20]
+
+
+def umask_of(name):
+    done = run(["runuser", "-l", name, "-s", "/bin/bash", "-c", "umask"])
+    return None if done is None or done.returncode else done.stdout.split()[-1][:5]
+
+
+def defaults():
+    found = {}
+    try:
+        with open("/etc/login.defs") as handle:
+            for line in handle:
+                parts = line.split()
+                if len(parts) == 2 and parts[0] in ("PASS_MAX_DAYS", "PASS_MIN_DAYS", "PASS_WARN_AGE", "UMASK"):
+                    found[parts[0]] = parts[1]
+    except OSError:
+        return None
+    return found
 
 
 def group(name):
@@ -333,6 +404,10 @@ def collect():
              "parents": {p: parents(p) for p in PROBE.get("paths", [])},
              "access": {access_key(i): access(i) for i in PROBE.get("access", [])},
              "sandbox": {i["dir"]: dropbox(i) for i in PROBE.get("sandbox", [])},
+             "sudo": {n: sudo_rules(n) for n in PROBE.get("sudo", [])},
+             "umasks": {n: umask_of(n) for n in PROBE.get("umasks", [])},
+             "passwords": {i["user"]: password_matches(i) for i in PROBE.get("passwords", [])},
+             "defaults": defaults() if PROBE.get("defaults") else None,
              "texts": {p: text(p) for p in PROBE.get("texts", [])},
              "archives": {p: archive(p) for p in PROBE.get("archives", [])},
              "mounts": {m: mount(m) for m in PROBE.get("mounts", [])}}

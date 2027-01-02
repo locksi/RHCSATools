@@ -45,7 +45,7 @@ def probe_for(checks) -> dict:
     probe: dict = {}
     for check in checks:
         for key, value in check.needs.items():
-            if key == "storage":
+            if key in ("storage", "defaults"):
                 probe[key] = True
                 continue
             items = probe.setdefault(key, [])
@@ -787,3 +787,101 @@ def archive_holds(path, members, compression, **meta):
     meta.setdefault("explanation", "The archive's member list and compression are what another person would receive.")
     return Check(requirement=f"{path} is a {compression}-compressed tar archive of exactly the requested files",
                  expected=", ".join(sorted(members)), test=test, needs={"archives": [path]}, **meta)
+
+
+# --- accounts ----------------------------------------------------------------
+
+def _user(facts, name):
+    return facts["users"][name]
+
+
+def user_is(name, label, test_entry, expected, key="", concept="user accounts",
+            explanation="The account database is what login and the tools read.", stage=CURRENT, **meta):
+    """`test_entry(entry)` gives (ok, observed) for an account that exists."""
+    def test(facts, _):
+        entry = _user(facts, name)
+        if not entry["exists"]:
+            return False, f"there is no user {name}"
+        return test_entry(entry)
+
+    return Check(key=key or f"user:{name}:{label.split()[0]}", requirement=f"{name} {label}", expected=expected,
+                 test=test, needs={"users": [name]}, concept=concept, explanation=explanation, stage=stage, **meta)
+
+
+def user_absent(name, **meta):
+    def test(facts, _):
+        return not _user(facts, name)["exists"], "gone" if not _user(facts, name)["exists"] else "still there"
+
+    return Check(key=f"nouser:{name}", requirement=f"User {name} does not exist", expected="no such user", test=test,
+                 needs={"users": [name]}, concept="user removal",
+                 explanation="userdel removes the account; -r also removes its home and mail.", **meta)
+
+
+def field_is(name, field, value, label, **meta):
+    return user_is(name, label, lambda e: (e[field] == value, f"{field} is {e[field]}"), f"{field}={value}",
+                   key=f"{field}:{name}", **meta)
+
+
+def in_groups(name, groups, exact=False, **meta):
+    wanted = set(groups) | ({name} if exact else set())
+
+    def judge(entry):
+        have = set(entry["groups"])
+        ok = have == wanted if exact else wanted <= have
+        return ok, f"groups {', '.join(sorted(have))}"
+
+    return user_is(name, f"is a member of {', '.join(sorted(groups))}", judge, ", ".join(sorted(wanted)),
+                   key=f"groups:{name}", concept="group membership",
+                   explanation="usermod -G replaces supplementary groups; -aG adds to them.", **meta)
+
+
+def password_set(name, password, **meta):
+    def test(facts, _):
+        ok = facts["passwords"][name]
+        if ok is None:
+            raise Unknown
+        return ok, "the password matches" if ok else "the password is not the requested one"
+
+    return Check(key=f"password:{name}", requirement=f"{name} has the requested password", expected="it matches",
+                 test=test, needs={"passwords": [{"user": name, "password": password}]}, concept="passwords",
+                 explanation="passwd sets a password; the hash is compared inside the machine.", **meta)
+
+
+def sudo_allows(name, command, yes=True, **meta):
+    """`command` must (not) appear in what sudo says the user may run."""
+    def test(facts, _):
+        rules = facts["sudo"][name]
+        if rules is None:
+            return (not yes), "sudo grants nothing to this user"
+        allowed = any(command == part.strip() or part.strip() == "ALL" for rule in rules
+                      for part in rule.split(")", 1)[-1].replace("NOPASSWD:", "").split(","))
+        return allowed == yes, "; ".join(rules) or "nothing"
+
+    verb = "may" if yes else "may not"
+    return Check(key=f"sudo:{name}:{command.split('/')[-1]}:{yes}", requirement=f"{name} {verb} run {command} with sudo",
+                 expected=f"{verb} run it", test=test, needs={"sudo": [name]}, concept="sudo rules",
+                 explanation="sudo reads /etc/sudoers and the files in /etc/sudoers.d.", **meta)
+
+
+def umask_is(name, value, **meta):
+    def test(facts, _):
+        found = facts["umasks"][name]
+        if found is None:
+            raise Unknown
+        return int(found, 8) == int(value, 8), f"umask {found}"
+
+    return Check(key=f"umask:{name}", requirement=f"A login shell of {name} has umask {value}", expected=value,
+                 test=test, needs={"umasks": [name]}, concept="default permissions",
+                 explanation="The umask takes bits away from new files; shell start-up files set it.", **meta)
+
+
+def default_is(setting, value, **meta):
+    def test(facts, _):
+        if facts["defaults"] is None:
+            raise Unknown
+        found = facts["defaults"].get(setting)
+        return found == str(value), f"{setting} is {found}"
+
+    return Check(key=f"default:{setting}", requirement=f"New accounts get {setting} {value}", expected=str(value),
+                 test=test, needs={"defaults": True}, concept="account defaults",
+                 explanation="useradd reads /etc/login.defs when it creates an account.", **meta)

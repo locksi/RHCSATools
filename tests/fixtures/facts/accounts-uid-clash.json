@@ -1,0 +1,498 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "3495429f-288e-494e-8d16-813a2a8c4089",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {
+   "/srv/chiara-data": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    }
+   ]
+  },
+  "passwords": {},
+  "paths": {
+   "/srv/chiara-data": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "chiara",
+    "group_obj": "r--",
+    "inode": 25170882,
+    "mode": 420,
+    "nlink": 1,
+    "owner": "chiara",
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {
+   "chiara": {
+    "changed": 20820,
+    "comment": "",
+    "exists": true,
+    "expires": -1,
+    "groups": [
+     "chiara"
+    ],
+    "home": "/home/chiara",
+    "inactive": -1,
+    "max_days": 99999,
+    "min_days": 0,
+    "password": "none",
+    "primary": "chiara",
+    "shell": "/bin/bash",
+    "uid": 2328,
+    "warn_days": 7
+   }
+  },
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 3,
+ "scenario": "uid-clash",
+ "seed": 11,
+ "states": {
+  "files left behind": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3495429f-288e-494e-8d16-813a2a8c4089",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/chiara-data": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/srv/chiara-data": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "chiara",
+       "group_obj": "r--",
+       "inode": 25170882,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "2328",
+       "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "chiara": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "chiara"
+       ],
+       "home": "/home/chiara",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "chiara",
+       "shell": "/bin/bash",
+       "uid": 2525,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "owner:/srv/chiara-data": "fail",
+    "uid:chiara": "pass",
+    "uid:chiara:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 3,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3495429f-288e-494e-8d16-813a2a8c4089",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/chiara-data": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/srv/chiara-data": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "chiara",
+       "group_obj": "r--",
+       "inode": 25170882,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "chiara",
+       "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "chiara": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "chiara"
+       ],
+       "home": "/home/chiara",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "chiara",
+       "shell": "/bin/bash",
+       "uid": 2525,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "64ef87d8-20f5-4803-9add-015eec552591",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/chiara-data": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/srv/chiara-data": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "chiara",
+       "group_obj": "r--",
+       "inode": 25170882,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "chiara",
+       "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "chiara": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "chiara"
+       ],
+       "home": "/home/chiara",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "chiara",
+       "shell": "/bin/bash",
+       "uid": 2525,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 3,
+   "results": {
+    "owner:/srv/chiara-data": "pass",
+    "uid:chiara": "pass",
+    "uid:chiara:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3495429f-288e-494e-8d16-813a2a8c4089",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/chiara-data": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/srv/chiara-data": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "chiara",
+       "group_obj": "r--",
+       "inode": 25170882,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "chiara",
+       "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "chiara": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "chiara"
+       ],
+       "home": "/home/chiara",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "chiara",
+       "shell": "/bin/bash",
+       "uid": 2328,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "owner:/srv/chiara-data": "pass",
+    "uid:chiara": "fail",
+    "uid:chiara:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

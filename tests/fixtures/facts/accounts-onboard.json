@@ -1,0 +1,335 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {
+   "elif": false
+  },
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {
+   "elif": {
+    "exists": false
+   },
+   "fabio": {
+    "exists": false
+   }
+  },
+  "v": 1
+ },
+ "family": "accounts",
+ "level": 2,
+ "scenario": "onboard",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 9,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {
+      "elif": true
+     },
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "elif": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "elif",
+        "platform"
+       ],
+       "home": "/home/elif",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "set",
+       "primary": "elif",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      },
+      "fabio": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "fabio",
+        "platform"
+       ],
+       "home": "/home/fabio",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "fabio",
+       "shell": "/sbin/nologin",
+       "uid": 1003,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "db200ce1-3ecb-44d9-9cc2-40d471c5132c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {
+      "elif": true
+     },
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "elif": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "elif",
+        "platform"
+       ],
+       "home": "/home/elif",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "set",
+       "primary": "elif",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      },
+      "fabio": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "fabio",
+        "platform"
+       ],
+       "home": "/home/fabio",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "fabio",
+       "shell": "/sbin/nologin",
+       "uid": 1003,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 9,
+   "results": {
+    "groups:elif": "pass",
+    "groups:elif:after-reboot": "pass",
+    "groups:fabio": "pass",
+    "password:elif": "pass",
+    "shell:fabio": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {
+      "elif": false
+     },
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "elif": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "elif",
+        "platform"
+       ],
+       "home": "/home/elif",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "elif",
+       "shell": "/bin/bash",
+       "uid": 1002,
+       "warn_days": 7
+      },
+      "fabio": {
+       "changed": 20820,
+       "comment": "",
+       "exists": true,
+       "expires": -1,
+       "groups": [
+        "fabio",
+        "platform"
+       ],
+       "home": "/home/fabio",
+       "inactive": -1,
+       "max_days": 99999,
+       "min_days": 0,
+       "password": "none",
+       "primary": "fabio",
+       "shell": "/sbin/nologin",
+       "uid": 1003,
+       "warn_days": 7
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "groups:elif": "pass",
+    "groups:elif:after-reboot": "not_run",
+    "groups:fabio": "pass",
+    "password:elif": "fail",
+    "shell:fabio": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "f790ddfa-c578-4219-9b7f-14449fb81617",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {
+      "elif": false
+     },
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {
+      "elif": {
+       "exists": false
+      },
+      "fabio": {
+       "exists": false
+      }
+     },
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "groups:elif": "fail",
+    "groups:elif:after-reboot": "not_run",
+    "groups:fabio": "fail",
+    "password:elif": "fail",
+    "shell:fabio": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

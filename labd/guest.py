@@ -21,6 +21,12 @@ COMMAND = re.compile(r"[a-z][a-z0-9._-]{0,30}\Z")
 ACL = re.compile(r"(d:)?(([ug]:[a-z][a-z0-9_-]{0,30}:)|m::)[r-][w-][x-]\Z")
 MEMBER = re.compile(r"[a-z0-9][a-z0-9._-]{0,30}(/[a-z0-9][a-z0-9._-]{0,30}){0,3}\Z")
 MARKER = re.compile(r"[a-z0-9-]{1,30}\Z")
+#: Wider than PATH: grading may look at these, setup may not write there.
+SEEN = re.compile(r"/(srv|data|mnt|opt/lab|var/lab|etc/skel|etc/profile\.d|home)(/\.?[A-Za-z0-9][A-Za-z0-9._-]{0,40}){1,5}\Z")
+COMMENT = re.compile(r"[A-Za-z0-9 ._-]{0,60}\Z")
+SECRET = re.compile(r"[A-Za-z0-9._-]{6,40}\Z")
+SHELLS = ("/bin/bash", "/sbin/nologin", "/bin/sh")
+SUDO_LINE = re.compile(r"%?[a-z][a-z0-9_-]{0,30} ALL=\(root\) (NOPASSWD: )?(/usr/(s)?bin/[a-z0-9_-]{1,30}( [a-z0-9_-]{1,30}){0,3})(, /usr/(s)?bin/[a-z0-9_-]{1,30}( [a-z0-9_-]{1,30}){0,3}){0,3}\Z")
 ENTRIES = ("none", "uuid", "path", "wrong-fs", "read-only")
 RESERVED = {"root", "student", "wheel", "sudo", "bin", "daemon", "adm", "mail", "sshd", "nobody", "users"}
 MAX_CONTENT = 4000
@@ -106,7 +112,7 @@ def _number(value, low, high, what):
 
 def setup_script(spec: dict, disks: list[str]) -> str:
     """Render a validated description into the script that prepares the machine."""
-    known = {"requires", "groups", "users", "dirs", "files", "volumes", "swaps", "archives", "hardlinks"}
+    known = {"requires", "groups", "users", "dirs", "files", "volumes", "swaps", "archives", "hardlinks", "sudoers", "umask", "defaults"}
     if not isinstance(spec, dict) or not set(spec) <= known:
         _bad("unknown section")
     lines = []
@@ -116,10 +122,27 @@ def setup_script(spec: dict, disks: list[str]) -> str:
     for group in _list(spec, "groups"):
         lines.append(f"groupadd {_account(group, 'group name')}")
     for user in _list(spec, "users"):
-        _keys(user, ("name",), ("groups",))
+        _keys(user, ("name",), ("groups", "uid", "shell", "comment", "password", "locked", "expired", "max_days"))
         groups = [_account(g, "group name") for g in _list(user, "groups")]
+        name = _account(user["name"], "user name")
         extra = f" -G {','.join(groups)}" if groups else ""
-        lines.append(f"useradd -m{extra} {_account(user['name'], 'user name')}")
+        if "uid" in user:
+            extra += f" -u {_number(user['uid'], 1000, 59999, 'uid')}"
+        if "shell" in user:
+            if user["shell"] not in SHELLS:
+                _bad("shell")
+            extra += f" -s {user['shell']}"
+        if "comment" in user:
+            extra += f" -c '{_match(COMMENT, user['comment'], 'comment')}'"
+        lines.append(f"useradd -m{extra} {name}")
+        if "password" in user:
+            lines.append(f"echo '{name}:{_match(SECRET, user['password'], 'password')}' | chpasswd")
+        if "max_days" in user:
+            lines.append(f"chage -M {_number(user['max_days'], 1, 99999, 'max days')} {name}")
+        if user.get("expired"):
+            lines.append(f"chage -E 2000-01-01 {name}")
+        if user.get("locked"):
+            lines.append(f"usermod -L {name}")
     for kind in ("dirs", "files"):
         for item in _list(spec, kind):
             _keys(item, ("path", "owner", "group", "mode"), ("content", "acl") if kind == "files" else ("acl",))
@@ -163,6 +186,23 @@ def setup_script(spec: dict, disks: list[str]) -> str:
     for item in _list(spec, "hardlinks", 4):
         _keys(item, ("source", "name"))
         lines.append(f"ln {_match(PATH, item['source'], 'path')} {_match(PATH, item['name'], 'path')}")
+    for item in _list(spec, "sudoers", 3):
+        _keys(item, ("name", "line"))
+        name = _account(item["name"], "sudoers file")
+        line = _match(SUDO_LINE, item["line"], "sudo rule")
+        lines.append(f"echo '{line}' > /etc/sudoers.d/{name}; chmod 440 /etc/sudoers.d/{name}; visudo -cq")
+    if "umask" in spec:
+        _keys(spec["umask"], ("user", "value"))
+        user = _account(spec["umask"]["user"], "user name")
+        value = _match(MODE, spec["umask"]["value"], "umask")
+        lines.append(f"echo 'umask {value}' >> /home/{user}/.bashrc")
+    for item in _list(spec, "defaults", 3):
+        _keys(item, ("key", "value"))
+        if item["key"] not in ("PASS_MAX_DAYS", "PASS_MIN_DAYS", "PASS_WARN_AGE", "UMASK"):
+            _bad("default")
+        value = _match(MODE, str(item["value"]), "default value") if item["key"] == "UMASK" else _number(
+            item["value"], 0, 99999, "default value")
+        lines.append(f"sed -i '/^{item['key']}[[:space:]]/d' /etc/login.defs; echo '{item['key']} {value}' >> /etc/login.defs")
     lines += _volumes(spec.get("volumes", {}), disks)
     for item in _list(spec, "swaps", 2):  # a swap volume that is made ready but not used
         _keys(item, ("group", "name", "size_mib"))
@@ -251,13 +291,19 @@ def _strings(spec, key, pattern, limit, what):
 def probe(spec) -> dict:
     """Validate what grading wants to look at. It names things; it cannot say what to run."""
     if not isinstance(spec, dict) or not set(spec) <= {
-            "users", "groups", "paths", "access", "sandbox", "mounts", "storage", "texts", "archives"}:
+            "users", "groups", "paths", "access", "sandbox", "mounts", "storage", "texts", "archives", "passwords", "sudo", "umasks", "defaults"}:
         _bad("unknown probe section")
     clean = {"users": [_account(u, "user name") for u in _list(spec, "users")],
              "groups": [_account(g, "group name") for g in _list(spec, "groups")],
-             "paths": _strings(spec, "paths", PATH, 16, "path"),
+             "paths": _strings(spec, "paths", SEEN, 16, "path"),
              "mounts": _strings(spec, "mounts", PATH, 4, "mount point"),
-             "texts": _strings(spec, "texts", PATH, 12, "path"),
+             "texts": _strings(spec, "texts", SEEN, 12, "path"),
+             "sudo": [_account(u, "user name") for u in _list(spec, "sudo", 6)],
+             "umasks": [_account(u, "user name") for u in _list(spec, "umasks", 6)],
+             "defaults": bool(spec.get("defaults")),
+             "passwords": [{"user": _account(_keys(i, ("user", "password"))["user"], "user name"),
+                            "password": _match(SECRET, i["password"], "password")}
+                           for i in _list(spec, "passwords", 6)],
              "archives": _strings(spec, "archives", PATH, 6, "path"),
              "access": [], "sandbox": [], "storage": bool(spec.get("storage"))}
     for item in _list(spec, "access", 30):
