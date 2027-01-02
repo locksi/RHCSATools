@@ -19,6 +19,7 @@ PATH = re.compile(r"/(srv|data|mnt|opt/lab|var/lab)(/[a-z0-9][a-z0-9._-]{0,40}){
 MODE = re.compile(r"[0-7]{3,4}\Z")
 COMMAND = re.compile(r"[a-z][a-z0-9._-]{0,30}\Z")
 ACL = re.compile(r"(d:)?(([ug]:[a-z][a-z0-9_-]{0,30}:)|m::)[r-][w-][x-]\Z")
+MEMBER = re.compile(r"[a-z0-9][a-z0-9._-]{0,30}(/[a-z0-9][a-z0-9._-]{0,30}){0,3}\Z")
 MARKER = re.compile(r"[a-z0-9-]{1,30}\Z")
 ENTRIES = ("none", "uuid", "path", "wrong-fs", "read-only")
 RESERVED = {"root", "student", "wheel", "sudo", "bin", "daemon", "adm", "mail", "sshd", "nobody", "users"}
@@ -77,8 +78,9 @@ def _match(pattern, value, what):
 
 
 def _account(value, what, allow_root=False):
+    """allow_root also permits the learner's own account as the owner of exercise files."""
     _match(ACCOUNT, value, what)
-    if value in RESERVED and not (allow_root and value == "root"):
+    if value in RESERVED and not (allow_root and value in ("root", "student")):
         _bad(f"{what} is reserved")
     return value
 
@@ -104,7 +106,7 @@ def _number(value, low, high, what):
 
 def setup_script(spec: dict, disks: list[str]) -> str:
     """Render a validated description into the script that prepares the machine."""
-    known = {"requires", "groups", "users", "dirs", "files", "volumes", "swaps"}
+    known = {"requires", "groups", "users", "dirs", "files", "volumes", "swaps", "archives", "hardlinks"}
     if not isinstance(spec, dict) or not set(spec) <= known:
         _bad("unknown section")
     lines = []
@@ -142,6 +144,25 @@ def setup_script(spec: dict, disks: list[str]) -> str:
                     _account(entry.removeprefix("d:").split(":")[1], "ACL name")
             if entries:
                 lines.append(f"setfacl -m {','.join(entries)} {path}")
+    for item in _list(spec, "archives", 3):  # a gzip-compressed tar of a few small text files
+        _keys(item, ("path", "owner", "members"))
+        path = _match(PATH, item["path"], "path")
+        owner = _account(item["owner"], "owner", allow_root=True)
+        lines.append("stage=$(mktemp -d)")
+        for member in _list(item, "members", 8):
+            _keys(member, ("name", "content"))
+            name = _match(MEMBER, member["name"], "archive member")
+            if not isinstance(member["content"], str) or len(member["content"]) > MAX_CONTENT:
+                _bad("member content")
+            encoded = base64.b64encode(member["content"].encode()).decode()
+            lines.append(f"mkdir -p $(dirname $stage/{name})")
+            lines.append(f"printf %s '{encoded}' | base64 -d > $stage/{name}")
+        lines.append(f"tar -czf {path} -C $stage .")
+        lines.append(f"chown {owner}: {path}")
+        lines.append("rm -rf $stage")
+    for item in _list(spec, "hardlinks", 4):
+        _keys(item, ("source", "name"))
+        lines.append(f"ln {_match(PATH, item['source'], 'path')} {_match(PATH, item['name'], 'path')}")
     lines += _volumes(spec.get("volumes", {}), disks)
     for item in _list(spec, "swaps", 2):  # a swap volume that is made ready but not used
         _keys(item, ("group", "name", "size_mib"))
@@ -230,12 +251,14 @@ def _strings(spec, key, pattern, limit, what):
 def probe(spec) -> dict:
     """Validate what grading wants to look at. It names things; it cannot say what to run."""
     if not isinstance(spec, dict) or not set(spec) <= {
-            "users", "groups", "paths", "access", "sandbox", "mounts", "storage"}:
+            "users", "groups", "paths", "access", "sandbox", "mounts", "storage", "texts", "archives"}:
         _bad("unknown probe section")
     clean = {"users": [_account(u, "user name") for u in _list(spec, "users")],
              "groups": [_account(g, "group name") for g in _list(spec, "groups")],
              "paths": _strings(spec, "paths", PATH, 16, "path"),
              "mounts": _strings(spec, "mounts", PATH, 4, "mount point"),
+             "texts": _strings(spec, "texts", PATH, 12, "path"),
+             "archives": _strings(spec, "archives", PATH, 6, "path"),
              "access": [], "sandbox": [], "storage": bool(spec.get("storage"))}
     for item in _list(spec, "access", 30):
         _keys(item, ("user", "path", "op"), ("without",))

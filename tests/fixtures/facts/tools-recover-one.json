@@ -1,0 +1,630 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+  "groups": {},
+  "mounts": {},
+  "parents": {
+   "/srv/orion/restore/notes.txt": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 17101222,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "student",
+     "path": "/srv/orion",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 25166740,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "student",
+     "path": "/srv/orion/restore",
+     "type": "dir"
+    }
+   ],
+   "/srv/orion/restore/users.csv": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 17101222,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "student",
+     "path": "/srv/orion",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 25166740,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "student",
+     "path": "/srv/orion/restore",
+     "type": "dir"
+    }
+   ]
+  },
+  "paths": {
+   "/srv/orion/restore/notes.txt": {
+    "exists": false
+   },
+   "/srv/orion/restore/users.csv": {
+    "exists": false
+   }
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "texts": {
+   "/srv/orion/restore/config.ini": {
+    "exists": false
+   }
+  },
+  "users": {},
+  "v": 1
+ },
+ "family": "tools",
+ "level": 3,
+ "scenario": "recover-one",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/orion/restore/notes.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 16908420,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/orion",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166756,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/orion/restore",
+        "type": "dir"
+       }
+      ],
+      "/srv/orion/restore/users.csv": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 16908420,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/orion",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166756,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/orion/restore",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/orion/restore/notes.txt": {
+       "exists": false
+      },
+      "/srv/orion/restore/users.csv": {
+       "exists": false
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/orion/restore/config.ini": {
+       "exists": true,
+       "lines": [
+        "orion config.ini original",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "absent:notes.txt": "pass",
+    "absent:users.csv": "pass",
+    "text:config.ini": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/orion/restore/notes.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/orion",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/orion/restore",
+        "type": "dir"
+       }
+      ],
+      "/srv/orion/restore/users.csv": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/orion",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/orion/restore",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/orion/restore/notes.txt": {
+       "exists": false
+      },
+      "/srv/orion/restore/users.csv": {
+       "exists": false
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/orion/restore/config.ini": {
+       "exists": false
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "absent:notes.txt": "pass",
+    "absent:users.csv": "pass",
+    "text:config.ini": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/orion/restore/notes.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/orion",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/orion/restore",
+        "type": "dir"
+       }
+      ],
+      "/srv/orion/restore/users.csv": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/orion",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/orion/restore",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/orion/restore/notes.txt": {
+       "exists": false
+      },
+      "/srv/orion/restore/users.csv": {
+       "exists": false
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/orion/restore/config.ini": {
+       "exists": false
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "absent:notes.txt": "pass",
+    "absent:users.csv": "pass",
+    "text:config.ini": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

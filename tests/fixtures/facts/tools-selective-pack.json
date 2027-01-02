@@ -1,0 +1,173 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {
+   "/srv/atlas/configs.tar.gz": {
+    "exists": false
+   }
+  },
+  "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "texts": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "tools",
+ "level": 2,
+ "scenario": "selective-pack",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {
+      "/srv/atlas/configs.tar.gz": {
+       "compression": "gzip",
+       "exists": true,
+       "members": [
+        "./a.conf",
+        "./b.conf",
+        "./c.conf"
+       ],
+       "ok": true
+      }
+     },
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "archive:configs.tar.gz": "pass"
+   },
+   "status": "graded"
+  },
+  "the whole directory": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {
+      "/srv/atlas/configs.tar.gz": {
+       "compression": "gzip",
+       "exists": true,
+       "members": [
+        "etc/",
+        "etc/a.conf",
+        "etc/b.conf",
+        "etc/c.conf",
+        "etc/a.log",
+        "etc/b.bak",
+        "etc/notes.md"
+       ],
+       "ok": true
+      }
+     },
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "archive:configs.tar.gz": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {
+      "/srv/atlas/configs.tar.gz": {
+       "exists": false
+      }
+     },
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "archive:configs.tar.gz": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

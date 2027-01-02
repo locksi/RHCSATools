@@ -1,0 +1,992 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {
+   "/srv/vega/backup.tar.bz2": {
+    "exists": false
+   }
+  },
+  "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+  "groups": {},
+  "mounts": {},
+  "parents": {
+   "/srv/vega/reports/report1.txt": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 17101222,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "student",
+     "path": "/srv/vega",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 25166740,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "student",
+     "path": "/srv/vega/reports",
+     "type": "dir"
+    }
+   ],
+   "/srv/vega/reports/report2.txt": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 17101222,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "student",
+     "path": "/srv/vega",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 25166740,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "student",
+     "path": "/srv/vega/reports",
+     "type": "dir"
+    }
+   ],
+   "/srv/vega/reports/report3.txt": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 17101222,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "student",
+     "path": "/srv/vega",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 25166740,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "student",
+     "path": "/srv/vega/reports",
+     "type": "dir"
+    }
+   ]
+  },
+  "paths": {
+   "/srv/vega/reports/report1.txt": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "student",
+    "group_obj": "r--",
+    "inode": 25166756,
+    "mode": 420,
+    "nlink": 1,
+    "owner": "student",
+    "sha256": "89e5a8f4e1e9e4ecd474a9bc730623401e4817a990cb900578a77482d97d76bb",
+    "type": "file"
+   },
+   "/srv/vega/reports/report2.txt": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "student",
+    "group_obj": "r--",
+    "inode": 25166735,
+    "mode": 420,
+    "nlink": 1,
+    "owner": "student",
+    "sha256": "83bb28d54982829d495de65b2a79f46c1daa79e42b0bcb813712140f801f36d2",
+    "type": "file"
+   },
+   "/srv/vega/reports/report3.txt": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "student",
+    "group_obj": "r--",
+    "inode": 25166757,
+    "mode": 420,
+    "nlink": 1,
+    "owner": "student",
+    "sha256": "2bb0ac5bc2cd712f82312f23447cf171eadc2274b1108818dfff814c829adaba",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "texts": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "tools",
+ "level": 1,
+ "scenario": "pack",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {
+      "/srv/vega/backup.tar.bz2": {
+       "compression": "bzip2",
+       "exists": true,
+       "members": [
+        "reports/",
+        "reports/report1.txt",
+        "reports/report2.txt",
+        "reports/report3.txt"
+       ],
+       "ok": true
+      }
+     },
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/vega/reports/report1.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ],
+      "/srv/vega/reports/report2.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ],
+      "/srv/vega/reports/report3.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/vega/reports/report1.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166756,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "89e5a8f4e1e9e4ecd474a9bc730623401e4817a990cb900578a77482d97d76bb",
+       "type": "file"
+      },
+      "/srv/vega/reports/report2.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166757,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "83bb28d54982829d495de65b2a79f46c1daa79e42b0bcb813712140f801f36d2",
+       "type": "file"
+      },
+      "/srv/vega/reports/report3.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166758,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "2bb0ac5bc2cd712f82312f23447cf171eadc2274b1108818dfff814c829adaba",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "archive:backup.tar.bz2": "pass",
+    "type:/srv/vega/reports/report1.txt": "pass",
+    "type:/srv/vega/reports/report2.txt": "pass",
+    "type:/srv/vega/reports/report3.txt": "pass"
+   },
+   "status": "graded"
+  },
+  "uncompressed": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {
+      "/srv/vega/backup.tar.bz2": {
+       "compression": "none",
+       "exists": true,
+       "members": [
+        "reports/",
+        "reports/report1.txt",
+        "reports/report2.txt",
+        "reports/report3.txt"
+       ],
+       "ok": true
+      }
+     },
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/vega/reports/report1.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ],
+      "/srv/vega/reports/report2.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ],
+      "/srv/vega/reports/report3.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/vega/reports/report1.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166756,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "89e5a8f4e1e9e4ecd474a9bc730623401e4817a990cb900578a77482d97d76bb",
+       "type": "file"
+      },
+      "/srv/vega/reports/report2.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166757,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "83bb28d54982829d495de65b2a79f46c1daa79e42b0bcb813712140f801f36d2",
+       "type": "file"
+      },
+      "/srv/vega/reports/report3.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166758,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "2bb0ac5bc2cd712f82312f23447cf171eadc2274b1108818dfff814c829adaba",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "archive:backup.tar.bz2": "fail",
+    "type:/srv/vega/reports/report1.txt": "pass",
+    "type:/srv/vega/reports/report2.txt": "pass",
+    "type:/srv/vega/reports/report3.txt": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {
+      "/srv/vega/backup.tar.bz2": {
+       "exists": false
+      }
+     },
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/vega/reports/report1.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ],
+      "/srv/vega/reports/report2.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ],
+      "/srv/vega/reports/report3.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "student",
+        "path": "/srv/vega",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 25166740,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/vega/reports",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/vega/reports/report1.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166756,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "89e5a8f4e1e9e4ecd474a9bc730623401e4817a990cb900578a77482d97d76bb",
+       "type": "file"
+      },
+      "/srv/vega/reports/report2.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166735,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "83bb28d54982829d495de65b2a79f46c1daa79e42b0bcb813712140f801f36d2",
+       "type": "file"
+      },
+      "/srv/vega/reports/report3.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 25166757,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "2bb0ac5bc2cd712f82312f23447cf171eadc2274b1108818dfff814c829adaba",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "archive:backup.tar.bz2": "fail",
+    "type:/srv/vega/reports/report1.txt": "pass",
+    "type:/srv/vega/reports/report2.txt": "pass",
+    "type:/srv/vega/reports/report3.txt": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

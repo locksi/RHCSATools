@@ -1,0 +1,211 @@
+id: tools
+title: Essential tools
+summary: The shell, text, files, links and archives that every other task is built from.
+lessons:
+  - id: redirect-and-pipe
+    title: Output, errors and pipes
+    minutes: 25
+    skills: [shell.syntax, io.redirect, io.pipes, text.process]
+    requires: []
+    goals: ["Send output and errors to files", "Connect commands with pipes", "Count and order lines"]
+    explain: |
+      A command reads **standard input** and writes two streams: **standard output** for results and **standard error** for complaints. By default both appear on your screen.
+
+      `> file` sends output to a file and replaces it. `>>` appends. `2>` redirects errors. A pipe `|` feeds one command's output to the next one's input. Errors do not go down a pipe.
+    why: "Scripts, logs and reports are built from these. A wrong > destroys a file without asking."
+    scene: "You need the failed logins from a long log, counted per user, saved for a report."
+    visual:
+      kind: pipeline
+      title: Watch the data move from stage to stage
+      command: grep sshd app.log | sort | uniq -c
+      files: {app.log: "sshd started\ncrond stopped\nsshd stopped\n"}
+    commands: [ls, grep, sort, uniq]
+    files: []
+    syntax:
+      command: "ls app.log nope > out 2> err"
+      parts:
+        - ["ls app.log nope", "Lists two names, one of which is missing.", "One result and one error, so both streams are used."]
+        - ["> out", "Output goes to the file out.", "`>>` would add to it instead."]
+        - ["2> err", "Errors go to err.", "Without it the message still appears on screen."]
+    examples:
+      - say: Separate the two streams.
+        run: "$ ls app.log nope > out 2> err\n$ cat out err"
+        output: "app.log\nls: cannot access 'nope': No such file or directory"
+        read: "The first line is from out, the second from err."
+      - say: Count repeated lines.
+        run: "$ printf 'b\\na\\nb\\n' | sort | uniq -c"
+        output: "      1 a\n      2 b"
+        read: "uniq only counts neighbouring lines, which is why sort comes first."
+    mistakes:
+      - ["`sort file > file`", "The shell empties the file before sort reads it. Write to another name."]
+      - ["`uniq` without `sort`", "Only neighbouring duplicates are merged."]
+    trouble:
+      - ["The file is empty", "The message may be on stderr. Add `2>&1` or `2>`."]
+      - ["command not found", "Check the spelling and that the command is installed."]
+    verify:
+      - ["cat FILE", "What reached the file."]
+      - ["echo $?", "The exit status: 0 means success."]
+    undo:
+      - ["A file overwritten by mistake", "It cannot be recovered. `set -o noclobber` makes `>` refuse to overwrite."]
+    docs:
+      - ["bash(1)", "Search for REDIRECTION and Pipelines."]
+      - ["sort(1)", "`-n`, `-r`, `-u`."]
+    recall:
+      - ["Which redirection appends?", "`>>`."]
+      - ["Which stream does a pipe carry?", "Standard output."]
+    explain_it: Explain why errors still appear on screen when you pipe a command.
+    points: ["A pipe carries only stdout", "stderr is a separate stream", "2>&1 joins them"]
+    practice: {guided: tools/capture-output, solo: tools/top-words, transfer: tools/clean-report}
+    advanced: |
+      `2>&1 | less` sends both down the pipe. `tee FILE` writes to a file and passes the data on. `&>` redirects both streams in bash.
+
+  - id: grep-and-regex
+    title: Searching text with grep
+    minutes: 25
+    skills: [text.grep, text.regex]
+    requires: [redirect-and-pipe]
+    goals: ["Select lines with grep", "Use anchors, classes and repetition"]
+    explain: |
+      `grep PATTERN FILE` prints lines that match. A pattern is a **regular expression**: `^` means start of line, `$` end, `.` any character, `[0-9]` one digit, `{4}` exactly four of the previous item (with `-E`).
+
+      Quote patterns so the shell leaves them to grep.
+    why: "Finding the right lines in a log or configuration file is daily work."
+    scene: "Only sshd messages matter, not the word sshd inside other lines."
+    commands: [grep]
+    files: []
+    syntax:
+      command: "grep -E '^[A-Z]{2}-[0-9]{4}$' parts.txt"
+      parts:
+        - ["grep", "Print matching lines.", "`grep -v` prints the others."]
+        - ["-E", "Extended expressions.", "Without it `{2}` needs backslashes."]
+        - ["^[A-Z]{2}-[0-9]{4}$", "Two capitals, a hyphen, four digits, nothing else.", "Without `^` and `$` longer lines match too."]
+        - ["parts.txt", "The file to search.", "Without it grep reads standard input."]
+    examples:
+      - say: Anchor to the start.
+        run: "$ grep '^sshd' app.log"
+        output: "sshd started\nsshd stopped"
+        read: "Lines that merely mention sshd later would not match."
+    mistakes:
+      - ["Unquoted patterns", "The shell may expand `*` or `[` before grep sees it."]
+      - ["`grep` without anchors", "Partial matches are accepted."]
+    trouble:
+      - ["Nothing matches", "Try `-i` for case and check for trailing spaces with `cat -A`."]
+    verify:
+      - ["grep -c PATTERN FILE", "How many lines match."]
+    undo:
+      - ["Nothing to undo", "grep only reads."]
+    docs:
+      - ["grep(1)", "The options."]
+      - ["regex(7)", "The pattern rules."]
+    recall:
+      - ["What anchors the end of a line?", "`$`."]
+      - ["Which option inverts the match?", "`-v`."]
+    explain_it: Explain the difference between a shell glob and a regular expression.
+    points: ["Globs are expanded by the shell on file names", "Regular expressions are interpreted by grep on text", "Quoting keeps them apart"]
+    practice: {guided: tools/pick-lines, solo: tools/regex-pick, transfer: tools/clean-report}
+    advanced: |
+      `-x` matches whole lines, `-w` whole words. `-o` prints only the matching text. `-r` searches directories.
+
+  - id: files-and-find
+    title: Files, paths and find
+    minutes: 25
+    skills: [shell.paths, files.manage, files.find, docs.man]
+    requires: []
+    goals: ["Use absolute and relative paths", "Find files by name, size and age", "Search the manual"]
+    explain: |
+      A path starting with `/` is **absolute**. Anything else is **relative** to your current directory. `.` is here, `..` is one up.
+
+      `find DIR tests actions` walks a tree. `-name '*.log'` matches names, `-type f` files, `-size +2k` larger than 2 KiB. `man -k WORD` searches manual page descriptions.
+    why: "You cannot fix what you cannot find, and the exam allows the manual."
+    scene: "Old log files are filling a disk somewhere below /srv."
+    commands: [find, man]
+    files: []
+    syntax:
+      command: "find /srv/d -name '*.log' -type f"
+      parts:
+        - ["find", "Walk a directory tree.", "`ls -R` only lists."]
+        - ["/srv/d", "Where to start.", "`.` means the current directory."]
+        - ["-name '*.log'", "Only names ending in .log.", "`-iname` ignores case."]
+        - ["-type f", "Regular files only.", "`-type d` matches directories."]
+    examples:
+      - say: Search by name.
+        run: "$ find /srv/d -name '*.log'"
+        output: "/srv/d/app.log"
+        read: "find prints one path per line."
+      - say: Search the manual.
+        run: "$ man -k 'logical volume' | head -2"
+        output: "dmsetup (8)          - Low level logical volume management\nlvchange (8)         - Change the attributes of logical volume(s)"
+        read: "The number in brackets is the manual section."
+    mistakes:
+      - ["Unquoted `-name *.log`", "The shell may expand it first."]
+      - ["`-exec` without `\\;`", "The command needs an end marker."]
+    trouble:
+      - ["Permission denied messages", "Redirect them: `2>/dev/null`."]
+    verify:
+      - ["find DIR ... | wc -l", "Count before acting."]
+    undo:
+      - ["A mistaken find -delete", "There is no undo. Run the same find without -delete first."]
+    docs:
+      - ["find(1)", "TESTS and ACTIONS."]
+      - ["man(1)", "`-k` and the sections."]
+    recall:
+      - ["Which test finds files larger than 10 MB?", "`-size +10M`."]
+      - ["Which command searches manual descriptions?", "`man -k` or `apropos`."]
+    explain_it: Explain when to use an absolute path in a script.
+    points: ["Relative paths depend on where the script runs", "Absolute paths behave the same everywhere"]
+    practice: {guided: tools/project-tree, solo: tools/find-collect, transfer: tools/big-files}
+    advanced: |
+      `-exec cmd {} +` runs one command for many files. `-mtime -1` is modified in the last day.
+
+  - id: links-and-archives
+    title: Links and archives
+    minutes: 25
+    skills: [links.inodes, links.create, archive.tar, archive.compress]
+    requires: [files-and-find]
+    goals: ["Create hard and symbolic links and tell them apart", "Create, list and extract tar archives"]
+    explain: |
+      A file's data and attributes live in an **inode**; a name points to it. A **hard link** is a second name for the same inode. A **symbolic link** is a small file holding a path.
+
+      `tar` packs many files into one. `-c` creates, `-t` lists, `-x` extracts, `-f` names the archive, `-z` gzip and `-j` bzip2 compress.
+    why: "Configurations are backed up and moved as archives; links decide which version runs."
+    scene: "Ship three reports to another team and keep an old name working."
+    commands: [ln, tar]
+    files: []
+    syntax:
+      command: "tar -czf backup.tar.gz -C /srv/d src app.log"
+      parts:
+        - ["tar", "Archive tool.", "`zip` is a different format."]
+        - ["-czf", "Create, gzip, to a file.", "Use `-cjf` for bzip2."]
+        - ["backup.tar.gz", "The archive.", "It comes right after `-f`."]
+        - ["-C /srv/d", "Change directory first.", "Without it, paths are stored as you typed them."]
+        - ["src app.log", "What to add.", "A directory is added with everything below."]
+    examples:
+      - say: Make both kinds of link.
+        run: "$ ln a b\n$ ln -s a c\n$ ls -li a b c"
+        output: "25170896 -rw-r--r--. 2 root root 5 Jan  2 05:41 a\n25170896 -rw-r--r--. 2 root root 5 Jan  2 05:41 b\n25170897 lrwxrwxrwx. 1 root root 1 Jan  2 05:41 c -> a"
+        read: "a and b share an inode and a count of 2. c has its own inode and points to a."
+      - say: Archive and list.
+        run: "$ tar -czf src.tar.gz -C /srv/d src app.log\n$ tar -tzf src.tar.gz"
+        output: "src/\napp.log"
+        read: "List an archive before extracting it."
+    mistakes:
+      - ["`ln -s` with a path relative to the wrong place", "It is resolved from the link's directory."]
+      - ["`-f` not followed by the file name", "tar takes the next word as the archive."]
+    trouble:
+      - ["A symbolic link dangles", "`ls -l` shows the target; `readlink -f` follows it."]
+    verify:
+      - ["ls -li", "Same inode means hard link."]
+      - ["tar -tf ARCHIVE", "What is inside."]
+    undo:
+      - ["Remove a link", "`rm LINK` removes the name only."]
+    docs:
+      - ["ln(1)", "`-s` and relative targets."]
+      - ["tar(1)", "Create, list, extract."]
+    recall:
+      - ["Which link survives deleting the original name?", "The hard link."]
+      - ["Which option lists an archive?", "`-t`."]
+    explain_it: Explain what happens to each kind of link when the original name is removed.
+    points: ["Hard link keeps the data", "Symbolic link dangles", "The count in ls shows hard links"]
+    practice: {guided: tools/link-pair, solo: tools/relative-link, transfer: tools/recover-one}
+    advanced: |
+      Hard links cannot cross file systems or point to directories. `tar` keeps permissions; add `--acls --xattrs --selinux` when they matter.

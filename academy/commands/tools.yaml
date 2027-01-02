@@ -1,0 +1,399 @@
+- name: grep
+  topic: Text
+  summary: Print lines that match a pattern.
+  purpose: Searches text for a regular expression.
+  syntax: grep [OPTION]... PATTERN [FILE]...
+  args:
+  - - PATTERN
+    - required
+    - What to look for.
+  - - FILE
+    - optional
+    - Where.
+  flags:
+  - - -i
+    - Ignore case.
+  - - -v
+    - Print non-matching lines.
+  - - -E
+    - Extended expressions.
+  - - -c
+    - Count matches.
+  - - -r
+    - Recurse.
+  examples:
+  - run: $ grep -c sshd app.log
+    output: '2'
+    read: Two lines mention sshd.
+  breakdown:
+    command: grep -i '^error' app.log
+    parts:
+    - - grep
+      - Search.
+      - '`sed` edits instead.'
+    - - -i
+      - Ignore case.
+      - Without it Error is missed.
+    - - '''^error'''
+      - Lines starting with error.
+      - Without ^ anywhere in the line.
+    - - app.log
+      - The file.
+      - Omit it to read a pipe.
+  errors:
+  - - Nothing printed
+    - Check case and spacing.
+  related:
+  - uniq
+  - sort
+  man:
+  - grep(1)
+  - regex(7)
+  verify: grep -c
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - text.grep
+  - text.regex
+  drills:
+  - kind: recall
+    ask: Show lines of app.log that do not contain debug.
+    why: '`-v` inverts.'
+    accept:
+    - grep -v debug app.log
+- name: sort
+  topic: Text
+  summary: Order lines.
+  purpose: Sorts input lines.
+  syntax: sort [OPTION]... [FILE]...
+  args:
+  - - FILE
+    - optional
+    - Input.
+  flags:
+  - - -n
+    - Numeric.
+  - - -r
+    - Reverse.
+  - - -u
+    - Unique.
+  - - -k N
+    - Sort by field.
+  examples:
+  - run: $ printf 'b\na\n' | sort
+    output: 'a
+
+      b'
+    read: Alphabetical.
+  breakdown:
+    command: sort -rn counts.txt
+    parts:
+    - - sort
+      - Order.
+      - '`uniq` only removes neighbours.'
+    - - -rn
+      - Reverse numeric.
+      - Without -n, 10 sorts before 9.
+    - - counts.txt
+      - Input.
+      - Or a pipe.
+  errors:
+  - - Wrong order of numbers
+    - Add -n.
+  related:
+  - uniq
+  man:
+  - sort(1)
+  verify: head
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - text.process
+  drills:
+  - kind: recall
+    ask: Sort numbers in n.txt, largest first.
+    why: '`-rn`.'
+    accept:
+    - sort -rn n.txt
+    - sort -nr n.txt
+- name: uniq
+  topic: Text
+  summary: Merge neighbouring duplicate lines.
+  purpose: Counts or removes adjacent repeats.
+  syntax: uniq [OPTION]... [FILE]
+  args:
+  - - FILE
+    - optional
+    - Sorted input.
+  flags:
+  - - -c
+    - Prefix counts.
+  - - -d
+    - Only repeated.
+  - - -u
+    - Only single.
+  examples:
+  - run: $ printf 'a\na\nb\n' | uniq -c
+    output: "      2 a\n      1 b"
+    read: Counts per line.
+  breakdown:
+    command: uniq -c sorted.txt
+    parts:
+    - - uniq
+      - Merge repeats.
+      - '`sort -u` removes all repeats.'
+    - - -c
+      - Count.
+      - Without it only the lines.
+    - - sorted.txt
+      - Input.
+      - Unsorted input gives wrong counts.
+  errors:
+  - - Duplicates remain
+    - Sort first.
+  related:
+  - sort
+  man:
+  - uniq(1)
+  verify: compare with sort -u
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - text.process
+  drills:
+  - kind: fix
+    ask: 'Count each user: uniq -c users.txt'
+    why: Sort first.
+    accept:
+    - sort users.txt | uniq -c
+- name: find
+  topic: Files
+  summary: Search a directory tree.
+  purpose: Finds files by name, type, size, age and owner, and can act on them.
+  syntax: find [PATH]... [TEST]... [ACTION]
+  args:
+  - - PATH
+    - optional
+    - Where to start.
+  flags:
+  - - -name PATTERN
+    - Match names.
+  - - -type f
+    - Files only.
+  - - -size +N
+    - Larger than.
+  - - -exec CMD {} \;
+    - Run a command.
+  examples:
+  - run: $ find /srv/d -name '*.log'
+    output: /srv/d/app.log
+    read: One match.
+  breakdown:
+    command: find /srv -type f -size +2M
+    parts:
+    - - find
+      - Search.
+      - '`locate` uses an index.'
+    - - /srv
+      - Start.
+      - A smaller start is faster.
+    - - -type f
+      - Regular files.
+      - Directories excluded.
+    - - -size +2M
+      - Bigger than 2 MiB.
+      - '`-2M` means smaller.'
+  errors:
+  - - Permission denied
+    - Add 2>/dev/null or use sudo.
+  related:
+  - grep
+  - tar
+  man:
+  - find(1)
+  verify: wc -l
+  undo: Read-only unless you add an action.
+  danger: changes
+  skills:
+  - files.find
+  drills:
+  - kind: recall
+    ask: Find all .conf files under /etc.
+    why: Quote the pattern.
+    accept:
+    - find /etc -name '*.conf'
+- name: man
+  topic: Documentation
+  summary: Read manual pages.
+  purpose: Shows and searches the manual.
+  syntax: man [SECTION] NAME
+  args:
+  - - NAME
+    - required
+    - The page.
+  - - SECTION
+    - optional
+    - 1 commands, 5 files, 8 administration.
+  flags:
+  - - -k WORD
+    - Search descriptions.
+  - - -f NAME
+    - One-line summary.
+  examples:
+  - run: $ man -k partition
+    output: addpart (8)  - tell the kernel about the existence of a partition
+    read: Find candidates.
+  breakdown:
+    command: man 5 fstab
+    parts:
+    - - man
+      - Manual.
+      - '`--help` is shorter.'
+    - - '5'
+      - 'Section: file formats.'
+      - Without it the first match is shown.
+    - - fstab
+      - The page.
+      - Names are exact.
+  errors:
+  - - No manual entry
+    - Try man -k.
+  related:
+  - find
+  man:
+  - man(1)
+  verify: man -f NAME
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - docs.man
+  drills:
+  - kind: recall
+    ask: Search the manual for pages about swap.
+    why: '`-k`.'
+    accept:
+    - man -k swap
+    - apropos swap
+- name: ln
+  topic: Files
+  summary: Create links.
+  purpose: Gives a file another name, as a hard or symbolic link.
+  syntax: ln [-s] TARGET NAME
+  args:
+  - - TARGET
+    - required
+    - What to point at.
+  - - NAME
+    - required
+    - The new name.
+  flags:
+  - - -s
+    - Symbolic.
+  - - -f
+    - Replace.
+  - - -n
+    - Do not follow a link to a directory.
+  examples:
+  - run: $ ln -s /etc/hosts h
+    output: '-'
+    read: h points to /etc/hosts.
+  breakdown:
+    command: ln -s ../releases/v2/app bin/app
+    parts:
+    - - ln
+      - Make a link.
+      - '`cp` copies the data.'
+    - - -s
+      - Symbolic.
+      - Without it a hard link.
+    - - ../releases/v2/app
+      - Relative to the link's directory.
+      - An absolute path breaks if moved.
+    - - bin/app
+      - The link.
+      - Must not exist unless -f.
+  errors:
+  - - File exists
+    - Use -f to replace.
+  related:
+  - tar
+  man:
+  - ln(1)
+  verify: ls -l
+  undo: rm NAME
+  danger: changes
+  skills:
+  - links.create
+  drills:
+  - kind: recall
+    ask: Make a symbolic link named h to /etc/hosts.
+    why: '`-s TARGET NAME`.'
+    accept:
+    - ln -s /etc/hosts h
+- name: tar
+  topic: Archives
+  summary: Pack, list and extract archives.
+  purpose: Creates and reads tar archives, optionally compressed.
+  syntax: tar OPTIONS -f ARCHIVE [FILE]...
+  args:
+  - - ARCHIVE
+    - required
+    - The archive.
+  - - FILE
+    - optional
+    - What to add or extract.
+  flags:
+  - - -c
+    - Create.
+  - - -t
+    - List.
+  - - -x
+    - Extract.
+  - - -z
+    - gzip.
+  - - -j
+    - bzip2.
+  - - -C DIR
+    - Change directory.
+  examples:
+  - run: $ tar -tzf a.tar.gz
+    output: 'src/
+
+      app.log'
+    read: Contents.
+  breakdown:
+    command: tar -xzf a.tar.gz -C /srv/out
+    parts:
+    - - tar
+      - Archiver.
+      - '`unzip` for zip files.'
+    - - -xzf
+      - Extract gzip from file.
+      - Change x to t to list.
+    - - a.tar.gz
+      - The archive.
+      - Must exist.
+    - - -C /srv/out
+      - Where to put the files.
+      - Without it the current directory.
+  errors:
+  - - not in gzip format
+    - Use -j for bzip2, or just -xf.
+  related:
+  - ln
+  - find
+  man:
+  - tar(1)
+  verify: tar -tf
+  undo: Delete the extracted files.
+  danger: changes
+  skills:
+  - archive.tar
+  - archive.compress
+  drills:
+  - kind: recall
+    ask: List a.tar.gz without extracting.
+    why: '`-t`.'
+    accept:
+    - tar -tf a.tar.gz
+    - tar -tzf a.tar.gz

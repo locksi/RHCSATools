@@ -1,0 +1,752 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+  "groups": {},
+  "mounts": {},
+  "parents": {
+   "/srv/cetus/copy.cfg": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 17101222,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "student",
+     "path": "/srv/cetus",
+     "type": "dir"
+    }
+   ],
+   "/srv/cetus/current": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 17101222,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "student",
+     "path": "/srv/cetus",
+     "type": "dir"
+    }
+   ],
+   "/srv/cetus/master.cfg": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "student",
+     "group_obj": "r-x",
+     "inode": 17101222,
+     "mode": 493,
+     "nlink": 2,
+     "owner": "student",
+     "path": "/srv/cetus",
+     "type": "dir"
+    }
+   ]
+  },
+  "paths": {
+   "/srv/cetus/copy.cfg": {
+    "exists": false
+   },
+   "/srv/cetus/current": {
+    "exists": false
+   },
+   "/srv/cetus/master.cfg": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "student",
+    "group_obj": "r--",
+    "inode": 17248341,
+    "mode": 420,
+    "nlink": 1,
+    "owner": "student",
+    "sha256": "9badcf1750f3ec822512acd8bcd70045b5cb2e76b6b279b40135202967d1f57e",
+    "type": "file"
+   }
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "texts": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "tools",
+ "level": 1,
+ "scenario": "link-pair",
+ "seed": 11,
+ "states": {
+  "a copy instead of a link": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/cetus/copy.cfg": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ],
+      "/srv/cetus/current": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ],
+      "/srv/cetus/master.cfg": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/cetus/copy.cfg": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 17248343,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "9badcf1750f3ec822512acd8bcd70045b5cb2e76b6b279b40135202967d1f57e",
+       "type": "file"
+      },
+      "/srv/cetus/current": {
+       "exists": true,
+       "group": "student",
+       "inode": 17248344,
+       "mode": 511,
+       "nlink": 1,
+       "owner": "student",
+       "target": "/srv/cetus/master.cfg",
+       "type": "symlink"
+      },
+      "/srv/cetus/master.cfg": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 17248341,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "9badcf1750f3ec822512acd8bcd70045b5cb2e76b6b279b40135202967d1f57e",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "hard:copy.cfg": "fail",
+    "link:current": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/cetus/copy.cfg": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ],
+      "/srv/cetus/current": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ],
+      "/srv/cetus/master.cfg": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/cetus/copy.cfg": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 17248341,
+       "mode": 420,
+       "nlink": 2,
+       "owner": "student",
+       "sha256": "9badcf1750f3ec822512acd8bcd70045b5cb2e76b6b279b40135202967d1f57e",
+       "type": "file"
+      },
+      "/srv/cetus/current": {
+       "exists": true,
+       "group": "student",
+       "inode": 17248343,
+       "mode": 511,
+       "nlink": 1,
+       "owner": "student",
+       "target": "/srv/cetus/master.cfg",
+       "type": "symlink"
+      },
+      "/srv/cetus/master.cfg": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 17248341,
+       "mode": 420,
+       "nlink": 2,
+       "owner": "student",
+       "sha256": "9badcf1750f3ec822512acd8bcd70045b5cb2e76b6b279b40135202967d1f57e",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "hard:copy.cfg": "pass",
+    "link:current": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/cetus/copy.cfg": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ],
+      "/srv/cetus/current": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ],
+      "/srv/cetus/master.cfg": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "student",
+        "group_obj": "r-x",
+        "inode": 17101222,
+        "mode": 493,
+        "nlink": 2,
+        "owner": "student",
+        "path": "/srv/cetus",
+        "type": "dir"
+       }
+      ]
+     },
+     "paths": {
+      "/srv/cetus/copy.cfg": {
+       "exists": false
+      },
+      "/srv/cetus/current": {
+       "exists": false
+      },
+      "/srv/cetus/master.cfg": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "student",
+       "group_obj": "r--",
+       "inode": 17248341,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "student",
+       "sha256": "9badcf1750f3ec822512acd8bcd70045b5cb2e76b6b279b40135202967d1f57e",
+       "type": "file"
+      }
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "hard:copy.cfg": "fail",
+    "link:current": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

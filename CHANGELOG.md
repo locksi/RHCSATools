@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added (Milestone 2)
+- 18 essential tools exercises (files, redirection, text, regular expressions, find, links, archives,
+  manual pages) with lessons. Grading reads file text, link details and archive listings.
 - Academy (navigation: Academy and Command Library): lessons with worked examples, interactive models,
   recall questions, notes, bookmarks, resume and links to graded exercises; a command library with
   part-by-part breakdowns and recall drills whose answers are compared as text, never executed. Reading

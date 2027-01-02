@@ -1,0 +1,165 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "texts": {
+   "/srv/lyra/section.txt": {
+    "exists": false
+   }
+  },
+  "users": {},
+  "v": 1
+ },
+ "family": "tools",
+ "level": 3,
+ "scenario": "find-page",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/lyra/section.txt": {
+       "exists": true,
+       "lines": [
+        "5",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "text:section.txt": "pass"
+   },
+   "status": "graded"
+  },
+  "the command's section": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/lyra/section.txt": {
+       "exists": true,
+       "lines": [
+        "1",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "text:section.txt": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/lyra/section.txt": {
+       "exists": false
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "text:section.txt": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

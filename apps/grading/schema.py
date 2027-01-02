@@ -37,7 +37,7 @@ def _path(v):
         return False
     if not v["exists"]:
         return True
-    optional = (("sha256", _text), ("group_obj", _text))
+    optional = (("sha256", _text), ("group_obj", _text), ("target", _text), ("inode", _int), ("nlink", _int))
     if not _shape(v, {"type": _text, "owner": _text, "group": _text, "mode": _int}, optional):
         return False
     return v["type"] not in ("dir", "file") or _shape(v, {"acl": _texts, "default_acl": _texts})
@@ -57,6 +57,18 @@ def _sandbox(v):
         return _text(v.get("why"))
     return _shape(v, {"created": _bool, "group": _text, "second_created": _bool, "other_deleted": _bool,
                       "other_renamed": _bool}, (("other_writable", _bool),))
+
+
+def _file_text(v):
+    if not _shape(v, {"exists": _bool}):
+        return False
+    return not v["exists"] or _shape(v, {"whole": _bool, "lines": _texts})
+
+
+def _archive(v):
+    if not _shape(v, {"exists": _bool}):
+        return False
+    return not v["exists"] or _shape(v, {"ok": _bool, "compression": _text, "members": _texts})
 
 
 def _rows(required):
@@ -88,6 +100,7 @@ _STORAGE = {
 _SECTIONS = {
     "users": _user, "groups": lambda v: _shape(v, {"exists": _bool}), "paths": _path, "mounts": _mount,
     "access": lambda v: v is None or _bool(v), "sandbox": _sandbox, "parents": _parents,
+    "texts": _file_text, "archives": _archive,
 }
 
 

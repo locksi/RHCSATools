@@ -1,0 +1,254 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "paths": {},
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "texts": {
+   "/srv/hydra/app.log": {
+    "exists": true,
+    "lines": [
+     "sshd[438]: started #0",
+     "nginx[963]: started #1",
+     "nginx[597]: stopped #2",
+     "rsyslog[201]: started #3",
+     "chronyd[627]: started #4",
+     "sshd[295]: reload #5",
+     "httpd[167]: stopped #6",
+     "chronyd[310]: reload #7",
+     "rsyslog[444]: stopped #8",
+     "crond[902]: reload #9",
+     "rsyslog[638]: stopped #10",
+     "crond[464]: reload #11",
+     ""
+    ],
+    "whole": true
+   },
+   "/srv/hydra/rsyslog.log": {
+    "exists": false
+   }
+  },
+  "users": {},
+  "v": 1
+ },
+ "family": "tools",
+ "level": 1,
+ "scenario": "pick-lines",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/hydra/app.log": {
+       "exists": true,
+       "lines": [
+        "sshd[438]: started #0",
+        "nginx[963]: started #1",
+        "nginx[597]: stopped #2",
+        "rsyslog[201]: started #3",
+        "chronyd[627]: started #4",
+        "sshd[295]: reload #5",
+        "httpd[167]: stopped #6",
+        "chronyd[310]: reload #7",
+        "rsyslog[444]: stopped #8",
+        "crond[902]: reload #9",
+        "rsyslog[638]: stopped #10",
+        "crond[464]: reload #11",
+        ""
+       ],
+       "whole": true
+      },
+      "/srv/hydra/rsyslog.log": {
+       "exists": true,
+       "lines": [
+        "rsyslog[201]: started #3",
+        "rsyslog[444]: stopped #8",
+        "rsyslog[638]: stopped #10",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "text:rsyslog.log": "pass",
+    "untouched": "pass"
+   },
+   "status": "graded"
+  },
+  "unanchored match": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/hydra/app.log": {
+       "exists": true,
+       "lines": [
+        "sshd[438]: started #0",
+        "nginx[963]: started #1",
+        "nginx[597]: stopped #2",
+        "rsyslog[201]: started #3",
+        "chronyd[627]: started #4",
+        "sshd[295]: reload #5",
+        "httpd[167]: stopped #6",
+        "chronyd[310]: reload #7",
+        "rsyslog[444]: stopped #8",
+        "crond[902]: reload #9",
+        "rsyslog[638]: stopped #10",
+        "crond[464]: reload #11",
+        ""
+       ],
+       "whole": true
+      },
+      "/srv/hydra/rsyslog.log": {
+       "exists": true,
+       "lines": [
+        "sshd[438]: started #0",
+        "nginx[963]: started #1",
+        "nginx[597]: stopped #2",
+        "chronyd[627]: started #4",
+        "sshd[295]: reload #5",
+        "httpd[167]: stopped #6",
+        "chronyd[310]: reload #7",
+        "crond[902]: reload #9",
+        "crond[464]: reload #11",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "text:rsyslog.log": "fail",
+    "untouched": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "aaabc7e3-9e8b-4cf1-8ed5-96a84ad9a7b5",
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "paths": {},
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "texts": {
+      "/srv/hydra/app.log": {
+       "exists": true,
+       "lines": [
+        "sshd[438]: started #0",
+        "nginx[963]: started #1",
+        "nginx[597]: stopped #2",
+        "rsyslog[201]: started #3",
+        "chronyd[627]: started #4",
+        "sshd[295]: reload #5",
+        "httpd[167]: stopped #6",
+        "chronyd[310]: reload #7",
+        "rsyslog[444]: stopped #8",
+        "crond[902]: reload #9",
+        "rsyslog[638]: stopped #10",
+        "crond[464]: reload #11",
+        ""
+       ],
+       "whole": true
+      },
+      "/srv/hydra/rsyslog.log": {
+       "exists": false
+      }
+     },
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "text:rsyslog.log": "fail",
+    "untouched": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

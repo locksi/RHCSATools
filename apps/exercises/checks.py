@@ -681,3 +681,109 @@ def unverifiable(key, requirement, why, **meta):
     return Check(key=key, requirement=requirement, expected="(a rule about how you work)",
                  test=lambda facts, baseline: (None, why), concept="exercise constraints", weight=0,
                  mandatory=False, explanation="This is stated as a rule of the task but is not graded.", **meta)
+
+
+# --- file contents, links and archives ---------------------------------------
+
+def text_is(path, lines, ordered=True, **meta):
+    """The file holds exactly these lines. Blank lines and trailing spaces do not matter."""
+    def test(facts, _):
+        found = facts["texts"][path]
+        if not found["exists"]:
+            return False, f"{path} is not there as a regular file"
+        have = [line.rstrip() for line in found["lines"] if line.strip()]
+        want = list(lines)
+        if not ordered:
+            have, want = sorted(have), sorted(want)
+        if found["whole"] and have == want:
+            return True, f"{len(have)} line(s) as expected"
+        missing = len([w for w in want if w not in have])
+        return False, f"{len(have)} line(s), {missing} expected line(s) missing, {len(set(have) - set(want))} unexpected"
+
+    name = path.rsplit("/", 1)[1]
+    meta.setdefault("key", f"text:{name}")
+    meta.setdefault("concept", "output redirection and filtering")
+    meta.setdefault("explanation", "Compare what the file holds with what was asked for, line by line.")
+    return Check(requirement=f"{path} has exactly the requested content",
+                 expected=f"{len(lines)} line(s)" + (" in order" if ordered else ""), test=test,
+                 needs={"texts": [path]}, **meta)
+
+
+def text_contains(path, wanted, label, **meta):
+    def test(facts, _):
+        found = facts["texts"][path]
+        if not found["exists"]:
+            return False, f"{path} is not there as a regular file"
+        present = any(wanted in line for line in found["lines"])
+        return present, "found" if present else "not found"
+
+    meta.setdefault("key", f"has:{path.rsplit('/', 1)[1]}")
+    meta.setdefault("concept", "file editing")
+    meta.setdefault("explanation", "The line must be present exactly as requested.")
+    return Check(requirement=f"{path} contains {label}", expected=label, test=test, needs={"texts": [path]}, **meta)
+
+
+def absent(path, **meta):
+    def test(facts, _):
+        return not facts["paths"][path]["exists"], "removed" if not facts["paths"][path]["exists"] else "still there"
+
+    meta.setdefault("key", f"absent:{path.rsplit('/', 1)[1]}")
+    meta.setdefault("concept", "file operations")
+    meta.setdefault("explanation", "Moving or removing changes which names exist.")
+    return Check(requirement=f"{path} is no longer there", expected="absent", test=test,
+                 needs={"paths": [path]}, **meta)
+
+
+def symlink(path, target, resolves, **meta):
+    """`target` lists the link texts that are acceptable."""
+    def test(facts, _):
+        entry = facts["paths"][path]
+        if not entry["exists"] or entry["type"] != "symlink":
+            return False, "there is no symbolic link there"
+        return entry["target"] in target, f"points to {entry['target']}"
+
+    meta.setdefault("key", f"link:{path.rsplit('/', 1)[1]}")
+    meta.setdefault("concept", "symbolic links")
+    meta.setdefault("explanation", "A symbolic link stores a path; a relative one is resolved from the link's own directory.")
+    return Check(requirement=f"{path} is a symbolic link to {resolves}", expected=" or ".join(target), test=test,
+                 needs={"paths": [path]}, **meta)
+
+
+def same_file(first, second, **meta):
+    def test(facts, _):
+        a, b = facts["paths"][first], facts["paths"][second]
+        if not a["exists"] or not b["exists"]:
+            return False, "one of the two names is missing"
+        if a["type"] != "file" or b["type"] != "file":
+            return False, "both names must be the file itself, not a symbolic link"
+        return a["inode"] == b["inode"], f"inodes {a['inode']} and {b['inode']}"
+
+    meta.setdefault("key", f"hard:{second.rsplit('/', 1)[1]}")
+    meta.setdefault("concept", "hard links")
+    meta.setdefault("explanation", "Hard links are two names for one inode; the data lives as long as one name does.")
+    return Check(requirement=f"{second} is a hard link to {first}", expected="one inode, two names", test=test,
+                 needs={"paths": [first, second]}, **meta)
+
+
+def archive_holds(path, members, compression, **meta):
+    """Member names are compared without a leading ./ or slash, and directory entries are ignored."""
+    def test(facts, _):
+        found = facts["archives"][path]
+        if not found["exists"]:
+            return False, f"{path} does not exist"
+        if not found["ok"]:
+            return False, "tar cannot read it"
+        if found["compression"] != compression:
+            return False, f"compressed with {found['compression']}"
+        have = {m.removeprefix("./").lstrip("/") for m in found["members"] if not m.endswith("/")}
+        want = set(members)
+        tails = {w: any(h == w or h.endswith("/" + w) for h in have) for w in want}
+        extra = [h for h in have if not any(h == w or h.endswith("/" + w) for w in want)]
+        ok = all(tails.values()) and not extra
+        return ok, f"{sum(tails.values())} of {len(want)} wanted files, {len(extra)} other(s)"
+
+    meta.setdefault("key", f"archive:{path.rsplit('/', 1)[1]}")
+    meta.setdefault("concept", "archives and compression")
+    meta.setdefault("explanation", "The archive's member list and compression are what another person would receive.")
+    return Check(requirement=f"{path} is a {compression}-compressed tar archive of exactly the requested files",
+                 expected=", ".join(sorted(members)), test=test, needs={"archives": [path]}, **meta)

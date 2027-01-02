@@ -74,7 +74,10 @@ def path(target):
     kind = ("dir" if stat.S_ISDIR(info.st_mode) else "file" if stat.S_ISREG(info.st_mode)
             else "symlink" if stat.S_ISLNK(info.st_mode) else "other")
     found = {"exists": True, "type": kind, "owner": name_of(pwd.getpwuid, info.st_uid),
-             "group": name_of(grp.getgrgid, info.st_gid), "mode": stat.S_IMODE(info.st_mode)}
+             "group": name_of(grp.getgrgid, info.st_gid), "mode": stat.S_IMODE(info.st_mode),
+             "inode": info.st_ino, "nlink": info.st_nlink}
+    if kind == "symlink":
+        found["target"] = os.readlink(target)[:250]
     if kind in ("dir", "file"):
         access, default, group_obj = acls(target)
         if access is not None:
@@ -83,6 +86,35 @@ def path(target):
         with open(target, "rb") as handle:
             found["sha256"] = hashlib.sha256(handle.read(MAX_HASHED)).hexdigest()
     return found
+
+
+def text(target):
+    """The start of a regular file. A symbolic link is not followed."""
+    try:
+        handle = os.open(target, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError:
+        return {"exists": False}
+    with os.fdopen(handle, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            return {"exists": False}
+        data = stream.read(4001)
+    return {"exists": True, "whole": len(data) <= 4000, "lines": [
+        line[:200] for line in data[:4000].decode(errors="replace").split("\n")[:60]]}
+
+
+def archive(target):
+    """What a tar archive holds, and how it is compressed, from its first bytes."""
+    try:
+        with open(target, "rb") as handle:
+            head = handle.read(6)
+    except OSError:
+        return {"exists": False}
+    kind = ("gzip" if head[:2] == b"\x1f\x8b" else "bzip2" if head[:3] == b"BZh"
+            else "xz" if head == b"\xfd7zXZ\x00" else "none")
+    done = run(["tar", "-tf", target])
+    ok = done is not None and done.returncode == 0
+    members = [line[:200] for line in done.stdout.splitlines()[:60]] if ok else []
+    return {"exists": True, "ok": ok, "compression": kind, "members": members}
 
 
 def parents(target):
@@ -301,6 +333,8 @@ def collect():
              "parents": {p: parents(p) for p in PROBE.get("paths", [])},
              "access": {access_key(i): access(i) for i in PROBE.get("access", [])},
              "sandbox": {i["dir"]: dropbox(i) for i in PROBE.get("sandbox", [])},
+             "texts": {p: text(p) for p in PROBE.get("texts", [])},
+             "archives": {p: archive(p) for p in PROBE.get("archives", [])},
              "mounts": {m: mount(m) for m in PROBE.get("mounts", [])}}
     if PROBE.get("storage"):
         facts["storage"] = storage()
