@@ -126,7 +126,7 @@ def test_learner_pages_do_not_mention_milestones(auth_client, curriculum):
 
 def test_roadmap_references_show_in_development(auth_client, settings):
     settings.RHCSA_SHOW_ROADMAP = True
-    assert "Milestone" in auth_client.get(reverse("core:exams")).content.decode()
+    assert "Milestone" in auth_client.get(reverse("core:challenges")).content.decode()
 
 
 def test_skill_names_are_primary_and_nothing_is_locked(auth_client, curriculum):

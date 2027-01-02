@@ -171,3 +171,8 @@ blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid var(--border-s
   #ws-expand { display: none; }
   .more .menu { right: auto; left: 0; }
 }
+.exam-bar ol { padding-left: 1.4rem; margin: 8px 0; }
+.exam-bar li { margin-bottom: 8px; }
+.exam-bar form { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; margin-top: 4px; }
+.exam-bar .btn { min-height: 28px; min-width: 28px; padding: 2px 8px; font-size: .82rem; }
+.exam-bar .btn[aria-pressed="true"] { border-color: var(--accent, currentColor); font-weight: 700; }

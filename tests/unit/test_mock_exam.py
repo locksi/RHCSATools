@@ -36,6 +36,9 @@ def test_an_exam_offers_no_help(client, user):
     for url in (reverse("academy:home"), reverse("grading:mistakes")):
         response = client.get(url)
         assert response.status_code == 302 and str(attempt.pk) in response.url
+    services.sync(attempt)
+    html = client.get(reverse("exercises:workspace", args=[attempt.pk])).content.decode()
+    assert "Concept diagram" not in html and 'data-exam="1"' in html and 'id="exam-clock"' in html
     for action in ("hint", "concept", "visual"):
         assert client.post(reverse("exercises:help", args=[attempt.pk, action]), {"level": 1}).status_code == 404
     page = client.get(reverse("exercises:workspace", args=[attempt.pk])).content.decode()

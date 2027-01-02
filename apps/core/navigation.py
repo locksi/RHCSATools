@@ -15,7 +15,6 @@ NAV = [
     ("challenges", "Challenges", "puzzle", "core:challenges"),
     ("reviews", "Review Queue", "repeat", "grading:reviews"),
     ("mistakes", "Mistake Journal", "notebook-pen", "grading:mistakes"),
-    ("exams", "Mock Exams", "timer", "core:exams"),
     ("analytics", "Analytics", "chart-line", "core:analytics"),
     ("settings", "Settings", "settings", "accounts:settings"),
 ]
@@ -26,8 +25,6 @@ PLANNED = {
                "built from the state of your own lab machine."),
     "challenges": ("Challenges", "puzzle", "Milestone 7",
                    "Troubleshooting faults and logic puzzles on real machines."),
-    "exams": ("Mock Exams", "timer", "Milestone 5",
-              "Timed practical exams with no hints, graded after submission."),
     "analytics": ("Analytics", "chart-line", "Milestone 8",
                   "Independence, retention and mistake trends, with every calculation shown."),
 }

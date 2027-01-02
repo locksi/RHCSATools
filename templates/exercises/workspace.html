@@ -11,7 +11,7 @@
 <div class="workspace" id="workspace" data-attempt="{{ attempt.pk }}" data-nonce="{{ nonce }}" data-open="{{ open|yesno:'1,0' }}"
      data-lab="{{ lab.pk|default:'' }}" data-status-url="{% url 'exercises:status' attempt.pk %}" data-study-url="{% url 'exercises:study' %}"
      data-ticket-url="{% url 'terminal:ticket' %}" data-extend-url="{% url 'exercises:control' attempt.pk 'extend' %}"
-     data-terminal="{{ terminal_available|yesno:'1,0' }}" data-seconds="{{ attempt.active_seconds }}" data-grading="{{ grading_active|yesno:'1,0' }}">
+     data-terminal="{{ terminal_available|yesno:'1,0' }}" data-seconds="{{ attempt.active_seconds }}" data-grading="{{ grading_active|yesno:'1,0' }}" data-exam="{{ exam|yesno:'1,0' }}">
 
   <div class="ws-top" role="toolbar" aria-label="Exercise">
     <div class="ws-title"><h1>{{ attempt.title }}</h1>
@@ -114,7 +114,7 @@
         {% if not exam %}<div class="rpanel stack" role="tabpanel" id="rpanel-visual" aria-labelledby="rtab-visual">
           <div id="visual" hx-get="{% url 'exercises:visual' attempt.pk %}" hx-trigger="rtab-visual once" hx-swap="outerHTML"><p class="muted small">Loading…</p></div></div>{% endif %}
         <div class="rpanel stack" role="tabpanel" id="rpanel-learn" aria-labelledby="rtab-learn">
-          <details{% if not submission and not grading_active %} open{% endif %}><summary>Concept diagram</summary>{% include "exercises/_diagram.html" %}</details>
+          {% if not exam %}<details{% if not submission and not grading_active %} open{% endif %}><summary>Concept diagram</summary>{% include "exercises/_diagram.html" %}</details>{% endif %}
           {% if not exam %}<details{% if show_concept %} open{% endif %}><summary>Explanation</summary>{% include "exercises/_concept.html" %}</details>{% endif %}
           <details><summary>Documentation</summary>
             <p class="small">The exam gives you the manual pages inside the machine, and no internet. Find things with <code>man -k word</code>.</p>
@@ -133,7 +133,7 @@
     {% if exercise %}
       {% if open %}
       {% if not submit_refusal or not check_refusal %}<form method="post" action="{% url 'grading:submit' attempt.pk %}">{% csrf_token %}
-        <label class="sr-only" for="confidence">How confident are you? Optional</label><select id="confidence" name="confidence" class="confidence"><option value="">Confidence?</option><option value="1">1 Guessing</option><option value="2">2 Unsure</option><option value="3">3 Somewhat</option><option value="4">4 Confident</option><option value="5">5 Very sure</option></select>
+        {% if not exam_session %}<label class="sr-only" for="confidence">How confident are you? Optional</label><select id="confidence" name="confidence" class="confidence"><option value="">Confidence?</option><option value="1">1 Guessing</option><option value="2">2 Unsure</option><option value="3">3 Somewhat</option><option value="4">4 Confident</option><option value="5">5 Very sure</option></select>{% endif %}
         {% if not submit_refusal %}<button class="btn btn-primary" type="submit" name="kind" value="final"{% if exercise.needs_reboot %} data-confirm="Submit for grading? Your machine will be shut down and started again to check what persists. Save open files first; terminals will disconnect."{% elif exam %} data-confirm="Submit for grading? Under exam conditions there is only one submission."{% endif %}{% if grading_active %} disabled{% endif %}>{% icon "circle-check" %}Submit for grading</button>{% endif %}
         {% if not check_refusal %}<button class="btn" type="submit" name="kind" value="check"{% if grading_active %} disabled{% endif %}>{% icon "eye" %}Check current state</button>{% endif %}
       </form>{% endif %}

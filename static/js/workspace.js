@@ -501,5 +501,6 @@
     clearTimeout(breakTimer);
     if (onBreak) { breakTimer = setTimeout(() => breakButton.click(), 30 * 60000); report(); } else active();
   });
-  if (isOpen) focusButton.before(breakButton);
+  // An exam's clock does not stop, so no break is offered during one.
+  if (isOpen && ws.dataset.exam !== "1") focusButton.before(breakButton);
 })();
