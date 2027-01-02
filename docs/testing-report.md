@@ -81,7 +81,17 @@ Test changes: the screenshot and visual-tab tests use the renamed buttons; the p
 Challenges page (the Mock Exams placeholder is gone); the mastery audit test lists the skills that wait for a
 second host or a boot-console exercise.
 
-**Not run:** Fedora, KVM, host SELinux, Nginx, RHEL 10, the libvirt integration test for Milestone 2.
+**Through libvirt and labd** (emulated): `test_exercises_real.py` now judges with the application's own grader
+instead of each exercise's `verify` lines, which newer families only fill with a placeholder: not passed at the
+start with no marks, then fully passed after the reference solution run as `student`, with a restart where
+required. One scenario per family plus one Flatpak scenario was run (13 of 241): all pass. The Flatpak one
+hung twice until the script's output stopped going to the serial console, which answers no terminal queries.
+Running all 241 this way would take many hours and was not done. The other libvirt and browser-terminal tests
+in `tests/virtualization/` were not run again.
+
+**Practice exams:** all three sizes, two seeds each, passed by their reference solutions on guests.
+
+**Not run:** Fedora, KVM, host SELinux, Nginx, RHEL 10.
 
 ## Results for 1E, 2027-01-01 (same container; software emulation, no KVM)
 

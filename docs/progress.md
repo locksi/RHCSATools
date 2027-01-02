@@ -19,7 +19,7 @@ mastery); 111 skills (86 official); 241 graded scenario types; 12 Academy module
 | 2G | Partially implemented | Network mounts against a second machine; new storage diagrams |
 | 2H | Partially implemented | Second and third lab machine with an isolated network; topology and SELinux diagrams |
 | 2I | Implemented, tested on emulated guests | Time service against a second machine |
-| 2J | Implemented, awaiting fuller integration testing | A full exam sat in the browser on a real host |
+| 2J | Implemented; reference solutions verified on emulated guests | A full exam sat in the browser on a real host |
 | UI/UX | Partially implemented | Side-by-side graphical comparisons; use of empty workspace space |
 
 Next, in order: second lab machine (`Exercise.others` and the two-server template exist, no exercise uses
