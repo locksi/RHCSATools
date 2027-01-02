@@ -258,6 +258,22 @@ sudo ./deploy/install-labd.sh
 Reinstall requirements, then run `migrate`, `import_curriculum` and `collectstatic` as in "Application"
 above, start both services and run the preflight.
 
+## Upgrading to Milestone 2
+
+Back up the database and note the commit, as for 1E. Then stop the services, end running labs, pull,
+reinstall requirements, run `migrate` (`academy`, and `exercises 0006` and `0007`), `import_curriculum` and
+`collectstatic`, and run `sudo ./deploy/install-labd.sh`.
+
+**Build and register a new base image** with `tools/prepare_image.py` (see [base images](base-images.md)):
+the new exercises need the extra packages and the offline package and Flatpak repositories. Labs made from
+the old image cannot run them.
+
+The background worker is what ends a practice exam whose time has run out, so it must be running.
+Under development settings (no worker) an expired exam is submitted when its page or clock is next requested.
+
+Expected checks on the Fedora host: `sudo ./tools/virtualization_test.sh` passes; then one exercise from each
+area and one short practice exam, graded in the browser. None of this has been run on Fedora or KVM.
+
 ## Rolling back
 
 Put the code and the database back together; an older application must not run against the newer schema.

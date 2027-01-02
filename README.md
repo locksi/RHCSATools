@@ -2,8 +2,9 @@
 
 A self-hosted application that plans, delivers, grades and schedules RHCSA (EX200) practice.
 
-**Current state: Milestone 2 in progress.** Practise permissions and LVM problems in a browser terminal on a
-disposable VM, then submit: the resulting system state is graded, with a reboot where the work must
+**Current state: Milestone 2 in progress, not complete.** Study lessons in the Academy, practise 241 graded
+scenarios across the exam's domains in a browser terminal on a disposable VM, or sit a timed practice exam,
+then submit: the resulting system state is graded, with a reboot where the work must
 persist, and recorded as evidence, mistakes and reviews. See [grading](docs/grading.md) for what that
 evidence can and cannot prove. It has run on real AlmaLinux guests only under software emulation; KVM and
 Fedora validation is outstanding. Without a lab host, labs are simulated, labelled so, have no terminal and
@@ -60,6 +61,7 @@ Everything else in these documents is a design proposal.
 | [Grading](docs/grading.md) | Methodology, evidence, trust boundaries |
 | [Testing](docs/testing-report.md) | How to test, results, integration package |
 | [Progress](docs/progress.md) | Status by area, next milestone, decisions |
+| [Inventory](docs/inventory.md) | Exercises, lessons and commands |
 | [Curriculum coverage](docs/curriculum-coverage.md) | Official objectives, skills, prerequisites |
 | [Exercise coverage and mastery reachability](docs/coverage.md) | Generated report |
 | [Learning design](docs/learning-design.md) | Methodology, algorithms, metrics |

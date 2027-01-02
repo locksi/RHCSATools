@@ -28,7 +28,7 @@ Approved 2026-12-29; sequence revised the same day with the 1B instructions.
 | 1D Automated grading | Fact collection, checks, reboot verification, evidence, mistakes, reviews | Approved |
 | 1E Adaptive learning and visualization | 33 scenarios, planner, spaced review, confidence, LVM and permission visualizers, preflight | Approved |
 | 2 Academy, curriculum and laboratory | Lessons, command reference, exercises for every domain, several machines, visualizers, diagnostic, first mock exam | In progress, see [progress](progress.md) |
-| 3 | Proposed at the end of Milestone 2 | Not started |
+| 3 (proposed) | Second lab machine (SSH, NFS, routing, firewall, time from another host); boot-console exercises; diagrams for boot, services, network and SELinux; more lessons; full-exam runs on the real host | Awaiting approval |
 
 Milestone 2 absorbs what earlier plans listed as milestones 2 to 7.
 

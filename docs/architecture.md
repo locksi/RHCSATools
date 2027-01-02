@@ -1,5 +1,15 @@
 # Architecture
 
+## Added in Milestone 2
+
+- `apps/academy`: lessons and the command reference from `academy/*.yaml`. Reading and drills create no evidence.
+- `apps/exercises/families`: twelve families. A family describes setup and checks as data; labd validates the
+  setup (`labd/guest.py`) and the guest collector answers a fixed set of read-only queries (`labd/collector.py`).
+- `apps/exercises/exam.py`, `exams.py`, `study_plan.py`: a practice exam is a composite exercise built from a
+  seed and graded by the ordinary pipeline. The deadline is held by the server; the lab worker submits expired
+  exams; middleware closes lessons, notes and the journal while one runs.
+- `apps/exercises/overview.py`: tables of observed accounts, services, network, SELinux and package state.
+
 ## Added in Milestone 1E: adaptive learning and visualizers
 
 - **Planner, analytics, coverage and recall are computed on request** from evidence, reviews, mistakes and

@@ -70,6 +70,14 @@ with the learner's web session has the learner's terminals; output is in labd's 
 idle ones (terminal input and activity in the workspace count as use), and destroys tagged objects
 that no lab owns. Cleanup acts only on objects carrying this instance's metadata.
 
+## Milestone 2 additions
+
+- New setup verbs and queries are fixed, argument-checked forms; no free command text passes from Django to labd.
+- Learner scripts are run for grading inside the guest only, as `nobody`, with a time limit.
+- SSH, NFS and autofs exercises talk to the same guest over loopback; no new network paths leave a lab.
+- Command reference examples can be typed into a terminal, never submitted: control characters are removed.
+- Exam restrictions are enforced by the server, but cannot stop a learner using other devices or notes.
+
 # Milestone 0 design, for topics not built yet
 
 Parts below are the Milestone 0 proposal. Where they differ from the section above (utility VM, host

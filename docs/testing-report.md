@@ -57,6 +57,32 @@ Without an installed labd (as root, throwaway service):
 RHCSA_VIRT_TESTS=1 RHCSA_VIRT_IMAGE_FILE=/path/to/image.qcow2 .venv/bin/python -m pytest tests/virtualization -s
 ```
 
+## Results for Milestone 2 so far, 2027-01-02 (same container; software emulation, no KVM)
+
+| Run | Result |
+|---|---|
+| Unit, integration and tools (SQLite) | 1111 passed, 4 skipped |
+| Simulated workflows | 124 passed |
+| Browser (Chromium) | 21 passed |
+| Unit, integration and simulated on PostgreSQL 16 | 1230 passed (before the later session-planning and view changes) |
+| Ruff; missing migrations; curriculum audit | clean |
+
+**Real guests** (AlmaLinux 10.3, QEMU TCG): each scenario added in Milestone 2 was prepared on a guest,
+then judged untouched, after the reference solution (with a restart where required) and after a partial
+solution. Their evidence is recorded in `tests/fixtures/facts/` and replayed by the unit tests. The earlier
+permissions and LVM scenarios were not run again for Milestone 2. Practice exams were checked the same way
+for a few seeds only. This used a development runner that starts guests directly, not libvirt and labd.
+
+Faults found this way and fixed: marks for conditions already true at the start; a file system label read
+from a stale cache; autofs mounts of the same machine not recognised; an exam task that a restart made
+impossible; a directory whose own SELinux default contradicted the task.
+
+Test changes: the screenshot and visual-tab tests use the renamed buttons; the planned-page test uses the
+Challenges page (the Mock Exams placeholder is gone); the mastery audit test lists the skills that wait for a
+second host or a boot-console exercise.
+
+**Not run:** Fedora, KVM, host SELinux, Nginx, RHEL 10, the libvirt integration test for Milestone 2.
+
 ## Results for 1E, 2027-01-01 (same container; software emulation, no KVM)
 
 | Run | Result |
