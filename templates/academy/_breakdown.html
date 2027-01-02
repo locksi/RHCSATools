@@ -1,0 +1,5 @@
+{% load academy %}
+<div class="breakdown" data-breakdown>
+  <p class="command-line" role="group" aria-label="The command, part by part">{% for text, number in breakdown|tokens %}{% if number %}<a class="token" href="#{{ prefix }}-{{ number }}" data-part="{{ number }}">{{ text }}</a>{% else %}{{ text }}{% endif %}{% endfor %}</p>
+  <dl class="parts">{% for token, meaning, change in breakdown.parts %}<div id="{{ prefix }}-{{ forloop.counter }}" data-part="{{ forloop.counter }}"><dt><code>{{ token }}</code></dt><dd>{{ meaning|inline }}<span class="change">{{ change|inline }}</span></dd></div>{% endfor %}</dl>
+</div>

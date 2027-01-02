@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load ui static academy %}
+{% block title %}Command practice{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/academy.css' %}">{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'academy:commands' %}">Command library</a>{% icon "chevron-right" %}<span>Practice</span></nav>
+<div class="page-head"><div><h1>Command practice</h1><p>Your answer is compared as text. Nothing is run, and nothing here counts as evidence.</p></div></div>
+<form class="filters three" method="get"><div><label for="kind">Kind of question</label><select id="kind" name="kind"><option value="">Mixed</option>{% for key, text in kinds %}<option value="{{ key }}"{% if key == kind %} selected{% endif %}>{{ text }}</option>{% endfor %}</select></div>
+  <div><label for="topic">Topic</label><select id="topic" name="topic"><option value="">All topics</option>{% for t in topics %}<option{% if t == topic %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+  <div><button class="btn" type="submit">Apply</button></div></form>
+{% if not drill %}<div class="empty"><strong>No question of this kind for this topic</strong><span>Choose another topic.</span></div>
+{% else %}<section class="card" aria-labelledby="question"><p class="muted small">{{ label }}</p><h2 id="question">{{ drill.ask|inline }}</h2>
+  {% if drill.shown %}<pre class="screen" tabindex="0" aria-label="Given">{{ drill.shown }}</pre>{% endif %}
+  {% if answered %}
+  <p class="grading-note" role="status">{% if correct %}{% icon "circle-check" %}Correct.{% else %}{% icon "circle-x" %}Not quite.{% endif %}</p>
+  <dl class="pairs"><dt>Your answer</dt><dd><code>{{ shown|default:"(nothing)" }}</code></dd><dt>Answer</dt><dd><code>{{ model }}</code>{% for other in others %} or <code>{{ other }}</code>{% endfor %}</dd></dl>
+  <p>{{ drill.why|inline }}</p>
+  <div class="actions"><a class="btn btn-primary" href="{{ again }}">Next question{% icon "arrow-right" %}</a><a class="btn" href="{% url 'academy:command' command.name %}">Open {{ command.name }}</a></div>
+  {% else %}<form class="stack-form" method="post">{% csrf_token %}<input type="hidden" name="drill" value="{{ drill.key }}">
+    {% if drill.options %}<fieldset class="options"><legend class="sr-only">Choose one</legend>{% for option in drill.options %}<label><input type="radio" name="answer" value="{{ forloop.counter0 }}" required> <span>{{ option|inline }}</span></label>{% endfor %}</fieldset>
+    {% else %}<label for="answer">Your command</label><input class="mono" id="answer" name="answer" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus>{% endif %}
+    <button class="btn btn-primary" type="submit">Check</button></form>{% endif %}
+</section>{% endif %}
+{% endblock %}

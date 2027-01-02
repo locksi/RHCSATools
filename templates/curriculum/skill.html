@@ -21,10 +21,11 @@
     <ul class="rows">{% for gate, met in gates %}<li>{% if met %}{% icon "circle-check" %}{% else %}{% icon "circle-dashed" %}{% endif %}<span class="grow">{{ gate }}</span><span class="badge{% if met %} badge-ok{% endif %}">{{ met|yesno:"Met,Not met" }}</span></li>{% endfor %}</ul>
     <p class="small muted">{% if coverage|length >= 3 %}{{ coverage|length }} distinct scenario types grade this skill.{% elif coverage %}Only {{ coverage|length }} scenario type{{ coverage|length|pluralize }} grade this skill, so mastery cannot be reached yet.{% else %}No graded exercise for this skill yet: mastery cannot be reached.{% endif %} <a href="{% url 'analytics:coverage' %}">Coverage report</a></p>
   </section>
-  <section class="card span-6"><h2>{% icon "square-terminal" %}Practise it</h2>
-    <p>Start a disposable machine and experiment. Free practice is not graded or recorded.</p>
-    <div class="actions"><form method="post" action="{% url 'labs:create' %}">{% csrf_token %}<input type="hidden" name="profile" value="{{ lab_template }}"><input type="hidden" name="start" value="1"><button class="btn btn-primary">{% icon "play" %}Free practice lab</button></form></div>
-    <p class="small">Graded practice lives under <a href="{% url 'exercises:catalogue' %}">Exercises</a>, for permissions and LVM so far. Lessons and the diagnostic are not available yet.</p>
+  <section class="card span-6"><h2>{% icon "graduation-cap" %}Learn and practise it</h2>
+    {% if lessons %}<ul class="rows">{% for x in lessons %}<li><span class="tag">{{ x.number }}</span><a class="grow" href="{% url 'academy:lesson' x.id %}">{{ x.title }}</a><span class="muted small">{{ x.minutes }} min</span></li>{% endfor %}</ul>
+    {% else %}<p class="muted">No lesson teaches this skill yet.</p>{% endif %}
+    <div class="actions"><a class="btn btn-primary" href="{% url 'exercises:catalogue' %}?skill={{ skill.slug }}">{% icon "target" %}Graded exercises</a><form method="post" action="{% url 'labs:create' %}">{% csrf_token %}<input type="hidden" name="profile" value="{{ lab_template }}"><input type="hidden" name="start" value="1"><button class="btn">{% icon "play" %}Free practice lab</button></form></div>
+    <p class="muted small">Only graded exercises count. Free practice is not graded or recorded.</p>
   </section>
   <section class="card span-12"><h2>{% icon "book-open" %}My notes</h2>{% include "partials/note.html" with kind="skill" key=skill.slug text=note.text %}</section>
 </div>

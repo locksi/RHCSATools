@@ -1,0 +1,18 @@
+{% load ui academy %}{% if found %}
+<section class="card"><h2>{% icon "graduation-cap" %}Lessons</h2>
+  <ul class="rows">{% for x in found.lessons %}<li><span class="tag">{{ x.number }}</span><a class="grow" href="{% url 'academy:lesson' x.id %}">{{ x.title }}</a><span class="muted small">{{ x.module_title }}</span></li>{% empty %}<li class="muted">No lesson mentions all of these words.</li>{% endfor %}</ul></section>
+<section class="card"><h2>{% icon "square-terminal" %}Commands</h2>
+  <ul class="rows">{% for x in found.commands %}<li><a class="mono" href="{% url 'academy:command' x.name %}">{{ x.name }}</a><span class="grow">{{ x.summary }}</span></li>{% empty %}<li class="muted">No command matches.</li>{% endfor %}</ul></section>
+{% else %}
+{% if bookmarks %}<section class="card"><h2>{% icon "bookmark" %}Bookmarks</h2><div class="chips">{% for x in bookmarks %}<a class="chip" href="{% url 'academy:lesson' x.id %}">{{ x.number }} {{ x.title }}</a>{% endfor %}</div></section>{% endif %}
+{% for module in modules %}
+<details class="card module" {% if not module.completed == module.rows|length %}{% if module.id == resume.module or module.id == suggested.module or module.number == 1 %}open{% endif %}{% endif %}>
+  <summary><h2>{{ module.number }}. {{ module.title }}</h2><span class="badge">{{ module.completed }} of {{ module.rows|length }} completed</span><span class="badge">{% icon "clock" %}{{ module.minutes }} min</span></summary>
+  <p class="muted">{{ module.summary }}</p>
+  <ol class="rows">{% for x in module.rows %}<li>{% if x.completed %}{% icon "circle-check" %}{% elif x.opened %}{% icon "circle-dashed" %}{% else %}{% icon "book-open" %}{% endif %}
+    <div class="grow"><a href="{% url 'academy:lesson' x.id %}">{{ x.number }} {{ x.title }}</a><div class="muted small">{{ x.goals.0|inline }}</div></div>
+    {% if x.bookmarked %}<span class="badge">{% icon "bookmark" %}Saved</span>{% endif %}
+    <span class="badge{% if x.practised %} badge-ok{% endif %}" title="Graded passes of this lesson's three exercises">{{ x.practised }}/{{ x.practice_total }} practised</span>
+    <span class="muted small">{{ x.minutes }} min</span></li>{% endfor %}</ol>
+</details>
+{% endfor %}{% endif %}

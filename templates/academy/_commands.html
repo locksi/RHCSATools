@@ -1,0 +1,3 @@
+{% load ui %}<section class="card"><p class="muted small">{{ found|length }} command{{ found|length|pluralize }} shown</p>
+  {% if found %}<ul class="rows command-list">{% for c in found %}<li><a class="mono command-name" href="{% url 'academy:command' c.name %}">{{ c.name }}</a><span class="grow">{{ c.summary }}</span>{% if c.marked %}<span class="badge">{% icon "bookmark" %}Saved</span>{% endif %}{% if c.danger == "destructive" %}<span class="badge badge-bad">{% icon "triangle-alert" %}Can destroy data</span>{% endif %}<span class="muted small">{{ c.topic }}</span></li>{% endfor %}</ul>
+  {% else %}<div class="empty"><strong>No command matches</strong><span>Try one word, such as “disk” or “user”.</span></div>{% endif %}</section>

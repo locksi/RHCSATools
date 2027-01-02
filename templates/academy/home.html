@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load ui static %}
+{% block title %}Academy{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/academy.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Academy</h1>
+  <p>A course from your first command to running a server, in the order that works best. Jump anywhere: nothing is locked. Lessons teach; only graded work on a machine shows that you can do it.</p></div>
+  <a class="btn" href="{% url 'academy:commands' %}">{% icon "book-open" %}Command library</a></div>
+{% if resume or suggested %}{% with item=resume|default:suggested %}
+<section class="card hero" aria-labelledby="resume-h">
+  <div><p class="muted small">{% if resume %}Resume learning{% else %}Recommended next{% endif %} · {{ item.module_title }}</p><h2 id="resume-h">{{ item.number }} {{ item.title }}</h2>
+    <p class="facts"><span>{% icon "clock" %}{{ item.minutes }} min</span><span>{% icon "graduation-cap" %}{{ completed }} of {{ total }} lessons completed</span><span>{% icon "target" %}{{ practised }} with graded practice</span></p></div>
+  <a class="btn btn-primary btn-hero" href="{% url 'academy:lesson' item.id %}{% if item.position %}#{{ item.position }}{% endif %}">{% icon "play" %}{% if resume %}Resume{% else %}Start{% endif %}</a>
+</section>
+{% endwith %}{% endif %}
+<form class="filters" method="get" role="search" hx-get="{% url 'academy:home' %}" hx-target="#results" hx-trigger="input changed delay:250ms from:#q, submit" hx-push-url="true" hx-indicator="#loading">
+  <div><label for="q">Search lessons and commands</label><input id="q" type="search" name="q" value="{{ query }}" placeholder="for example: fstab, journal, set a static address"></div>
+  <div><noscript><button class="btn" type="submit">Search</button></noscript><span id="loading" class="htmx-indicator">{% icon "loader-circle" "spin" %}Searching…</span></div>
+</form>
+<div id="results" class="content-stack" aria-live="polite">{% include "academy/_results.html" %}</div>
+{% endblock %}

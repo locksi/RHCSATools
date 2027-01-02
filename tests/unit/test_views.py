@@ -26,6 +26,8 @@ SAMPLE_ARGS = {
     "exercises:help": [1, "hint"], "exercises:visual": [1], "exercises:observe": [1], "exercises:control": [1, "reset"],
     "grading:submit": [1], "grading:cancel": [1], "grading:recover": [1],
     "grading:explain": [1, 1], "grading:cause": [1],
+    "academy:lesson": ["swap-space"], "academy:update": ["swap-space"],
+    "academy:command": ["ls"], "academy:mark": ["ls"],
 }
 
 

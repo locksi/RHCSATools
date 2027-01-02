@@ -72,6 +72,22 @@ CARDS = (
 )
 
 
+def deck(user) -> tuple:
+    """The fixed questions, and those of every lesson the learner has opened: nobody is asked about
+    something the course has not introduced to them yet."""
+    from apps.academy import content  # the course refers to exercises, so it is loaded late
+    from apps.academy.models import LessonProgress
+
+    opened = set(LessonProgress.objects.filter(user=user).values_list("lesson", flat=True))
+    return CARDS + tuple(c for c in content.recall_cards() if c[0].rpartition(":")[0] in opened)
+
+
+def known(key) -> bool:
+    from apps.academy import content
+
+    return any(key == card[0] for card in (*CARDS, *content.recall_cards()))
+
+
 def pick(user, skills=(), limit=5) -> list[dict]:
     """Mixed topics: due skills first, then what was answered longest ago or never."""
     seen: dict = {}
@@ -85,7 +101,7 @@ def pick(user, skills=(), limit=5) -> list[dict]:
         recently = when is not None and (now - when).days < (1 if rating < 3 else 7)
         return (recently, not set(card_skills) & set(skills), when.timestamp() if when else 0, key)
 
-    waiting = sorted((card for card in CARDS if not rank(card)[0]), key=rank)
+    waiting = sorted((card for card in deck(user) if not rank(card)[0]), key=rank)
     # Take the kinds in turn, so that a short list is still mixed practice.
     turn: dict = {}
     order = {}

@@ -1,0 +1,452 @@
+id: permissions
+title: Permissions
+summary: Who may read, change or run what, and how to give exactly the access someone needs.
+lessons:
+  - id: reading-permissions
+    title: Reading permissions
+    minutes: 20
+    skills: [perms.read]
+    requires: []
+    goals:
+      - Read the owner, group and mode in `ls -l` output
+      - Translate between `rw-r-----` and `640`
+      - Say which of the three classes applies to a given user
+    explain: |
+      Every file has one owner, one group, and a list of nine yes-or-no answers called its **mode**. The nine answers come in three sets of three: one set for the owner, one for members of the group, and one for everybody else.
+
+      Each set answers the same three questions. May this person read it (`r`)? Change it (`w`)? Run it (`x`)? A dash means no. So `rw-r-----` says: the owner may read and change, the group may only read, and others get nothing.
+
+      Linux picks **one** set and ignores the other two. It asks: are you the owner? Then the owner's set decides. If not, are you in the group? Then the group's set decides. Only otherwise does the last set apply.
+
+      Numbers are a shorter way to write the same thing. Read counts 4, write 2, run 1. Add them up for each set: `rw-` is 6, `r--` is 4, `---` is 0, so `rw-r-----` is 640.
+    why: |
+      Most access problems on a server are solved by reading this one line of output correctly. Guessing leads to `chmod 777`, which gives the file to everyone.
+    scene: |
+      A colleague says the web server cannot read a new certificate. You run `ls -l`, see `-rw------- 1 root root`, and know at once that only root can read it, before touching anything.
+    visual:
+      kind: mode
+      title: Turn each permission on and off
+      mode: "640"
+      name: report.txt
+    commands: [ls, stat, id]
+    files: []
+    syntax:
+      command: "ls -ld /srv/reports"
+      parts:
+        - ["ls", "Lists files.", "Without options it prints names only."]
+        - ["-l", "Long format: type, mode, links, owner, group, size, date, name.", "Without it you do not see the mode at all."]
+        - ["d", "Describe the directory itself.", "Without `-d` you see the files inside it instead, a common reason for reading the wrong line."]
+        - ["/srv/reports", "What to describe.", "Without it you get the current directory."]
+    examples:
+      - say: Look at a file.
+        run: "$ ls -l /etc/shadow /etc/hostname"
+        output: |-
+          -rw-r--r--. 1 root root   18 Jan  1 23:28 /etc/hostname
+          ----------. 1 root root 1120 Jan  1 23:28 /etc/shadow
+        read: The first character is the type, `-` for a file. Then come owner, group and other. Nobody has any permission on `/etc/shadow`, and root can still read it because these checks do not apply to root.
+      - say: Get the number directly.
+        run: "$ stat -c '%a %A %U:%G %n' /etc/hostname"
+        output: "644 -rw-r--r-- root:root /etc/hostname"
+        read: "`%a` is the octal mode and `%A` the letters, so you can check your own translation."
+      - say: Find out which class you are in.
+        run: "$ id"
+        output: "uid=1001(student) gid=1001(student) groups=1001(student),10(wheel) context=unconfined_u:unconfined_r:unconfined_t:s0"
+        read: You are the user `student`. For a file owned by someone else and group `wheel`, the group set applies to you.
+    mistakes:
+      - ["Adding the sets together", "Only one set applies. With mode `0460` the owner cannot write, even if the owner is also in the group that can."]
+      - ["Reading the directory's contents instead of the directory", "Use `ls -ld` when the question is about the directory."]
+      - ["Thinking `w` on a file allows deleting it", "Deleting changes the directory that holds the name. That is decided by the directory's permissions."]
+    trouble:
+      - ["A dot or plus follows the mode", "A dot means the file has an SELinux label, which is normal. A plus means there is also an access control list: look at it with `getfacl`."]
+      - ["The mode allows it but access is denied", "Check the class you are really in with `id`, then every directory on the way with `namei -l`."]
+    verify:
+      - ["stat -c %a FILE", "The mode as a number."]
+      - ["sudo -u USER test -r FILE && echo yes", "Asks the kernel whether that user can read it."]
+    undo:
+      - ["Nothing to undo", "Looking changes nothing. Note the mode before you change it in the next lesson: `stat -c '%a %n' FILE`."]
+    docs:
+      - ["ls(1)", "Search for `-l` and `-d`."]
+      - ["chmod(1)", "The first section explains the letters and the numbers."]
+    recall:
+      - ["Write `rwxr-x---` as a number.", "750: 4+2+1, 4+1, 0."]
+      - ["A file is `-r--rw----`, owned by you, and your group owns it. Can you write to it?", "No. You are the owner, so only the owner's set counts."]
+      - ["Which option shows a directory's own permissions?", "`ls -ld`."]
+    explain_it: A colleague sees `-rw-rw---- 1 anna web` and asks who can do what, and why `bob`, who is in `web`, can change the file. Explain it to them.
+    points:
+      - Exactly one of owner, group and other applies to a person
+      - bob is not anna but is in `web`, so the middle set decides
+      - Everyone else gets nothing
+    practice: {guided: permissions/build, solo: permissions/tighten, transfer: permissions/publish}
+    advanced: |
+      The mode really has twelve bits. The three extra ones form a fourth, leading digit: setuid (4), setgid (2) and sticky (1). In `ls` output they replace an `x`: `rws`, `r-s` and `rwt`. A capital `S` or `T` means the special bit is set but the `x` beneath it is not, which is usually a mistake.
+
+      Root skips read and write checks because of a capability named `CAP_DAC_OVERRIDE`. For running a file, even root needs at least one `x` bit somewhere.
+
+  - id: changing-permissions
+    title: Changing permissions and ownership
+    minutes: 25
+    skills: [perms.change]
+    requires: [reading-permissions]
+    goals:
+      - Change a mode with letters and with numbers
+      - Change owner and group, for one file or a whole tree
+      - Choose the smallest change that does the job
+    explain: |
+      `chmod` changes the mode. You can name the change or the result.
+
+      With letters you say **who**, **how** and **what**: `g+w` adds write for the group, `o-rwx` removes everything from others, `u=rw` sets the owner to exactly read and write. The rest stays as it was.
+
+      With numbers you state the whole result at once: `chmod 640 file`. Use numbers when you know the complete answer, and letters when you want to change one thing only.
+
+      `chown` changes who the file belongs to. `chown anna file` changes the owner, `chown anna:web file` owner and group, `chown :web file` only the group. Only root can give files away, so you will normally use `sudo`.
+    why: |
+      The right owner and group make the mode simple. If you find yourself opening a file to "other", the group is usually wrong.
+    scene: |
+      Files copied by an administrator belong to root. The application runs as the user `shop` and fails to write its log. The fix is `chown shop:shop` on its directory, not `chmod 777`.
+    visual:
+      kind: mode
+      title: Build the mode you want, then read the command
+      mode: "664"
+      name: plan.txt
+    commands: [chmod, chown, ls, stat]
+    files: []
+    syntax:
+      command: "sudo chown -R anna:web /srv/site"
+      parts:
+        - ["sudo", "Run as root.", "Without it you get `Operation not permitted`, because giving files away is reserved for root."]
+        - ["chown", "Change owner and group.", "`chmod` would change the mode instead."]
+        - ["-R", "Recursive: this directory and everything below it.", "Without it only the directory itself changes."]
+        - ["anna:web", "New owner, colon, new group.", "`anna` alone keeps the group. `:web` alone keeps the owner."]
+        - ["/srv/site", "Where to start.", "Check this twice with `-R`: a wrong path changes thousands of files, and there is no undo."]
+    examples:
+      - say: Let the group change a file, and nothing else.
+        run: |-
+          $ stat -c '%a %n' plan.txt
+          644 plan.txt
+          $ chmod g+w plan.txt
+          $ stat -c '%a %n' plan.txt
+        output: "664 plan.txt"
+        read: Only the middle digit changed. `chmod` prints nothing when it works.
+      - say: Give a directory tree to its new owner.
+        run: |-
+          $ sudo chown -R pat:web /srv/site
+          $ ls -l /srv/site
+        output: |-
+          total 4
+          drwxr-x---. 2 pat web 6 Jan  2 05:17 images
+          -rw-r-----. 1 pat web 6 Jan  2 05:17 index.html
+        read: Both the file and the directory below changed owner. The modes did not.
+      - say: Open directories but not files, in one command.
+        run: |-
+          $ chmod -R u=rwX,g=rX,o= docs
+          $ stat -c '%A %n' docs docs/intro.txt
+        output: |-
+          drwxr-x--- docs
+          -rw-r----- docs/intro.txt
+        read: Capital `X` means run permission only for directories, and for files that already had it.
+    mistakes:
+      - ["`chmod -R 755` on a tree of documents", "Every text file becomes runnable. Use `X`, or treat directories and files separately."]
+      - ["`chmod 64 file`", "Leading digits are missing, so this means `064`: nothing for the owner."]
+      - ["`chown anna.web`", "The separator is a colon. A dot can be part of a user name."]
+    trouble:
+      - ["`Operation not permitted`", "Only the owner or root can change a mode, and only root an owner."]
+      - ["`invalid user`", "The account does not exist. Check with `id NAME`."]
+      - ["The mode is right but the person still cannot open it", "Look at the directories above with `namei -l PATH`."]
+    verify:
+      - ["ls -ld PATH", "Owner, group and mode after the change."]
+      - ["find DIR ! -user anna", "Prints anything in the tree that does not belong to anna yet."]
+    undo:
+      - ["Before a recursive change", "Record what is there: `getfacl -R DIR > before.acl`. `setfacl --restore=before.acl` puts owners and modes back."]
+      - ["Files of a package", "`rpm --setperms PACKAGE` and `rpm --setugids PACKAGE` restore what the package shipped."]
+    docs:
+      - ["chmod(1)", "Look for `X` and for the meaning of a missing digit."]
+      - ["chown(1)", "The examples at the end show every form of `owner:group`."]
+    recall:
+      - ["Remove all access for others from `notes.txt` without touching the rest.", "`chmod o= notes.txt` or `chmod o-rwx notes.txt`."]
+      - ["Change only the group of a file to `web`, with `chown`.", "`sudo chown :web FILE`, the same as `chgrp web FILE`."]
+      - ["What does a capital `X` do?", "It gives run permission to directories and to files that already have it."]
+    explain_it: Explain when you would use letters with `chmod` and when numbers.
+    points:
+      - Letters change one thing and leave the rest
+      - Numbers set the complete result
+      - For trees, `X` treats directories and files differently
+    practice: {guided: permissions/handover, solo: permissions/script, transfer: permissions/wrong-owner}
+    advanced: |
+      `chown` clears setuid and setgid on regular files when it changes the owner or group, so set special bits after changing ownership.
+
+      `--reference=OTHER` copies the mode (`chmod`) or the owner and group (`chown`) from another file, useful when one file in a set is right and another is not. `install -o anna -g web -m 640 SRC DEST` copies a file and sets all three in one step.
+
+  - id: directory-permissions
+    title: Directories and the path to a file
+    minutes: 25
+    skills: [perms.directory, perms.diagnose]
+    requires: [changing-permissions]
+    goals:
+      - Say what `r`, `w` and `x` allow on a directory
+      - Check every step of a path when access is denied
+      - Fix the one step that blocks, and nothing else
+    explain: |
+      On a directory the three letters mean something different, because a directory is only a list of names.
+
+      - `r` lets you **list** the names.
+      - `w` lets you **add, rename and remove** names. It only works together with `x`.
+      - `x` lets you **pass through** to what is inside.
+
+      To open `/srv/team/plan.txt` the kernel walks the path: `/`, then `srv`, then `team`, then the file. You need `x` on every directory and the right permission on the file. One missing `x` anywhere gives "Permission denied", even if the file itself is wide open.
+    why: |
+      This explains most "but the file is readable" reports. It also explains a surprise: someone who can write to a directory can delete files in it that they cannot even read.
+    scene: |
+      A report says `/srv/app/conf/site.conf` cannot be read, and its mode is 644. `namei -l` shows that `/srv/app` is `drwx------ root root`. That directory is the problem, not the file.
+    visual:
+      kind: mode
+      title: The same bits on a directory
+      mode: "750"
+      name: team/
+      directory: true
+    commands: [namei, ls, chmod, id]
+    files: []
+    syntax:
+      command: "namei -l /srv/team/plan.txt"
+      parts:
+        - ["namei", "Follows a path one component at a time.", "`ls -l` shows only the last component."]
+        - ["-l", "Print type, mode, owner and group of each step.", "Without it you see only the type of each step."]
+        - ["/srv/team/plan.txt", "The full path to follow.", "Use an absolute path, or the directories above are not shown."]
+    examples:
+      - say: Follow the path.
+        run: "$ sudo namei -l /srv/team/plan.txt"
+        output: |-
+          f: /srv/team/plan.txt
+          dr-xr-xr-x root root  /
+          drwxr-xr-x root root  srv
+          drwxr-x--- root staff team
+          -rw-r--r-- root root  plan.txt
+        read: Everybody can pass `/` and `srv`. Only root and members of `staff` can pass `team`, so the open mode of the file helps nobody else.
+      - say: Ask for a specific user.
+        run: |-
+          $ sudo -u kim cat /srv/team/plan.txt
+        output: "cat: /srv/team/plan.txt: Permission denied"
+        read: kim is not in `staff`. Either kim joins the group, or the directory gets another group. Opening it to "other" would let in everybody.
+      - say: List without passing, pass without listing.
+        run: |-
+          $ sudo chmod 711 /srv/team
+          $ sudo -u kim ls /srv/team
+          ls: cannot open directory '/srv/team': Permission denied
+          $ sudo -u kim cat /srv/team/plan.txt
+        output: "Plans for January."
+        read: With only `x`, kim can open a file whose name is known, but cannot see which names exist.
+    mistakes:
+      - ["Changing the file when a directory blocks", "The file ends up too open and access still fails. Run `namei -l` first."]
+      - ["Giving `r` without `x` on a directory", "Names can be listed, but nothing inside can be opened or examined."]
+      - ["`chmod -R` to fix one blocked step", "Change the single directory that blocks."]
+    trouble:
+      - ["Permission denied", "`id USER` for the groups, `namei -l PATH` for each step, `getfacl` if there is a plus sign, and then SELinux with `ls -Z`."]
+      - ["A new group membership has no effect", "Groups are read at login. The user has to log in again. `id USER` shows the files, `id` inside the session shows what is active."]
+      - ["Someone deleted a file they could not write to", "They had `w` and `x` on the directory. The sticky bit prevents it, see the lesson on shared directories."]
+    verify:
+      - ["sudo -u USER test -r PATH && echo yes", "The kernel's own answer for that user."]
+      - ["sudo namei -l PATH", "No step without `x` for the class that matters."]
+    undo:
+      - ["You opened a directory too far", "`chmod o= DIR` removes access for others again. Nothing inside was changed."]
+    docs:
+      - ["path_resolution(7)", "How the kernel walks a path, and where it checks permissions."]
+      - ["namei(1)", "Options to show owners and modes."]
+    recall:
+      - ["What does `x` on a directory allow?", "To pass through it to something whose name you know."]
+      - ["Which permissions does deleting a file need?", "`w` and `x` on the directory that holds it. The file's own mode does not matter."]
+      - ["Which command shows every directory on the way with its mode?", "`namei -l PATH`."]
+    explain_it: A file has mode 666, and a user still gets "Permission denied". Explain how that can happen and how you would find the cause.
+    points:
+      - The kernel checks `x` on each directory of the path before it looks at the file
+      - "`namei -l` shows each step"
+      - Fix the blocking step for the right group, not for everyone
+    practice: {guided: permissions/team-file, solo: permissions/blocked-parent, transfer: permissions/missing-member}
+    advanced: |
+      Path resolution follows symbolic links, and the permissions of the link's own target path count, not those of the link (always shown as `lrwxrwxrwx`).
+
+      `access(2)` style tests such as `test -r` take ACLs and read-only mounts into account but answer for the moment of the call. SELinux decisions are made when the file is really opened, so `test -r` can say yes and the open can still fail.
+
+  - id: shared-directories
+    title: Directories a team can share
+    minutes: 25
+    skills: [perms.special]
+    requires: [directory-permissions]
+    goals:
+      - Make new files belong to the team's group automatically
+      - Stop members from deleting each other's files
+      - Recognise `s` and `t` in a mode
+    explain: |
+      When anna creates a file, it belongs to anna and to anna's own primary group. In a shared directory that is a nuisance: her colleagues are not in that group.
+
+      The **setgid** bit on a directory changes the rule. New files and directories inside take the group of the directory instead. New subdirectories also take the bit, so it works all the way down. Set it with `chmod g+s DIR`, or with a leading 2: `chmod 2770 DIR`.
+
+      The **sticky** bit solves a second problem. Anyone who can write to a directory can delete any name in it. With the sticky bit, only the file's owner (or root, or the directory's owner) may delete or rename it. `/tmp` works this way. Set it with `chmod +t DIR` or a leading 1. Both together are 3: `chmod 3770 DIR`.
+    why: |
+      Without setgid, shared directories fill with files that colleagues cannot open, and someone ends up running `chown` by hand every week.
+    scene: |
+      The finance team wants one folder where everybody can add reports and nobody can remove someone else's. That is group `finance`, mode 3770.
+    visual:
+      kind: flow
+      title: What happens when anna creates a file in the team's directory
+      steps:
+        - ["anna runs touch", "She is in the groups `anna` (primary) and `finance`."]
+        - ["May she?", "The directory belongs to group `finance` with `rwx` for the group. Yes."]
+        - ["Which group?", "Without setgid: `anna`. With setgid: the directory's group, `finance`."]
+        - ["Which mode?", "Programs ask for 666 and her umask takes bits away. setgid does not decide this."]
+        - ["Who may delete it?", "Anyone in `finance`. With the sticky bit only anna, the directory's owner and root."]
+    commands: [chmod, chown, stat, ls]
+    files: []
+    syntax:
+      command: "chmod 2770 /srv/finance"
+      parts:
+        - ["chmod", "Change the mode.", "Run it after `chown`: changing the group of a file can clear special bits."]
+        - ["2", "The special digit: setuid 4, setgid 2, sticky 1.", "Leave it out and a numeric mode still keeps setgid on a directory. `3` adds the sticky bit."]
+        - ["770", "All for owner and group, nothing for others.", "`775` would let everybody look inside."]
+        - ["/srv/finance", "The shared directory.", "Existing files inside keep their old group: only new ones are affected."]
+    examples:
+      - say: Build the directory.
+        run: |-
+          $ sudo mkdir /srv/finance
+          $ sudo chown root:finance /srv/finance
+          $ sudo chmod 2770 /srv/finance
+          $ ls -ld /srv/finance
+        output: "drwxrws---. 2 root finance 6 Jan  1 23:50 /srv/finance"
+        read: The `s` in the group's place is setgid together with `x`.
+      - say: Create a file as a member.
+        run: |-
+          $ sudo -u anna touch /srv/finance/may.txt
+          $ ls -l /srv/finance
+        output: "-rw-r--r--. 1 anna finance 0 Jan  1 23:51 may.txt"
+        read: The group is `finance`, not `anna`. The group still cannot write, because anna's umask removed that bit.
+      - say: Protect the files from each other.
+        run: |-
+          $ sudo chmod +t /srv/finance
+          $ sudo -u ben rm -f /srv/finance/may.txt
+        output: "rm: cannot remove '/srv/finance/may.txt': Operation not permitted"
+        read: ben is also in `finance` and may write to the directory, yet cannot remove anna's file. The message is `Operation not permitted`, not `Permission denied`. That difference points to the sticky bit.
+    mistakes:
+      - ["A capital `S` in `ls -ld`", "setgid is set but the group has no `x`, so members cannot enter. Add `g+x`."]
+      - ["Expecting old files to change group", "setgid acts when a file is created. Fix old ones with `chgrp -R`."]
+      - ["Believing setgid makes files group-writable", "It sets the group only. Write permission depends on the umask or on a default ACL."]
+    trouble:
+      - ["A moved file keeps its old group", "`mv` within one file system keeps the file as it is. `cp` creates a new file, which follows setgid."]
+      - ["Members can create but not change each other's files", "Look at the umask, or set a default ACL: `setfacl -d -m g::rwx DIR`."]
+    verify:
+      - ["stat -c '%a %U:%G' DIR", "For example `3770 root:finance`."]
+      - ["sudo -u MEMBER touch DIR/test; ls -l DIR/test", "The group is the directory's. Remove the test file afterwards."]
+    undo:
+      - ["Remove setgid from a directory", "`chmod g-s DIR`. A plain `chmod 770` leaves it in place on purpose."]
+      - ["Remove the sticky bit", "`chmod -t DIR`."]
+    docs:
+      - ["chmod(1)", "The sections on the setuid, setgid and restricted deletion bits."]
+      - ["inode(7)", "The exact meaning of each special bit."]
+    recall:
+      - ["Which bit makes new files inherit the directory's group?", "setgid: `chmod g+s DIR`, leading digit 2."]
+      - ["What does the `t` in `drwxrwxrwt` do?", "Only a file's owner, the directory's owner or root can delete or rename entries."]
+      - ["Write a mode for a team directory with both bits and no access for others.", "3770."]
+    explain_it: Explain to a new colleague why `/tmp` is writable for everybody and still safe to use.
+    points:
+      - Everybody can create names there
+      - The sticky bit limits deleting and renaming to the owner
+      - Each file's own mode still protects its contents
+    practice: {guided: permissions/drop-box, solo: permissions/shared-edit, transfer: permissions/exposed}
+    advanced: |
+      setuid on a program makes it run with the owner's rights, which is how `passwd` can change `/etc/shadow`. On scripts Linux ignores it. Find all such programs with `find / -perm /6000 -type f 2>/dev/null` and treat unexpected ones with suspicion.
+
+      `chmod 0770 DIR` does not clear setgid on a directory. GNU `chmod` keeps it deliberately unless you write `g-s`, `=770`, or five digits (`00770`).
+
+  - id: access-control-lists
+    title: Exceptions with access control lists
+    minutes: 25
+    skills: [perms.acl]
+    requires: [directory-permissions]
+    goals:
+      - Give one extra person or group access
+      - Explain what the mask does
+      - Set defaults for new files in a directory
+    explain: |
+      Owner, group and other are three classes. Sometimes you need a fourth: an auditor who may read one file and is in nobody's group.
+
+      An **access control list** adds named entries to a file. `setfacl -m u:kim:r FILE` gives kim read access and leaves everyone else alone. `getfacl FILE` shows the whole list. In `ls -l`, a plus sign after the mode tells you that a list exists.
+
+      One entry needs care: the **mask**. It is the most that named users, named groups and the owning group can get. If the mask is `r--`, an entry `user:kim:rw-` is worth only `r--`. Once a list exists, the middle digit that `chmod` sets **is** the mask, so a later `chmod g=` can silently switch off every entry.
+
+      A directory can also carry **default** entries (`-d`). They do nothing for the directory itself. New files inside start with them.
+    why: |
+      An exception should not force you to rebuild a team's groups, or to open a file to everyone.
+    scene: |
+      During an audit, one outside reviewer needs to read a single ledger for a month. Two `setfacl` entries do it, and two more commands take it away again.
+    commands: [setfacl, getfacl, namei]
+    files: []
+    syntax:
+      command: "setfacl -m u:kim:r /srv/finance/ledger.txt"
+      parts:
+        - ["setfacl", "Change an access control list.", "`getfacl` only shows it."]
+        - ["-m", "Modify: add or replace these entries.", "`-x u:kim` removes an entry, `-b` removes the whole list, `--set` replaces everything."]
+        - ["u:kim:r", "Kind, name, permissions. `g:web:rw` is for a group.", "An empty name, as in `u::rw`, means the file's owner."]
+        - ["/srv/finance/ledger.txt", "The file.", "kim also needs `x` on `/srv/finance`, or the entry is useless."]
+    examples:
+      - say: Give kim access to the file and a way through the directory.
+        run: |-
+          $ sudo setfacl -m u:kim:x /srv/finance
+          $ sudo setfacl -m u:kim:r /srv/finance/ledger.txt
+          $ sudo getfacl -p /srv/finance/ledger.txt
+        output: |-
+          # file: /srv/finance/ledger.txt
+          # owner: root
+          # group: finance
+          user::rw-
+          user:kim:r--
+          group::r--
+          mask::r--
+          other::---
+        read: kim has an own line. Owner, group and other are unchanged.
+      - say: See the mask take rights away.
+        run: |-
+          $ sudo chmod g= /srv/finance/ledger.txt
+          $ sudo getfacl -pc /srv/finance/ledger.txt
+        output: |-
+          user::rw-
+          user:kim:r--			#effective:---
+          group::r--			#effective:---
+          mask::---
+          other::---
+        read: "The entries still exist, but `#effective` shows that they are worth nothing. `setfacl -m m::r FILE` repairs it."
+      - say: Let members change each other's new files.
+        run: |-
+          $ sudo setfacl -d -m g::rwx /srv/finance
+          $ sudo getfacl -pcd /srv/finance
+        output: |-
+          user::rwx
+          group::rwx
+          other::---
+        read: "`-d` with `getfacl` prints the default entries. Files created from now on start from these instead of the umask."
+    mistakes:
+      - ["Granting the file but not the directory", "kim needs `x` on every directory of the path. Use `namei -l` and `getfacl` on the parents."]
+      - ["`chmod` on a file with a list", "The group digit sets the mask, not the group entry."]
+      - ["Using an ACL where a group would do", "Three people with the same need are a group. Keep lists for exceptions."]
+    trouble:
+      - ["An entry exists, but access is denied", "Look for `#effective` in `getfacl` output and correct the mask."]
+      - ["Access remains after removing someone from a group", "They may have an entry of their own. `getfacl -R DIR | grep -B3 kim`."]
+    verify:
+      - ["getfacl FILE", "The entry is there and no `#effective` comment limits it."]
+      - ["sudo -u kim cat FILE", "Works for kim, and fails for someone who was not granted access."]
+    undo:
+      - ["Remove one entry", "`setfacl -x u:kim FILE`, and the same on the directory."]
+      - ["Remove the whole list", "`setfacl -b FILE`. The plus sign disappears from `ls -l`."]
+    docs:
+      - ["setfacl(1)", "The examples at the end cover nearly every case."]
+      - ["acl(5)", "Look for ACCESS CHECK ALGORITHM and for the mask."]
+    recall:
+      - ["Give the group `audit` read access to `log.txt` without changing its owner or group.", "`setfacl -m g:audit:r log.txt`."]
+      - ["What does the mask limit?", "Named users, named groups and the owning group. Not the owner, and not other."]
+      - ["Which option sets entries that new files will inherit?", "`-d`, on a directory."]
+    explain_it: Someone "tidied the permissions" with `chmod`, and a named user lost access although their entry is still listed. Explain what happened.
+    points:
+      - With a list, the group digit of the mode is the mask
+      - The mask caps named entries, and `getfacl` shows the result as effective
+      - Raising the mask restores access without touching the entries
+    practice: {guided: permissions/acl-exception, solo: permissions/acl-mask, transfer: permissions/listing}
+    advanced: |
+      `cp` drops access control lists unless you use `cp -a` or `cp --preserve=acl`. `tar` needs `--acls`. `mv` within a file system keeps them.
+
+      `setfacl` recalculates the mask each time you change entries so that nothing is limited, unless you set the mask yourself or use `-n`. That is why adding an unrelated entry can suddenly restore somebody's access.

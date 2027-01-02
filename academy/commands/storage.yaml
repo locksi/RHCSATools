@@ -1,0 +1,720 @@
+- name: lsblk
+  topic: Storage
+  summary: List disks, partitions and what is on them.
+  purpose: Shows every block device as a tree with sizes and mount points.
+  syntax: lsblk [OPTION]... [DEVICE]...
+  args:
+  - - DEVICE
+    - optional
+    - Limit to one device.
+  flags:
+  - - -f
+    - Show file system type, label and UUID.
+  - - -o LIST
+    - Choose the columns.
+  examples:
+  - run: $ lsblk /dev/vdb
+    output: 'NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+
+      vdb  252:16   0  10G  0 disk'
+    read: An empty disk.
+  breakdown:
+    command: lsblk -f /dev/vdb
+    parts:
+    - - lsblk
+      - List block devices.
+      - '`fdisk -l` shows tables.'
+    - - -f
+      - Add file system information.
+      - Without it you cannot tell an empty partition from a formatted one.
+    - - /dev/vdb
+      - One disk.
+      - Omit it for all.
+  errors:
+  - - not a block device
+    - Check the path.
+  related:
+  - parted
+  - blkid
+  man:
+  - lsblk(8)
+  verify: It only reads.
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - storage.devices
+  drills:
+  - kind: recall
+    ask: Show all disks with their file systems.
+    why: '`-f` adds the file system columns.'
+    accept:
+    - lsblk -f
+- name: parted
+  topic: Storage
+  summary: Create and remove partitions.
+  purpose: Writes and reads partition tables.
+  syntax: parted [-s] DEVICE COMMAND
+  args:
+  - - DEVICE
+    - required
+    - The disk.
+  - - COMMAND
+    - required
+    - print, mklabel, mkpart, rm or set.
+  flags:
+  - - -s
+    - Script mode, never prompt.
+  examples:
+  - run: $ sudo parted -s /dev/vdb print free
+    output: '-'
+    read: Shows partitions and unused space.
+  breakdown:
+    command: parted -s /dev/vdb mkpart data 1MiB 2GiB
+    parts:
+    - - parted
+      - Partition editor.
+      - '`fdisk` is interactive.'
+    - - -s
+      - No questions.
+      - Without it a prompt may appear.
+    - - /dev/vdb
+      - The disk.
+      - Wrong disk, lost data.
+    - - mkpart data 1MiB 2GiB
+      - Create a partition.
+      - Change the ends to change its size.
+  errors:
+  - - overlaps an existing partition
+    - Use print free to find space.
+  - - unrecognised disk label
+    - Write a table first with mklabel gpt.
+  related:
+  - lsblk
+  man:
+  - parted(8)
+  verify: lsblk DEVICE
+  undo: parted -s DEVICE rm NUMBER, which loses its data.
+  danger: destructive
+  skills:
+  - storage.gpt
+  drills:
+  - kind: recall
+    ask: Print the partition table of /dev/vdb.
+    why: '`print` only reads.'
+    accept:
+    - parted -s /dev/vdb print
+    - parted /dev/vdb print
+    - sudo parted -s /dev/vdb print
+  - kind: missing
+    ask: 'Write a new GPT table: parted -s /dev/vdb mklabel ___'
+    why: GPT is the modern table type.
+    accept:
+    - parted -s /dev/vdb mklabel gpt
+- name: pvcreate
+  topic: LVM
+  summary: Prepare a device for LVM.
+  purpose: Writes an LVM label on a disk or partition.
+  syntax: pvcreate DEVICE...
+  args:
+  - - DEVICE
+    - required
+    - A free disk or partition.
+  flags:
+  - - -y
+    - Answer yes to questions.
+  examples:
+  - run: $ sudo pvcreate /dev/vdb2
+    output: '  Physical volume "/dev/vdb2" successfully created.'
+    read: Ready to join a group.
+  breakdown:
+    command: pvcreate /dev/vdb2
+    parts:
+    - - pvcreate
+      - Make a physical volume.
+      - '`pvremove` reverses it.'
+    - - /dev/vdb2
+      - The device.
+      - Anything on it becomes unreachable.
+  errors:
+  - - excluded by a filter
+    - The device holds something else.
+  related:
+  - vgcreate
+  man:
+  - pvcreate(8)
+  verify: sudo pvs
+  undo: pvremove DEVICE
+  danger: destructive
+  skills:
+  - lvm.pv
+  drills:
+  - kind: recall
+    ask: Prepare /dev/vdc for LVM.
+    why: '`pvcreate`.'
+    accept:
+    - sudo pvcreate /dev/vdc
+- name: vgcreate
+  topic: LVM
+  summary: Create a volume group.
+  purpose: Pools physical volumes into one group.
+  syntax: vgcreate NAME DEVICE...
+  args:
+  - - NAME
+    - required
+    - Group name.
+  - - DEVICE
+    - required
+    - One or more devices.
+  flags:
+  - - -s SIZE
+    - Extent size, 4M by default.
+  examples:
+  - run: $ sudo vgcreate vgdata /dev/vdb2
+    output: '  Volume group "vgdata" successfully created'
+    read: The pool exists.
+  breakdown:
+    command: vgcreate -s 8M vgdata /dev/vdb2
+    parts:
+    - - vgcreate
+      - Create a group.
+      - '`vgextend` adds to an existing one.'
+    - - -s 8M
+      - Extent size.
+      - Omit it for 4 MiB.
+    - - vgdata
+      - The name.
+      - Must be unique.
+    - - /dev/vdb2
+      - The first member.
+      - pvcreate is run for you if needed.
+  errors:
+  - - already exists
+    - Pick another name or use vgextend.
+  related:
+  - pvcreate
+  - lvcreate
+  - vgextend
+  man:
+  - vgcreate(8)
+  verify: sudo vgs
+  undo: vgremove NAME
+  danger: changes
+  skills:
+  - lvm.vg
+  drills:
+  - kind: recall
+    ask: Create the group vgdata on /dev/vdb.
+    why: name first, device second.
+    accept:
+    - sudo vgcreate vgdata /dev/vdb
+- name: vgextend
+  topic: LVM
+  summary: Add a device to a group.
+  purpose: Gives a volume group more space.
+  syntax: vgextend NAME DEVICE...
+  args:
+  - - NAME
+    - required
+    - The group.
+  - - DEVICE
+    - required
+    - The new device.
+  flags:
+  - - -y
+    - Answer yes to questions.
+  examples:
+  - run: $ sudo vgextend vgdata /dev/vdc
+    output: '  Volume group "vgdata" successfully extended'
+    read: More free extents.
+  breakdown:
+    command: vgextend vgdata /dev/vdc
+    parts:
+    - - vgextend
+      - Grow a group.
+      - '`vgreduce` removes a device.'
+    - - vgdata
+      - The group.
+      - It must exist.
+    - - /dev/vdc
+      - The device to add.
+      - It is taken over by LVM.
+  errors:
+  - - Volume group not found
+    - Check vgs.
+  related:
+  - vgcreate
+  man:
+  - vgextend(8)
+  verify: sudo vgs
+  undo: vgreduce vgdata /dev/vdc while no volume uses it.
+  danger: destructive
+  skills:
+  - lvm.vg
+  drills:
+  - kind: recall
+    ask: Add /dev/vdc to vgdata.
+    why: '`vgextend GROUP DEVICE`.'
+    accept:
+    - sudo vgextend vgdata /dev/vdc
+- name: lvcreate
+  topic: LVM
+  summary: Create a logical volume.
+  purpose: Carves a volume out of a group.
+  syntax: lvcreate -n NAME -L SIZE VG
+  args:
+  - - VG
+    - required
+    - The group.
+  flags:
+  - - -n NAME
+    - Name of the volume.
+  - - -L SIZE
+    - Size, for example 2G.
+  - - -l EXTENTS
+    - Size in extents or a percentage such as 100%FREE.
+  examples:
+  - run: $ sudo lvcreate -n lvdata -L 2G vgdata
+    output: '  Logical volume "lvdata" created.'
+    read: The volume is at /dev/vgdata/lvdata.
+  breakdown:
+    command: lvcreate -n lvdata -L 2G vgdata
+    parts:
+    - - lvcreate
+      - Create a volume.
+      - '`lvextend` grows one.'
+    - - -n lvdata
+      - Name.
+      - Otherwise lvol0.
+    - - -L 2G
+      - Size.
+      - '`-l` counts extents.'
+    - - vgdata
+      - Group.
+      - Needs free space.
+  errors:
+  - - insufficient free space
+    - vgextend or ask for less.
+  related:
+  - lvextend
+  - vgcreate
+  man:
+  - lvcreate(8)
+  verify: sudo lvs
+  undo: lvremove vgdata/lvdata, which destroys its data.
+  danger: changes
+  skills:
+  - lvm.lv
+  drills:
+  - kind: recall
+    ask: Create a 250 extent volume named reports in vgdata.
+    why: '`-l` counts extents.'
+    accept:
+    - sudo lvcreate -n reports -l 250 vgdata
+- name: lvextend
+  topic: LVM
+  summary: Grow a logical volume.
+  purpose: Makes a volume bigger, optionally with its file system.
+  syntax: lvextend [-r] -L [+]SIZE LV
+  args:
+  - - LV
+    - required
+    - The volume.
+  flags:
+  - - -r
+    - Grow the file system too.
+  - - -L SIZE
+    - New size, or an amount to add with +.
+  - - -l EXTENTS
+    - Extents or percentage.
+  examples:
+  - run: $ sudo lvextend -r -L +1G /dev/vgdata/lvdata
+    output: '-'
+    read: Volume and file system grow together.
+  breakdown:
+    command: lvextend -r -L +2G /dev/vgdata/lvdata
+    parts:
+    - - lvextend
+      - Grow a volume.
+      - '`lvreduce` shrinks.'
+    - - -r
+      - Resize the file system.
+      - Without it df does not change.
+    - - -L
+      - A size follows.
+      - '`-l` counts extents.'
+    - - +2G
+      - Add 2 GiB.
+      - Without + it is the final size.
+    - - /dev/vgdata/lvdata
+      - The volume.
+      - Wrong volume, wrong data grows.
+  errors:
+  - - insufficient free space
+    - vgextend the group.
+  - - New size given is smaller
+    - You forgot the + sign.
+  related:
+  - lvcreate
+  - xfs_growfs
+  man:
+  - lvextend(8)
+  verify: sudo lvs and df -h
+  undo: XFS cannot shrink.
+  danger: changes
+  skills:
+  - lvm.extend_lv
+  drills:
+  - kind: recall
+    ask: Add 2 GiB to /dev/vgdata/lvdata and its file system.
+    why: '`-r` and `+`.'
+    accept:
+    - sudo lvextend -r -L +2G /dev/vgdata/lvdata
+  - kind: fix
+    ask: 'Fix so 2 GiB is added: lvextend -L 2G vgdata/lvdata'
+    why: The plus sign adds.
+    accept:
+    - lvextend -L +2G vgdata/lvdata
+    - lvextend -r -L +2G vgdata/lvdata
+- name: mkfs.xfs
+  topic: File systems
+  summary: Create an XFS file system.
+  purpose: Formats a device with XFS.
+  syntax: mkfs.xfs [-L LABEL] DEVICE
+  args:
+  - - DEVICE
+    - required
+    - What to format.
+  flags:
+  - - -f
+    - Overwrite an existing file system.
+  - - -L LABEL
+    - Set a label.
+  examples:
+  - run: $ sudo mkfs.xfs /dev/vgdata/lvdata
+    output: '-'
+    read: Prints the geometry.
+  breakdown:
+    command: mkfs.xfs -L data /dev/vgdata/lvdata
+    parts:
+    - - mkfs.xfs
+      - Make XFS.
+      - '`mkfs.ext4` makes ext4.'
+    - - -L data
+      - A label.
+      - Omit it; the UUID is always there.
+    - - /dev/vgdata/lvdata
+      - Target.
+      - All content is lost.
+  errors:
+  - - appears to contain an existing filesystem
+    - Stop and check the device before using -f.
+  related:
+  - mount
+  - blkid
+  man:
+  - mkfs.xfs(8)
+  verify: blkid DEVICE
+  undo: 'No undo: the old content is gone.'
+  danger: destructive
+  skills:
+  - fs.create
+  drills:
+  - kind: recall
+    ask: Put XFS on /dev/vgdata/lvdata.
+    why: '`mkfs.xfs`.'
+    accept:
+    - sudo mkfs.xfs /dev/vgdata/lvdata
+- name: mount
+  topic: File systems
+  summary: Attach a file system to a directory.
+  purpose: Makes a file system reachable at a directory.
+  syntax: mount [-o OPTS] SOURCE DIR
+  args:
+  - - SOURCE
+    - optional
+    - Device, UUID= or LABEL=.
+  - - DIR
+    - optional
+    - Mount point.
+  flags:
+  - - -a
+    - Mount everything in /etc/fstab.
+  - - -o OPTIONS
+    - For example ro.
+  examples:
+  - run: $ sudo mount -a
+    output: '-'
+    read: Silent when all lines work.
+  breakdown:
+    command: mount -o ro /dev/vgdata/lvdata /data/files
+    parts:
+    - - mount
+      - Attach.
+      - '`umount` detaches.'
+    - - -o ro
+      - Read only.
+      - Without it read and write.
+    - - /dev/vgdata/lvdata
+      - Source.
+      - UUID= works too.
+    - - /data/files
+      - Directory.
+      - Must exist.
+  errors:
+  - - wrong fs type
+    - Check blkid.
+  - - target is busy
+    - A process uses the directory.
+  related:
+  - findmnt
+  - blkid
+  man:
+  - mount(8)
+  - fstab(5)
+  verify: findmnt DIR
+  undo: umount DIR
+  danger: changes
+  skills:
+  - fs.mount
+  - fs.fstab
+  drills:
+  - kind: recall
+    ask: Mount everything listed in fstab.
+    why: '`-a`.'
+    accept:
+    - sudo mount -a
+- name: blkid
+  topic: File systems
+  summary: Show UUID, label and type.
+  purpose: Reads the identifiers written on a device.
+  syntax: blkid [DEVICE]...
+  args:
+  - - DEVICE
+    - optional
+    - One device.
+  flags:
+  - - -s TAG
+    - Only that tag.
+  - - -o value
+    - Only the value.
+  examples:
+  - run: $ sudo blkid -s UUID -o value /dev/vgdata/lvdata
+    output: 7cd20ddb-d5b0-4865-a69c-b0294d1d160c
+    read: Just the UUID.
+  breakdown:
+    command: blkid -s UUID -o value /dev/vgdata/lvdata
+    parts:
+    - - blkid
+      - Identify.
+      - '`lsblk -f` shows the same in a tree.'
+    - - -s UUID
+      - Only the UUID.
+      - Without it all tags.
+    - - -o value
+      - Only the text.
+      - Useful inside scripts.
+    - - /dev/vgdata/lvdata
+      - Device.
+      - All devices if omitted.
+  errors:
+  - - No output
+    - The device has no file system yet.
+  related:
+  - lsblk
+  man:
+  - blkid(8)
+  verify: It only reads.
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - fs.labels
+  - fs.fstab
+  drills:
+  - kind: recall
+    ask: Show the type and UUID of /dev/vdb1.
+    why: '`blkid`.'
+    accept:
+    - sudo blkid /dev/vdb1
+- name: findmnt
+  topic: File systems
+  summary: Show mounted file systems.
+  purpose: Lists mounts and checks fstab.
+  syntax: findmnt [OPTION]... [DIR]
+  args:
+  - - DIR
+    - optional
+    - One mount point.
+  flags:
+  - - --verify
+    - Check fstab.
+  - - --fstab
+    - Read fstab instead of the running mounts.
+  examples:
+  - run: $ sudo findmnt --verify
+    output: Success, no errors or warnings detected
+    read: fstab is consistent.
+  breakdown:
+    command: findmnt --verify
+    parts:
+    - - findmnt
+      - List mounts.
+      - '`mount` without arguments lists more noise.'
+    - - --verify
+      - Check fstab.
+      - Without it you see what is mounted.
+  errors:
+  - - parse errors
+    - Fix the named line.
+  related:
+  - mount
+  man:
+  - findmnt(8)
+  verify: It only reads.
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - fs.mount
+  drills:
+  - kind: recall
+    ask: Check /etc/fstab for mistakes.
+    why: '`--verify`.'
+    accept:
+    - sudo findmnt --verify
+- name: xfs_growfs
+  topic: File systems
+  summary: Grow a mounted XFS.
+  purpose: Extends XFS to fill its volume.
+  syntax: xfs_growfs DIR
+  args:
+  - - DIR
+    - required
+    - The mount point.
+  flags:
+  - - -n
+    - Show geometry without changing.
+  examples:
+  - run: $ sudo xfs_growfs /data/files
+    output: data blocks changed from 524288 to 786432
+    read: The file system grew.
+  breakdown:
+    command: xfs_growfs /data/files
+    parts:
+    - - xfs_growfs
+      - Grow XFS.
+      - ext4 uses resize2fs.
+    - - /data/files
+      - Mount point.
+      - It must be mounted.
+  errors:
+  - - is not a mounted XFS filesystem
+    - Give the directory of a mounted XFS.
+  related:
+  - lvextend
+  man:
+  - xfs_growfs(8)
+  verify: df -h DIR
+  undo: XFS cannot shrink.
+  danger: changes
+  skills:
+  - fs.grow
+  drills:
+  - kind: recall
+    ask: Grow the XFS mounted on /data/files.
+    why: give the directory.
+    accept:
+    - sudo xfs_growfs /data/files
+- name: mkswap
+  topic: Swap
+  summary: Prepare a swap area.
+  purpose: Writes a swap signature.
+  syntax: mkswap DEVICE
+  args:
+  - - DEVICE
+    - required
+    - Volume, partition or file.
+  flags:
+  - - -L LABEL
+    - Set a label.
+  examples:
+  - run: $ sudo mkswap /dev/vgdata/sw
+    output: Setting up swapspace version 1, size = 512 MiB
+    read: Note the UUID it prints.
+  breakdown:
+    command: mkswap /dev/vgdata/sw
+    parts:
+    - - mkswap
+      - Prepare swap.
+      - '`mkfs` makes a file system instead.'
+    - - /dev/vgdata/sw
+      - Device.
+      - Content is lost.
+  errors:
+  - - already contains
+    - Check the device before forcing.
+  related:
+  - swapon
+  man:
+  - mkswap(8)
+  verify: blkid DEVICE
+  undo: No undo.
+  danger: destructive
+  skills:
+  - swap.manage
+  drills:
+  - kind: recall
+    ask: Prepare /dev/vdb3 as swap.
+    why: '`mkswap`.'
+    accept:
+    - sudo mkswap /dev/vdb3
+- name: swapon
+  topic: Swap
+  summary: Start using swap.
+  purpose: Enables a swap area, or lists the active ones.
+  syntax: swapon [-a|--show] [DEVICE]
+  args:
+  - - DEVICE
+    - optional
+    - The area.
+  flags:
+  - - -a
+    - Everything in fstab.
+  - - --show
+    - List areas.
+  - - -p N
+    - Priority.
+  examples:
+  - run: $ swapon --show
+    output: 'NAME      TYPE      SIZE USED PRIO
+
+      /dev/dm-1 partition 512M   0B   -2'
+    read: One active area.
+  breakdown:
+    command: swapon -p 10 /dev/vgdata/sw
+    parts:
+    - - swapon
+      - Enable.
+      - '`swapoff` disables.'
+    - - -p 10
+      - Priority.
+      - Omit it for the default.
+    - - /dev/vgdata/sw
+      - The area.
+      - Must be prepared by mkswap.
+  errors:
+  - - Invalid argument
+    - Run mkswap first.
+  related:
+  - mkswap
+  man:
+  - swapon(8)
+  verify: swapon --show
+  undo: swapoff DEVICE
+  danger: changes
+  skills:
+  - swap.manage
+  drills:
+  - kind: recall
+    ask: Enable all swap listed in fstab.
+    why: '`-a`.'
+    accept:
+    - sudo swapon -a

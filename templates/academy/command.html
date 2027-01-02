@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load ui static academy %}
+{% block title %}{{ command.name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/academy.css' %}"><script src="{% static 'js/academy.js' %}" defer></script>{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'academy:commands' %}">Command library</a>{% icon "chevron-right" %}<span>{{ command.topic }}</span></nav>
+<div class="page-head"><div><h1 class="mono">{{ command.name }}</h1><p>{{ command.summary }}</p></div>
+  <form class="actions" method="post" action="{% url 'academy:mark' command.name %}">{% csrf_token %}{% if danger %}<span class="badge {% if command.danger == 'destructive' %}badge-bad{% else %}badge-warn{% endif %}">{% icon "triangle-alert" %}{{ danger }}</span>{% endif %}<button class="btn">{% if marked %}{% icon "bookmark-check" %}Saved{% else %}{% icon "bookmark" %}Bookmark{% endif %}</button></form></div>
+{% if command.danger == "destructive" %}<p class="grading-note" role="note">This command can destroy data. Practise it only on a disposable lab machine, and check the target first.</p>{% endif %}
+<div class="grid">
+  <section class="card span-8"><h2>{% icon "code" %}What it does</h2><div class="prose">{{ command.purpose|prose }}</div>
+    <pre class="screen" tabindex="0" aria-label="Syntax">{{ command.syntax }}</pre>
+    {% if command.args %}<h3>Arguments</h3><dl class="pairs">{% for name, kind, text in command.args %}<dt><code>{{ name }}</code> <span class="badge">{{ kind }}</span></dt><dd>{{ text|inline }}</dd>{% endfor %}</dl>{% endif %}
+    {% if command.flags %}<h3>Common options</h3><dl class="pairs">{% for name, text in command.flags %}<dt><code>{{ name }}</code></dt><dd>{{ text|inline }}</dd>{% endfor %}</dl>{% endif %}</section>
+  <div class="span-4 content-stack">
+    <section class="card"><h2>{% icon "square-terminal" %}Use it on a machine</h2>
+      {% if free %}<p class="small">Your free practice machine is open. An example is typed into the terminal only when you press a button there, and runs only when you press Enter.</p><a class="btn btn-primary" href="{% url 'exercises:workspace' free.pk %}?command={{ command.name }}">{% icon "play" %}Open with these examples</a>
+      {% elif busy %}<p class="small">An exercise or lab is already open. <a href="{% url 'exercises:catalogue' %}">Finish it</a> first, then start free practice.</p>
+      {% else %}<p class="small">Start a disposable machine. Nothing is typed or run for you.</p><form method="post" action="{% url 'exercises:start' %}">{% csrf_token %}<input type="hidden" name="mode" value="free"><input type="hidden" name="template" value="storage"><button class="btn btn-primary">{% icon "play" %}Start free practice</button></form>{% endif %}</section>
+    <section class="card"><h2>{% icon "file-text" %}Manual pages</h2><div class="chips">{% for m in command.man %}<span class="tag">{{ m }}</span>{% endfor %}</div>
+      {% if command.related %}<h3>Related</h3><div class="chips">{% for r in command.related %}<a class="chip mono" href="{% url 'academy:command' r %}">{{ r }}</a>{% endfor %}</div>{% endif %}
+      {% if lessons %}<h3>Taught in</h3><div class="chips">{% for x in lessons %}<a class="chip" href="{% url 'academy:lesson' x.id %}">{{ x.title }}</a>{% endfor %}</div>{% endif %}</section>
+  </div>
+  <section class="card span-12"><h2>{% icon "boxes" %}Taken apart</h2><p class="muted small">Point at or select a part of the command. The second line says what happens if you leave it out or change it.</p>{% include "academy/_breakdown.html" with breakdown=command.breakdown prefix="piece" %}</section>
+  <section class="card span-6"><h2>{% icon "square-terminal" %}Examples</h2>{% for example in command.examples %}<div class="example"><pre class="screen" tabindex="0" aria-label="Example {{ forloop.counter }}"><span class="typed">{{ example.run }}</span>{% if example.output != "-" %}
+{{ example.output }}{% endif %}</pre><p class="small">{{ example.read|inline }}</p></div>{% endfor %}</section>
+  <section class="card span-6"><h2>{% icon "wrench" %}When it goes wrong</h2><dl class="pairs wide">{% for symptom, text in command.errors %}<dt>{{ symptom|inline }}</dt><dd>{{ text|inline }}</dd>{% endfor %}</dl>
+    <h3>Check the result</h3><p>{{ command.verify|inline }}</p><h3>Take it back</h3><p>{{ command.undo|inline }}</p></section>
+  <section class="card span-12"><h2>{% icon "notebook-pen" %}My notes</h2>{% include "partials/note.html" with kind="command" key=command.name text=note %}</section>
+</div>
+{% endblock %}

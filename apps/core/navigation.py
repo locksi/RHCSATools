@@ -4,6 +4,8 @@ NAV = [
     # (slug, label, icon, url name)
     ("dashboard", "Dashboard", "layout-dashboard", "analytics:dashboard"),
     ("today", "Today's Session", "play", "analytics:today"),
+    ("academy", "Academy", "graduation-cap", "academy:home"),
+    ("commands", "Command Library", "code", "academy:commands"),
     ("path", "Learning Path", "route", "curriculum:browser"),
     ("map", "Knowledge Map", "waypoints", "curriculum:map"),
     ("exercises", "Exercises", "target", "exercises:catalogue"),

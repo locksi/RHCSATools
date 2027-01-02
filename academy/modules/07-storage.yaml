@@ -1,0 +1,333 @@
+id: storage
+title: Storage
+summary: Disks, partitions, logical volumes, file systems and swap, built so they survive a reboot.
+lessons:
+  - id: disks-and-partitions
+    title: Disks and partitions
+    minutes: 25
+    skills: [storage.devices, storage.gpt]
+    requires: []
+    goals: ["Tell which disks are free before touching one", "Create GPT partitions with parted", "Name a device safely"]
+    explain: |
+      A **disk** appears as a file such as `/dev/vda` or `/dev/sda`. You can cut it into **partitions**: `/dev/vda1`, `/dev/vda2`. The list of partitions is the **partition table**; modern systems use GPT.
+
+      Before you write anything, look. `lsblk` draws disks with their partitions and mount points. A disk with nothing under it, no file system and no mount point is probably free. `lsblk -f` also shows what is written on each one.
+    why: Writing a new table on the wrong disk destroys the data on it within a second. Nothing asks you twice.
+    scene: A ticket says "a new 10 GB disk was added for the project". Before anything else you confirm which device that is, by size and by being empty.
+    commands: [lsblk, parted]
+    files: []
+    syntax:
+      command: "parted -s /dev/vdb mklabel gpt mkpart data 1MiB 2GiB"
+      parts:
+        - ["parted", "Edits partition tables.", "`fdisk` does the same job interactively."]
+        - ["-s", "Script mode: no questions.", "Without it parted opens a prompt."]
+        - ["/dev/vdb", "The disk.", "The wrong name here destroys another disk."]
+        - ["mklabel gpt", "Write a new, empty GPT table.", "Only for a blank disk: it discards existing partitions."]
+        - ["mkpart data 1MiB 2GiB", "A partition named data from 1 MiB to 2 GiB.", "Change the two numbers to change its size. Starting at 1 MiB keeps it aligned."]
+    examples:
+      - say: Look first.
+        run: "$ lsblk"
+        output: |-
+          NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+          vda    252:0    0   10G  0 disk
+          ├─vda1 252:1    0    1M  0 part
+          ├─vda2 252:2    0  200M  0 part /boot/efi
+          ├─vda3 252:3    0    1G  0 part /boot
+          └─vda4 252:4    0  8.8G  0 part /
+          vdb    252:16   0   10G  0 disk
+          vdc    252:32   0    5G  0 disk
+        read: vda holds the system. vdb and vdc have no partitions and no mount point.
+      - say: Make two partitions, one of them for LVM, then check.
+        run: |-
+          $ sudo parted -s /dev/vdb mklabel gpt mkpart data 1MiB 2GiB mkpart lvm 2GiB 6GiB set 2 lvm on
+          $ sudo parted -s /dev/vdb print
+        output: |-
+          Partition Table: gpt
+
+          Number  Start   End     Size    File system  Name  Flags
+           1      1049kB  2147MB  2146MB               data
+           2      2147MB  6442MB  4295MB               lvm   lvm
+        read: parted counts in decimal MB while you asked in GiB, so the numbers look different. Both are right.
+    mistakes:
+      - ["Starting at sector 0", "Start at 1MiB: the table needs the beginning of the disk and alignment matters."]
+      - ["Running `mklabel` on a disk in use", "It discards every partition. Check `lsblk -f` first."]
+    trouble:
+      - ["parted says the partition overlaps", "`print free` shows the unused space."]
+      - ["A new partition does not appear", "`udevadm settle`, then `lsblk` again."]
+    verify:
+      - ["lsblk DISK", "The partitions and their sizes."]
+      - ["parted -s DISK print", "The table type and the flags."]
+    undo:
+      - ["Remove one partition", "`parted -s DISK rm NUMBER`. The data in it is gone."]
+    docs:
+      - ["parted(8)", "mkpart, print, set and the unit names."]
+      - ["lsblk(8)", "`-f` and `-o` to choose columns."]
+    recall:
+      - ["Which command shows disks, partitions and mount points as a tree?", "`lsblk`."]
+      - ["What does `set 2 lvm on` do?", "Marks partition 2 as intended for LVM."]
+    explain_it: Explain how you would decide that a disk is safe to use.
+    points: ["It has no partitions and no file system signature", "It is not mounted and not used by LVM or swap", "Its size matches what was asked"]
+    practice: {guided: lvm/partitioned, solo: lvm/partition-swap, transfer: lvm/partition-extend}
+    advanced: |
+      `wipefs DISK` lists old signatures without removing them. Device names such as `vdb` can change between boots; `/dev/disk/by-id/` names are stable.
+
+  - id: logical-volumes
+    title: Physical volumes, groups and logical volumes
+    minutes: 30
+    skills: [lvm.concepts, lvm.pv, lvm.vg, lvm.lv]
+    requires: [disks-and-partitions]
+    goals: ["Explain the three layers of LVM", "Create a volume by size or by extents", "Read pvs vgs and lvs"]
+    explain: |
+      LVM puts a flexible layer between disks and file systems.
+
+      A **physical volume** (PV) is a disk or partition that LVM may use. A **volume group** (VG) pools one or more of them. A **logical volume** (LV) is a slice of the pool, which you format like a partition.
+
+      The pool is cut into equal **extents**, usually 4 MiB. Sizes are rounded up to whole extents. You can ask by size (`-L 2G`) or by number of extents (`-l 250`).
+    why: A logical volume can grow later, even onto a disk that did not exist when it was made.
+    scene: A database outgrows its disk. With LVM you add a disk to the group and grow the volume while the server keeps running.
+    visual:
+      kind: storage
+      title: Grow the layers and see what df reports
+    commands: [pvcreate, vgcreate, lvcreate, lsblk]
+    files: []
+    syntax:
+      command: "lvcreate -n lvdata -L 2G vgdata"
+      parts:
+        - ["lvcreate", "Create a logical volume.", "`lvextend` grows an existing one."]
+        - ["-n lvdata", "Its name.", "Without it LVM invents `lvol0`."]
+        - ["-L 2G", "Its size.", "`-l 250` asks for 250 extents; `-l 100%FREE` takes everything."]
+        - ["vgdata", "The group to take space from.", "It must already exist and have free extents."]
+    examples:
+      - say: Make a partition into a PV and start a group.
+        run: |-
+          $ sudo pvcreate /dev/vdb2
+          $ sudo vgcreate vgdata /dev/vdb2
+        output: |2-
+            Physical volume "/dev/vdb2" successfully created.
+            Volume group "vgdata" successfully created
+        read: A group now exists with one disk part in it.
+      - say: Create a volume and list the layers.
+        run: |-
+          $ sudo lvcreate -n lvdata -L 2G vgdata
+          $ sudo vgs
+        output: |2-
+            Logical volume "lvdata" created.
+            VG     #PV #LV #SN Attr   VSize  VFree
+            vgdata   1   1   0 wz--n- <4.00g <2.00g
+        read: One PV, one LV, and about 2 GiB still free. The `<` means slightly less than shown.
+      - say: Ask for more than there is.
+        run: "$ sudo lvcreate -n more -L 5G vgdata"
+        output: |2-
+            Volume group "vgdata" has insufficient free space (511 extents): 1280 required.
+        read: LVM refuses and changes nothing. Extend the group first.
+    mistakes:
+      - ["Using `-l` for a size", "`-l` counts extents, `-L` takes a size."]
+      - ["Forgetting that sizes round up", "Check the real size with `lvs`."]
+    trouble:
+      - ["Device is excluded or has a partition table", "The disk already has something on it: look with `lsblk -f`."]
+      - ["insufficient free space", "`vgs` shows what is free; `vgextend` adds a disk."]
+    verify:
+      - ["sudo pvs", "Which devices belong to which group."]
+      - ["sudo lvs", "Every volume and its size."]
+    undo:
+      - ["Remove a volume you created", "`lvremove VG/LV`, then `vgremove VG`, then `pvremove DEVICE`. Data is lost."]
+    docs:
+      - ["lvm(8)", "An overview of the commands."]
+      - ["lvcreate(8)", "`-L`, `-l` and the percentage forms."]
+    recall:
+      - ["Name the three LVM layers from bottom to top.", "Physical volume, volume group, logical volume."]
+      - ["Create a volume of 100 extents in vgdata named x.", "`lvcreate -n x -l 100 vgdata`."]
+    explain_it: Explain to a colleague why LVM is used instead of plain partitions.
+    points: ["The group pools several devices", "Volumes can grow without moving data by hand", "Sizes are whole extents"]
+    practice: {guided: lvm/new-volume, solo: lvm/by-extents, transfer: lvm/add-disk}
+    advanced: |
+      The extent size is set when the group is created (`vgcreate -s 8M`). `pvmove` moves data off a disk while volumes stay in use, then `vgreduce` removes it from the group.
+
+  - id: file-systems-and-fstab
+    title: File systems and permanent mounts
+    minutes: 30
+    skills: [fs.create, fs.mount, fs.fstab, fs.labels]
+    requires: [logical-volumes]
+    goals: ["Create a file system and mount it", "Make the mount survive a reboot by UUID", "Test fstab before rebooting"]
+    explain: |
+      A new volume is just blocks. `mkfs.xfs` or `mkfs.ext4` writes a **file system** on it. `mount` attaches it to a directory, and then files can live there.
+
+      A mount made by hand disappears at reboot. `/etc/fstab` lists what to mount at every boot. Use the **UUID**, a permanent identifier written into the file system, not a device name that may change.
+    why: A wrong fstab line can stop a server from booting. Testing it takes ten seconds.
+    scene: After a power cut the application's data directory is empty. The mount was made by hand and never added to fstab.
+    commands: [mkfs.xfs, mount, blkid, findmnt]
+    files:
+      - ["/etc/fstab", "One line per mount: source, directory, type, options, dump, check order."]
+    syntax:
+      command: "mount UUID=7cd20ddb-d5b0-4865-a69c-b0294d1d160c /data/files"
+      parts:
+        - ["mount", "Attach a file system.", "`umount` detaches it."]
+        - ["UUID=7cd20ddb-d5b0-4865-a69c-b0294d1d160c", "Which file system.", "A device path such as `/dev/vgdata/lvdata` also works."]
+        - ["/data/files", "The directory to attach it to.", "It must exist; what was in it is hidden while mounted."]
+    examples:
+      - say: Format, mount and look.
+        run: |-
+          $ sudo mkfs.xfs /dev/vgdata/lvdata
+          $ sudo mkdir -p /data/files
+          $ sudo mount /dev/vgdata/lvdata /data/files
+          $ df -h /data/files
+        output: |-
+          Filesystem                 Size  Used Avail Use% Mounted on
+          /dev/mapper/vgdata-lvdata  2.0G   71M  1.9G   4% /data/files
+        read: "The device has two names: `/dev/vgdata/lvdata` and `/dev/mapper/vgdata-lvdata`."
+      - say: Make it permanent and test before rebooting.
+        run: |-
+          $ sudo blkid -s UUID -o value /dev/vgdata/lvdata
+          7cd20ddb-d5b0-4865-a69c-b0294d1d160c
+          $ echo 'UUID=7cd20ddb-d5b0-4865-a69c-b0294d1d160c /data/files xfs defaults 0 0' | sudo tee -a /etc/fstab
+          $ sudo systemctl daemon-reload
+          $ sudo umount /data/files
+          $ sudo mount -a
+          $ sudo findmnt --verify
+        output: "Success, no errors or warnings detected"
+        read: "`mount -a` mounts everything listed in fstab, so a mistake shows up now and not at boot."
+    mistakes:
+      - ["Using `/dev/vdb1` in fstab", "Names can change. Use the UUID or a label."]
+      - ["Rebooting without testing", "Run `mount -a` and `findmnt --verify` first."]
+    trouble:
+      - ["mount: wrong fs type", "The type in fstab does not match: compare with `blkid`."]
+      - ["The machine stops in emergency mode", "A line in fstab failed. Fix it from the console; `nofail` is for optional disks only."]
+    verify:
+      - ["findmnt DIR", "Source, type and options of what is mounted there."]
+      - ["sudo mount -a", "Prints nothing when every line works."]
+    undo:
+      - ["Remove a permanent mount", "Delete the fstab line, `systemctl daemon-reload`, `umount DIR`."]
+    docs:
+      - ["fstab(5)", "The six fields."]
+      - ["mount(8)", "Options and UUID= and LABEL= forms."]
+    recall:
+      - ["Which command mounts everything in fstab?", "`mount -a`."]
+      - ["How do you find the UUID of a file system?", "`blkid DEVICE` or `lsblk -f`."]
+    explain_it: Explain why fstab should name a UUID.
+    points: ["The UUID belongs to the file system and does not change", "Device names depend on discovery order", "Test with mount -a"]
+    practice: {guided: lvm/mount-existing, solo: lvm/bad-fstab, transfer: lvm/lost-mount}
+    advanced: |
+      A label is a readable alternative: `xfs_admin -L data DEVICE`, then `LABEL=data` in fstab. The last two fields are for `dump` and the boot-time check; `0 0` is normal for XFS.
+
+  - id: growing-storage
+    title: Growing volumes and file systems
+    minutes: 25
+    skills: [lvm.extend_lv, fs.grow]
+    requires: [file-systems-and-fstab]
+    goals: ["Extend a volume and its file system together", "Add a disk to a group", "Explain why df did not change"]
+    explain: |
+      A volume and the file system on it are two things. `lvextend` grows the volume. The file system keeps its old size until you grow it too: `xfs_growfs` for XFS, `resize2fs` for ext4. The option `-r` does both in one step.
+
+      XFS can only grow, never shrink.
+    why: "\"I extended it but there is still no space\" is the usual result of stopping after lvextend."
+    scene: A log volume is full at night. With free space in the group you grow it in one command without stopping the service.
+    visual: {kind: storage, title: Extend the volume and watch the file system}
+    commands: [lvextend, vgextend, xfs_growfs]
+    files: []
+    syntax:
+      command: "lvextend -r -L +2G /dev/vgdata/lvdata"
+      parts:
+        - ["lvextend", "Grow a logical volume.", "`lvreduce` shrinks, which XFS does not allow."]
+        - ["-r", "Also grow the file system.", "Without it `df` shows the old size until you run `xfs_growfs`."]
+        - ["-L", "The size follows.", "`-l` counts extents or percentages."]
+        - ["+2G", "Add 2 GiB.", "Without `+` it means a final size of 2 GiB."]
+        - ["/dev/vgdata/lvdata", "The volume.", "`vgdata/lvdata` is accepted too."]
+    examples:
+      - say: Extend without -r and see the gap.
+        run: |-
+          $ sudo lvextend -L +1G /dev/vgdata/lvdata
+          $ df -h /data/files
+        output: |2-
+            Size of logical volume vgdata/lvdata changed from 2.00 GiB (512 extents) to 3.00 GiB (768 extents).
+            Logical volume vgdata/lvdata successfully resized.
+          Filesystem                 Size  Used Avail Use% Mounted on
+          /dev/mapper/vgdata-lvdata  2.0G   71M  1.9G   4% /data/files
+        read: The volume is 3 GiB, df still says 2.0G.
+      - say: Grow the file system to fit.
+        run: |-
+          $ sudo xfs_growfs /data/files
+          $ df -h /data/files
+        output: |-
+          Filesystem                 Size  Used Avail Use% Mounted on
+          /dev/mapper/vgdata-lvdata  3.0G   91M  2.9G   3% /data/files
+        read: xfs_growfs takes the mount point and works while mounted.
+      - say: The group is full, so add a disk first.
+        run: |-
+          $ sudo pvcreate /dev/vdc
+          $ sudo vgextend vgdata /dev/vdc
+        output: |2-
+            Physical volume "/dev/vdc" successfully created.
+            Volume group "vgdata" successfully extended
+        read: Now lvextend has space again.
+    mistakes:
+      - ["`-L 2G` instead of `-L +2G`", "Without the plus sign it is the new total. LVM refuses to shrink without confirmation; do not confirm."]
+      - ["Running `xfs_growfs` on the device", "Give XFS the mounted directory. ext4 tools take the device."]
+    trouble:
+      - ["df did not change", "Compare `lvs` with `df`. Grow the file system."]
+      - ["insufficient free space", "`vgs`, then `vgextend`."]
+    verify:
+      - ["sudo lvs; df -h DIR", "Both sizes agree."]
+    undo:
+      - ["Shrinking is not possible with XFS", "Extend in small steps; the space you leave free in the group stays usable."]
+    docs:
+      - ["lvextend(8)", "`-r` and the size forms."]
+      - ["xfs_growfs(8)", "The mount point argument."]
+    recall:
+      - ["Which option grows the file system with the volume?", "`-r`."]
+      - ["What grows an ext4 file system?", "`resize2fs DEVICE`."]
+    explain_it: Explain why a volume can be larger than its file system.
+    points: ["They are separate layers", "lvextend changes only the volume", "The file system must be told with -r or xfs_growfs"]
+    practice: {guided: lvm/within-group, solo: lvm/xfs-short, transfer: lvm/ext4-short}
+    advanced: |
+      `resize2fs` also shrinks ext4, but only unmounted and after `e2fsck -f`. `lvreduce -r` does the steps in the safe order.
+
+  - id: swap-space
+    title: Swap
+    minutes: 15
+    skills: [swap.manage]
+    requires: [logical-volumes]
+    goals: ["Create swap on a volume or partition", "Enable it now and at boot", "Leave existing swap alone"]
+    explain: |
+      **Swap** is disk space the kernel uses when memory runs short. `mkswap` prepares a partition or volume, `swapon` starts using it, and a line in `/etc/fstab` with type `swap` does it at every boot.
+    why: A machine out of memory without swap kills processes.
+    scene: A memory-hungry nightly job fails. You add a swap volume without touching the existing one.
+    commands: [mkswap, swapon]
+    files:
+      - ["/etc/fstab", "A swap line: UUID=… none swap defaults 0 0."]
+    syntax:
+      command: "swapon --show"
+      parts:
+        - ["swapon", "Enable swap.", "`swapoff` disables it."]
+        - ["--show", "List active swap areas.", "`free -h` shows the total only."]
+    examples:
+      - say: Make and enable a swap volume.
+        run: |-
+          $ sudo lvcreate -n sw -L 512M vgdata
+          $ sudo mkswap /dev/vgdata/sw
+          $ sudo swapon /dev/vgdata/sw
+          $ swapon --show
+        output: |-
+          NAME      TYPE      SIZE USED PRIO
+          /dev/dm-1 partition 512M   0B   -2
+        read: Add the UUID that mkswap printed to fstab with type swap.
+    mistakes:
+      - ["`mkfs` on a swap volume", "Swap is prepared with `mkswap`, not a file system."]
+      - ["Forgetting fstab", "Swap enabled by hand is gone after a reboot."]
+    trouble:
+      - ["swapon says invalid argument", "Run `mkswap` first."]
+    verify:
+      - ["swapon --show", "The area is listed."]
+      - ["sudo swapon -a", "Enables everything listed in fstab."]
+    undo:
+      - ["Stop using an area", "`swapoff DEVICE`, then remove its fstab line."]
+    docs:
+      - ["swapon(8)", "`-a`, `--show`."]
+      - ["mkswap(8)", "Preparing an area."]
+    recall:
+      - ["Which command lists active swap?", "`swapon --show`."]
+      - ["What goes in the second field of a swap line in fstab?", "`none` (or `swap`): there is no directory."]
+    explain_it: Explain the difference between enabling swap now and at boot.
+    points: ["swapon affects the running system", "fstab affects the next boot", "Both are needed"]
+    practice: {guided: lvm/swap, solo: lvm/swap-lost, transfer: lvm/partition-swap}
+    advanced: |
+      `swapon -p 10` sets a priority: higher is used first. A swap file works too: `dd` or `fallocate`, `chmod 600`, `mkswap`, `swapon`.

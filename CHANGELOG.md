@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Added (Milestone 2)
+- Academy (navigation: Academy and Command Library): lessons with worked examples, interactive models,
+  recall questions, notes, bookmarks, resume and links to graded exercises; a command library with
+  part-by-part breakdowns and recall drills whose answers are compared as text, never executed. Reading
+  and drills are not evidence. Covers permissions and storage so far.
 - Curriculum version 2027-01-01: lab environment and verification method per objective, 14 more skills,
   and a kind for each skill (official, supporting, beyond the exam). Earlier evidence is kept.
 - `curriculum_audit` finds gaps in content and regenerates the coverage documents.

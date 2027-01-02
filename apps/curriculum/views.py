@@ -2,6 +2,7 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET
 
+from apps.academy import content
 from apps.core.states import SkillState
 from apps.exercises import coverage
 from apps.exercises.models import Note
@@ -76,6 +77,8 @@ def objective_detail(request, code):
         "environment": ENVIRONMENTS.get(objective.environment, ""),
         "skills": [(skill, states[skill.pk], len(coverage.scenarios_for(skill.slug)))
                    for skill in objective.skills.all()],
+        "lessons": list({x["id"]: x for skill in objective.skills.all()
+                         for x in content.for_skill(skill.slug)}.values()),
     })
 
 
@@ -89,6 +92,7 @@ def skill_detail(request, slug):
         "prerequisites": [(s, states[s.pk]) for s in skill.prerequisites.all()],
         "dependents": [(s, states[s.pk]) for s in skill.dependents.all()],
         "gates": _gate_status(request.user, skill), "coverage": coverage.scenarios_for(skill.slug),
+        "lessons": content.for_skill(skill.slug),
         "note": Note.objects.filter(user=request.user, kind=Note.Kind.SKILL, key=skill.slug).first(),
         "lab_template": "storage" if any(
             o.category.title.lower().find("storage") >= 0 or o.category.title.lower().find("file system") >= 0

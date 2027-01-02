@@ -142,17 +142,20 @@ class StudyInterval(models.Model):
 class RecallLog(models.Model):
     """The learner's own judgement of one recall answer. Practice, not evidence."""
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
-    key = models.CharField(max_length=30)
+    key = models.CharField(max_length=60)
     rating = models.PositiveSmallIntegerField(choices=Reflection.Rating)
     at = models.DateTimeField(default=timezone.now)
 
 
 class Note(models.Model):
-    """The learner's own words about a skill, an exercise scenario or a mistake."""
+    """The learner's own words about a skill, an exercise, a mistake, a lesson or a command."""
     class Kind(models.TextChoices):
         SKILL = "skill", "Skill"
         EXERCISE = "exercise", "Exercise"
         MISTAKE = "mistake", "Mistake"
+        LESSON = "lesson", "Lesson"
+        EXPLAIN = "explain", "Lesson, in my own words"
+        COMMAND = "command", "Command"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notes")
     kind = models.CharField(max_length=8, choices=Kind)

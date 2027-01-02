@@ -8,6 +8,8 @@
   <ul class="rows">{% for skill, state, graded in skills %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a><div class="muted small">{{ skill.get_kind_display }}{% if graded %} · {{ graded }} graded scenario{{ graded|pluralize }}{% else %} · no graded exercise yet{% endif %}</div></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>
   <p class="muted small">The skill breakdown is this application's design, not published by Red Hat.</p>
 </section>
+<section class="card"><h2>{% icon "graduation-cap" %}Lessons</h2>
+  <ul class="rows">{% for x in lessons %}<li><span class="tag">{{ x.number }}</span><a class="grow" href="{% url 'academy:lesson' x.id %}">{{ x.title }}</a><span class="muted small">{{ x.module_title }}</span></li>{% empty %}<li class="muted">No lesson for this objective yet.</li>{% endfor %}</ul></section>
 {% if objective.verification %}<section class="card"><h2>{% icon "target" %}How it is practised and checked</h2>
   <dl class="facts"><dt>Lab</dt><dd>{{ environment|capfirst }}</dd><dt>What is checked</dt><dd>{{ objective.verification }}</dd></dl>
 </section>{% endif %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load ui static academy %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/academy.css' %}"><script src="{% static 'js/academy.js' %}" defer></script>{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'academy:home' %}">Academy</a>{% icon "chevron-right" %}<span>{{ lesson.module_title }}</span>{% icon "chevron-right" %}<span>{{ lesson.number }}</span></nav>
+<div class="page-head"><div><h1>{{ lesson.title }}</h1>
+  <p class="facts"><span>{% icon "clock" %}About {{ lesson.minutes }} min</span>{% if requires %}<span>{% icon "route" %}After {% for r in requires %}<a href="{% url 'academy:lesson' r.id %}">{{ r.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span>{% else %}<span>{% icon "route" %}No prerequisites</span>{% endif %}</p></div>
+  <form class="actions" method="post" action="{% url 'academy:update' lesson.id %}">{% csrf_token %}
+    <button class="btn" name="action" value="bookmark">{% if record.bookmarked %}{% icon "bookmark-check" %}Saved{% else %}{% icon "bookmark" %}Bookmark{% endif %}</button>
+    {% if record.completed_at %}<button class="btn" name="action" value="reopen">{% icon "circle-check" %}Completed</button>{% else %}<button class="btn btn-primary" name="action" value="complete">{% icon "circle-check" %}Mark as completed</button>{% endif %}</form></div>
+
+<div class="lesson" data-lesson data-place-url="{% url 'academy:update' lesson.id %}">
+  <div class="lesson-body">
+    <section class="card" id="learn" data-part-name="learn" aria-labelledby="learn-h"><h2 id="learn-h">{% icon "lightbulb" %}Learn</h2>
+      <p>After this lesson you can:</p><ul>{% for goal in lesson.goals %}<li>{{ goal|inline }}</li>{% endfor %}</ul>
+      <div class="prose">{{ lesson.explain|prose }}</div>
+      <h3>Why it matters</h3><div class="prose">{{ lesson.why|prose }}</div>
+      <h3>At work</h3><div class="prose">{{ lesson.scene|prose }}</div>
+      {% if lesson.visual %}{% include "academy/_visual.html" with visual=lesson.visual %}{% endif %}
+      <h3>The command, part by part</h3>{% include "academy/_breakdown.html" with breakdown=lesson.syntax prefix="part" %}
+      {% if lesson.files %}<h3>Files involved</h3><dl class="pairs">{% for path, text in lesson.files %}<dt><code>{{ path }}</code></dt><dd>{{ text|inline }}</dd>{% endfor %}</dl>{% endif %}
+      <details><summary>Go deeper</summary><div class="prose">{{ lesson.advanced|prose }}</div></details>
+    </section>
+    <section class="card" id="see" data-part-name="see" aria-labelledby="see-h"><h2 id="see-h">{% icon "square-terminal" %}See it done</h2>
+      {% for example in lesson.examples %}<div class="example"><p>{{ example.say|inline }}</p>
+        <pre class="screen" tabindex="0" aria-label="Terminal example {{ forloop.counter }}"><span class="typed">{{ example.run }}</span>{% if example.output != "-" %}
+{{ example.output }}{% endif %}</pre><p class="small">{{ example.read|inline }}</p></div>{% endfor %}
+      <h3>Check your work</h3><dl class="pairs">{% for command, text in lesson.verify %}<dt><code>{{ command }}</code></dt><dd>{{ text|inline }}</dd>{% endfor %}</dl>
+    </section>
+    <section class="card" id="fix" data-part-name="fix" aria-labelledby="fix-h"><h2 id="fix-h">{% icon "wrench" %}When it goes wrong</h2>
+      <h3>Common mistakes</h3><dl class="pairs wide">{% for wrong, text in lesson.mistakes %}<dt>{{ wrong|inline }}</dt><dd>{{ text|inline }}</dd>{% endfor %}</dl>
+      <h3>Finding the fault</h3><dl class="pairs wide">{% for symptom, text in lesson.trouble %}<dt>{{ symptom|inline }}</dt><dd>{{ text|inline }}</dd>{% endfor %}</dl>
+      <h3>Undo and recover</h3><dl class="pairs wide">{% for what, text in lesson.undo %}<dt>{{ what|inline }}</dt><dd>{{ text|inline }}</dd>{% endfor %}</dl>
+    </section>
+    <section class="card" id="remember" data-part-name="remember" aria-labelledby="remember-h"><h2 id="remember-h">{% icon "brain" %}Remember</h2>
+      <p class="muted small">Answer in your head or on paper before you open the answer. The questions return later in your recall practice.</p>
+      {% for card in cards %}<details class="recall"><summary>{{ card.question|inline }}</summary><div class="prose">{{ card.answer|prose }}</div>
+        <form class="actions" method="post" action="{% url 'grading:recall' %}" hx-post="{% url 'grading:recall' %}" hx-target="this" hx-swap="outerHTML">{% csrf_token %}<input type="hidden" name="key" value="{{ card.key }}"><input type="hidden" name="next" value="{{ request.path }}#remember"><span class="muted small">How close were you?</span>
+          <button class="btn" name="rating" value="1">I missed it</button><button class="btn" name="rating" value="2">Partly</button><button class="btn" name="rating" value="3">I had it</button></form></details>{% endfor %}
+      <h3>Explain it in your own words</h3><p>{{ lesson.explain_it|inline }}</p>
+      <form class="stack-form" method="post" action="{% url 'grading:note' %}">{% csrf_token %}<input type="hidden" name="kind" value="explain"><input type="hidden" name="key" value="{{ lesson.id }}"><input type="hidden" name="next" value="{{ request.path }}#remember">
+        <label for="explanation" class="sr-only">Your explanation</label><textarea id="explanation" name="text" rows="4" maxlength="4000">{{ explanation }}</textarea><button class="btn" type="submit">Save my explanation</button></form>
+      {% if explanation %}<details open><summary>Compare: a good explanation mentions</summary><ul>{% for point in lesson.points %}<li>{{ point|inline }}</li>{% endfor %}</ul></details>{% else %}<p class="muted small">Save yours first; then you see what a good explanation mentions.</p>{% endif %}
+      <h3>My notes</h3>{% include "partials/note.html" with kind="lesson" key=lesson.id text=note %}
+    </section>
+    <section class="card" id="practise" data-part-name="practise" aria-labelledby="practise-h"><h2 id="practise-h">{% icon "target" %}Practise on a machine</h2>
+      <p class="muted small">Each button prepares a disposable machine and opens its terminal. Only these graded results count as evidence, never this page.</p>
+      {% if busy %}<p class="grading-note" role="status">An exercise or lab is already open. <a href="{% url 'exercises:catalogue' %}">Finish it</a> before starting another.</p>{% endif %}
+      <ol class="rows">{% for p in practice %}<li><div class="grow"><strong>{{ p.label }}</strong>{% if p.passed %} <span class="badge badge-ok">{% icon "circle-check" %}Passed</span>{% endif %}<div>{{ p.exercise.title }}</div><div class="muted small">{{ p.help }} {{ p.exercise.difficulty }}, about {{ p.exercise.minutes }} min.</div></div>
+        <form method="post" action="{% url 'exercises:start' %}">{% csrf_token %}<input type="hidden" name="family" value="{{ p.exercise.family }}"><input type="hidden" name="level" value="{{ p.exercise.level }}"><input type="hidden" name="scenario" value="{{ p.exercise.scenario_key }}"><input type="hidden" name="mode" value="{{ p.mode }}"><button class="btn{% if not p.passed %} btn-primary{% endif %}"{% if busy %} disabled{% endif %}>{% icon "play" %}Start</button></form></li>{% endfor %}</ol>
+    </section>
+    <nav class="actions lesson-turn" aria-label="Lessons">{% if previous %}<a class="btn" href="{% url 'academy:lesson' previous.id %}">{% icon "arrow-left" %}{{ previous.title }}</a>{% endif %}{% if next %}<a class="btn" href="{% url 'academy:lesson' next.id %}">{{ next.title }}{% icon "arrow-right" %}</a>{% endif %}</nav>
+  </div>
+  <aside class="lesson-side" aria-label="Lesson tools">
+    <nav class="card" aria-label="On this page"><ol class="lesson-parts"><li><a href="#learn">Learn</a></li><li><a href="#see">See it done</a></li><li><a href="#fix">When it goes wrong</a></li><li><a href="#remember">Remember</a></li><li><a href="#practise">Practise</a></li></ol></nav>
+    <section class="card"><h2>{% icon "square-terminal" %}Commands</h2><ul class="rows small">{% for c in commands %}<li><a class="mono" href="{% url 'academy:command' c.name %}">{{ c.name }}</a><span class="grow muted">{{ c.summary }}</span></li>{% endfor %}</ul></section>
+    <section class="card"><h2>{% icon "file-text" %}On the machine</h2><p class="muted small">Available in the exam too, so practise finding things there.</p><dl class="pairs narrow">{% for page, text in lesson.docs %}<dt><code>{{ page|man }}</code></dt><dd>{{ text|inline }}</dd>{% endfor %}</dl></section>
+    <section class="card"><h2>{% icon "book-open" %}Exam objectives</h2><ul class="rows small">{% for code, text in objectives %}<li><span class="tag">{{ code }}</span><a class="grow" href="{% url 'curriculum:objective' code %}">{{ text }}</a></li>{% empty %}<li class="muted">None: this is ordinary administration beyond the exam.</li>{% endfor %}</ul>
+      <div class="chips">{% for s in skills %}<a class="chip" href="{% url 'curriculum:skill' s.slug %}">{{ s.title }}</a>{% endfor %}</div></section>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load ui static %}
+{% block title %}Command library{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/academy.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Command library</h1>
+  <p>{{ total }} commands, each taken apart piece by piece. Practise recalling them here, then use them on a lab machine.</p></div>
+  <a class="btn btn-primary" href="{% url 'academy:practise' %}">{% icon "brain" %}Practise recall</a></div>
+<form class="filters three" method="get" role="search" hx-get="{% url 'academy:commands' %}" hx-target="#results" hx-trigger="input changed delay:250ms from:#q, change from:#topic, change from:#saved, submit" hx-push-url="true" hx-indicator="#loading">
+  <div><label for="q">Search commands</label><input id="q" type="search" name="q" value="{{ query }}" placeholder="for example: resize, password, label"></div>
+  <div><label for="topic">Topic</label><select id="topic" name="topic"><option value="">All topics</option>{% for t in topics %}<option{% if t == topic %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+  <div class="check"><input id="saved" type="checkbox" name="saved" value="1"{% if saved %} checked{% endif %}><label for="saved">Bookmarked only</label></div>
+  <noscript><button class="btn" type="submit">Search</button></noscript>
+</form>
+<span id="loading" class="htmx-indicator">{% icon "loader-circle" "spin" %}Searching…</span>
+<section class="card"><h2>{% icon "brain" %}Recall practice</h2><div class="chips">{% for key, label in kinds %}<a class="chip" href="{% url 'academy:practise' %}?kind={{ key }}">{{ label }}</a>{% endfor %}</div>
+  <p class="muted small">{% if answered %}{{ right }} of {{ answered }} answers correct so far. {% endif %}Practice only: it moves no grade and no skill.</p></section>
+<div id="results" aria-live="polite">{% include "academy/_commands.html" %}</div>
+{% endblock %}

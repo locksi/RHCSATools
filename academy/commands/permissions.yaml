@@ -1,0 +1,252 @@
+- name: ls
+  topic: Files
+  summary: List files and show their details.
+  purpose: Shows what is in a directory and, with `-l`, who owns each entry and what may be done with it.
+  syntax: ls [OPTION]... [FILE]...
+  args:
+    - [FILE, optional, "What to list. The current directory if omitted."]
+  flags:
+    - [-l, "Long format: type, mode, links, owner, group, size, time, name."]
+    - [-d, "Describe a directory itself, not its contents."]
+    - [-a, "Include names that start with a dot."]
+    - [-h, "With -l, sizes in K, M, G."]
+    - [-Z, "Show the SELinux context."]
+  examples:
+    - {run: "$ ls -ld /srv", output: "drwxr-xr-x. 2 root root 6 Jan  2 05:10 /srv", read: "The first `d` means directory."}
+  breakdown:
+    command: "ls -ld /srv"
+    parts:
+      - ["ls", "List.", "Without options only names are printed."]
+      - ["-ld", "Long format, and the directory itself.", "With `-l` alone you see what is inside `/srv`."]
+      - ["/srv", "The target.", "Omit it for the current directory."]
+  errors:
+    - ["cannot access: No such file or directory", "Check the spelling and the current directory."]
+    - ["cannot open directory: Permission denied", "You need `r` on the directory to list it."]
+  related: [stat, namei]
+  man: ["ls(1)"]
+  verify: "Nothing changes, so there is nothing to check."
+  undo: "Nothing to undo."
+  danger: none
+  skills: [perms.read, files.manage]
+  drills:
+    - {kind: recall, ask: "Show the permissions of the directory /srv itself, not of its contents.", why: "`-d` describes the directory.", accept: ["ls -ld /srv"]}
+    - {kind: missing, ask: "Complete this command to include hidden files in a long listing: ls -l__ /etc/skel", why: "`-a` shows names starting with a dot.", accept: ["ls -la /etc/skel", "ls -al /etc/skel"]}
+- name: stat
+  topic: Files
+  summary: Show a file's exact details.
+  purpose: Prints the mode, owner, group, size, times and inode of a file. With `-c` you choose the fields.
+  syntax: stat [OPTION]... FILE...
+  args:
+    - [FILE, required, "The file or directory to examine."]
+  flags:
+    - [-c FORMAT, "Print only what the format names: %a octal mode, %A letters, %U owner, %G group, %n name."]
+    - [-f, "Describe the file system instead of the file."]
+  examples:
+    - {run: "$ stat -c '%a %U:%G %n' /etc/hostname", output: "644 root:root /etc/hostname", read: "Octal mode, owner and group."}
+  breakdown:
+    command: "stat -c '%a %n' report.txt"
+    parts:
+      - ["stat", "Examine a file.", "`ls -l` shows similar facts, less precisely."]
+      - ["-c '%a %n'", "Print the octal mode and the name.", "Without `-c` you get several lines."]
+      - ["report.txt", "The file.", "A missing name is reported as an error."]
+  errors:
+    - ["cannot statx: No such file or directory", "Check the path."]
+  related: [ls]
+  man: ["stat(1)"]
+  verify: "It reads only."
+  undo: "Nothing to undo."
+  danger: none
+  skills: [perms.read]
+  drills:
+    - {kind: recall, ask: "Print only the octal mode of report.txt.", why: "`%a` is the octal mode.", accept: ["stat -c %a report.txt"]}
+- name: id
+  topic: Users
+  summary: Show who a user is and which groups they are in.
+  purpose: Prints the UID, primary group and supplementary groups of you or of another user.
+  syntax: id [OPTION]... [USER]
+  args:
+    - [USER, optional, "Whom to describe. You, if omitted."]
+  flags:
+    - [-n, "With -u, -g or -G, print names instead of numbers."]
+    - [-G, "All group numbers."]
+    - [-u, "The user number only."]
+  examples:
+    - {run: "$ id -nG", output: "student wheel", read: "The names of your groups."}
+  breakdown:
+    command: "id -nG anna"
+    parts:
+      - ["id", "Describe a user.", "`whoami` prints only your name."]
+      - ["-nG", "All groups, as names.", "Without `-n` you get numbers."]
+      - ["anna", "The user.", "Omit it to see the groups active in your own session."]
+  errors:
+    - ["no such user", "The account does not exist."]
+  related: [ls]
+  man: ["id(1)"]
+  verify: "It reads only."
+  undo: "Nothing to undo."
+  danger: none
+  skills: [users.ids]
+  drills:
+    - {kind: recall, ask: "List the names of all groups anna belongs to.", why: "`-G` is all groups, `-n` gives names.", accept: ["id -nG anna", "id -Gn anna", "groups anna"]}
+- name: chmod
+  topic: Permissions
+  summary: Change the mode of a file or directory.
+  purpose: Sets who may read, write and run, with letters for a change or numbers for the whole result.
+  syntax: chmod [OPTION]... MODE FILE...
+  args:
+    - [MODE, required, "Letters like g+w, or an octal number like 640."]
+    - [FILE, required, "What to change."]
+  flags:
+    - [-R, "Change a directory and everything below it."]
+    - [-v, "Report each change."]
+    - [--reference=FILE, "Copy the mode of another file."]
+  examples:
+    - {run: "$ chmod g+w plan.txt", output: "-", read: "Adds write for the group. It prints nothing when it works."}
+  breakdown:
+    command: "chmod 2770 /srv/finance"
+    parts:
+      - ["chmod", "Change the mode.", "`chown` changes the owner instead."]
+      - ["2770", "setgid, then rwx for owner and group, nothing for others.", "Drop the 2 and new files no longer take the directory's group, unless the bit was already set."]
+      - ["/srv/finance", "The directory.", "Without `-R` files inside are not changed."]
+  errors:
+    - ["Operation not permitted", "Only the owner or root may change a mode."]
+    - ["invalid mode", "Check the letters or digits."]
+  related: [chown, stat]
+  man: ["chmod(1)"]
+  verify: "stat -c '%a %n' FILE"
+  undo: "Set the previous mode again. Note it with stat before you change it."
+  danger: changes
+  skills: [perms.change, perms.special]
+  drills:
+    - {kind: recall, ask: "Add write permission for the group on plan.txt.", why: "`g+w` changes only that.", accept: ["chmod g+w plan.txt"]}
+    - {kind: fix, ask: "This should give the owner rw, the group r and others nothing: chmod 64 file", why: "A missing leading digit gives 064.", accept: ["chmod 640 file", "chmod u=rw,g=r,o= file"]}
+    - {kind: compare, ask: "Which command treats files and directories differently?", why: "Capital `X` adds execute only to directories and files that already have it.", options: ["chmod -R 750 docs", "chmod -R u=rwX,g=rX,o= docs"], answer: 1}
+- name: chown
+  topic: Permissions
+  summary: Change the owner and group of files.
+  purpose: Gives a file to another user, another group, or both. Only root can give files away.
+  syntax: chown [OPTION]... [OWNER][:[GROUP]] FILE...
+  args:
+    - ["OWNER:GROUP", required, "Either or both, separated by a colon."]
+    - [FILE, required, "What to change."]
+  flags:
+    - [-R, "Recurse into directories."]
+    - [-v, "Report each change."]
+  examples:
+    - {run: "$ sudo chown -R pat:web /srv/site", output: "-", read: "Everything under /srv/site now belongs to pat and web."}
+  breakdown:
+    command: "sudo chown :web /srv/site"
+    parts:
+      - ["sudo", "Run as root.", "Without it you get Operation not permitted."]
+      - ["chown", "Change ownership.", "`chgrp web` does the same for the group alone."]
+      - [":web", "Only the group.", "`pat:web` changes owner and group."]
+      - ["/srv/site", "The target.", "With `-R`, check the path twice."]
+  errors:
+    - ["invalid user", "The account or group does not exist."]
+    - ["Operation not permitted", "Use sudo."]
+  related: [chmod]
+  man: ["chown(1)"]
+  verify: "ls -ld PATH"
+  undo: "chown back to the previous owner, which you noted beforehand."
+  danger: changes
+  skills: [perms.change]
+  drills:
+    - {kind: recall, ask: "Make anna the owner and web the group of report.txt.", why: "`owner:group`.", accept: ["sudo chown anna:web report.txt"]}
+    - {kind: missing, ask: "Change only the group of report.txt to web: sudo chown ____ report.txt", why: "A leading colon means group only.", accept: ["sudo chown :web report.txt"]}
+- name: namei
+  topic: Permissions
+  summary: Show every step of a path with its permissions.
+  purpose: Follows a path one component at a time, so you can find which directory blocks access.
+  syntax: namei [OPTION]... PATH...
+  args:
+    - [PATH, required, "The path to follow."]
+  flags:
+    - [-l, "Long listing of each step: mode, owner, group."]
+    - [-m, "Show the mode bits of each step."]
+    - [-o, "Show the owner and group of each step."]
+  examples:
+    - {run: "$ namei -l /etc/hostname", output: "f: /etc/hostname\ndr-xr-xr-x root root /\ndrwxr-xr-x root root etc\n-rw-r--r-- root root hostname", read: "Each line is one step."}
+  breakdown:
+    command: "namei -l /srv/team/plan.txt"
+    parts:
+      - ["namei", "Follow a path.", "`ls` shows only the last step."]
+      - ["-l", "Show modes and owners.", "Without it you see only types."]
+      - ["/srv/team/plan.txt", "The path.", "Use an absolute path."]
+  errors:
+    - ["No such file or directory", "The step where it stops is where the path breaks."]
+    - ["Permission denied", "You cannot pass a step yourself; use sudo."]
+  related: [ls, stat]
+  man: ["namei(1)"]
+  verify: "It reads only."
+  undo: "Nothing to undo."
+  danger: none
+  skills: [perms.diagnose]
+  drills:
+    - {kind: recall, ask: "Show the mode and owner of every directory leading to /srv/team/plan.txt.", why: "`namei -l` walks the path.", accept: ["namei -l /srv/team/plan.txt", "sudo namei -l /srv/team/plan.txt"]}
+- name: setfacl
+  topic: Permissions
+  summary: Give named users and groups their own permissions.
+  purpose: Adds, changes or removes entries in a file's access control list.
+  syntax: setfacl [OPTION]... -m|-x ENTRY FILE...
+  args:
+    - [ENTRY, required, "u:NAME:rwx, g:NAME:r, or m::r for the mask."]
+    - [FILE, required, "What to change."]
+  flags:
+    - [-m ENTRY, "Add or change an entry."]
+    - [-x ENTRY, "Remove an entry."]
+    - [-b, "Remove the whole list."]
+    - [-d, "Apply to the default list of a directory."]
+    - [-R, "Recurse."]
+  examples:
+    - {run: "$ sudo setfacl -m u:kim:r ledger.txt", output: "-", read: "kim may now read this one file."}
+  breakdown:
+    command: "sudo setfacl -d -m g::rwx /srv/finance"
+    parts:
+      - ["sudo", "Run as root.", "The owner of the directory may also do it."]
+      - ["setfacl", "Change a list.", "`getfacl` only reads."]
+      - ["-d", "Default entries, inherited by new files.", "Without it only the directory itself changes."]
+      - ["-m", "Add or change.", "`-x` removes."]
+      - ["g::rwx", "The owning group gets rwx.", "`g:web:rwx` names another group."]
+      - ["/srv/finance", "The directory.", "Existing files are not changed."]
+  errors:
+    - ["Option -m: Invalid argument", "The user or group does not exist."]
+    - ["Operation not supported", "The file system does not support lists."]
+  related: [getfacl, chmod]
+  man: ["setfacl(1)", "acl(5)"]
+  verify: "getfacl FILE"
+  undo: "setfacl -x u:NAME FILE, or setfacl -b FILE."
+  danger: changes
+  skills: [perms.acl]
+  drills:
+    - {kind: recall, ask: "Give the group audit read access to log.txt with an ACL.", why: "`g:name:perms`.", accept: ["setfacl -m g:audit:r log.txt", "sudo setfacl -m g:audit:r log.txt"]}
+    - {kind: missing, ask: "Remove kim's entry from ledger.txt: setfacl __ u:kim ledger.txt", why: "`-x` removes an entry.", accept: ["setfacl -x u:kim ledger.txt"]}
+- name: getfacl
+  topic: Permissions
+  summary: Show a file's access control list.
+  purpose: Prints owner, group and every entry, including the mask and what is effective.
+  syntax: getfacl [OPTION]... FILE...
+  args:
+    - [FILE, required, "What to read."]
+  flags:
+    - [-c, "Leave out the comment header."]
+    - [-d, "Show the default list."]
+    - [-p, "Keep the leading slash in names."]
+    - [-R, "Recurse."]
+  examples:
+    - {run: "$ getfacl -c ledger.txt", output: "user::rw-\ngroup::r--\nother::---", read: "Only the three classes: no extra entries."}
+  breakdown:
+    command: "getfacl -pc ledger.txt"
+    parts:
+      - ["getfacl", "Read a list.", "`ls -l` only shows a plus sign."]
+      - ["-pc", "Keep slashes and drop the header.", "Without `-c` the owner and group are printed first."]
+      - ["ledger.txt", "The file.", "Several files can be named."]
+  errors:
+    - ["No such file or directory", "Check the path."]
+  related: [setfacl, ls]
+  man: ["getfacl(1)"]
+  verify: "It reads only."
+  undo: "Nothing to undo."
+  danger: none
+  skills: [perms.acl]
+  drills:
+    - {kind: output, ask: "getfacl shows user:kim:rw- with #effective:r--. What can kim do?", why: "The mask limits named entries.", options: ["Read and write", "Read only", "Nothing"], answer: 1}

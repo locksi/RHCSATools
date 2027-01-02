@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -138,12 +139,21 @@ def reviews(request):
         "busy": bool(exercises.open_attempt(request.user) or labs.current_lab(request.user))})
 
 
+def _safe_next(request, default):
+    """Only ever a page of this application."""
+    back = request.POST.get("next", "")
+    safe = back.startswith("/") and url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()})
+    return back if safe else default
+
+
 @require_POST
 def recall_rate(request):
     key, rating = request.POST.get("key", ""), request.POST.get("rating", "")
-    if key in {card[0] for card in recall.CARDS} and rating in ("1", "2", "3"):
+    if rating in ("1", "2", "3") and recall.known(key):
         RecallLog.objects.create(user=request.user, key=key, rating=int(rating))
-    return redirect(reverse("grading:reviews") + "#recall")
+        if request.headers.get("HX-Request"):  # inside a lesson the page stays where it is
+            return HttpResponse("Noted. It comes back in your recall questions.")
+    return redirect(_safe_next(request, reverse("grading:reviews") + "#recall"))
 
 
 @require_POST
@@ -157,7 +167,4 @@ def note(request):
         else:
             Note.objects.filter(user=request.user, kind=kind, key=key).delete()
         messages.success(request, "Note saved." if text else "Note removed.")
-    back = request.POST.get("next", "")
-    if not url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()}) or not back.startswith("/"):
-        back = reverse("grading:mistakes")
-    return redirect(back)
+    return redirect(_safe_next(request, reverse("grading:mistakes")))

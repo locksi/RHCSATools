@@ -1,0 +1,9 @@
+{% load ui academy %}
+<div class="visual" data-visual="{{ visual.kind }}">
+  <h3>{% icon "eye" %}{{ visual.title }}</h3>
+  {% if visual.kind == "flow" %}<ol class="flow">{% for name, text in visual.steps %}<li><button type="button" class="flow-step" aria-pressed="{{ forloop.first|yesno:'true,false' }}"><strong>{{ name }}</strong></button><div class="flow-text">{{ text|inline }}</div></li>{% endfor %}</ol>
+  {% else %}
+  {{ visual|json_script }}
+  <div class="visual-stage" aria-live="polite"><p class="muted small">This model needs JavaScript. The text above covers the same ground.</p></div>{% endif %}
+  <p class="muted small">{% if visual.note %}{{ visual.note|inline }} {% endif %}A model for learning. It runs nothing and shows no real machine.</p>
+</div>

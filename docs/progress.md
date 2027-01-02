@@ -11,8 +11,8 @@ Resume from the first row that is not done. Numbers come from `python manage.py 
 | Part | State | What exists |
 |---|---|---|
 | 2A Curriculum audit | Done | Objectives retrieved again on 2027-01-01 and unchanged; 62 objectives mapped to 86 official and 19 supporting skills, plus 6 beyond the exam; environment and verification method for each objective; `curriculum_audit` and the generated [coverage matrix](curriculum-coverage.md) |
-| 2B Academy | Not started | |
-| 2C Commands | Not started | |
+| 2B Academy | In progress | Framework complete; lessons for permissions and storage (10 of about 55) |
+| 2C Commands | In progress | Library, breakdown, recall drills; 22 commands |
 | 2D Essential tools and scripting | Not started | |
 | 2E Users, groups and access | Not started | |
 | 2F Running systems | Not started | |
