@@ -37,6 +37,7 @@
   <section class="card span-7" aria-labelledby="rec-h">
     <div class="card-head"><h2 id="rec-h">{% icon "arrow-right" %}Today's recommended session</h2><a class="small" href="{% url 'analytics:today' %}">Full plan</a></div>
     <ol class="rows">{% for item in plan.items|slice:":4" %}<li><div class="grow"><strong>{{ item.title }}</strong><div class="muted small">{{ item.priority }}: {{ item.reason }}</div></div><span class="badge">{{ item.minutes }} min</span></li>{% empty %}<li><span class="muted">Nothing to recommend yet.</span></li>{% endfor %}</ol>
+    {% if not today_minutes %}<p class="small muted">No study time is set for today; this is for a default-length session.</p>{% endif %}
     {% if plan.next %}<p class="small">Recommended next exercise: <strong>{{ plan.next.title }}</strong></p>{% endif %}
   </section>
   <section class="card span-5" aria-labelledby="due-h">
@@ -56,11 +57,11 @@
   <section class="card span-6" aria-labelledby="cal-h" id="calibration">
     <div class="card-head"><h2 id="cal-h">{% icon "target" %}Confidence and performance</h2><span class="badge">{{ calibration.total }} rated</span></div>
     {% if calibration.total %}
-    <svg class="chart" viewBox="0 0 360 140" role="img" aria-label="Share of fully correct first submissions at each confidence level; the table below holds the same numbers">
+    <svg class="chart" viewBox="0 0 390 140" role="img" aria-label="Share of fully correct first submissions at each confidence level; the table below holds the same numbers">
       {% for row in calibration.rows %}<g transform="translate(0,{% widthratio forloop.counter0 1 28 %})">
         <text x="0" y="15">{{ row.label }}</text><rect class="chart-track" x="105" y="4" width="{{ calibration.bar }}" height="14" rx="3"></rect>
         <rect class="chart-bar" x="105" y="4" width="{{ row.width }}" height="14" rx="3"><title>{{ row.correct }} of {{ row.total }} correct</title></rect>
-        <text x="330" y="15">{% if row.total %}{{ row.percent }}%{% else %}–{% endif %}</text></g>{% endfor %}
+        <text x="330" y="15">{% if row.total %}{{ row.percent }}% (n={{ row.total }}){% else %}–{% endif %}</text></g>{% endfor %}
     </svg>
     <details><summary>Numbers</summary><table class="small"><thead><tr><th>Confidence</th><th>Correct</th><th>Rated</th></tr></thead><tbody>{% for row in calibration.rows %}<tr><td>{{ row.label }}</td><td>{{ row.correct }}</td><td>{{ row.total }}</td></tr>{% endfor %}</tbody></table></details>
     <ul class="small">{% for finding in calibration.findings %}<li>{{ finding }}</li>{% endfor %}</ul>

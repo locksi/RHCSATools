@@ -56,7 +56,7 @@ def dashboard(request):
     extra = {}
     if active_version():
         extra = {
-            "plan": planner.plan(request.user, todays_minutes(profile) or profile.default_session_minutes),
+            "plan": planner.session_plan(request.user, todays_minutes(profile) or profile.default_session_minutes),
             "calibration": insights.calibration(request.user), "funnel": insights.funnel(request.user),
             "heatmap": insights.heatmap(request.user), "weak": insights.weakest(request.user),
             "mistakes": insights.recurring(request.user), **insights.retention_and_transfer(request.user),
@@ -94,7 +94,7 @@ def today(request):
         "options": [n for n in planner.PRESETS if n <= profile.max_session_minutes],
         "max_minutes": profile.max_session_minutes,
         "blocks": session_blocks(minutes, profile.focus_block_minutes, profile.break_minutes),
-        "plan": planner.plan(request.user, minutes) if minutes else None,
+        "plan": planner.session_plan(request.user, minutes) if minutes else None,
         "days_left": days_until_exam(profile),
         "weak": insights.weakest(request.user) if active_version() else [],
         "mistakes": insights.recurring(request.user),

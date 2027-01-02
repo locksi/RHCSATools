@@ -175,3 +175,12 @@ def test_recall_practice_mixes_kinds_and_does_not_repeat_at_once(auth_client, us
     assert len({card["kind"] for card in first}) == 4
     auth_client.post(reverse("grading:recall"), {"key": first[0]["key"], "rating": "3"})
     assert first[0]["key"] not in {card["key"] for card in recall.pick(user, limit=50)}
+
+
+@pytest.mark.django_db
+def test_breaks_are_not_filled_with_exercises(user):
+    profile = get_profile(user)
+    profile.focus_block_minutes, profile.break_minutes = 25, 5
+    assert planner.working_minutes(profile, 60) == 50
+    profile.save()
+    assert planner.session_plan(user, 60)["minutes"] == 50

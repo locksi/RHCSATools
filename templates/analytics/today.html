@@ -15,7 +15,7 @@
 {% if plan %}
 {% if plan.away_days %}<p class="grading-note" role="status">It has been {{ plan.away_days }} days. There is no backlog of sessions to catch up: this plan starts from where you are.{% if plan.overdue_count %} {{ plan.overdue_count }} overdue review{{ plan.overdue_count|pluralize }} come first, spread over as many sessions as they need.{% endif %}</p>{% endif %}
 <section class="card" aria-labelledby="plan-h">
-  <div class="card-head"><h2 id="plan-h">{% icon "arrow-right" %}Recommended activities</h2><span class="badge">about {{ plan.planned }} of {{ plan.minutes }} min</span></div>
+  <div class="card-head"><h2 id="plan-h">{% icon "arrow-right" %}Recommended activities</h2><span class="badge">about {{ plan.planned }} of {{ plan.minutes }} working min</span></div>
   {% if plan.items %}<ol class="rows plan">
     {% for item in plan.items %}<li data-plan="{{ item.kind }}"><div class="grow">
         <strong>{{ item.title }}</strong> <span class="badge {% if item.kind == 'review' or item.kind == 'resume' %}badge-warn{% elif item.kind == 'critical' %}badge-bad{% else %}badge-info{% endif %}">{{ item.priority }}</span>

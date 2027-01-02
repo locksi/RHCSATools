@@ -11,7 +11,7 @@ from statistics import median
 from django.urls import reverse
 from django.utils import timezone
 
-from apps.accounts.services import get_profile
+from apps.accounts.services import get_profile, session_blocks
 from apps.core.states import SkillState
 from apps.curriculum.models import Skill
 from apps.curriculum.services import active_version
@@ -125,6 +125,17 @@ def candidates(history) -> list[dict]:
         if state in (SkillState.INDEPENDENT, SkillState.AWAITING_RETENTION, SkillState.MASTERED):
             add("maintenance", [slug], "Keeps a demonstrated skill in use.")
     return items
+
+
+def working_minutes(profile, minutes: int) -> int:
+    """Session length less its breaks: what exercises can actually fill."""
+    blocks = session_blocks(minutes, profile.focus_block_minutes, profile.break_minutes)
+    return sum(length for kind, length in blocks if kind != "break")
+
+
+def session_plan(user, minutes: int) -> dict:
+    """The plan for a session of this length, breaks included. Dashboard and Today both use this."""
+    return plan(user, working_minutes(get_profile(user), minutes))
 
 
 def plan(user, minutes: int, today=None) -> dict:
