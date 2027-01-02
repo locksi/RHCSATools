@@ -28,7 +28,12 @@ SIZES = {
 }
 DIAGNOSTIC = 3
 # Tasks that change how the whole machine behaves, or need the learner to leave it in an unusual state.
-EXCLUDED = {("security", "permissive")}
+EXCLUDED = {("security", "permissive"), ("remote", "nfs-mount")}
+
+
+def _survives_restart(part) -> bool:
+    """The exam restarts the machine, so a task about a running process could never be met."""
+    return not any(query[0] == "proc" for check in part.checks for query in check.needs.get("queries", ()))
 
 
 def _merge(left: dict, right: dict) -> dict:
@@ -84,7 +89,7 @@ def compose(level: int, seed: int) -> Exercise:
         options.sort(key=lambda option: abs(option[1] - wanted))
         for area, lvl, name in options:
             part = generate(area, lvl, name, rng.randrange(2**31))
-            if not part.console and not part.others and _fits([*parts, part]):
+            if not part.console and not part.others and _survives_restart(part) and _fits([*parts, part]):
                 parts.append(part)
                 used.add(area)
                 break

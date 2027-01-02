@@ -255,7 +255,7 @@ def _restore_file(rng):
 
 
 def _restore_tree(rng):
-    path = f"/var/www/{rng.choice(('intranet', 'portal', 'reports', 'manual', 'wiki'))}"
+    path = f"/var/www/{rng.choice(('intranet', 'portal', 'reports', 'manual', 'handbook'))}"
     return _restore("Restore a whole tree", f"Everything below {path} carries labels from somewhere else.", path,
                     "tmp_t", (path, f"{path}/index.html"), ("selinux.restore", "selinux.contexts"))  # fmt: skip
 

@@ -2,7 +2,7 @@
  "baseline": {
   "access": {},
   "archives": {},
-  "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+  "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
   "defaults": null,
   "groups": {},
   "mounts": {},
@@ -49,7 +49,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -92,7 +92,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "72332f9f-6ab3-44a7-9a1c-bb3e2ab5db3e",
+     "boot_id": "90e7fb08-b604-4bcb-aa70-26327a3ff688",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -145,12 +145,12 @@
    "status": "graded"
   },
   "stopped before the last step": {
-   "earned": 4,
+   "earned": 0,
    "facts": [
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -159,17 +159,13 @@
      "paths": {},
      "queries": {
       "automount /mnt/media-data": [
-       "mounted /srv/exports/media",
        "map storage.lab.example:/srv/exports/media",
-       "autofs /proc/sys/fs/binfmt_misc",
-       "autofs /misc",
-       "autofs /net",
-       "autofs /mnt/media-data"
+       "autofs /proc/sys/fs/binfmt_misc"
       ],
       "unit autofs.service": [
-       "ActiveState=active",
+       "ActiveState=inactive",
        "LoadState=loaded",
-       "UnitFileState=enabled"
+       "UnitFileState=disabled"
       ]
      },
      "sandbox": {},
@@ -196,9 +192,9 @@
    "persistence": "not_required",
    "possible": 4,
    "results": {
-    "auto:/mnt/media-data": "pass",
+    "auto:/mnt/media-data": "fail",
     "auto:/mnt/media-data:after-reboot": "not_run",
-    "enabled:autofs.service": "pass"
+    "enabled:autofs.service": "fail"
    },
    "status": "graded"
   },
@@ -208,7 +204,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},

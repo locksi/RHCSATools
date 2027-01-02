@@ -116,3 +116,11 @@ def test_a_running_exam_is_not_stopped_for_being_quiet(user):
     attempt.lab.refresh_from_db()
     assert attempt.lab.expires_at > session.deadline
     assert labs.stop_idle(timezone.now() + dt.timedelta(minutes=200)) == 0
+
+
+@pytest.mark.parametrize("level", sorted(exam.SIZES))
+def test_no_exam_asks_for_something_a_restart_destroys(level):
+    for seed in range(30):
+        for part in exam.compose(level, seed).parts:
+            kinds = {q[0] for check in part.checks for q in check.needs.get("queries", ())}
+            assert "proc" not in kinds and (part.family, part.scenario_key) != ("remote", "nfs-mount")

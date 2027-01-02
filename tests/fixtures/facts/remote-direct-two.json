@@ -2,7 +2,7 @@
  "baseline": {
   "access": {},
   "archives": {},
-  "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+  "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
   "defaults": null,
   "groups": {},
   "mounts": {},
@@ -51,7 +51,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -106,7 +106,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "9942ad96-e60c-4e53-ac7d-db2a55c67619",
+     "boot_id": "ba760d5f-306a-4763-9d7b-3a0fd941535c",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -172,12 +172,12 @@
    "status": "graded"
   },
   "stopped before the last step": {
-   "earned": 6,
+   "earned": 0,
    "facts": [
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -186,29 +186,19 @@
      "paths": {},
      "queries": {
       "automount /mnt/assets": [
-       "mounted /srv/exports/assets",
        "map storage.lab.example:/srv/exports/assets",
        "map storage.lab.example:/srv/exports/builds",
-       "autofs /proc/sys/fs/binfmt_misc",
-       "autofs /misc",
-       "autofs /net",
-       "autofs /mnt/assets",
-       "autofs /mnt/builds"
+       "autofs /proc/sys/fs/binfmt_misc"
       ],
       "automount /mnt/builds": [
-       "mounted /srv/exports/builds",
        "map storage.lab.example:/srv/exports/assets",
        "map storage.lab.example:/srv/exports/builds",
-       "autofs /proc/sys/fs/binfmt_misc",
-       "autofs /misc",
-       "autofs /net",
-       "autofs /mnt/assets",
-       "autofs /mnt/builds"
+       "autofs /proc/sys/fs/binfmt_misc"
       ],
       "unit autofs.service": [
-       "ActiveState=active",
+       "ActiveState=inactive",
        "LoadState=loaded",
-       "UnitFileState=enabled"
+       "UnitFileState=disabled"
       ]
      },
      "sandbox": {},
@@ -235,10 +225,10 @@
    "persistence": "not_required",
    "possible": 6,
    "results": {
-    "auto:/mnt/assets": "pass",
-    "auto:/mnt/builds": "pass",
+    "auto:/mnt/assets": "fail",
+    "auto:/mnt/builds": "fail",
     "auto:/mnt/builds:after-reboot": "not_run",
-    "enabled:autofs.service": "pass"
+    "enabled:autofs.service": "fail"
    },
    "status": "graded"
   },
@@ -248,7 +238,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},

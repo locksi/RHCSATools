@@ -2,7 +2,7 @@
  "baseline": {
   "access": {},
   "archives": {},
-  "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+  "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
   "defaults": null,
   "groups": {},
   "mounts": {},
@@ -51,7 +51,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -102,7 +102,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "5d9c250f-0f24-49b6-9156-cd2901898117",
+     "boot_id": "48e419b9-c228-45e3-aa79-1edffd3be35f",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -164,12 +164,12 @@
    "status": "graded"
   },
   "stopped before the last step": {
-   "earned": 6,
+   "earned": 0,
    "facts": [
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},
@@ -178,25 +178,17 @@
      "paths": {},
      "queries": {
       "automount /mnt/homes/chen": [
-       "mounted /srv/exports/homes/chen",
        "map storage.lab.example:/srv/exports/homes/&",
-       "autofs /proc/sys/fs/binfmt_misc",
-       "autofs /misc",
-       "autofs /net",
-       "autofs /mnt/homes"
+       "autofs /proc/sys/fs/binfmt_misc"
       ],
       "automount /mnt/homes/dalia": [
-       "mounted /srv/exports/homes/dalia",
        "map storage.lab.example:/srv/exports/homes/&",
-       "autofs /proc/sys/fs/binfmt_misc",
-       "autofs /misc",
-       "autofs /net",
-       "autofs /mnt/homes"
+       "autofs /proc/sys/fs/binfmt_misc"
       ],
       "unit autofs.service": [
-       "ActiveState=active",
+       "ActiveState=inactive",
        "LoadState=loaded",
-       "UnitFileState=enabled"
+       "UnitFileState=disabled"
       ]
      },
      "sandbox": {},
@@ -223,10 +215,10 @@
    "persistence": "not_required",
    "possible": 6,
    "results": {
-    "auto:/mnt/homes/chen": "pass",
-    "auto:/mnt/homes/dalia": "pass",
+    "auto:/mnt/homes/chen": "fail",
+    "auto:/mnt/homes/dalia": "fail",
     "auto:/mnt/homes/dalia:after-reboot": "not_run",
-    "enabled:autofs.service": "pass"
+    "enabled:autofs.service": "fail"
    },
    "status": "graded"
   },
@@ -236,7 +228,7 @@
     {
      "access": {},
      "archives": {},
-     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "boot_id": "308cf085-d353-426b-8c92-eb12817cb8f6",
      "defaults": null,
      "groups": {},
      "mounts": {},
