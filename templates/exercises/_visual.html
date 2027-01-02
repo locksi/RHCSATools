@@ -15,6 +15,7 @@
   {% if state == "compare" and changes is not None %}
     <ul class="rows small" data-changes>{% for c in changes %}<li><div class="grow"><strong>{{ c.what }}</strong> <span class="badge">{{ c.change }}</span><div class="muted">{{ c.details }}</div></div></li>{% empty %}<li class="muted">No difference between the two.</li>{% endfor %}</ul>
   {% endif %}
+  {% for table in tables %}<section data-table><h3 class="h4">{{ table.title }}</h3><ul class="rows small">{% for row in table.rows %}<li><div class="grow"><strong>{{ row.name }}</strong><div class="muted">{{ row.value }}</div></div></li>{% endfor %}</ul></section>{% endfor %}
   {% if drawing %}{% include "exercises/_lvm_map.html" %}{% endif %}
   {% if perm %}{% include "exercises/_permissions.html" %}{% endif %}
 {% endif %}

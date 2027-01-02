@@ -2,7 +2,7 @@
 from apps.grading import observe, visual
 from apps.grading.models import Observation
 
-from . import dac
+from . import dac, overview
 from .models import Attempt
 
 STATES = (("initial", "As prepared"), ("current", "Latest"), ("previous", "Previous"), ("reboot", "After reboot"),
@@ -128,7 +128,7 @@ def context(attempt, exercise, params) -> dict:
             before, after = (visual.lvm(s[0].get("storage", {})) for s in (start, end))
             rows = visual.changes(before, after) if before and after else None
         else:
-            rows = _permission_changes(start[0], end[0])
+            rows = _permission_changes(start[0], end[0]) + overview.changes(start[0], end[0])
         return {**base, "label": f"{start[1]}, compared with: {end[1].lower()}", "tone": end[2], "changes": rows}
     if attempt.family == "lvm":
         drawing = visual.lvm(facts.get("storage", {})) if facts else None
@@ -143,4 +143,7 @@ def context(attempt, exercise, params) -> dict:
                else "Unavailable: nothing has been observed for this view")
         return {**base, "label": why, "tone": "warn"}
     query = {k: params.get(k, "") for k in ("path", "user", "op", "mode", "owner", "group")}
-    return {**base, "label": label, "tone": tone, "perm": _permissions(facts, query), "query": query}
+    tables = overview.sections(facts)
+    # The permission explorer is for files; other subjects get it only when the exercise has some.
+    perm = _permissions(facts, query) if attempt.family == "permissions" or facts.get("paths") or not tables else None
+    return {**base, "label": label, "tone": tone, "perm": perm, "query": query, "tables": tables}

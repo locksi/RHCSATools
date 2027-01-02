@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added (Milestone 2)
+- The Visualize tab lists observed accounts, groups, services, network, SELinux, firewall, file system
+  and package state, and what changed since the exercise was prepared.
 - Mock exam and diagnostic: several tasks on one machine, marked together after a restart, with a
   server-side clock, automatic submission, flags, confidence ratings, per-task results and a study plan.
   Lessons, journals and help are closed while an exam runs. The score is internal, not Red Hat's.
