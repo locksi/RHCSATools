@@ -1,0 +1,281 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "nmcli link": [
+    "connection.autoconnect yes",
+    "connection.interface-name dummy0",
+    "ipv4.method manual",
+    "ipv4.addresses 10.27.35.10/24",
+    "ipv4.gateway",
+    "ipv4.dns",
+    "ipv4.dns-search",
+    "ipv4.routes",
+    "ipv6.method disabled"
+   ],
+   "routes": [
+    "10.27.35.0/24 dev dummy0 proto kernel scope link src 10.27.35.10 metric 550",
+    "10.66.0.0/24 dev eth0 proto kernel scope link src 10.66.0.11 metric 100"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "network",
+ "level": 2,
+ "scenario": "static-route",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "nmcli link": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method manual",
+       "ipv4.addresses 10.27.35.10/24",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes 172.16.156.0/24 10.27.35.254",
+       "ipv6.method disabled"
+      ],
+      "routes": [
+       "10.27.35.0/24 dev dummy0 proto kernel scope link src 10.27.35.10 metric 550",
+       "10.66.0.0/24 dev eth0 proto kernel scope link src 10.66.0.11 metric 100",
+       "172.16.156.0/24 via 10.27.35.254 dev dummy0 proto static metric 550"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "7e3c1eef-1fdc-4635-9cd6-c481f0c73e20",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "nmcli link": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method manual",
+       "ipv4.addresses 10.27.35.10/24",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes 172.16.156.0/24 10.27.35.254",
+       "ipv6.method disabled"
+      ],
+      "routes": [
+       "10.27.35.0/24 dev dummy0 proto kernel scope link src 10.27.35.10 metric 550",
+       "10.66.0.0/24 dev eth0 proto kernel scope link src 10.66.0.11 metric 100",
+       "172.16.156.0/24 via 10.27.35.254 dev dummy0 proto static metric 550"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "profile:ipv4.routes:172.16.156.0/24 10.27.35.254": "pass",
+    "route:172.16.156.0/24 via 10.27.35.254": "pass",
+    "route:172.16.156.0/24 via 10.27.35.254:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "runtime only": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "nmcli link": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method manual",
+       "ipv4.addresses 10.27.35.10/24",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes",
+       "ipv6.method disabled"
+      ],
+      "routes": [
+       "10.27.35.0/24 dev dummy0 proto kernel scope link src 10.27.35.10 metric 550",
+       "10.66.0.0/24 dev eth0 proto kernel scope link src 10.66.0.11 metric 100",
+       "172.16.156.0/24 via 10.27.35.254 dev dummy0"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "profile:ipv4.routes:172.16.156.0/24 10.27.35.254": "fail",
+    "route:172.16.156.0/24 via 10.27.35.254": "pass",
+    "route:172.16.156.0/24 via 10.27.35.254:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "nmcli link": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method manual",
+       "ipv4.addresses 10.27.35.10/24",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes",
+       "ipv6.method disabled"
+      ],
+      "routes": [
+       "10.27.35.0/24 dev dummy0 proto kernel scope link src 10.27.35.10 metric 550",
+       "10.66.0.0/24 dev eth0 proto kernel scope link src 10.66.0.11 metric 100"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "profile:ipv4.routes:172.16.156.0/24 10.27.35.254": "fail",
+    "route:172.16.156.0/24 via 10.27.35.254": "fail",
+    "route:172.16.156.0/24 via 10.27.35.254:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

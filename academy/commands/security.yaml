@@ -1,0 +1,261 @@
+- name: getenforce
+  topic: SELinux
+  summary: Show the SELinux mode.
+  purpose: Prints Enforcing, Permissive or Disabled.
+  syntax: getenforce
+  args: []
+  flags:
+  - - (none)
+    - No options.
+  examples:
+  - run: $ getenforce
+    output: Enforcing
+    read: Denials are refused.
+  breakdown:
+    command: setenforce 0
+    parts:
+    - - setenforce
+      - Change the running mode.
+      - getenforce only prints it.
+    - - '0'
+      - Permissive.
+      - 1 is enforcing; neither survives a reboot.
+  errors:
+  - - Unexpected Permissive
+    - Check /etc/selinux/config too.
+  related:
+  - semanage
+  man:
+  - getenforce(8)
+  - setenforce(8)
+  verify: sestatus
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - selinux.modes
+  drills:
+  - kind: recall
+    ask: Switch to enforcing now.
+    why: '`setenforce 1`.'
+    accept:
+    - setenforce 1
+    - sudo setenforce 1
+- name: semanage
+  topic: SELinux
+  summary: Manage SELinux policy settings.
+  purpose: Records file label rules, port labels and booleans.
+  syntax: semanage OBJECT OPTIONS
+  args:
+  - - OBJECT
+    - required
+    - fcontext, port, boolean.
+  flags:
+  - - -a
+    - Add.
+  - - -m
+    - Modify.
+  - - -d
+    - Delete.
+  - - -l
+    - List.
+  - - -C
+    - Only local changes.
+  examples:
+  - run: $ sudo semanage fcontext -l -C
+    output: '-'
+    read: Your own rules.
+  breakdown:
+    command: semanage port -a -t http_port_t -p tcp 8282
+    parts:
+    - - semanage port
+      - Port labels.
+      - fcontext for files.
+    - - -a
+      - Add.
+      - -m if the port has a type.
+    - - -t http_port_t
+      - The type.
+      - Must exist.
+    - - -p tcp
+      - Protocol.
+      - udp also possible.
+    - - '8282'
+      - Port.
+      - A range like 8000-8010.
+  errors:
+  - - already defined
+    - Use -m.
+  related:
+  - restorecon
+  man:
+  - semanage(8)
+  - semanage-port(8)
+  verify: semanage port -l
+  undo: semanage port -d
+  danger: changes
+  skills:
+  - selinux.ports
+  - selinux.contexts
+  drills:
+  - kind: recall
+    ask: List local file context rules.
+    why: '`-l -C`.'
+    accept:
+    - sudo semanage fcontext -l -C
+    - semanage fcontext -l -C
+- name: restorecon
+  topic: SELinux
+  summary: Restore default labels.
+  purpose: Sets files to the labels the policy defines.
+  syntax: restorecon [-Rv] PATH
+  args:
+  - - PATH
+    - required
+    - What to relabel.
+  flags:
+  - - -R
+    - Recursive.
+  - - -v
+    - Show changes.
+  - - -n
+    - Only show.
+  examples:
+  - run: $ sudo restorecon -Rv /srv/www2
+    output: '-'
+    read: Applies the rules.
+  breakdown:
+    command: restorecon -Rv /var/www
+    parts:
+    - - restorecon
+      - Relabel.
+      - chcon sets a label by hand.
+    - - -Rv
+      - Recursive and verbose.
+      - Only the top directory without -R.
+    - - /var/www
+      - Where.
+      - A file or directory.
+  errors:
+  - - Nothing changes
+    - No rule says otherwise; check semanage.
+  related:
+  - semanage
+  man:
+  - restorecon(8)
+  verify: ls -Z
+  undo: chcon to the old type
+  danger: changes
+  skills:
+  - selinux.restore
+  drills:
+  - kind: recall
+    ask: Relabel /srv/x and below.
+    why: '`-R`.'
+    accept:
+    - sudo restorecon -R /srv/x
+    - restorecon -R /srv/x
+    - sudo restorecon -Rv /srv/x
+- name: setsebool
+  topic: SELinux
+  summary: Set an SELinux boolean.
+  purpose: Switches optional policy permissions.
+  syntax: setsebool [-P] NAME on|off
+  args:
+  - - NAME
+    - required
+    - Boolean.
+  flags:
+  - - -P
+    - Persistent.
+  examples:
+  - run: $ getsebool httpd_can_network_connect
+    output: httpd_can_network_connect --> off
+    read: Current value.
+  breakdown:
+    command: setsebool -P httpd_can_network_connect on
+    parts:
+    - - setsebool
+      - Change a boolean.
+      - getsebool reads it.
+    - - -P
+      - Keep after reboot.
+      - Otherwise temporary.
+    - - httpd_can_network_connect
+      - Which.
+      - getsebool -a lists all.
+    - - 'on'
+      - Value.
+      - off reverses.
+  errors:
+  - - Boolean not defined
+    - Check the spelling.
+  related:
+  - semanage
+  man:
+  - setsebool(8)
+  - getsebool(8)
+  verify: getsebool NAME
+  undo: setsebool -P NAME off
+  danger: changes
+  skills:
+  - selinux.booleans
+  drills:
+  - kind: fix
+    ask: setsebool httpd_enable_homedirs on (must survive reboot)
+    why: Add -P.
+    accept:
+    - sudo setsebool -P httpd_enable_homedirs on
+    - setsebool -P httpd_enable_homedirs on
+- name: firewall-cmd
+  topic: Firewall
+  summary: Configure firewalld.
+  purpose: Reads and changes zones and rules.
+  syntax: firewall-cmd [--permanent] [--zone=Z] OPTION
+  args: []
+  flags:
+  - - --list-all
+    - Show a zone.
+  - - --add-service
+    - Allow a service.
+  - - --add-port
+    - Allow a port.
+  - - --add-source
+    - Bind a source.
+  - - --reload
+    - Load permanent.
+  examples:
+  - run: $ sudo firewall-cmd --get-default-zone
+    output: public
+    read: The default.
+  breakdown:
+    command: firewall-cmd --permanent --add-port=8080/tcp
+    parts:
+    - - firewall-cmd
+      - Firewall client.
+      - nft shows raw rules.
+    - - --permanent
+      - Saved config.
+      - Reload to apply.
+    - - --add-port=8080/tcp
+      - Allow it.
+      - --remove-port reverses.
+  errors:
+  - - FirewallD is not running
+    - systemctl start firewalld.
+  related:
+  - systemctl
+  man:
+  - firewall-cmd(1)
+  verify: firewall-cmd --list-all
+  undo: --remove-...
+  danger: changes
+  skills:
+  - firewall.rules
+  - firewall.zones
+  drills:
+  - kind: recall
+    ask: Reload the permanent configuration.
+    why: '`--reload`.'
+    accept:
+    - sudo firewall-cmd --reload
+    - firewall-cmd --reload

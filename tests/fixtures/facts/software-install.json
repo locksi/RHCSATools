@@ -1,0 +1,171 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "4cec81c8-e641-4d6e-98ad-5f798eef1698",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "rpm stockroom": ""
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "software",
+ "level": 1,
+ "scenario": "install",
+ "seed": 11,
+ "states": {
+  "only searched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "4cec81c8-e641-4d6e-98ad-5f798eef1698",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "rpm stockroom": ""
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "installed:stockroom": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "4cec81c8-e641-4d6e-98ad-5f798eef1698",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "rpm stockroom": "1.2"
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "installed:stockroom": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "4cec81c8-e641-4d6e-98ad-5f798eef1698",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "rpm stockroom": ""
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "installed:stockroom": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

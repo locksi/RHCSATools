@@ -1,0 +1,187 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "7384a09a-3a63-41c0-a9cd-e4cc54a3ec8d",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "repos": [],
+   "rpm units": ""
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "software",
+ "level": 2,
+ "scenario": "second-repo",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "7384a09a-3a63-41c0-a9cd-e4cc54a3ec8d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "repos": [
+       "site-apps file:///opt/repos/apps 1",
+       "site-base file:///opt/repos/base 1"
+      ],
+      "rpm units": "2.22"
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "installed:units": "pass",
+    "repo:apps": "pass",
+    "repo:base": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "7384a09a-3a63-41c0-a9cd-e4cc54a3ec8d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "repos": [
+       "site-apps file:///opt/repos/apps 1",
+       "site-base file:///opt/repos/base 1"
+      ],
+      "rpm units": ""
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "installed:units": "fail",
+    "repo:apps": "pass",
+    "repo:base": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "7384a09a-3a63-41c0-a9cd-e4cc54a3ec8d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "repos": [],
+      "rpm units": ""
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "installed:units": "fail",
+    "repo:apps": "fail",
+    "repo:base": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

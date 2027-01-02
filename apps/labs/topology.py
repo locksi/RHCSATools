@@ -33,7 +33,7 @@ TEMPLATES = {t.key: t for t in (
              (Machine("server", "server", (10, 5)),)),
     Template("two-server", "C", "Two servers", "Two servers on one isolated network.",
              "SSH, networking, file transfer, firewall, client and server tasks",
-             (Machine("servera", "server"), Machine("serverb", "server")), enabled=False),
+             (Machine("servera", "server"), Machine("serverb", "server"))),
     Template("three-server", "D", "Infrastructure, application and client",
              "Three servers on one isolated network.",
              "NFS, autofs, repositories, integrated troubleshooting",

@@ -1,0 +1,100 @@
+id: networking
+title: Networking
+summary: Addresses, routes, names and NetworkManager profiles.
+lessons:
+  - id: addresses-and-profiles
+    title: Addresses and NetworkManager profiles
+    minutes: 40
+    skills: [net.ipv4, net.ipv6, net.inspect, net.hostname, net.troubleshoot]
+    requires: []
+    goals: ["Read addresses and prefixes", "Create a persistent static profile", "Set the host name"]
+    explain: |
+      An **IPv4 address** comes with a **prefix**: `10.1.2.5/24` means the first 24 bits name the network, so every `10.1.2.x` host is local. **IPv6** addresses are longer and written in hexadecimal, usually with `/64`.
+
+      **NetworkManager** stores **connection profiles**. The profile says which interface, how to get an address (automatic or manual) and which one. Changing the profile does nothing until the connection is brought up.
+    why: "Anything set only with `ip` disappears at reboot."
+    scene: "A database server needs a fixed address on a second network."
+    commands: [nmcli, ip, hostnamectl]
+    files:
+      - [/etc/NetworkManager/system-connections/, "One file per profile."]
+    syntax:
+      command: "nmcli connection add type ethernet ifname eth1 con-name data ipv4.method manual ipv4.addresses 10.1.2.5/24"
+      parts:
+        - ["nmcli connection add", "Create a profile.", "`modify` changes an existing one."]
+        - ["type ethernet ifname eth1", "Which interface.", "The lab uses type dummy."]
+        - ["con-name data", "Profile name.", "Used in later commands."]
+        - ["ipv4.method manual", "Static addressing.", "`auto` uses DHCP."]
+        - ["ipv4.addresses 10.1.2.5/24", "Address and prefix.", "Without the prefix /32 is assumed."]
+    examples:
+      - say: Look first.
+        run: "$ nmcli -t -f NAME,DEVICE connection show\n$ hostnamectl --static"
+        output: "cloud-init eth0:eth0\nlo:lo\nserver.lab.example"
+        read: "Each line is a profile and the interface it is on."
+    mistakes:
+      - ["Leaving out the prefix", "The address becomes /32 and nothing else is local."]
+      - ["Modifying without bringing it up", "The running interface keeps the old settings."]
+      - ["Changing the connection you are using", "You can cut yourself off."]
+    trouble:
+      - ["Address missing after reboot", "Check `connection.autoconnect` and that a profile exists."]
+    verify:
+      - ["ip -br address", "What is active."]
+      - ["nmcli connection show NAME", "What is saved."]
+    undo:
+      - ["Remove a profile", "`nmcli connection delete NAME`."]
+    docs:
+      - ["nmcli-examples(7)", "Ready-made commands."]
+      - ["nm-settings(5)", "Every property."]
+    recall:
+      - ["Which command applies a modified profile?", "`nmcli connection up NAME`."]
+    explain_it: Explain the difference between the saved and the active configuration.
+    points: ["profile on disk", "kernel state now", "up applies it"]
+    practice: {guided: network/static-ipv4, solo: network/dual-stack, transfer: network/full-profile}
+    advanced: |
+      `nmtui` offers the same settings in menus. `nmcli device reapply` applies some changes without reconnecting.
+
+  - id: routes-and-names
+    title: Routes and name lookup
+    minutes: 30
+    skills: [net.routes, net.resolution]
+    requires: [addresses-and-profiles]
+    goals: ["Set a gateway and static routes", "Configure DNS servers", "Use /etc/hosts"]
+    explain: |
+      Traffic for the local network goes straight there. Everything else needs a **route**: "to reach that network, send to this router". The **default gateway** is the route used when nothing more specific matches.
+
+      Names are turned into addresses first by `/etc/hosts`, then by the **DNS** servers of the active profiles.
+    why: "An address without a route or a name server is only half a configuration."
+    scene: "A monitoring network sits behind its own router."
+    commands: [nmcli, ip]
+    files:
+      - [/etc/hosts, "Local names."]
+      - [/etc/resolv.conf, "DNS servers; written by NetworkManager."]
+    syntax:
+      command: "nmcli connection modify data +ipv4.routes '172.16.9.0/24 10.1.2.254'"
+      parts:
+        - ["modify data", "Change profile data.", "add creates one."]
+        - ["+ipv4.routes", "Append a route.", "Without + all routes are replaced."]
+        - ["'172.16.9.0/24 10.1.2.254'", "Destination and router.", "The router must be on a local network."]
+    examples:
+      - say: Read the routing table.
+        run: "$ ip route"
+        output: "default via 192.168.100.1 dev eth0\n192.168.100.0/24 dev eth0 proto kernel scope link"
+        read: "The default line is the gateway."
+    mistakes:
+      - ["Editing /etc/resolv.conf", "NetworkManager overwrites it; set ipv4.dns."]
+    trouble:
+      - ["Name resolves to the wrong address", "`getent hosts NAME`; check /etc/hosts first."]
+    verify:
+      - ["ip route", "Routes in use."]
+      - ["getent hosts NAME", "What the system resolves."]
+    undo:
+      - ["Remove a route", "`-ipv4.routes` with the same value."]
+    docs:
+      - ["nm-settings(5)", "ipv4.routes, ipv4.dns."]
+      - ["hosts(5)", "Format."]
+    recall:
+      - ["Which file is consulted before DNS?", "`/etc/hosts`."]
+    explain_it: Explain what the default gateway is for.
+    points: ["used when no more specific route matches"]
+    practice: {guided: network/hosts-entry, solo: network/static-route, transfer: network/gateway-dns}
+    advanced: |
+      `ip route get ADDRESS` shows which route would be used. Route metrics decide between equal destinations.

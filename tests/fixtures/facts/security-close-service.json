@@ -1,0 +1,256 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "zone public": [
+    "runtime interface eth0",
+    "runtime service cockpit",
+    "runtime service dhcpv6-client",
+    "runtime service http",
+    "runtime service ssh",
+    "permanent service cockpit",
+    "permanent service dhcpv6-client",
+    "permanent service http",
+    "permanent service ssh"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "security",
+ "level": 2,
+ "scenario": "close-service",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8e8a1bb3-e768-4bfd-8805-4f85937a8db3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "fw:public:permanent:http": "pass",
+    "fw:public:permanent:http:after-reboot": "pass",
+    "fw:public:runtime:http": "pass",
+    "keep:fw:public:runtime:ssh": "pass"
+   },
+   "status": "graded"
+  },
+  "runtime only": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service http",
+       "permanent service ssh"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "fw:public:permanent:http": "fail",
+    "fw:public:permanent:http:after-reboot": "not_run",
+    "fw:public:runtime:http": "pass",
+    "keep:fw:public:runtime:ssh": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service http",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service http",
+       "permanent service ssh"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "fw:public:permanent:http": "fail",
+    "fw:public:permanent:http:after-reboot": "not_run",
+    "fw:public:runtime:http": "fail",
+    "keep:fw:public:runtime:ssh": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {},
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {
+   "/home/student/answer.txt": {
+    "exists": false
+   }
+  },
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "basics",
+ "level": 3,
+ "scenario": "doc-manpage",
+ "seed": 11,
+ "states": {
+  "guessed": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/home/student/answer.txt": {
+       "exists": true,
+       "lines": [
+        "manual",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "answer": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/home/student/answer.txt": {
+       "exists": true,
+       "lines": [
+        "/usr/share/man/man1/tar.1.gz",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "answer": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/home/student/answer.txt": {
+       "exists": false
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "answer": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

@@ -1,0 +1,155 @@
+- name: nmcli
+  topic: Networking
+  summary: Control NetworkManager.
+  purpose: Creates, changes and activates connection profiles.
+  syntax: nmcli [OPTIONS] OBJECT COMMAND
+  args:
+  - - OBJECT
+    - required
+    - connection, device, general.
+  flags:
+  - - -g
+    - Print chosen fields.
+  - - -t
+    - Terse.
+  - - -f
+    - Fields.
+  examples:
+  - run: $ nmcli -g ipv4.method connection show 'cloud-init eth0'
+    output: auto
+    read: The eth0 profile uses DHCP.
+  breakdown:
+    command: nmcli connection up data
+    parts:
+    - - nmcli connection
+      - Work with profiles.
+      - device works with interfaces.
+    - - up
+      - Activate.
+      - down deactivates.
+    - - data
+      - Profile name.
+      - show lists names.
+  errors:
+  - - unknown connection
+    - Check nmcli connection show.
+  related:
+  - ip
+  - hostnamectl
+  man:
+  - nmcli(1)
+  - nmcli-examples(7)
+  verify: nmcli connection show NAME
+  undo: nmcli connection delete NAME
+  danger: changes
+  skills:
+  - net.ipv4
+  - net.inspect
+  drills:
+  - kind: recall
+    ask: Bring up the connection data.
+    why: '`connection up`.'
+    accept:
+    - sudo nmcli connection up data
+    - nmcli connection up data
+    - nmcli con up data
+- name: ip
+  topic: Networking
+  summary: Show addresses and routes.
+  purpose: Reads and temporarily changes kernel network state.
+  syntax: ip [-br] OBJECT COMMAND
+  args:
+  - - OBJECT
+    - required
+    - address, route, link.
+  flags:
+  - - -br
+    - Brief output.
+  - - -4 / -6
+    - One family.
+  examples:
+  - run: $ ip -br address
+    output: lo UNKNOWN 127.0.0.1/8 ::1/128
+    read: Interface, state, addresses.
+  breakdown:
+    command: ip -br address show
+    parts:
+    - - ip
+      - Network tool.
+      - ifconfig is obsolete.
+    - - -br
+      - One line per interface.
+      - Without it, detailed.
+    - - address show
+      - Addresses.
+      - route show for routes.
+  errors:
+  - - Changes vanish
+    - ip does not save; use nmcli.
+  related:
+  - nmcli
+  man:
+  - ip(8)
+  - ip-address(8)
+  - ip-route(8)
+  verify: ip route
+  undo: reboot, or the matching del
+  danger: none
+  skills:
+  - net.inspect
+  drills:
+  - kind: recall
+    ask: Show the routing table.
+    why: '`ip route`.'
+    accept:
+    - ip route
+    - ip r
+    - ip route show
+- name: hostnamectl
+  topic: Networking
+  summary: Read or set the host name.
+  purpose: Writes the static host name.
+  syntax: hostnamectl [set-hostname NAME]
+  args:
+  - - NAME
+    - optional
+    - New host name.
+  flags:
+  - - --static
+    - Print the saved name.
+  examples:
+  - run: $ hostnamectl --static
+    output: server.lab.example
+    read: The saved name.
+  breakdown:
+    command: hostnamectl set-hostname web2.lab.example
+    parts:
+    - - hostnamectl
+      - Host name tool.
+      - hostname changes only the running name.
+    - - set-hostname
+      - Save it.
+      - hostname alone prints.
+    - - web2.lab.example
+      - Fully qualified name.
+      - A short name is possible.
+  errors:
+  - - Prompt unchanged
+    - Start a new shell.
+  related:
+  - nmcli
+  man:
+  - hostnamectl(1)
+  verify: hostnamectl
+  undo: set the old name
+  danger: changes
+  skills:
+  - net.hostname
+  drills:
+  - kind: recall
+    ask: Name this machine db1.lab.example.
+    why: '`set-hostname`.'
+    accept:
+    - sudo hostnamectl set-hostname db1.lab.example
+    - hostnamectl set-hostname db1.lab.example
+    - sudo hostnamectl hostname db1.lab.example

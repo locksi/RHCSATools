@@ -1,0 +1,258 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "automount /mnt/shares/media": [
+    "autofs /proc/sys/fs/binfmt_misc"
+   ],
+   "unit autofs.service": [
+    "ActiveState=inactive",
+    "LoadState=loaded",
+    "UnitFileState=disabled"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "remote",
+ "level": 1,
+ "scenario": "indirect-map",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "automount /mnt/shares/media": [
+       "mounted /srv/exports/media",
+       "map storage.lab.example:/srv/exports/media",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/shares"
+      ],
+      "unit autofs.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "de7b823c-c4ff-4a0c-901b-1ed78c98c77d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "automount /mnt/shares/media": [
+       "mounted /srv/exports/media",
+       "map storage.lab.example:/srv/exports/media",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/shares"
+      ],
+      "unit autofs.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "auto:/mnt/shares/media": "pass",
+    "auto:/mnt/shares/media:after-reboot": "pass",
+    "enabled:autofs.service": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "automount /mnt/shares/media": [
+       "mounted /srv/exports/media",
+       "map storage.lab.example:/srv/exports/media",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/shares"
+      ],
+      "unit autofs.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "auto:/mnt/shares/media": "pass",
+    "auto:/mnt/shares/media:after-reboot": "not_run",
+    "enabled:autofs.service": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "automount /mnt/shares/media": [
+       "autofs /proc/sys/fs/binfmt_misc"
+      ],
+      "unit autofs.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "auto:/mnt/shares/media": "fail",
+    "auto:/mnt/shares/media:after-reboot": "not_run",
+    "enabled:autofs.service": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

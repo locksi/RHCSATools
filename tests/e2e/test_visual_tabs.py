@@ -19,8 +19,8 @@ def test_visual_tab(open_page, user, real_lab_settings, family, scenario):  # no
     attempt = services.start(user, "independent", family, data["level"], scenario=scenario, seed=data["seed"])
     page = workspace(open_page(), attempt)
     page.click("#rtab-visual")
-    page.get_by_role("button", name="Show the picture (counts as help)").click()
-    page.get_by_role("button", name="Look at the machine").click()
+    page.get_by_role("button", name="Show the visualization (counts as help)").click()
+    page.get_by_role("button", name="Refresh system state").click()
     page.locator("[data-source]", has_text="Observed at").wait_for()
     page.click("#ws-expand")
     if family == "lvm":

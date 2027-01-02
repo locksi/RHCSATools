@@ -4,6 +4,21 @@
 **Milestones 1E, 1D and 1C: approved.** They were tested under software emulation, not on a real host.
 **Milestone 1B: IMPLEMENTED — AWAITING REAL HOST VALIDATION.**
 
+## Milestone 2 in progress (working notes, 2027-01-02)
+
+| Area | State |
+|---|---|
+| 2A audit | Done |
+| 2B academy, 2C commands | Implemented; no lessons yet for some later areas |
+| 2D, 2E, 2F exercises | Implemented and verified on emulated AlmaLinux guests |
+| 2G, 2H, 2I exercises | Implemented; real-guest verification running |
+| 2H multi-machine (second host) | Not built: SSH, NFS, autofs, firewall, routing and time skills stay short of mastery |
+| Boot console exercises | Not built |
+| 2J diagnostic and mock exam | Implemented and unit tested; real-guest run outstanding |
+| Visualizers | Storage and permissions only (from 1E); identity, boot, network and SELinux views not built |
+
+Real-guest sweep: `sweep.py FAMILY` per family, recording `tests/fixtures/facts/`.
+
 ## Milestone 2 checkpoint
 
 Resume from the first row that is not done. Numbers come from `python manage.py curriculum_audit`.

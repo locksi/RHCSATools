@@ -1,0 +1,242 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "53eaee0f-0e32-4045-a391-11dff2e0190d",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "fstab": [
+    "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+    "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+    "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+    "LABEL=DOCKET /mnt/depot ext4 defaults,nofail"
+   ],
+   "mounts": []
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "filesystems",
+ "level": 3,
+ "scenario": "vfat-repair",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "53eaee0f-0e32-4045-a391-11dff2e0190d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=DOCKET /mnt/depot vfat defaults,nofail"
+      ],
+      "mounts": [
+       "/mnt/depot vfat /dev/vdb1 rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "c5956efd-07b3-496d-af2d-51766d8b2b9b",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=DOCKET /mnt/depot vfat defaults,nofail"
+      ],
+      "mounts": [
+       "/mnt/depot vfat /dev/vdb rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "fstab:/mnt/depot": "pass",
+    "mounted:/mnt/depot": "pass",
+    "mounted:/mnt/depot:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "53eaee0f-0e32-4045-a391-11dff2e0190d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=DOCKET /mnt/depot vfat defaults,nofail"
+      ],
+      "mounts": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "fstab:/mnt/depot": "pass",
+    "mounted:/mnt/depot": "fail",
+    "mounted:/mnt/depot:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "53eaee0f-0e32-4045-a391-11dff2e0190d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=DOCKET /mnt/depot ext4 defaults,nofail"
+      ],
+      "mounts": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "fstab:/mnt/depot": "fail",
+    "mounted:/mnt/depot": "fail",
+    "mounted:/mnt/depot:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

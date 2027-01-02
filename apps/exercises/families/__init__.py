@@ -1,7 +1,20 @@
 """The exercise families and the only way to create an exercise: family, level, scenario, seed."""
 import secrets
 
-from . import accounts, lvm, permissions, running, scripting, tools
+from . import (  # noqa: E501
+    accounts,
+    basics,
+    filesystems,
+    lvm,
+    network,
+    permissions,
+    remote,
+    running,
+    scripting,
+    security,
+    software,
+    tools,
+)
 from .base import LEVELS, Exercise
 
 FAMILIES = {
@@ -11,6 +24,12 @@ FAMILIES = {
     accounts.KEY: accounts,
     running.KEY: running,
     scripting.KEY: scripting,
+    security.KEY: security,
+    network.KEY: network,
+    remote.KEY: remote,
+    basics.KEY: basics,
+    filesystems.KEY: filesystems,
+    software.KEY: software,
 }
 
 __all__ = ["FAMILIES", "LEVELS", "Exercise", "generate", "generate_named", "new_variation"]

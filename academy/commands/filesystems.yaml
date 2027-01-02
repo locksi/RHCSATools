@@ -1,0 +1,101 @@
+- name: fatlabel
+  topic: File systems
+  summary: Read or set a VFAT label.
+  purpose: Changes the label of a VFAT file system without reformatting.
+  syntax: fatlabel DEVICE [LABEL]
+  args:
+  - - DEVICE
+    - required
+    - The VFAT device.
+  flags:
+  - - (none)
+    - Without LABEL it prints the current one.
+  examples:
+  - run: $ sudo fatlabel /dev/vdb
+    output: SHARE
+    read: The current label.
+  breakdown:
+    command: fatlabel /dev/vdb TOOLS
+    parts:
+    - - fatlabel
+      - VFAT labels.
+      - e2label for ext4, xfs_admin -L for XFS.
+    - - /dev/vdb
+      - Device.
+      - A wrong device is renamed instead.
+    - - TOOLS
+      - New label.
+      - Omit it to read.
+  errors:
+  - - labels with lowercase characters might not work
+    - Use capitals.
+  related:
+  - blkid
+  - mount
+  man:
+  - fatlabel(8)
+  verify: blkid
+  undo: fatlabel with the old label
+  danger: changes
+  skills:
+  - fs.vfat
+  - fs.labels
+  drills:
+  - kind: recall
+    ask: Label the VFAT file system on /dev/vdb DATA.
+    why: '`fatlabel DEVICE LABEL`.'
+    accept:
+    - sudo fatlabel /dev/vdb DATA
+    - fatlabel /dev/vdb DATA
+- name: xfs_admin
+  topic: File systems
+  summary: Change XFS label or UUID.
+  purpose: Sets the label of an unmounted XFS file system.
+  syntax: xfs_admin -L LABEL DEVICE
+  args:
+  - - DEVICE
+    - required
+    - Unmounted XFS device.
+  flags:
+  - - -L
+    - Set the label.
+  - - -l
+    - Print the label.
+  - - -U
+    - Set the UUID.
+  examples:
+  - run: $ sudo xfs_admin -l /dev/vdb
+    output: label = "PROJECTS"
+    read: The current label.
+  breakdown:
+    command: xfs_admin -L RESULTS /dev/vdb
+    parts:
+    - - xfs_admin
+      - XFS parameters.
+      - e2label is the ext4 tool.
+    - - -L RESULTS
+      - New label, 12 characters at most.
+      - -l only prints.
+    - - /dev/vdb
+      - Device.
+      - Must be unmounted.
+  errors:
+  - - contains a mounted filesystem
+    - umount first.
+  related:
+  - blkid
+  - mkfs.xfs
+  man:
+  - xfs_admin(8)
+  verify: blkid
+  undo: set the old label again
+  danger: changes
+  skills:
+  - fs.labels
+  drills:
+  - kind: recall
+    ask: Label the XFS file system on /dev/vdb LOGS.
+    why: '`-L`.'
+    accept:
+    - sudo xfs_admin -L LOGS /dev/vdb
+    - xfs_admin -L LOGS /dev/vdb

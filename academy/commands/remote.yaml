@@ -1,0 +1,241 @@
+- name: ssh
+  topic: SSH
+  summary: Log in to another account.
+  purpose: Opens an encrypted session.
+  syntax: ssh [-i KEY] [-p PORT] [USER@]HOST [COMMAND]
+  args:
+  - - HOST
+    - required
+    - Name or address.
+  flags:
+  - - -i
+    - Identity file.
+  - - -p
+    - Port.
+  - - -v
+    - Verbose.
+  - - -G
+    - Print effective client settings.
+  examples:
+  - run: $ ssh -G build | grep '^hostname'
+    output: hostname storage.lab.example
+    read: The alias resolves.
+  breakdown:
+    command: ssh -p 2222 operator@storage.lab.example
+    parts:
+    - - ssh
+      - Client.
+      - scp copies.
+    - - -p 2222
+      - Port.
+      - 22 if omitted.
+    - - operator@storage.lab.example
+      - User and host.
+      - Your own name if omitted.
+  errors:
+  - - Permission denied (publickey)
+    - The key is not accepted.
+  related:
+  - ssh-keygen
+  - scp
+  man:
+  - ssh(1)
+  - ssh_config(5)
+  verify: ssh -v
+  undo: exit
+  danger: changes
+  skills:
+  - ssh.client
+  drills:
+  - kind: recall
+    ask: Log in to host srv1 as admin.
+    why: '`user@host`.'
+    accept:
+    - ssh admin@srv1
+- name: ssh-keygen
+  topic: SSH
+  summary: Create SSH key pairs.
+  purpose: Generates and manages keys.
+  syntax: ssh-keygen -t TYPE -f FILE
+  args: []
+  flags:
+  - - -t
+    - Type.
+  - - -f
+    - File.
+  - - -N
+    - Passphrase.
+  examples:
+  - run: $ ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_deploy
+    output: '-'
+    read: Two files are written.
+  breakdown:
+    command: ssh-keygen -t ed25519
+    parts:
+    - - ssh-keygen
+      - Key tool.
+      - ssh-copy-id installs.
+    - - -t ed25519
+      - Modern type.
+      - -t rsa also works.
+  errors:
+  - - Overwrite (y/n)?
+    - A key exists; do not overwrite one in use.
+  related:
+  - ssh
+  man:
+  - ssh-keygen(1)
+  verify: ls ~/.ssh
+  undo: delete both files
+  danger: changes
+  skills:
+  - ssh.keys
+  drills:
+  - kind: recall
+    ask: Create an ed25519 key pair.
+    why: '`-t ed25519`.'
+    accept:
+    - ssh-keygen -t ed25519
+- name: scp
+  topic: SSH
+  summary: Copy files over SSH.
+  purpose: Copies between hosts.
+  syntax: scp [-r] SOURCE TARGET
+  args:
+  - - SOURCE
+    - required
+    - file or user@host:path.
+  flags:
+  - - -r
+    - Directories.
+  - - -P
+    - Port.
+  examples:
+  - run: '$ scp notes.txt kim@srv1:'
+    output: '-'
+    read: Goes to kim's home.
+  breakdown:
+    command: scp -r reports kim@srv1:backup/
+    parts:
+    - - scp
+      - Secure copy.
+      - rsync transfers only changes.
+    - - -r
+      - Recursive.
+      - Needed for directories.
+    - - reports
+      - Source.
+      - Local.
+    - - kim@srv1:backup/
+      - Target.
+      - The colon makes it remote.
+  errors:
+  - - not a regular file
+    - Add -r.
+  related:
+  - ssh
+  man:
+  - scp(1)
+  - rsync(1)
+  verify: ssh kim@srv1 ls backup
+  undo: delete the copy
+  danger: changes
+  skills:
+  - ssh.transfer
+  drills:
+  - kind: fix
+    ask: scp notes.txt kim@srv1 (should go to kim's home on srv1)
+    why: A remote target needs a colon.
+    accept:
+    - 'scp notes.txt kim@srv1:'
+- name: showmount
+  topic: NFS
+  summary: List a server's NFS exports.
+  purpose: Shows what can be mounted.
+  syntax: showmount -e HOST
+  args:
+  - - HOST
+    - required
+    - NFS server.
+  flags:
+  - - -e
+    - Exports.
+  examples:
+  - run: $ showmount -e storage.lab.example
+    output: 'Export list for storage.lab.example:'
+    read: Paths follow.
+  breakdown:
+    command: showmount -e storage.lab.example
+    parts:
+    - - showmount
+      - Query the server.
+      - NFSv4-only servers may not answer.
+    - - -e
+      - Exports.
+      - Without it, clients.
+    - - storage.lab.example
+      - Server.
+      - Name or address.
+  errors:
+  - - 'RPC: Program not registered'
+    - Server not running or NFSv3 services absent.
+  related:
+  - mount
+  man:
+  - showmount(8)
+  - nfs(5)
+  verify: findmnt -t nfs4
+  undo: nothing
+  danger: none
+  skills:
+  - nfs.mount
+  drills:
+  - kind: recall
+    ask: List exports of srv1.
+    why: '`-e`.'
+    accept:
+    - showmount -e srv1
+- name: automount
+  topic: NFS
+  summary: The autofs daemon.
+  purpose: Mounts on demand according to maps.
+  syntax: systemctl restart autofs; automount -m
+  args: []
+  flags:
+  - - -m
+    - Dump the maps as read.
+  examples:
+  - run: $ sudo automount -m
+    output: 'Mount point: /mnt/shares'
+    read: What autofs understood.
+  breakdown:
+    command: automount -m
+    parts:
+    - - automount
+      - Daemon binary.
+      - Run as the autofs service.
+    - - -m
+      - Print maps.
+      - -f runs in the foreground.
+  errors:
+  - - No such file or directory
+    - The key is not in the map.
+  related:
+  - systemctl
+  - mount
+  man:
+  - automount(8)
+  - autofs(5)
+  verify: automount -m
+  undo: remove the map and restart
+  danger: none
+  skills:
+  - autofs.direct
+  - autofs.indirect
+  drills:
+  - kind: recall
+    ask: Restart autofs after editing a map.
+    why: '`systemctl restart autofs`.'
+    accept:
+    - sudo systemctl restart autofs
+    - systemctl restart autofs

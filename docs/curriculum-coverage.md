@@ -16,11 +16,11 @@
 ## Totals
 
 - Official objectives: **62** in 10 domains
-- Objectives with at least one graded exercise: **37**
-- Objectives whose every mapped skill can reach mastery: **31**
+- Objectives with at least one graded exercise: **59**
+- Objectives whose every mapped skill can reach mastery: **46**
 - Skills: 111 (86 official, 19 supporting, 6 professional)
-- Exam skills with reachable mastery: **60** of 105
-- Distinct graded scenarios: **117**
+- Exam skills with reachable mastery: **88** of 105
+- Distinct graded scenarios: **241**
 
 Objective text is verbatim. The skills, the lab each objective needs and the way it is checked are this
 project's own design. *Official* skills are part of an objective as worded; *supporting* ones are
@@ -32,26 +32,26 @@ they are listed separately and never count as coverage. An objective is complete
 
 | ID | Official objective | Skills (scenarios) | Lab | How it is checked | Status | Missing |
 |---|---|---|---|---|---|---|
-| ET-01 | Access a shell prompt and issue commands with correct syntax | Run commands with correct syntax, options, quoting and globbing (3), Navigate with absolute and relative paths (3), Use environment variables and shell start-up files (0) | one machine | Behaviour of a script and contents of answer files that only correct syntax and quoting produce | Partial | Use environment variables and shell start-up files: No graded practical exercise yet |
+| ET-01 | Access a shell prompt and issue commands with correct syntax | Run commands with correct syntax, options, quoting and globbing (3), Navigate with absolute and relative paths (3), Use environment variables and shell start-up files (3) | one machine | Behaviour of a script and contents of answer files that only correct syntax and quoting produce | Complete | - |
 | ET-02 | Use input-output redirection (>, >>, \|, 2>, etc.) | Redirect stdout and stderr, overwrite versus append (4), Compose commands with pipelines (3), Sort, count, cut and transform text in a pipeline (3) | one machine | Separate output and error files compared with known content; overwrite and append told apart | Complete | - |
 | ET-03 | Use grep and regular expressions to analyze text | Select lines with grep and its common options (3), Write anchors, classes, repetition and alternation (3) | one machine | Exact set of selected lines; patterns are also run against data the learner has not seen | Complete | - |
-| ET-04 | Access remote systems using SSH | Open remote shells and run remote commands (0) | a server and a second host | Files created on the second machine as the remote user, and its login records | Missing | Open remote shells and run remote commands: No graded practical exercise yet |
-| ET-05 | Log in and switch users in multi-user targets | Log in and switch users, login versus non-login shells (0) | one machine | Files owned by the other account and the journal's record of the session | Missing | Log in and switch users, login versus non-login shells: No graded practical exercise yet |
+| ET-04 | Access remote systems using SSH | Open remote shells and run remote commands (3) | a server and a second host | Files created on the second machine as the remote user, and its login records | Partial | Open remote shells and run remote commands: An exercise with a second host |
+| ET-05 | Log in and switch users in multi-user targets | Log in and switch users, login versus non-login shells (3) | one machine | Files owned by the other account and the journal's record of the session | Complete | - |
 | ET-06 | Archive, compress, unpack, and uncompress files using tar, gzip, and bzip2 | Create, list and extract tar archives (3), Compress and uncompress with gzip and bzip2, alone and through tar (3) | one machine | Archive type, member list and contents; restored files compared by checksum | Complete | - |
-| ET-07 | Create and edit text files | Create and edit text files in a terminal editor (0) | one machine | Exact file contents, with the lines that had to stay unchanged | Missing | Create and edit text files in a terminal editor: No graded practical exercise yet |
+| ET-07 | Create and edit text files | Create and edit text files in a terminal editor (3) | one machine | Exact file contents, with the lines that had to stay unchanged | Complete | - |
 | ET-08 | Create, delete, copy, and move files and directories | Navigate with absolute and relative paths (3), Create, copy, move and delete files and directories (7), Find files by name, type, owner, size and age, and act on them (4) | one machine | Presence, absence, type and checksum of files and directories | Complete | - |
 | ET-09 | Create hard and soft links | Explain how names, inodes and data relate (3), Create and distinguish hard and symbolic links (3) | one machine | Inode numbers, link counts and link targets | Complete | - |
 | ET-10 | List, set, and change standard ugo/rwx permissions | Interpret ownership and rwx in symbolic and octal form (4), Change mode and ownership (11), Predict effective access on directories and path components (10) | one machine | Owner, group and all twelve mode bits; access tested as real users | Complete | - |
-| ET-11 | Locate, read, and use system documentation including man, info, and files in /usr/share/doc | Find and read man and info pages, including search by keyword (3), Locate package documentation under /usr/share/doc (0) | one machine | Facts that can only be found in the installed manual pages and package documentation | Partial | Locate package documentation under /usr/share/doc: No graded practical exercise yet |
+| ET-11 | Locate, read, and use system documentation including man, info, and files in /usr/share/doc | Find and read man and info pages, including search by keyword (3), Locate package documentation under /usr/share/doc (3) | one machine | Facts that can only be found in the installed manual pages and package documentation | Complete | - |
 
 ## Manage software
 
 | ID | Official objective | Skills (scenarios) | Lab | How it is checked | Status | Missing |
 |---|---|---|---|---|---|---|
-| SW-01 | Configure access to RPM repositories | Define RPM repositories and verify access (0) | a server and a second host | Enabled repositories, their addresses and signature checking; a metadata query against them | Missing | Define RPM repositories and verify access: No graded practical exercise yet |
-| SW-02 | Install and remove RPM software packages | Install, remove and query packages with dnf and rpm (0) | one machine | The RPM database | Missing | Install, remove and query packages with dnf and rpm: No graded practical exercise yet |
-| SW-03 | Configure access to Flatpak repositories | Configure Flatpak remotes, system and user scope (0) | a server and a second host | Configured Flatpak remotes, scope and signature checking | Missing | Configure Flatpak remotes, system and user scope: No graded practical exercise yet |
-| SW-04 | Install and remove Flatpak software packages | Install, list and remove Flatpak applications (0) | one machine | Installed Flatpak applications and runtimes | Missing | Install, list and remove Flatpak applications: No graded practical exercise yet |
+| SW-01 | Configure access to RPM repositories | Define RPM repositories and verify access (4) | a server and a second host | Enabled repositories, their addresses and signature checking; a metadata query against them | Complete | - |
+| SW-02 | Install and remove RPM software packages | Install, remove and query packages with dnf and rpm (6) | one machine | The RPM database | Complete | - |
+| SW-03 | Configure access to Flatpak repositories | Configure Flatpak remotes, system and user scope (3) | a server and a second host | Configured Flatpak remotes, scope and signature checking | Complete | - |
+| SW-04 | Install and remove Flatpak software packages | Install, list and remove Flatpak applications (3) | one machine | Installed Flatpak applications and runtimes | Complete | - |
 
 ## Create simple shell scripts
 
@@ -75,7 +75,7 @@ they are listed separately and never count as coverage. An objective is complete
 | RS-07 | Locate and interpret system log files and journals | Diagnose failed units and ordering or requirement chains (3), Locate and read traditional log files (5), Filter the journal by unit, priority, boot and time (5) | one machine | Answers that are only in the journal or log files of that machine | Complete | - |
 | RS-08 | Preserve system journals | Make journals survive reboot (3) | one machine | Journal entries from before the reboot are still readable after it | Complete | - |
 | RS-09 | Start, stop, and check the status of network services | Inspect unit state and unit files (5), Start, stop and restart services (13), Run a network service and confirm it listens (3) | one machine | Unit state, and a connection to the port the service listens on | Complete | - |
-| RS-10 | Securely transfer files between systems | Copy files between systems with scp, sftp and rsync (0) | a server and a second host | Checksums, ownership and times of the files on both machines | Missing | Copy files between systems with scp, sftp and rsync: No graded practical exercise yet |
+| RS-10 | Securely transfer files between systems | Copy files between systems with scp, sftp and rsync (3) | a server and a second host | Checksums, ownership and times of the files on both machines | Partial | Copy files between systems with scp, sftp and rsync: An exercise with a second host |
 
 ## Configure local storage
 
@@ -85,16 +85,16 @@ they are listed separately and never count as coverage. An objective is complete
 | ST-02 | Create and remove physical volumes | Relate physical volumes, volume groups, extents and logical volumes (3), Create and remove physical volumes (3) | one machine with empty disks | LVM's own report | Complete | - |
 | ST-03 | Assign physical volumes to volume groups | Relate physical volumes, volume groups, extents and logical volumes (3), Create, extend and reduce volume groups (6) | one machine with empty disks | LVM's own report | Complete | - |
 | ST-04 | Create and delete logical volumes | Relate physical volumes, volume groups, extents and logical volumes (3), Create and delete logical volumes by size or extents (5) | one machine with empty disks | LVM's own report: size in extents and volume group | Complete | - |
-| ST-05 | Configure systems to mount file systems at boot by universally unique ID (UUID) or label | Repair a system that drops to emergency mode (0), Persist mounts by UUID or label and test before rebooting (9), Label file systems and mount them by label (0) | one machine with empty disks | fstab source form, then the mount after a reboot | Partial | Repair a system that drops to emergency mode: No graded practical exercise yet; Label file systems and mount them by label: No graded practical exercise yet |
+| ST-05 | Configure systems to mount file systems at boot by universally unique ID (UUID) or label | Repair a system that drops to emergency mode (0), Persist mounts by UUID or label and test before rebooting (15), Label file systems and mount them by label (7) | one machine with empty disks | fstab source form, then the mount after a reboot | Partial | Repair a system that drops to emergency mode: No graded practical exercise yet |
 | ST-06 | Add new partitions and logical volumes, and swap to a system non-destructively | Create and delete GPT partitions and set types (3), Create and delete logical volumes by size or extents (5), Add persistent swap without disturbing existing swap (3), Extend a logical volume, growing the volume group if needed (4), Diagnose a storage stack fault and repair it non-destructively (7) | one machine with empty disks | Existing data and identifiers unchanged; new capacity present after a reboot | Complete | - |
 
 ## Create and configure file systems
 
 | ID | Official objective | Skills (scenarios) | Lab | How it is checked | Status | Missing |
 |---|---|---|---|---|---|---|
-| FS-01 | Create, mount, unmount, and use VFAT, ext4, and XFS file systems | Create XFS and ext4 file systems (3), Mount and unmount file systems and inspect mounts (4), Create, mount and use a VFAT file system (0), Choose mount options and prove their effect (0) | one machine with empty disks | File system type, mount state and a write test | Partial | Create, mount and use a VFAT file system: No graded practical exercise yet; Choose mount options and prove their effect: No graded practical exercise yet |
-| FS-02 | Mount and unmount network file systems using NFS | Mount and unmount NFS shares manually and persistently (0) | a server and a second host | The mounted export, its contents and a write test from the client; again after a reboot | Missing | Mount and unmount NFS shares manually and persistently: No graded practical exercise yet |
-| FS-03 | Configure autofs | Configure direct autofs maps (0), Configure indirect and wildcard autofs maps (0) | a server and a second host | Entering the directory mounts the export; again after a reboot | Missing | Configure direct autofs maps: No graded practical exercise yet; Configure indirect and wildcard autofs maps: No graded practical exercise yet |
+| FS-01 | Create, mount, unmount, and use VFAT, ext4, and XFS file systems | Create XFS and ext4 file systems (3), Mount and unmount file systems and inspect mounts (8), Create, mount and use a VFAT file system (4), Choose mount options and prove their effect (4) | one machine with empty disks | File system type, mount state and a write test | Complete | - |
+| FS-02 | Mount and unmount network file systems using NFS | Mount and unmount NFS shares manually and persistently (3) | a server and a second host | The mounted export, its contents and a write test from the client; again after a reboot | Partial | Mount and unmount NFS shares manually and persistently: An exercise with a second host |
+| FS-03 | Configure autofs | Configure direct autofs maps (3), Configure indirect and wildcard autofs maps (3) | a server and a second host | Entering the directory mounts the export; again after a reboot | Partial | Configure direct autofs maps: An exercise with a second host; Configure indirect and wildcard autofs maps: An exercise with a second host |
 | FS-04 | Extend existing logical volumes | Extend a logical volume, growing the volume group if needed (4), Grow the XFS or ext4 file system to match its volume (6), Diagnose a storage stack fault and repair it non-destructively (7) | one machine with empty disks | Volume and file system size; same identifiers and data | Complete | - |
 | FS-05 | Diagnose and correct file permission problems | Predict effective access on directories and path components (10), Diagnose and correct a permission fault for a given user (5) | one machine | Access tested as each real user, both what must work and what must fail | Complete | - |
 
@@ -102,21 +102,21 @@ they are listed separately and never count as coverage. An objective is complete
 
 | ID | Official objective | Skills (scenarios) | Lab | How it is checked | Status | Missing |
 |---|---|---|---|---|---|---|
-| DP-01 | Schedule tasks using at, cron and systemd timer units | Write unit files and override packaged ones (3), Schedule one-off jobs with at (0), Schedule recurring jobs with crontab syntax (0), Create and enable systemd timer and service units (0) | one machine | Job definitions, the next run time, and the result of a job that has run | Partial | Schedule one-off jobs with at: No graded practical exercise yet; Schedule recurring jobs with crontab syntax: No graded practical exercise yet; Create and enable systemd timer and service units: No graded practical exercise yet |
+| DP-01 | Schedule tasks using at, cron and systemd timer units | Write unit files and override packaged ones (3), Schedule one-off jobs with at (3), Schedule recurring jobs with crontab syntax (3), Create and enable systemd timer and service units (3) | one machine | Job definitions, the next run time, and the result of a job that has run | Complete | - |
 | DP-02 | Start and stop services and configure services to start automatically at boot | Inspect unit state and unit files (5), Start, stop and restart services (13), Enable, disable and mask services for boot (9), Write unit files and override packaged ones (3), Diagnose failed units and ordering or requirement chains (3) | one machine | Unit state now, and again after a reboot | Complete | - |
 | DP-03 | Configure systems to boot into a specific target automatically | Set the default boot target (3) | one machine | The configured and the reached target after a reboot | Complete | - |
-| DP-04 | Configure time service clients | Configure a chrony time source and verify synchronisation (0) | a server and a second host | chrony's sources and synchronisation with the lab's time server | Missing | Configure a chrony time source and verify synchronisation: No graded practical exercise yet |
-| DP-05 | Install and update software packages from Red Hat Content Delivery Network, a remote repository, or from the local file system | Define RPM repositories and verify access (0), Install, remove and query packages with dnf and rpm (0), Update packages, then review and undo a transaction (0), Install packages from local files and local media (0), Register a system and use Red Hat CDN content (0) | a server and a second host | RPM database and repository of origin. Registration with Red Hat cannot be practised in the lab | Missing | Define RPM repositories and verify access: No graded practical exercise yet; Install, remove and query packages with dnf and rpm: No graded practical exercise yet; Update packages, then review and undo a transaction: No graded practical exercise yet; Install packages from local files and local media: No graded practical exercise yet; Register a system and use Red Hat CDN content: No graded practical exercise yet |
+| DP-04 | Configure time service clients | Configure a chrony time source and verify synchronisation (3) | a server and a second host | chrony's sources and synchronisation with the lab's time server | Partial | Configure a chrony time source and verify synchronisation: An exercise with a second host |
+| DP-05 | Install and update software packages from Red Hat Content Delivery Network, a remote repository, or from the local file system | Define RPM repositories and verify access (4), Install, remove and query packages with dnf and rpm (6), Update packages, then review and undo a transaction (4), Install packages from local files and local media (3), Register a system and use Red Hat CDN content (0) | a server and a second host | RPM database and repository of origin. Registration with Red Hat cannot be practised in the lab | Partial | Register a system and use Red Hat CDN content: No graded practical exercise yet |
 | DP-06 | Modify the system bootloader | Change kernel arguments and bootloader defaults persistently (3) | the boot menu or the console | Kernel command line of the running system and the default for the next kernel, after a reboot | Partial | Change kernel arguments and bootloader defaults persistently: An exercise with the boot console |
 
 ## Manage basic networking
 
 | ID | Official objective | Skills (scenarios) | Lab | How it is checked | Status | Missing |
 |---|---|---|---|---|---|---|
-| NW-01 | Configure IPv4 and IPv6 addresses | Read interfaces, addresses, routes and DNS state (0), Configure a persistent static IPv4 connection with NetworkManager (0), Configure persistent static IPv6 addressing (0), Localise a connectivity fault layer by layer (0) | a server and a second host | Addresses and routes of the live interface and the saved profile; traffic to the second machine | Missing | Read interfaces, addresses, routes and DNS state: No graded practical exercise yet; Configure a persistent static IPv4 connection with NetworkManager: No graded practical exercise yet; Configure persistent static IPv6 addressing: No graded practical exercise yet; Localise a connectivity fault layer by layer: No graded practical exercise yet |
-| NW-02 | Configure hostname resolution | Set the system hostname persistently (0), Configure hosts entries, DNS servers and lookup order (0), Localise a connectivity fault layer by layer (0) | a server and a second host | Name lookups through the system resolver, static host name, after a reboot | Missing | Set the system hostname persistently: No graded practical exercise yet; Configure hosts entries, DNS servers and lookup order: No graded practical exercise yet; Localise a connectivity fault layer by layer: No graded practical exercise yet |
+| NW-01 | Configure IPv4 and IPv6 addresses | Read interfaces, addresses, routes and DNS state (4), Configure a persistent static IPv4 connection with NetworkManager (6), Configure persistent static IPv6 addressing (3), Localise a connectivity fault layer by layer (5) | a server and a second host | Addresses and routes of the live interface and the saved profile; traffic to the second machine | Partial | Localise a connectivity fault layer by layer: An exercise with a second host |
+| NW-02 | Configure hostname resolution | Set the system hostname persistently (3), Configure hosts entries, DNS servers and lookup order (5), Localise a connectivity fault layer by layer (5) | a server and a second host | Name lookups through the system resolver, static host name, after a reboot | Partial | Localise a connectivity fault layer by layer: An exercise with a second host |
 | NW-03 | Configure network services to start automatically at boot | Enable, disable and mask services for boot (9), Run a network service and confirm it listens (3) | a server and a second host | Service and connection state after a reboot, tested from the second machine | Complete | - |
-| NW-04 | Restrict network access using firewalld and firewall-cmd | Explain zones and runtime versus permanent configuration (0), Open and close services and ports permanently (0), Restrict access by zone, source or rich rule (0) | a server and a second host | Connections from the second machine, allowed and refused; permanent rules; after a reboot | Missing | Explain zones and runtime versus permanent configuration: No graded practical exercise yet; Open and close services and ports permanently: No graded practical exercise yet; Restrict access by zone, source or rich rule: No graded practical exercise yet |
+| NW-04 | Restrict network access using firewalld and firewall-cmd | Explain zones and runtime versus permanent configuration (3), Open and close services and ports permanently (6), Restrict access by zone, source or rich rule (3) | a server and a second host | Connections from the second machine, allowed and refused; permanent rules; after a reboot | Partial | Open and close services and ports permanently: An exercise with a second host; Restrict access by zone, source or rich rule: An exercise with a second host |
 
 ## Manage users and groups
 
@@ -131,14 +131,14 @@ they are listed separately and never count as coverage. An objective is complete
 
 | ID | Official objective | Skills (scenarios) | Lab | How it is checked | Status | Missing |
 |---|---|---|---|---|---|---|
-| SE-01 | Configure firewall settings using firewall-cmd/firewalld | Explain zones and runtime versus permanent configuration (0), Open and close services and ports permanently (0) | a server and a second host | Runtime and permanent rules, and connections from the second machine | Missing | Explain zones and runtime versus permanent configuration: No graded practical exercise yet; Open and close services and ports permanently: No graded practical exercise yet |
+| SE-01 | Configure firewall settings using firewall-cmd/firewalld | Explain zones and runtime versus permanent configuration (3), Open and close services and ports permanently (6) | a server and a second host | Runtime and permanent rules, and connections from the second machine | Partial | Open and close services and ports permanently: An exercise with a second host |
 | SE-02 | Manage default file permissions | Predict and set default permissions with umask (3) | one machine | The umask of a fresh login, and the mode of a file it creates | Complete | - |
-| SE-03 | Configure key-based authentication for SSH | Set up key-based authentication including file permissions (0) | a server and a second host | A login from the second machine with the key and without a password | Missing | Set up key-based authentication including file permissions: No graded practical exercise yet |
-| SE-04 | Set enforcing and permissive modes for SELinux | Query and set enforcing or permissive, now and at boot (0) | one machine | Current and configured mode, again after a reboot | Missing | Query and set enforcing or permissive, now and at boot: No graded practical exercise yet |
-| SE-05 | List and identify SELinux file and process context | Read file and process contexts (0), Attribute a denial to label, port or boolean from the audit trail (0) | one machine | Recorded contexts compared with the labels the kernel reports | Missing | Read file and process contexts: No graded practical exercise yet; Attribute a denial to label, port or boolean from the audit trail: No graded practical exercise yet |
-| SE-06 | Restore default file contexts | Restore and persistently define default file contexts (0) | one machine | File labels against the policy's default, and the service working again | Missing | Restore and persistently define default file contexts: No graded practical exercise yet |
-| SE-07 | Manage SELinux port labels | Label ports for services on non-default ports (0), Attribute a denial to label, port or boolean from the audit trail (0) | one machine | The policy's port list, and the service listening | Missing | Label ports for services on non-default ports: No graded practical exercise yet; Attribute a denial to label, port or boolean from the audit trail: No graded practical exercise yet |
-| SE-08 | Use Boolean settings to modify system SELinux settings | Find and persistently set booleans (0), Attribute a denial to label, port or boolean from the audit trail (0) | one machine | Boolean value now and in the stored policy | Missing | Find and persistently set booleans: No graded practical exercise yet; Attribute a denial to label, port or boolean from the audit trail: No graded practical exercise yet |
+| SE-03 | Configure key-based authentication for SSH | Set up key-based authentication including file permissions (4) | a server and a second host | A login from the second machine with the key and without a password | Partial | Set up key-based authentication including file permissions: An exercise with a second host |
+| SE-04 | Set enforcing and permissive modes for SELinux | Query and set enforcing or permissive, now and at boot (3) | one machine | Current and configured mode, again after a reboot | Complete | - |
+| SE-05 | List and identify SELinux file and process context | Read file and process contexts (5), Attribute a denial to label, port or boolean from the audit trail (6) | one machine | Recorded contexts compared with the labels the kernel reports | Complete | - |
+| SE-06 | Restore default file contexts | Restore and persistently define default file contexts (3) | one machine | File labels against the policy's default, and the service working again | Complete | - |
+| SE-07 | Manage SELinux port labels | Label ports for services on non-default ports (4), Attribute a denial to label, port or boolean from the audit trail (6) | one machine | The policy's port list, and the service listening | Complete | - |
+| SE-08 | Use Boolean settings to modify system SELinux settings | Find and persistently set booleans (3), Attribute a denial to label, port or boolean from the audit trail (6) | one machine | Boolean value now and in the stored policy | Complete | - |
 
 ## Beyond the exam
 
@@ -146,12 +146,12 @@ Professional administration that no official objective asks for.
 
 | Skill | Scenarios | Mastery |
 |---|---|---|
-| Build shared directories with set-GID and the sticky bit | - | No graded practical exercise yet |
+| Build shared directories with set-GID and the sticky bit | basics/setgid-dir, basics/sticky-dir, basics/shared-spool | reachable |
 | Grant exceptions with access control lists | permissions/acl-exception, permissions/shared-edit, permissions/acl-mask | reachable |
-| Add persistent static routes | - | No graded practical exercise yet |
-| Configure the SSH server without locking yourself out | - | No graded practical exercise yet |
+| Add persistent static routes | network/gateway-dns, network/static-route, network/full-profile | An exercise with a second host |
+| Configure the SSH server without locking yourself out | remote/no-root, remote/no-password, remote/harden-sshd | An exercise with a second host |
 | Route messages to files with rsyslog | running/syslog-rule, running/syslog-errors, running/syslog-broken | reachable |
-| Add and remove a swap file | - | No graded practical exercise yet |
+| Add and remove a swap file | filesystems/new-swapfile, filesystems/swapfile-boot, filesystems/bigger-swap | reachable |
 
 ## Not possible in the lab
 

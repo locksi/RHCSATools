@@ -1,0 +1,296 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "599050b5-755d-4ad9-9a59-9e3a885be6ba",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "fstab": [
+    "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+    "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+    "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+    "LABEL=KIOSK /mnt/kiosk xfs defaults"
+   ],
+   "mounts": [
+    "/mnt/kiosk xfs /dev/vdb rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {
+   "/mnt/kiosk/important.txt": {
+    "exists": true,
+    "lines": [
+     "Exercise data: keep me.",
+     ""
+    ],
+    "whole": true
+   }
+  },
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "filesystems",
+ "level": 3,
+ "scenario": "harden",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "599050b5-755d-4ad9-9a59-9e3a885be6ba",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=KIOSK /mnt/kiosk xfs noexec,nosuid,nodev"
+      ],
+      "mounts": [
+       "/mnt/kiosk xfs /dev/vdb rw,nosuid,nodev,noexec,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/kiosk/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "e88172ec-371e-4e05-afab-aaacc72f7f36",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=KIOSK /mnt/kiosk xfs noexec,nosuid,nodev"
+      ],
+      "mounts": [
+       "/mnt/kiosk xfs /dev/vdb rw,nosuid,nodev,noexec,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/kiosk/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "data": "pass",
+    "fstab:/mnt/kiosk": "pass",
+    "mounted:/mnt/kiosk": "pass",
+    "mounted:/mnt/kiosk:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "599050b5-755d-4ad9-9a59-9e3a885be6ba",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=KIOSK /mnt/kiosk xfs noexec,nosuid,nodev"
+      ],
+      "mounts": [
+       "/mnt/kiosk xfs /dev/vdb rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/kiosk/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "data": "pass",
+    "fstab:/mnt/kiosk": "pass",
+    "mounted:/mnt/kiosk": "fail",
+    "mounted:/mnt/kiosk:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "599050b5-755d-4ad9-9a59-9e3a885be6ba",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=KIOSK /mnt/kiosk xfs defaults"
+      ],
+      "mounts": [
+       "/mnt/kiosk xfs /dev/vdb rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/kiosk/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "data": "pass",
+    "fstab:/mnt/kiosk": "fail",
+    "mounted:/mnt/kiosk": "fail",
+    "mounted:/mnt/kiosk:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

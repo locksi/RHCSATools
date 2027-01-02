@@ -1,0 +1,261 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "ssh-alias dalia:hub": [
+    "user dalia",
+    "hostname hub",
+    "port 22",
+    "identityfile ~/.ssh/id_rsa",
+    "identityfile ~/.ssh/id_ecdsa",
+    "identityfile ~/.ssh/id_ecdsa_sk",
+    "identityfile ~/.ssh/id_ed25519",
+    "identityfile ~/.ssh/id_ed25519_sk",
+    "identityfile ~/.ssh/id_xmss"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "remote",
+ "level": 2,
+ "scenario": "alias-port-user",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "ssh-alias dalia:hub": [
+       "user operator",
+       "hostname storage.lab.example",
+       "port 2200",
+       "identityfile ~/.ssh/id_rsa",
+       "identityfile ~/.ssh/id_ecdsa",
+       "identityfile ~/.ssh/id_ecdsa_sk",
+       "identityfile ~/.ssh/id_ed25519",
+       "identityfile ~/.ssh/id_ed25519_sk",
+       "identityfile ~/.ssh/id_xmss"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "a78f72db-bd80-4945-8305-5d4febffb0b3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "ssh-alias dalia:hub": [
+       "user operator",
+       "hostname storage.lab.example",
+       "port 2200",
+       "identityfile ~/.ssh/id_rsa",
+       "identityfile ~/.ssh/id_ecdsa",
+       "identityfile ~/.ssh/id_ecdsa_sk",
+       "identityfile ~/.ssh/id_ed25519",
+       "identityfile ~/.ssh/id_ed25519_sk",
+       "identityfile ~/.ssh/id_xmss"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "alias:hostname": "pass",
+    "alias:port": "pass",
+    "alias:port:after-reboot": "pass",
+    "alias:user": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "ssh-alias dalia:hub": [
+       "user dalia",
+       "hostname hub",
+       "port 22",
+       "identityfile ~/.ssh/id_rsa",
+       "identityfile ~/.ssh/id_ecdsa",
+       "identityfile ~/.ssh/id_ecdsa_sk",
+       "identityfile ~/.ssh/id_ed25519",
+       "identityfile ~/.ssh/id_ed25519_sk",
+       "identityfile ~/.ssh/id_xmss"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "alias:hostname": "fail",
+    "alias:port": "fail",
+    "alias:port:after-reboot": "not_run",
+    "alias:user": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "ssh-alias dalia:hub": [
+       "user dalia",
+       "hostname hub",
+       "port 22",
+       "identityfile ~/.ssh/id_rsa",
+       "identityfile ~/.ssh/id_ecdsa",
+       "identityfile ~/.ssh/id_ecdsa_sk",
+       "identityfile ~/.ssh/id_ed25519",
+       "identityfile ~/.ssh/id_ed25519_sk",
+       "identityfile ~/.ssh/id_xmss"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "alias:hostname": "fail",
+    "alias:port": "fail",
+    "alias:port:after-reboot": "not_run",
+    "alias:user": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

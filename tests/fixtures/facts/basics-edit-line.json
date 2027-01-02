@@ -1,0 +1,208 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "524d7979-1393-4f03-ac59-f65446392546",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {},
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {
+   "/srv/app/app.conf": {
+    "exists": true,
+    "lines": [
+     "name=inventory",
+     "port=80",
+     "log=yes",
+     ""
+    ],
+    "whole": true
+   }
+  },
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "basics",
+ "level": 1,
+ "scenario": "edit-line",
+ "seed": 11,
+ "states": {
+  "overwritten": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "524d7979-1393-4f03-ac59-f65446392546",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/srv/app/app.conf": {
+       "exists": true,
+       "lines": [
+        "port=6002",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "has:name=inventory": "fail",
+    "has:port=6002": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "524d7979-1393-4f03-ac59-f65446392546",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/srv/app/app.conf": {
+       "exists": true,
+       "lines": [
+        "name=inventory",
+        "port=6002",
+        "log=yes",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "has:name=inventory": "pass",
+    "has:port=6002": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "524d7979-1393-4f03-ac59-f65446392546",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/srv/app/app.conf": {
+       "exists": true,
+       "lines": [
+        "name=inventory",
+        "port=80",
+        "log=yes",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "has:name=inventory": "pass",
+    "has:port=6002": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

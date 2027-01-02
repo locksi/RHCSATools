@@ -1,0 +1,248 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "53eaee0f-0e32-4045-a391-11dff2e0190d",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "fstab": [
+    "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+    "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+    "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+    "LABEL=STOCK /mnt/stock ext4 ro"
+   ],
+   "mounts": [
+    "/mnt/stock ext4 /dev/vdb ro,relatime,seclabel"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "filesystems",
+ "level": 2,
+ "scenario": "options-fix",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "53eaee0f-0e32-4045-a391-11dff2e0190d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=STOCK /mnt/stock ext4 noatime"
+      ],
+      "mounts": [
+       "/mnt/stock ext4 /dev/vdb rw,noatime,seclabel"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "b3c3ea2d-0a18-4dcd-9b89-2118e0aa8c7d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=STOCK /mnt/stock ext4 noatime"
+      ],
+      "mounts": [
+       "/mnt/stock ext4 /dev/vdb rw,noatime,seclabel"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "fstab:/mnt/stock": "pass",
+    "mounted:/mnt/stock": "pass",
+    "mounted:/mnt/stock:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "53eaee0f-0e32-4045-a391-11dff2e0190d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=STOCK /mnt/stock ext4 noatime"
+      ],
+      "mounts": [
+       "/mnt/stock ext4 /dev/vdb ro,relatime,seclabel"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "fstab:/mnt/stock": "pass",
+    "mounted:/mnt/stock": "fail",
+    "mounted:/mnt/stock:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "53eaee0f-0e32-4045-a391-11dff2e0190d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=STOCK /mnt/stock ext4 ro"
+      ],
+      "mounts": [
+       "/mnt/stock ext4 /dev/vdb ro,relatime,seclabel"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "fstab:/mnt/stock": "fail",
+    "mounted:/mnt/stock": "fail",
+    "mounted:/mnt/stock:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

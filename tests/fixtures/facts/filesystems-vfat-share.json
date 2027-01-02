@@ -1,0 +1,279 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "32385958-2dfd-4aff-a789-890f3fae5c91",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "filesystems": [
+    "seed iso9660 cidata",
+    "root vfat",
+    "root xfs",
+    "root xfs"
+   ],
+   "fstab": [
+    "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+    "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+    "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt"
+   ],
+   "mounts": []
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "filesystems",
+ "level": 1,
+ "scenario": "vfat-share",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "32385958-2dfd-4aff-a789-890f3fae5c91",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 vfat SHARE",
+       "disk1 vfat SHARE"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=SHARE /mnt/share vfat defaults"
+      ],
+      "mounts": [
+       "/mnt/share vfat /dev/vdb1 rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "20889464-69e1-407f-afa1-ca08e17e51f8",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 vfat SHARE",
+       "disk1 vfat SHARE"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=SHARE /mnt/share vfat defaults"
+      ],
+      "mounts": [
+       "/mnt/share vfat /dev/vdb rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "fstab:/mnt/share": "pass",
+    "label:disk1": "pass",
+    "mounted:/mnt/share": "pass",
+    "mounted:/mnt/share:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "32385958-2dfd-4aff-a789-890f3fae5c91",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 vfat SHARE",
+       "disk1 vfat SHARE"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=SHARE /mnt/share vfat defaults"
+      ],
+      "mounts": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "fstab:/mnt/share": "pass",
+    "label:disk1": "pass",
+    "mounted:/mnt/share": "fail",
+    "mounted:/mnt/share:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "32385958-2dfd-4aff-a789-890f3fae5c91",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt"
+      ],
+      "mounts": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "fstab:/mnt/share": "fail",
+    "label:disk1": "fail",
+    "mounted:/mnt/share": "fail",
+    "mounted:/mnt/share:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

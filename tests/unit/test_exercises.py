@@ -242,3 +242,17 @@ def test_the_lab_page_links_to_the_exercise(auth_client, user):
     attempt = start(user)
     body = auth_client.get(reverse("labs:home")).content.decode()
     assert reverse("exercises:workspace", args=[attempt.pk]) in body
+
+
+def test_every_credited_skill_exists_in_the_curriculum():
+    """A misspelt slug would silently award nothing."""
+    from pathlib import Path
+
+    latest = sorted(Path(__file__).parents[2].joinpath("curriculum").iterdir())[-1]
+    known = "".join(path.read_text() for path in latest.rglob("*.yaml"))
+    for family, module in FAMILIES.items():
+        for level, scenarios in module.SCENARIOS.items():
+            for scenario in scenarios:
+                exercise = generate(family, level, scenario, 1)
+                for skill in {*exercise.skills, *(s for check in exercise.checks for s in check.skills)}:
+                    assert skill in known, (family, scenario, skill)

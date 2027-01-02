@@ -216,6 +216,8 @@ def stop_idle(now=None):
     now = now or timezone.now()
     limit = now - dt.timedelta(minutes=LabPolicy.load().limits["idle_minutes"])
     idle = LabEnvironment.objects.filter(status__in=LIVE_VM_STATES, last_activity_at__lt=limit)
+    # Thinking about an exam task is not abandonment: a running exam is never powered off for being quiet.
+    idle = idle.exclude(attempts__exam__deadline__gt=now)
     return sum(_request_system(lab, "stop") for lab in idle.select_related("owner"))
 
 

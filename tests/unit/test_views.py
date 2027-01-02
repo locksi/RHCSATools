@@ -28,6 +28,7 @@ SAMPLE_ARGS = {
     "grading:explain": [1, 1], "grading:cause": [1],
     "academy:lesson": ["swap-space"], "academy:update": ["swap-space"],
     "academy:command": ["ls"], "academy:mark": ["ls"],
+    "exercises:exam_result": [1], "exercises:exam_time": [1], "exercises:exam_mark": [1], "exercises:exam_rate": [1],
 }
 
 

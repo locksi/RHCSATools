@@ -123,7 +123,7 @@ def context(attempt, exercise, params) -> dict:
         end = snapshots.get("current") or snapshots.get("reboot")
         start = snapshots.get("initial")
         if not start or not end:
-            return {**base, "label": "Unavailable: look at the machine first", "tone": "warn"}
+            return {**base, "label": "Unavailable: refresh the system state first", "tone": "warn"}
         if attempt.family == "lvm":
             before, after = (visual.lvm(s[0].get("storage", {})) for s in (start, end))
             rows = visual.changes(before, after) if before and after else None

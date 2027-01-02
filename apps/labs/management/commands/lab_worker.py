@@ -9,6 +9,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import close_old_connections
 
+from apps.exercises import exams
 from apps.labs import jobs, services
 
 logger = logging.getLogger("apps.labs.worker")
@@ -19,6 +20,7 @@ def sweep():
     jobs.recover_stale()
     services.cleanup_expired()
     services.stop_idle()
+    exams.expire_all()
     try:
         services.remove_orphans()
     except services.LabError as exc:

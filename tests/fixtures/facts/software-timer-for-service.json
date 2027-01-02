@@ -1,0 +1,251 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "unit lab-rotate.timer": [
+    "ActiveState=inactive",
+    "LoadState=not-found",
+    "UnitFileState="
+   ],
+   "unitfile lab-rotate.timer": []
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "software",
+ "level": 3,
+ "scenario": "timer-for-service",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-rotate.timer": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ],
+      "unitfile lab-rotate.timer": [
+       "[Timer]",
+       "OnCalendar=*:0/50",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "872340eb-6754-49cf-9da7-1df56795519a",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-rotate.timer": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ],
+      "unitfile lab-rotate.timer": [
+       "[Timer]",
+       "OnCalendar=*:0/50",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "active:lab-rotate.timer": "pass",
+    "calendar:rotate": "pass",
+    "enabled:lab-rotate.timer": "pass",
+    "enabled:lab-rotate.timer:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-rotate.timer": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ],
+      "unitfile lab-rotate.timer": [
+       "[Timer]",
+       "OnCalendar=*:0/50",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-rotate.timer": "fail",
+    "calendar:rotate": "pass",
+    "enabled:lab-rotate.timer": "fail",
+    "enabled:lab-rotate.timer:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-rotate.timer": [
+       "ActiveState=inactive",
+       "LoadState=not-found",
+       "UnitFileState="
+      ],
+      "unitfile lab-rotate.timer": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-rotate.timer": "fail",
+    "calendar:rotate": "fail",
+    "enabled:lab-rotate.timer": "fail",
+    "enabled:lab-rotate.timer:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

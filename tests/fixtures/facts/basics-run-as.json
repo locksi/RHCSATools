@@ -1,0 +1,396 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {
+   "/home/goran/whoami.txt": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192201,
+     "mode": 493,
+     "nlink": 5,
+     "owner": "root",
+     "path": "/home",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "goran",
+     "group_obj": "---",
+     "inode": 17101235,
+     "mode": 448,
+     "nlink": 2,
+     "owner": "goran",
+     "path": "/home/goran",
+     "type": "dir"
+    }
+   ]
+  },
+  "passwords": {},
+  "paths": {
+   "/home/goran/whoami.txt": {
+    "exists": false
+   }
+  },
+  "queries": {},
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {
+   "/home/goran/whoami.txt": {
+    "exists": false
+   }
+  },
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "basics",
+ "level": 1,
+ "scenario": "run-as",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/home/goran/whoami.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192201,
+        "mode": 493,
+        "nlink": 5,
+        "owner": "root",
+        "path": "/home",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "goran",
+        "group_obj": "---",
+        "inode": 17101235,
+        "mode": 448,
+        "nlink": 2,
+        "owner": "goran",
+        "path": "/home/goran",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/home/goran/whoami.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "goran",
+       "group_obj": "r--",
+       "inode": 17248345,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "goran",
+       "sha256": "c8463cc49898db44745378fcdd3c6ac7e5ae850cc6e9cedd0af100df06190251",
+       "type": "file"
+      }
+     },
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/home/goran/whoami.txt": {
+       "exists": true,
+       "lines": [
+        "goran",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "owner:/home/goran/whoami.txt": "pass",
+    "who": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/home/goran/whoami.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192201,
+        "mode": 493,
+        "nlink": 5,
+        "owner": "root",
+        "path": "/home",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "goran",
+        "group_obj": "---",
+        "inode": 17101235,
+        "mode": 448,
+        "nlink": 2,
+        "owner": "goran",
+        "path": "/home/goran",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/home/goran/whoami.txt": {
+       "exists": false
+      }
+     },
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/home/goran/whoami.txt": {
+       "exists": false
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "owner:/home/goran/whoami.txt": "fail",
+    "who": "fail"
+   },
+   "status": "graded"
+  },
+  "written as yourself": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/home/goran/whoami.txt": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192201,
+        "mode": 493,
+        "nlink": 5,
+        "owner": "root",
+        "path": "/home",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "goran",
+        "group_obj": "---",
+        "inode": 16909840,
+        "mode": 448,
+        "nlink": 2,
+        "owner": "goran",
+        "path": "/home/goran",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/home/goran/whoami.txt": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "root",
+       "group_obj": "r--",
+       "inode": 17087265,
+       "mode": 420,
+       "nlink": 1,
+       "owner": "root",
+       "sha256": "c8463cc49898db44745378fcdd3c6ac7e5ae850cc6e9cedd0af100df06190251",
+       "type": "file"
+      }
+     },
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/home/goran/whoami.txt": {
+       "exists": true,
+       "lines": [
+        "goran",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "owner:/home/goran/whoami.txt": "fail",
+    "who": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

@@ -23,11 +23,17 @@ HX = {"HX-Request": "true"}
 def test_every_covered_skill_has_enough_distinct_scenarios(curriculum):
     data = coverage.report(curriculum)
     covered = [row for row in data["rows"] if row["graded"]]
-    # Kernel arguments can be practised, but mastery also asks for a boot-console exercise, which does not
-    # exist yet. It must be reported as incomplete, and it is the only skill allowed to be.
-    awaiting_console = {"boot.loader"}
+    # Some skills can be practised, but mastery also asks for an environment no exercise offers yet. Each must be
+    # reported as incomplete, with exactly that reason, and no other skill may be.
+    awaiting = {"boot.loader": "An exercise with the boot console", "time.client": "An exercise with a second host",
+                "firewall.rules": "An exercise with a second host",
+                "firewall.restrict": "An exercise with a second host",
+                "net.routes": "An exercise with a second host", "net.troubleshoot": "An exercise with a second host",
+                # Practised against services on the same guest; the curriculum asks for a second host.
+                **dict.fromkeys(("ssh.client", "ssh.keys", "ssh.server", "ssh.transfer", "nfs.mount",
+                                 "autofs.direct", "autofs.indirect"), "An exercise with a second host")}
     assert {row["slug"]: row["missing"] for row in covered if not row["achievable"]} == {
-        slug: ["An exercise with the boot console"] for slug in awaiting_console}
+        slug: [reason] for slug, reason in awaiting.items()}
     assert covered and all(len(row["scenarios"]) >= 3 for row in covered)
     assert data["totals"]["achievable"] < data["totals"]["skills"]  # the rest is future work, and says so
 
@@ -138,7 +144,7 @@ def test_opening_the_picture_is_help(bench, auth_client, user):  # noqa: F811
     url = reverse("exercises:visual", args=[b.attempt.pk])
     assert "counts as help" in auth_client.get(url, headers=HX).content.decode()
     refused = auth_client.post(reverse("exercises:observe", args=[b.attempt.pk]), headers=HX).content.decode()
-    assert "Open the picture first" in refused
+    assert "Open the visualization first" in refused
     auth_client.post(reverse("exercises:help", args=[b.attempt.pk, "visual"]), headers=HX)
     b.attempt.refresh_from_db()
     assert b.submit(correct_state(b)).assistance == "some help"

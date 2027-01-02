@@ -1,0 +1,291 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "automount /mnt/homes/chen": [
+    "autofs /proc/sys/fs/binfmt_misc"
+   ],
+   "automount /mnt/homes/dalia": [
+    "autofs /proc/sys/fs/binfmt_misc"
+   ],
+   "unit autofs.service": [
+    "ActiveState=inactive",
+    "LoadState=loaded",
+    "UnitFileState=disabled"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "remote",
+ "level": 2,
+ "scenario": "wildcard-map",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "automount /mnt/homes/chen": [
+       "mounted /srv/exports/homes/chen",
+       "map storage.lab.example:/srv/exports/homes/&",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/homes"
+      ],
+      "automount /mnt/homes/dalia": [
+       "mounted /srv/exports/homes/dalia",
+       "map storage.lab.example:/srv/exports/homes/&",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/homes"
+      ],
+      "unit autofs.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "5d9c250f-0f24-49b6-9156-cd2901898117",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "automount /mnt/homes/chen": [
+       "mounted /srv/exports/homes/chen",
+       "map storage.lab.example:/srv/exports/homes/&",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/homes"
+      ],
+      "automount /mnt/homes/dalia": [
+       "mounted /srv/exports/homes/dalia",
+       "map storage.lab.example:/srv/exports/homes/&",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/homes"
+      ],
+      "unit autofs.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "auto:/mnt/homes/chen": "pass",
+    "auto:/mnt/homes/dalia": "pass",
+    "auto:/mnt/homes/dalia:after-reboot": "pass",
+    "enabled:autofs.service": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "automount /mnt/homes/chen": [
+       "mounted /srv/exports/homes/chen",
+       "map storage.lab.example:/srv/exports/homes/&",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/homes"
+      ],
+      "automount /mnt/homes/dalia": [
+       "mounted /srv/exports/homes/dalia",
+       "map storage.lab.example:/srv/exports/homes/&",
+       "autofs /proc/sys/fs/binfmt_misc",
+       "autofs /misc",
+       "autofs /net",
+       "autofs /mnt/homes"
+      ],
+      "unit autofs.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "auto:/mnt/homes/chen": "pass",
+    "auto:/mnt/homes/dalia": "pass",
+    "auto:/mnt/homes/dalia:after-reboot": "not_run",
+    "enabled:autofs.service": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "b51072f5-ccbb-42c8-8844-d21f788ccac9",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "automount /mnt/homes/chen": [
+       "autofs /proc/sys/fs/binfmt_misc"
+      ],
+      "automount /mnt/homes/dalia": [
+       "autofs /proc/sys/fs/binfmt_misc"
+      ],
+      "unit autofs.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "auto:/mnt/homes/chen": "fail",
+    "auto:/mnt/homes/dalia": "fail",
+    "auto:/mnt/homes/dalia:after-reboot": "not_run",
+    "enabled:autofs.service": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

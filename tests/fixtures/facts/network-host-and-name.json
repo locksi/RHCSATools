@@ -1,0 +1,235 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "hostname": "server.lab.example",
+   "hosts": [
+    "127.0.0.1 localhost localhost.localdomain localhost4 localhost4.localdomain4",
+    "::1 localhost localhost.localdomain localhost6 localhost6.localdomain6",
+    "10.66.0.11 server.lab.example server"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "network",
+ "level": 2,
+ "scenario": "host-and-name",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "hostname": "gw95.lab.example",
+      "hosts": [
+       "127.0.0.1 localhost localhost.localdomain localhost4 localhost4.localdomain4",
+       "::1 localhost localhost.localdomain localhost6 localhost6.localdomain6",
+       "10.66.0.11 server.lab.example server",
+       "10.56.222.15 gw95.lab.example"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "79168849-5493-495f-81e9-b53da80355a5",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "hostname": "gw95.lab.example",
+      "hosts": [
+       "127.0.0.1 localhost localhost.localdomain localhost4 localhost4.localdomain4",
+       "::1 localhost localhost.localdomain localhost6 localhost6.localdomain6",
+       "10.66.0.11 server.lab.example server",
+       "10.56.222.15 gw95.lab.example"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "hostname": "pass",
+    "hostname:after-reboot": "pass",
+    "hosts": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "hostname": "gw95.lab.example",
+      "hosts": [
+       "127.0.0.1 localhost localhost.localdomain localhost4 localhost4.localdomain4",
+       "::1 localhost localhost.localdomain localhost6 localhost6.localdomain6",
+       "10.66.0.11 server.lab.example server"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "hostname": "pass",
+    "hostname:after-reboot": "not_run",
+    "hosts": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "hostname": "server.lab.example",
+      "hosts": [
+       "127.0.0.1 localhost localhost.localdomain localhost4 localhost4.localdomain4",
+       "::1 localhost localhost.localdomain localhost6 localhost6.localdomain6",
+       "10.66.0.11 server.lab.example server"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "hostname": "fail",
+    "hostname:after-reboot": "not_run",
+    "hosts": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

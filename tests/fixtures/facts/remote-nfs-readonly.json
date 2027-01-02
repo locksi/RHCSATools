@@ -1,0 +1,240 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "fstab": [
+    "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+    "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+    "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt"
+   ],
+   "mounts": []
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "remote",
+ "level": 3,
+ "scenario": "nfs-readonly",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "storage.lab.example:/srv/exports/data /srv/data nfs ro,_netdev"
+      ],
+      "mounts": [
+       "/srv/data nfs4 storage.lab.example:/srv/exports/data ro,relatime,vers=4.2,rsize=262144,wsize=262144,namlen=255,hard,fatal_neterrors=none,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=127.0.0.1,local_lock=none,addr=127.0.0.1"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "e806819e-07d6-40ab-ad55-87784056569b",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "storage.lab.example:/srv/exports/data /srv/data nfs ro,_netdev"
+      ],
+      "mounts": [
+       "/srv/data nfs4 storage.lab.example:/srv/exports/data ro,relatime,vers=4.2,rsize=262144,wsize=262144,namlen=255,hard,fatal_neterrors=none,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=127.0.0.1,local_lock=none,addr=127.0.0.1"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "fstab:/srv/data": "pass",
+    "mounted:/srv/data": "pass",
+    "mounted:/srv/data:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "storage.lab.example:/srv/exports/data /srv/data nfs ro,_netdev"
+      ],
+      "mounts": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "fstab:/srv/data": "pass",
+    "mounted:/srv/data": "fail",
+    "mounted:/srv/data:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt"
+      ],
+      "mounts": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "fstab:/srv/data": "fail",
+    "mounted:/srv/data": "fail",
+    "mounted:/srv/data:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

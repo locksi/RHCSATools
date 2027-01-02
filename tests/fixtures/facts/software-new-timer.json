@@ -1,0 +1,251 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "unit lab-prune.timer": [
+    "ActiveState=inactive",
+    "LoadState=not-found",
+    "UnitFileState="
+   ],
+   "unitfile lab-prune.timer": []
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "software",
+ "level": 2,
+ "scenario": "new-timer",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-prune.timer": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ],
+      "unitfile lab-prune.timer": [
+       "[Timer]",
+       "OnCalendar=daily",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "c9d84730-f831-4106-8c83-c7d760552f30",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-prune.timer": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ],
+      "unitfile lab-prune.timer": [
+       "[Timer]",
+       "OnCalendar=daily",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "active:lab-prune.timer": "pass",
+    "calendar:prune": "pass",
+    "enabled:lab-prune.timer": "pass",
+    "enabled:lab-prune.timer:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-prune.timer": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ],
+      "unitfile lab-prune.timer": [
+       "[Timer]",
+       "OnCalendar=daily",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-prune.timer": "fail",
+    "calendar:prune": "pass",
+    "enabled:lab-prune.timer": "fail",
+    "enabled:lab-prune.timer:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-prune.timer": [
+       "ActiveState=inactive",
+       "LoadState=not-found",
+       "UnitFileState="
+      ],
+      "unitfile lab-prune.timer": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-prune.timer": "fail",
+    "calendar:prune": "fail",
+    "enabled:lab-prune.timer": "fail",
+    "enabled:lab-prune.timer:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

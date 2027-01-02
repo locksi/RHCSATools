@@ -1,0 +1,101 @@
+id: filesystems
+title: File systems and swap files
+summary: VFAT, labels, mount options and swap files.
+lessons:
+  - id: labels-and-options
+    title: File system types, labels and mount options
+    minutes: 35
+    skills: [fs.vfat, fs.labels, fs.options, fs.mount, fs.fstab]
+    requires: []
+    goals: ["Create XFS, ext4 and VFAT file systems", "Mount by label", "Restrict a mount with options"]
+    explain: |
+      A disk is only blocks until `mkfs` puts a **file system** on it. **XFS** is the RHEL default, **ext4** is the other common one, and **VFAT** is understood by almost every system but has no Linux ownership or permissions.
+
+      `mount` attaches it to a directory. `/etc/fstab` makes that happen at boot. Name the device by **LABEL** or **UUID**, because names like `/dev/vdb` can change.
+
+      **Options** restrict the mount: `ro` (read-only), `noexec` (no programs run from it), `nosuid`, `nodev`, `noatime`.
+    why: "A wrong fstab line can stop a server from booting."
+    scene: "An upload area must never run programs."
+    commands: [mkfs.xfs, blkid, fatlabel, xfs_admin]
+    files:
+      - [/etc/fstab, "File systems mounted at boot."]
+    syntax:
+      command: "LABEL=SHARE /mnt/share vfat defaults 0 0"
+      parts:
+        - ["LABEL=SHARE", "Which file system.", "UUID= is also stable; a device path may move."]
+        - ["/mnt/share", "Where.", "The directory must exist."]
+        - ["vfat", "The type.", "A wrong type makes the mount fail."]
+        - ["defaults", "Options.", "`ro,noexec` restricts."]
+        - ["0 0", "Dump and check order.", "Rarely changed."]
+    examples:
+      - say: Make, mount, record.
+        run: "$ sudo mkfs.vfat -n SHARE /dev/vdb\n$ sudo mkdir -p /mnt/share\n$ echo 'LABEL=SHARE /mnt/share vfat defaults 0 0' | sudo tee -a /etc/fstab\n$ sudo systemctl daemon-reload && sudo mount /mnt/share"
+        output: "LABEL=SHARE /mnt/share vfat defaults 0 0"
+        read: "Mounting by the mount point alone proves the fstab line works."
+    mistakes:
+      - ["Formatting a disk that has data", "Relabel instead: xfs_admin, e2label, fatlabel."]
+      - ["Not testing the fstab line", "Use mount -a before rebooting."]
+    trouble:
+      - ["wrong fs type, bad option", "`lsblk -f` shows the real type."]
+      - ["can't find LABEL=", "Compare with `blkid`."]
+    verify:
+      - ["findmnt /mnt/share", "Mounted, with options."]
+      - ["findmnt --verify", "fstab syntax."]
+    undo:
+      - ["Remove a mount", "`umount`, then delete the fstab line."]
+    docs:
+      - ["fstab(5)", "The six fields."]
+      - ["mount(8)", "Filesystem-independent options."]
+    recall:
+      - ["Which tool shows labels and UUIDs?", "`blkid` or `lsblk -f`."]
+    explain_it: Explain why fstab should not use /dev/vdb.
+    points: ["Names depend on detection order", "labels and UUIDs travel with the file system"]
+    practice: {guided: filesystems/ext4-mount, solo: filesystems/vfat-share, transfer: filesystems/label-keep-data}
+    advanced: |
+      `x-systemd.automount` and `nofail` change how systemd treats an fstab line at boot.
+
+  - id: swap-files
+    title: Swap files
+    minutes: 20
+    skills: [swap.file]
+    requires: []
+    goals: ["Create and activate a swap file", "Make it permanent", "Replace it with a larger one"]
+    explain: |
+      **Swap** is disk space the kernel uses when memory runs short. A **swap file** needs no partition: create a file without holes, make it private, format it with `mkswap`, enable it with `swapon` and list it in fstab.
+    why: "It is the quickest way to add swap when no disk is free."
+    scene: "A server runs out of memory and has no spare disk."
+    commands: [swapon, mkswap]
+    files:
+      - [/etc/fstab, "`PATH none swap defaults 0 0`"]
+    syntax:
+      command: "dd if=/dev/zero of=/var/lab/swapfile bs=1M count=256"
+      parts:
+        - ["dd", "Copy blocks.", "fallocate is faster but may leave holes on some systems."]
+        - ["if=/dev/zero", "Source of zeros.", "Required."]
+        - ["of=/var/lab/swapfile", "The new file.", "Overwrites what is there."]
+        - ["bs=1M count=256", "256 MiB.", "Change count for another size."]
+    examples:
+      - say: After creating the file.
+        run: "$ sudo chmod 600 /var/lab/swapfile\n$ sudo mkswap /var/lab/swapfile\n$ sudo swapon /var/lab/swapfile\n$ swapon --show"
+        output: "NAME              TYPE SIZE USED PRIO\n/var/lab/swapfile file 256M   0B   -2"
+        read: "TYPE file confirms it is not a partition."
+    mistakes:
+      - ["Leaving mode 0644", "Others could read memory contents."]
+      - ["Forgetting fstab", "Swap is gone after reboot."]
+    trouble:
+      - ["swapon: insecure permissions", "chmod 600."]
+    verify:
+      - ["swapon --show", "Active swap."]
+      - ["free -m", "Total swap."]
+    undo:
+      - ["Remove it", "`swapoff`, delete the fstab line, delete the file."]
+    docs:
+      - ["mkswap(8)", "Notes on files."]
+      - ["swapon(8)", "--show."]
+    recall:
+      - ["Which command enables every fstab swap entry?", "`swapon -a`."]
+    explain_it: Explain the steps needed for a swap file to survive a reboot.
+    points: ["mode 600, mkswap, fstab line"]
+    practice: {guided: filesystems/new-swapfile, solo: filesystems/swapfile-boot, transfer: filesystems/bigger-swap}
+    advanced: |
+      Swap priority (`pri=`) orders several swap areas. On XFS, create the file with dd or a hole-free fallocate.

@@ -3,6 +3,16 @@
 ## Unreleased
 
 ### Added (Milestone 2)
+- Mock exam and diagnostic: several tasks on one machine, marked together after a restart, with a
+  server-side clock, automatic submission, flags, confidence ratings, per-task results and a study plan.
+  Lessons, journals and help are closed while an exam runs. The score is internal, not Red Hat's.
+- SELinux and firewall, networking, file system and swap file, software and scheduling, SSH, NFS and
+  autofs, and shell environment, editing, documentation and special-bit exercises, with lessons.
+  Network profiles use a virtual interface; SSH, NFS and autofs run against the same guest, so the
+  skills that need a second host cannot be mastered yet.
+- Command reference examples can be typed (never run) into a free practice terminal. The exercise list
+  can be narrowed to one skill. "Picture" is now "Visualize"; "Look at the machine" is now "Refresh
+  system state".
 - 30 running-systems and 15 shell-scripting exercises with lessons. Grading asks the guest fixed
   read-only questions and runs learner scripts inside the guest as `nobody` with a time limit.
 - Kernel-argument exercises exist, but `boot.loader` mastery stays unavailable until there is a

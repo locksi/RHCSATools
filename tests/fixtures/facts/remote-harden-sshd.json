@@ -1,0 +1,246 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "sshd": [
+    "port 22",
+    "maxauthtries 6",
+    "permitrootlogin without-password",
+    "pubkeyauthentication yes",
+    "passwordauthentication no",
+    "x11forwarding yes"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "remote",
+ "level": 3,
+ "scenario": "harden-sshd",
+ "seed": 11,
+ "states": {
+  "no change": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "sshd": [
+       "port 22",
+       "maxauthtries 6",
+       "permitrootlogin without-password",
+       "pubkeyauthentication yes",
+       "passwordauthentication no",
+       "x11forwarding yes"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "sshd:maxauthtries": "fail",
+    "sshd:permitrootlogin": "fail",
+    "sshd:permitrootlogin:after-reboot": "not_run",
+    "sshd:x11forwarding": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "sshd": [
+       "port 22",
+       "maxauthtries 4",
+       "permitrootlogin no",
+       "pubkeyauthentication yes",
+       "passwordauthentication no",
+       "x11forwarding no"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "5fb735fa-6948-4a81-85d5-35356090f9a6",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "sshd": [
+       "port 22",
+       "maxauthtries 4",
+       "permitrootlogin no",
+       "pubkeyauthentication yes",
+       "passwordauthentication no",
+       "x11forwarding no"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "sshd:maxauthtries": "pass",
+    "sshd:permitrootlogin": "pass",
+    "sshd:permitrootlogin:after-reboot": "pass",
+    "sshd:x11forwarding": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "sshd": [
+       "port 22",
+       "maxauthtries 6",
+       "permitrootlogin without-password",
+       "pubkeyauthentication yes",
+       "passwordauthentication no",
+       "x11forwarding yes"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "sshd:maxauthtries": "fail",
+    "sshd:permitrootlogin": "fail",
+    "sshd:permitrootlogin:after-reboot": "not_run",
+    "sshd:x11forwarding": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

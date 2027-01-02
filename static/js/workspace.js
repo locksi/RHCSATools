@@ -368,6 +368,21 @@
     state.timer = setTimeout(() => connect(port), Math.min(1000 * 2 ** (state.retries - 1), 10000));
   }
 
+  // Put an example command on the prompt. Never Enter: the learner reads it, edits it and runs it.
+  ws.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-type]");
+    if (!button) return;
+    const state = terminals[currentPort];
+    const text = button.dataset.type.replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+    if (!state || state.state !== "connected" || state.socket?.readyState !== 1) {
+      $("#type-note").textContent = "Connect the terminal first.";
+      return;
+    }
+    state.socket.send(JSON.stringify({ type: "input", data: text }));
+    $("#type-note").textContent = "Typed, not run. Check it, then press Enter.";
+    state.term.focus();
+  });
+
   let fitTimer = 0;
   function fitSoon() {
     clearTimeout(fitTimer);

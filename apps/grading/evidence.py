@@ -18,12 +18,23 @@ LEVEL_FACTOR = {1: 0.85, 2: 1.0, 3: 1.15}  # harder work that went well can wait
 CONFIDENT, DOUBTFUL = 4, 2
 
 
+def _origin(attempt, exercise, skill=None, key=None):
+    """The family, level, scenario and seed that evidence belongs to. In a composite exercise each result
+    belongs to its own task, so that it counts like practice of that problem."""
+    for number, part in enumerate(exercise.parts, 1):
+        wanted = (key or "").startswith(f"t{number}.") if key is not None else any(
+            skill in check.skills for check in part.checks)
+        if wanted:
+            return part.family, part.level, part.scenario_key, part.seed, part.difficulty
+    return attempt.family, attempt.level, attempt.scenario, attempt.seed, attempt.difficulty
+
+
 def record(submission, exercise):
     """Called once for each graded submission, inside its transaction."""
     final = submission.kind == submission.Kind.FINAL
     outcomes = engine.skill_outcomes(submission.results, final)
     attempt, today = submission.attempt, timezone.localdate()
-    _journal(submission, final)
+    _journal(submission, final, exercise)
     rows = {e.skill: e for e in attempt.evidence.all()}
     for skill, outcome in outcomes.items():
         row = rows.get(skill)
@@ -76,23 +87,25 @@ def _first(submission, exercise, skill, outcome, today):
     independent = outcome == "passed" and _unaided(submission, today)
     earlier = Evidence.objects.filter(user=submission.user, skill=skill).exclude(attempt=attempt)
     last_success = earlier.filter(final_outcome="passed").order_by("-local_date").first()
-    met_before = Attempt.objects.filter(
-        user=submission.user, family=attempt.family, scenario=attempt.scenario,
+    family, level, scenario, seed, difficulty = _origin(attempt, exercise, skill=skill)
+    met_before = Evidence.objects.filter(user=submission.user, family=family, scenario=scenario).exclude(
+        attempt=attempt).exists() or Attempt.objects.filter(
+        user=submission.user, family=family, scenario=scenario,
         started_at__lt=attempt.started_at).exclude(pk=attempt.pk).exists()
     Evidence.objects.create(
-        user=submission.user, attempt=attempt, skill=skill, family=attempt.family, level=attempt.level,
-        difficulty=attempt.difficulty, scenario=attempt.scenario, seed=attempt.seed,
+        user=submission.user, attempt=attempt, skill=skill, family=family, level=level,
+        difficulty=difficulty, scenario=scenario, seed=seed,
         objectives=attempt.objectives, mode=attempt.mode, first_outcome=outcome,
         final_outcome=outcome if final else "", hint_level=submission.hint_level,
         assistance=_assistance(submission), final_assistance=_assistance(submission) if final else "",
         independent=independent,
         delayed=bool(independent and last_success and (today - last_success.local_date).days >= DELAY_DAYS),
         transfer=bool(independent and not met_before and earlier.filter(independent=True)
-                      .exclude(scenario=attempt.scenario).exists()),
+                      .exclude(scenario=scenario).exists()),
         persistence=submission.persistence, active_seconds=submission.active_seconds,
         confidence=submission.confidence, verification=submission.verification,
         engine_version=submission.engine_version, local_date=today)
-    _schedule(submission.user, skill, outcome, independent, today, attempt.level, submission.confidence)
+    _schedule(submission.user, skill, outcome, independent, today, level, submission.confidence)
 
 
 def _schedule(user, skill, outcome, independent, today, level=2, confidence=None):
@@ -161,26 +174,27 @@ def advise(entry, results) -> str:
     return ""
 
 
-def _journal(submission, final):
+def _journal(submission, final, exercise):
     attempt, now = submission.attempt, timezone.now()
     failed, passed = {}, {}
     explained = engine.consequences(submission.results)
     for entry in submission.results:
         if entry["key"] in explained:
             continue
-        key = f"{attempt.family}:{entry['concept']}"
+        family, level, *_ = _origin(attempt, exercise, key=entry["key"])
+        key = f"{family}:{entry['concept']}"
         if entry["status"] == engine.FAIL:
-            failed.setdefault(key, entry)
+            failed.setdefault(key, {**entry, "family": family, "level": level})
         elif entry["status"] == engine.PASS:
             passed.setdefault(key, entry)
     for key, entry in failed.items():
         values = {"requirement": entry["requirement"][:300], "observed": entry["observed"][:300],
                   "explanation": entry["explanation"][:400], "area": entry["area"][:80],
                   "advice": advise(entry, submission.results)[:400],
-                  "skills": entry["skills"], "level": attempt.level, "last_seen": now, "clean_passes": 0}
+                  "skills": entry["skills"], "level": entry["level"], "last_seen": now, "clean_passes": 0}
         mistake = Mistake.objects.filter(user=submission.user, key=key).first()
         if mistake is None:
-            Mistake.objects.create(user=submission.user, key=key, family=attempt.family,
+            Mistake.objects.create(user=submission.user, key=key, family=entry["family"],
                                    concept=entry["concept"], critical=entry["critical"], last_attempt=attempt,
                                    **values)
             continue

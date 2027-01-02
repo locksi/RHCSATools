@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{{ attempt.title }}: result{% endblock %}
+{% block content %}
+<h1>{{ attempt.title }}: result</h1>
+{% if not submission %}
+  <p>Nothing has been marked for this exam{% if attempt.is_open %} yet. <a href="{% url 'exercises:workspace' attempt.pk %}">Go to the exam</a>{% endif %}.</p>
+{% else %}
+  <p><strong>{{ percent }}%</strong> of the marks ({{ submission.earned }} of {{ submission.possible }}); {{ met }} of {{ tasks|length }} tasks fully met. Internal pass mark {{ pass_percent }}%: <strong>{% if reached %}reached{% else %}not reached{% endif %}</strong>.{% if session.expired %} Submitted automatically when time ran out.{% endif %}</p>
+  <p class="muted">An internal score, not a Red Hat score or a prediction of one.</p>
+  <table>
+    <thead><tr><th scope="col">Task</th><th scope="col">Area</th><th scope="col">Marks</th><th scope="col">Met</th><th scope="col">Practise</th></tr></thead>
+    <tbody>{% for task in tasks %}
+      <tr><td>{{ task.number }}. {{ task.title }}</td><td>{{ task.area }}</td><td>{{ task.earned }} / {{ task.possible }}</td><td>{% if task.met %}Yes{% else %}No{% endif %}</td>
+      <td><a href="{% url 'exercises:catalogue' %}#family-{{ task.family }}">{{ task.area }} exercises</a></td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <h2>Study plan</h2>
+  <p class="muted small">Built only from what was checked on the machine. It says nothing about speed per task or how you found a command; use the <a href="{% url 'academy:practise' %}">recall exercises</a> for the latter.</p>
+  {% if plan.reboot %}<p><strong>Persistence:</strong> something worked and was lost at the restart. Practise making changes permanent.</p>{% endif %}
+  {% if plan.weak %}<ol>{% for task in plan.weak %}
+    <li><strong>{{ task.area }}</strong>: {{ task.title }}.{% if task.calibration %} {{ task.calibration }}.{% endif %}
+      {% if task.lessons %}Lessons:{% for lesson in task.lessons %} <a href="{% url 'academy:lesson' lesson.id %}">{{ lesson.title }}</a>{% endfor %}.{% endif %}
+      Then <a href="{% url 'exercises:catalogue' %}#family-{{ task.family }}">practise it</a>.</li>{% endfor %}</ol>
+  {% else %}<p>Every task was met. Try the full practice exam, or exercises of the challenging level.</p>{% endif %}
+  {% if plan.unmarked %}<p class="muted">Could not be judged: {% for task in plan.unmarked %}task {{ task.number }} {% endfor %}</p>{% endif %}
+  <h2>Requirements</h2>
+  <ul>{% for r in submission.results %}<li><strong>{{ r.status }}</strong> · {{ r.requirement }}{% if r.observed %} <span class="muted">({{ r.observed }})</span>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

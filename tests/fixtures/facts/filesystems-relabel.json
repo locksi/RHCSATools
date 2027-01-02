@@ -1,0 +1,334 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "599050b5-755d-4ad9-9a59-9e3a885be6ba",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "filesystems": [
+    "seed iso9660 cidata",
+    "root vfat",
+    "root xfs",
+    "root xfs",
+    "disk1 ext4 ALPHA"
+   ],
+   "fstab": [
+    "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+    "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+    "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+    "LABEL=ALPHA /mnt/team ext4 defaults"
+   ],
+   "mounts": [
+    "/mnt/team ext4 /dev/vdb rw,relatime,seclabel"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {
+   "/mnt/team/important.txt": {
+    "exists": true,
+    "lines": [
+     "Exercise data: keep me.",
+     ""
+    ],
+    "whole": true
+   }
+  },
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "filesystems",
+ "level": 2,
+ "scenario": "relabel",
+ "seed": 11,
+ "states": {
+  "fstab left with the old label": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "599050b5-755d-4ad9-9a59-9e3a885be6ba",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 ext4 OMEGA"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=ALPHA /mnt/team ext4 defaults"
+      ],
+      "mounts": [
+       "/mnt/team ext4 /dev/vdb rw,relatime,seclabel"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/team/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "data": "pass",
+    "fstab:/mnt/team": "fail",
+    "label:disk1": "pass",
+    "mounted:/mnt/team": "pass",
+    "mounted:/mnt/team:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "599050b5-755d-4ad9-9a59-9e3a885be6ba",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 ext4 OMEGA"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=OMEGA /mnt/team ext4 defaults"
+      ],
+      "mounts": [
+       "/mnt/team ext4 /dev/vdb rw,relatime,seclabel"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/team/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "36d77295-f569-41b1-a8fd-04a57f1efabc",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 ext4 OMEGA"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=OMEGA /mnt/team ext4 defaults"
+      ],
+      "mounts": [
+       "/mnt/team ext4 /dev/vdb rw,relatime,seclabel"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/team/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "data": "pass",
+    "fstab:/mnt/team": "pass",
+    "label:disk1": "pass",
+    "mounted:/mnt/team": "pass",
+    "mounted:/mnt/team:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "599050b5-755d-4ad9-9a59-9e3a885be6ba",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 ext4 ALPHA"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=ALPHA /mnt/team ext4 defaults"
+      ],
+      "mounts": [
+       "/mnt/team ext4 /dev/vdb rw,relatime,seclabel"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/team/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "data": "pass",
+    "fstab:/mnt/team": "fail",
+    "label:disk1": "fail",
+    "mounted:/mnt/team": "pass",
+    "mounted:/mnt/team:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

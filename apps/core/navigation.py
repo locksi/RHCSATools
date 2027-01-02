@@ -9,6 +9,7 @@ NAV = [
     ("path", "Learning Path", "route", "curriculum:browser"),
     ("map", "Knowledge Map", "waypoints", "curriculum:map"),
     ("exercises", "Exercises", "target", "exercises:catalogue"),
+    ("exam", "Practice exam", "clock", "exercises:exam"),
     ("lab", "Practice Lab", "square-terminal", "labs:home"),
     ("visual", "Visual Explorer", "eye", "core:visual"),
     ("challenges", "Challenges", "puzzle", "core:challenges"),

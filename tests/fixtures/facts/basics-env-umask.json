@@ -1,0 +1,183 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "login-env dalia": [
+    "PATH=/home/dalia/.local/bin:/home/dalia/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+    "UMASK=0022"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "basics",
+ "level": 2,
+ "scenario": "env-umask",
+ "seed": 11,
+ "states": {
+  "current shell only": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "login-env dalia": [
+       "PATH=/home/dalia/.local/bin:/home/dalia/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "UMASK=0022"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "env:UMASK=0077": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "login-env dalia": [
+       "PATH=/home/dalia/.local/bin:/home/dalia/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "UMASK=0077"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "env:UMASK=0077": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "login-env dalia": [
+       "PATH=/home/dalia/.local/bin:/home/dalia/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "UMASK=0022"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "env:UMASK=0077": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

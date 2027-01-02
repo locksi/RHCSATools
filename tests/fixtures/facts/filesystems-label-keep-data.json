@@ -1,0 +1,327 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "32385958-2dfd-4aff-a789-890f3fae5c91",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "filesystems": [
+    "seed iso9660 cidata",
+    "root vfat",
+    "root xfs",
+    "root xfs",
+    "disk1 xfs NONE"
+   ],
+   "fstab": [
+    "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+    "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+    "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+    "/dev/disk/by-id/virtio-disk1 /mnt/history xfs defaults"
+   ],
+   "mounts": [
+    "/mnt/history xfs /dev/vdb rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {
+   "/mnt/history/important.txt": {
+    "exists": true,
+    "lines": [
+     "Exercise data: keep me.",
+     ""
+    ],
+    "whole": true
+   }
+  },
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "filesystems",
+ "level": 3,
+ "scenario": "label-keep-data",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "32385958-2dfd-4aff-a789-890f3fae5c91",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 xfs HISTORY"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=HISTORY /mnt/history xfs defaults"
+      ],
+      "mounts": [
+       "/mnt/history xfs /dev/vdb rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/history/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "a1e7fc31-47d5-4f11-bb86-2a77086c073f",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 xfs HISTORY"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=HISTORY /mnt/history xfs defaults"
+      ],
+      "mounts": [
+       "/mnt/history xfs /dev/vdb rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/history/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "data": "pass",
+    "fstab:/mnt/history": "pass",
+    "label:disk1": "pass",
+    "mounted:/mnt/history": "pass",
+    "mounted:/mnt/history:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "32385958-2dfd-4aff-a789-890f3fae5c91",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 xfs HISTORY"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "LABEL=HISTORY /mnt/history xfs defaults"
+      ],
+      "mounts": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/history/important.txt": {
+       "exists": false
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "data": "fail",
+    "fstab:/mnt/history": "pass",
+    "label:disk1": "pass",
+    "mounted:/mnt/history": "fail",
+    "mounted:/mnt/history:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "32385958-2dfd-4aff-a789-890f3fae5c91",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "filesystems": [
+       "seed iso9660 cidata",
+       "root vfat",
+       "root xfs",
+       "root xfs",
+       "disk1 xfs NONE"
+      ],
+      "fstab": [
+       "UUID=128f6b47-dbb9-4656-bf00-21d3d9cfb2c4 / xfs defaults",
+       "UUID=ab46fcd6-1cda-4850-bf82-1d72888f7f20 /boot xfs defaults",
+       "UUID=7263-4762 /boot/efi vfat defaults,uid=0,gid=0,umask=077,shortname=winnt",
+       "/dev/disk/by-id/virtio-disk1 /mnt/history xfs defaults"
+      ],
+      "mounts": [
+       "/mnt/history xfs /dev/vdb rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/mnt/history/important.txt": {
+       "exists": true,
+       "lines": [
+        "Exercise data: keep me.",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "data": "pass",
+    "fstab:/mnt/history": "fail",
+    "label:disk1": "fail",
+    "mounted:/mnt/history": "pass",
+    "mounted:/mnt/history:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

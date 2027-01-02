@@ -1,0 +1,327 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "zone internal": [
+    "runtime service cockpit",
+    "runtime service dhcpv6-client",
+    "runtime service mdns",
+    "runtime service samba-client",
+    "runtime service ssh",
+    "permanent service cockpit",
+    "permanent service dhcpv6-client",
+    "permanent service mdns",
+    "permanent service samba-client",
+    "permanent service ssh"
+   ],
+   "zone public": [
+    "runtime interface eth0",
+    "runtime service cockpit",
+    "runtime service dhcpv6-client",
+    "runtime service ssh",
+    "permanent service cockpit",
+    "permanent service dhcpv6-client",
+    "permanent service ssh"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "security",
+ "level": 2,
+ "scenario": "source-zone",
+ "seed": 11,
+ "states": {
+  "opened for everyone": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "zone internal": [
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service mdns",
+       "runtime service samba-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service mdns",
+       "permanent service samba-client",
+       "permanent service ssh"
+      ],
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "runtime port 9541/tcp",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh",
+       "permanent port 9541/tcp"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "fw:internal:permanent:192.168.113.0/24": "fail",
+    "fw:internal:permanent:192.168.113.0/24:after-reboot": "not_run",
+    "fw:internal:permanent:9541/tcp": "fail",
+    "fw:internal:runtime:192.168.113.0/24": "fail",
+    "fw:internal:runtime:9541/tcp": "fail",
+    "no:fw:public:runtime:9541/tcp": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 9,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "zone internal": [
+       "runtime source 192.168.113.0/24",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service mdns",
+       "runtime service samba-client",
+       "runtime service ssh",
+       "runtime port 9541/tcp",
+       "permanent source 192.168.113.0/24",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service mdns",
+       "permanent service samba-client",
+       "permanent service ssh",
+       "permanent port 9541/tcp"
+      ],
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "588ddee3-c97d-428c-b17a-5d70c227bf04",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "zone internal": [
+       "runtime source 192.168.113.0/24",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service mdns",
+       "runtime service samba-client",
+       "runtime service ssh",
+       "runtime port 9541/tcp",
+       "permanent source 192.168.113.0/24",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service mdns",
+       "permanent service samba-client",
+       "permanent service ssh",
+       "permanent port 9541/tcp"
+      ],
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 9,
+   "results": {
+    "fw:internal:permanent:192.168.113.0/24": "pass",
+    "fw:internal:permanent:192.168.113.0/24:after-reboot": "pass",
+    "fw:internal:permanent:9541/tcp": "pass",
+    "fw:internal:runtime:192.168.113.0/24": "pass",
+    "fw:internal:runtime:9541/tcp": "pass",
+    "no:fw:public:runtime:9541/tcp": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "zone internal": [
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service mdns",
+       "runtime service samba-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service mdns",
+       "permanent service samba-client",
+       "permanent service ssh"
+      ],
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 8,
+   "results": {
+    "fw:internal:permanent:192.168.113.0/24": "fail",
+    "fw:internal:permanent:192.168.113.0/24:after-reboot": "not_run",
+    "fw:internal:permanent:9541/tcp": "fail",
+    "fw:internal:runtime:192.168.113.0/24": "fail",
+    "fw:internal:runtime:9541/tcp": "fail",
+    "no:fw:public:runtime:9541/tcp": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

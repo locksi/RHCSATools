@@ -1,0 +1,225 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "context /srv/docs3": "var_t",
+   "context /srv/docs3/index.html": "var_t",
+   "fcontext": []
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "security",
+ "level": 2,
+ "scenario": "share-label",
+ "seed": 11,
+ "states": {
+  "chcon only": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "context /srv/docs3": "public_content_t",
+      "context /srv/docs3/index.html": "public_content_t",
+      "fcontext": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "context:/srv/docs3": "pass",
+    "context:/srv/docs3/index.html": "pass",
+    "context:/srv/docs3:after-reboot": "not_run",
+    "fcontext": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "context /srv/docs3": "public_content_t",
+      "context /srv/docs3/index.html": "public_content_t",
+      "fcontext": [
+       "/srv/docs3(/.*)? public_content_t"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "0fdd6695-4e74-4d81-b3fc-596134195548",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "context /srv/docs3": "public_content_t",
+      "context /srv/docs3/index.html": "public_content_t",
+      "fcontext": [
+       "/srv/docs3(/.*)? public_content_t"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "context:/srv/docs3": "pass",
+    "context:/srv/docs3/index.html": "pass",
+    "context:/srv/docs3:after-reboot": "pass",
+    "fcontext": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "context /srv/docs3": "var_t",
+      "context /srv/docs3/index.html": "var_t",
+      "fcontext": []
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "context:/srv/docs3": "fail",
+    "context:/srv/docs3/index.html": "fail",
+    "context:/srv/docs3:after-reboot": "not_run",
+    "fcontext": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

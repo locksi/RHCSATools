@@ -1,0 +1,334 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {
+   "/srv/submissions": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192202,
+     "mode": 493,
+     "nlink": 3,
+     "owner": "root",
+     "path": "/srv",
+     "type": "dir"
+    }
+   ]
+  },
+  "passwords": {},
+  "paths": {
+   "/srv/submissions": {
+    "acl": [],
+    "default_acl": [],
+    "exists": true,
+    "group": "submissions",
+    "group_obj": "rwx",
+    "inode": 17101232,
+    "mode": 504,
+    "nlink": 2,
+    "owner": "root",
+    "type": "dir"
+   }
+  },
+  "queries": {},
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "basics",
+ "level": 2,
+ "scenario": "sticky-dir",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/submissions": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/srv/submissions": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "submissions",
+       "group_obj": "rwx",
+       "inode": 17101232,
+       "mode": 1016,
+       "nlink": 2,
+       "owner": "root",
+       "type": "dir"
+      }
+     },
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "mode:/srv/submissions": "pass",
+    "owner:/srv/submissions": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/submissions": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/srv/submissions": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "submissions",
+       "group_obj": "rwx",
+       "inode": 17101232,
+       "mode": 504,
+       "nlink": 2,
+       "owner": "root",
+       "type": "dir"
+      }
+     },
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "mode:/srv/submissions": "fail",
+    "owner:/srv/submissions": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/srv/submissions": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192202,
+        "mode": 493,
+        "nlink": 3,
+        "owner": "root",
+        "path": "/srv",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/srv/submissions": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "submissions",
+       "group_obj": "rwx",
+       "inode": 17101232,
+       "mode": 504,
+       "nlink": 2,
+       "owner": "root",
+       "type": "dir"
+      }
+     },
+     "queries": {},
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "mode:/srv/submissions": "fail",
+    "owner:/srv/submissions": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

@@ -41,16 +41,25 @@
       <button class="btn btn-icon ws-collapse" type="button" data-collapse="left" aria-expanded="true" aria-label="Hide the exercise panel">{% icon "panel-left" %}</button>
       <div class="ws-scroll" tabindex="0">
       {% if exercise %}
+        {% if exam_session %}{% include "exercises/_exam.html" %}<script src="{% static 'js/exam.js' %}" defer></script>{% endif %}
         <section><h2>Scenario</h2><p>{{ exercise.scenario }}</p></section>
-        <section><h2>Requirements</h2>
+        {% if exam_parts %}{% for number, part in exam_parts %}<section id="task-{{ number }}"><h2>Task {{ number }}</h2><p>{{ part.scenario }}</p>
+          <ul>{% for item in part.requirements %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% if part.constraints %}<p class="muted small">{{ part.constraints|join:" " }}</p>{% endif %}</section>{% endfor %}
+        <p><a href="{% url 'exercises:exam_result' attempt.pk %}">Result (after submitting)</a></p>{% endif %}
+        {% if not exam_parts %}<section><h2>Requirements</h2>
           <ul class="checklist">{% for item in exercise.requirements %}<li><label><input type="checkbox" data-check="{{ forloop.counter }}"><span>{{ item }}</span></label></li>{% endfor %}</ul>
-          <p class="help">Your own checklist. Ticking a box does not grade anything; the grader reads the machine.</p></section>
+          <p class="help">Your own checklist. Ticking a box does not grade anything; the grader reads the machine.</p></section>{% endif %}
         <section><h2>Constraints</h2><ul>{% for item in exercise.constraints %}<li>{{ item }}</li>{% endfor %}</ul></section>
         <section><h2>You will practise</h2><ul class="muted small">{% for item in exercise.learning %}<li>{{ item }}</li>{% endfor %}</ul>
           {% if attempt.objectives %}<p class="small muted">Exam objectives: {% for code in attempt.objectives %}<span class="tag">{{ code }}</span> {% endfor %}</p>{% endif %}</section>
         <section>{% include "exercises/_prediction.html" %}</section>
         {% if not exam %}<section><h2>Hints</h2>{% include "exercises/_hints.html" %}</section>{% else %}<section><p class="muted small">Exam conditions: no hints, no explanations and one submission.</p></section>{% endif %}
       {% else %}
+        {% if typed_command %}<section><h2>{{ typed_command.name }} examples</h2>
+          {% if typed_command.danger == "destructive" %}<p class="grading-note">This command can destroy data. Check the target before pressing Enter.</p>{% endif %}
+          <ul>{% for line in typed_examples %}<li><code>{{ line }}</code> <button class="btn" type="button" data-type="{{ line }}">Type into terminal</button></li>{% endfor %}</ul>
+          <p class="help" id="type-note" role="status">Nothing runs until you press Enter.</p></section>{% endif %}
         <section><h2>Free practice</h2><p>No objectives. Experiment, break things, and reset when you like. Checkpoints are on the <a href="{% url 'labs:home' %}">lab page</a> (the machine must be powered off).</p></section>
       {% endif %}
       </div>
@@ -94,7 +103,7 @@
       <button class="btn btn-icon ws-collapse" type="button" data-collapse="right" aria-expanded="true" aria-label="Hide the help panel">{% icon "panel-left" %}</button>
       {% if exercise %}<div class="rtabs"><div class="rtablist" role="tablist" aria-label="Results and help">
         <button type="button" role="tab" class="term-tab" data-rtab="grading" id="rtab-grading" aria-controls="rpanel-grading">Grading</button>
-        {% if not exam %}<button type="button" role="tab" class="term-tab" data-rtab="visual" id="rtab-visual" aria-controls="rpanel-visual">Picture</button>{% endif %}
+        {% if not exam %}<button type="button" role="tab" class="term-tab" data-rtab="visual" id="rtab-visual" aria-controls="rpanel-visual">Visualize</button>{% endif %}
         <button type="button" role="tab" class="term-tab" data-rtab="learn" id="rtab-learn" aria-controls="rpanel-learn">Learn</button>
         </div>
         <button class="btn btn-icon" type="button" id="ws-expand" aria-pressed="false" aria-label="Expand this panel">{% icon "maximize" %}</button>

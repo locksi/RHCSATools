@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Practice exam{% endblock %}
+{% block content %}
+<h1>Practice exam</h1>
+<p>Several tasks on one disposable server, against a clock the server keeps. Hints, lessons and checking are closed until you submit. The machine is restarted once before it is marked.</p>
+<p class="muted">These tasks, marks and the pass mark of {{ pass_percent }}% belong to this application. They are not Red Hat's, and a result here does not predict the certification exam. Red Hat's exam length could not be confirmed from an official source; 150 minutes is the default and you can change it.</p>
+
+{% if current %}
+  <p><a class="btn btn-primary" href="{% url 'exercises:workspace' current.pk %}">Return to your exam</a></p>
+{% else %}
+  {% for level, title, minutes, tasks in sizes %}
+  <section class="card">
+    <h2>{{ title }}</h2>
+    <p class="muted">{{ tasks }} tasks.</p>
+    <form method="post" action="{% url 'exercises:exam_start' %}">{% csrf_token %}
+      <input type="hidden" name="level" value="{{ level }}">
+      <label for="minutes-{{ level }}">Minutes</label>
+      <input id="minutes-{{ level }}" type="number" name="minutes" value="{{ minutes }}" min="15" max="240">
+      <button class="btn btn-primary" type="submit"{% if busy %} disabled{% endif %}>Start</button>
+    </form>
+  </section>
+  {% endfor %}
+  {% if busy %}<p class="muted">Finish or end your current lab first.</p>{% endif %}
+{% endif %}
+
+{% if past %}
+<h2>Earlier exams</h2>
+<table>
+  <thead><tr><th scope="col">Date</th><th scope="col">Exam</th><th scope="col">Result</th></tr></thead>
+  <tbody>{% for attempt in past %}<tr><td>{{ attempt.started_at|date:"j M Y" }}</td><td><a href="{% url 'exercises:exam_result' attempt.pk %}">{{ attempt.title }}</a></td><td>{{ attempt.get_status_display }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+{% endblock %}

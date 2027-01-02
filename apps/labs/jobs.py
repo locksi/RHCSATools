@@ -210,6 +210,13 @@ def _wait_for_boot(provider, lab, machines, context):
             context.check()
 
 
+def _setup_for(lab, name, first):
+    """The first machine gets the exercise's starting state; others only what the exercise names them."""
+    if not first:
+        return lab.setup.get("others", {}).get(name, {})
+    return {key: value for key, value in lab.setup.items() if key != "others"}
+
+
 def _build(lab, provider, context):
     template = TEMPLATES[lab.profile_key]
     limits = LabPolicy.load().limits
@@ -234,7 +241,7 @@ def _build(lab, provider, context):
             ref=_ref(lab, machine), image_id=lab.image_id, vcpus=machine.vcpus,
             memory_mib=machine.memory_mib, disks=disks, peers=names, login_password=lab.login_password,
             interfaces=tuple(InterfaceSpec(f"nic{n}") for n in range(item.interfaces)),
-            setup=lab.setup if number == 1 else {}))
+            setup=_setup_for(lab, item.name, number == 1)))
         machine.state = info.state.value
         machine.address = info.interfaces[0].address if info.interfaces else ""
         machine.save(update_fields=["state", "address"])
@@ -251,17 +258,23 @@ def _start(lab, provider, context):
         _record_state(machine, info)
     _wait_for_boot(provider, lab, machines, context)
     if lab.setup:
+        others = lab.setup.get("others", {})
+        for machine in machines[1:]:
+            if machine.name in others:
+                _wait_for_setup(provider, lab, machine, context, record=False)
+        # The graded machine last: its baseline is taken once everything it depends on is ready.
         _wait_for_setup(provider, lab, machines[0], context)
 
 
-def _wait_for_setup(provider, lab, machine, context):
+def _wait_for_setup(provider, lab, machine, context, record=True):
     """An exercise is offered only once the guest confirms its starting state exists."""
     deadline = min(context.deadline, time.monotonic() + settings.RHCSA_BOOT_TIMEOUT_SECONDS)
     context.step("Preparing the exercise inside the machine")
     while True:
         state, detail = provider.setup_status(_ref(lab, machine))
         if state == "ok":
-            _record_baseline(provider, lab, machine)
+            if record:
+                _record_baseline(provider, lab, machine)
             return
         if state == "missing":
             raise ProviderRejected(f"This base image cannot run the exercise: the command '{detail}' is "

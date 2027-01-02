@@ -50,9 +50,19 @@ class Exercise:
     minutes: int = 20  # a planning estimate for a learner who knows the topic
     recovery: str = "Use Reset: it builds a clean machine and prepares the same problem again."
     console: bool = False  # needs the boot menu or the console itself
+    parts: tuple = field(repr=False, default=())  # the tasks of a composite (mock exam) exercise
     # For the test suite: other correct solutions, and wrong or partial ones with what must then fail.
     alternatives: tuple = field(repr=False, default=())  # (label, commands)
     wrong: tuple = field(repr=False, default=())  # (label, commands, prefixes of the keys that must fail)
+
+    def __post_init__(self):
+        if self.constraints:
+            return
+        # Every exercise says what the grader holds it to, taken from its own checks.
+        stated = ["The machine's resulting state is judged, not which commands you used."]
+        if self.checks and self.needs_reboot:
+            stated.append("The result must still hold after a restart.")
+        object.__setattr__(self, "constraints", tuple(stated))
 
     @property
     def probe(self) -> dict:

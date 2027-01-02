@@ -1,0 +1,293 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "addresses": [
+    "lo 127.0.0.1/8",
+    "lo ::1/128",
+    "eth0 10.66.0.11/24",
+    "eth0 fe80::5054:ff:fe30:c659/64",
+    "dummy0 10.52.218.10/30"
+   ],
+   "nmcli lan": [
+    "connection.autoconnect yes",
+    "connection.interface-name dummy0",
+    "ipv4.method manual",
+    "ipv4.addresses 10.52.218.10/30",
+    "ipv4.gateway",
+    "ipv4.dns",
+    "ipv4.dns-search",
+    "ipv4.routes",
+    "ipv6.method disabled"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "network",
+ "level": 3,
+ "scenario": "wrong-prefix",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 5,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "addresses": [
+       "lo 127.0.0.1/8",
+       "lo ::1/128",
+       "eth0 10.66.0.11/24",
+       "eth0 fe80::5054:ff:fe30:c659/64",
+       "dummy0 10.52.218.10/24"
+      ],
+      "nmcli lan": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method manual",
+       "ipv4.addresses 10.52.218.10/24",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes",
+       "ipv6.method disabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "c94807d8-44db-46e2-a763-d3550783e8c0",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "addresses": [
+       "lo 127.0.0.1/8",
+       "lo ::1/128",
+       "eth0 10.66.0.11/24",
+       "eth0 fe80::5054:ff:fe30:c659/64",
+       "dummy0 10.52.218.10/24"
+      ],
+      "nmcli lan": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method manual",
+       "ipv4.addresses 10.52.218.10/24",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes",
+       "ipv6.method disabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 5,
+   "results": {
+    "live:10.52.218.10/24": "pass",
+    "live:10.52.218.10/24:after-reboot": "pass",
+    "profile:ipv4.addresses:10.52.218.10/24": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "addresses": [
+       "lo 127.0.0.1/8",
+       "lo ::1/128",
+       "eth0 10.66.0.11/24",
+       "eth0 fe80::5054:ff:fe30:c659/64",
+       "dummy0 10.52.218.10/30"
+      ],
+      "nmcli lan": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method manual",
+       "ipv4.addresses 10.52.218.10/24",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes",
+       "ipv6.method disabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "live:10.52.218.10/24": "fail",
+    "live:10.52.218.10/24:after-reboot": "not_run",
+    "profile:ipv4.addresses:10.52.218.10/24": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "addresses": [
+       "lo 127.0.0.1/8",
+       "lo ::1/128",
+       "eth0 10.66.0.11/24",
+       "eth0 fe80::5054:ff:fe30:c659/64",
+       "dummy0 10.52.218.10/30"
+      ],
+      "nmcli lan": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method manual",
+       "ipv4.addresses 10.52.218.10/30",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes",
+       "ipv6.method disabled"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "live:10.52.218.10/24": "fail",
+    "live:10.52.218.10/24:after-reboot": "not_run",
+    "profile:ipv4.addresses:10.52.218.10/24": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

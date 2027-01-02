@@ -56,6 +56,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.auth.middleware.LoginRequiredMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "apps.exercises.middleware.ExamLockdownMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 

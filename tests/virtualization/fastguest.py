@@ -240,15 +240,29 @@ class Guest:
                 return code, out, ""
         return 124, "", "timed out"
 
-    def learner(self, commands, seconds=300, user="student"):
+    def learner(self, commands, seconds=300, user="student", ssh=False):
         """Run a learner's commands in their own login shell, in order, stopping at the first failure.
         sudo asks for no password meanwhile; the drop-in that arranges it is removed again."""
         body = "set -eo pipefail\n" + "\n".join(commands) + "\n"
         encoded = base64.b64encode(body.encode()).decode()
+        run = f'runuser -l {user} -c "bash -l $f"'
+        if ssh:
+            # A command started by runuser keeps the harness's SELinux domain, in which some programs (rsync)
+            # are confined. A real login is unconfined, and logging in over SSH gives exactly that.
+            home = f"/home/{user}/.ssh"
+            run = (f"install -d -m 700 -o {user} -g {user} {home}; restorecon -R {home}; "
+                   f"cp {home}/authorized_keys /root/harness.had 2>/dev/null; "
+                   f"runuser -u {user} -- ssh-keygen -q -t ed25519 -N '' -f {home}/harness; "
+                   f"cat {home}/harness.pub >> {home}/authorized_keys; chown {user}: {home}/authorized_keys; "
+                   f"chmod 600 {home}/authorized_keys; runuser -u {user} -- ssh -q -i {home}/harness "
+                   f"-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes "
+                   f"{user}@localhost bash -l $f; c=$?; rm -f {home}/harness {home}/harness.pub; "
+                   f"if [ -f /root/harness.had ]; then cat /root/harness.had > {home}/authorized_keys; "
+                   f"rm -f /root/harness.had; else rm -f {home}/authorized_keys; fi; (exit $c)")
         return self.long(
             "echo 'Defaults:%wheel !authenticate' > /etc/sudoers.d/zz-harness; chmod 440 /etc/sudoers.d/zz-harness\n"
             f"f=$(mktemp /tmp/harness.XXXXXX); echo {encoded} | base64 -d > $f; chown {user} $f\n"
-            f"cd /home/{user}; runuser -l {user} -c \"bash -l $f\"; code=$?\n"
+            f"cd /home/{user}; {run}; code=$?\n"
             "rm -f $f /etc/sudoers.d/zz-harness; exit $code", seconds)
 
     def setup(self, spec):

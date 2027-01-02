@@ -11,8 +11,9 @@ from apps.labs.models import LabEnvironment
 from apps.labs.providers import get_provider
 from apps.labs.providers.base import ProviderError
 
+from . import exam
 from .families import FAMILIES, generate, new_variation
-from .models import Attempt, HintUse, Reflection
+from .models import Attempt, ExamSession, HintUse, Reflection
 
 Status = Attempt.Status
 FREE_TEMPLATES = ("single", "storage")
@@ -27,6 +28,8 @@ def exercise_for(attempt):
     if not attempt.family:
         return None
     try:
+        if attempt.family == exam.FAMILY:
+            return exam.compose(attempt.level, attempt.seed)
         return generate(attempt.family, attempt.level, attempt.scenario, attempt.seed)
     except KeyError:
         return None
@@ -58,6 +61,8 @@ def sync(attempt):
         if lab.status == LabEnvironment.Status.RUNNING:
             attempt.setup_state = Attempt.Setup.SIMULATED if lab.is_simulated else Attempt.Setup.READY
             attempt.save(update_fields=["setup_state"])
+            if attempt.family == exam.FAMILY:
+                ExamSession.start_clock(attempt)
     return attempt
 
 
@@ -110,9 +115,12 @@ def start(user, mode, family="", level=0, scenario=None, seed=None, template="si
         raise ExerciseError("Unknown mode.")
     exercise = None
     if mode != Attempt.Mode.FREE:
-        if family not in FAMILIES or level not in FAMILIES[family].SCENARIOS:
+        if family == exam.FAMILY and mode == Attempt.Mode.EXAM and level in exam.SIZES:
+            seed = secrets.randbelow(2 ** 31) if seed is None else seed
+            exercise = exam.compose(level, seed)
+        elif family not in FAMILIES or level not in FAMILIES[family].SCENARIOS:
             raise ExerciseError("Unknown exercise.")
-        if scenario is not None:
+        elif scenario is not None:
             if scenario not in FAMILIES[family].SCENARIOS[level]:
                 raise ExerciseError("Unknown exercise.")
             seed = secrets.randbelow(2 ** 31) if seed is None else seed
@@ -145,6 +153,8 @@ def start(user, mode, family="", level=0, scenario=None, seed=None, template="si
     try:
         # The required commands travel with the setup, so the guest confirms them before the exercise is offered.
         setup = {"requires": list(exercise.requires), **exercise.setup} if exercise else None
+        if exercise and exercise.others:
+            setup["others"] = exercise.others
         labs.create_lab(user, template, start=True, setup=setup, image=image,
                         probe=exercise.probe if exercise else None)
     except labs.LabError as exc:
@@ -224,7 +234,7 @@ def reflect(attempt, key, response):
 def transfer_target(attempt):
     """A different kind of problem that uses the same skills, for trying the idea somewhere new."""
     exercise = exercise_for(attempt)
-    if exercise is None:
+    if exercise is None or exercise.parts:
         return None
     wanted, best = set(exercise.skills), None
     for level, scenarios in FAMILIES[attempt.family].SCENARIOS.items():
@@ -305,7 +315,7 @@ def end(user, attempt, done):
 def again(user, attempt, fresh):
     """Retry the same problem, or take a fresh variation of it."""
     previous = exercise_for(attempt)
-    if previous is None:
+    if previous is None or attempt.family == exam.FAMILY:
         raise ExerciseError("That exercise is no longer available.")
     if attempt.is_open:
         end(user, attempt, done=False)

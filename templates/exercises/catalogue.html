@@ -14,6 +14,12 @@
 {% elif lab %}
 <div class="empty"><strong>A lab is already running.</strong><span>Each learner has one lab at a time. <a href="{% url 'labs:home' %}">End it</a> to start an exercise.</span></div>
 {% endif %}
+{% if wanted %}<section class="card"><h2>{{ wanted.title }}</h2>
+  {% if matching %}<p class="muted small">Exercises that grade this skill. Scenario names are general so that they do not give the fault away.</p>
+  <ul class="rows">{% for e in matching %}<li><span class="grow">{{ e.area }} · {{ e.level_name }}</span>
+    <form method="post" action="{% url 'exercises:start' %}">{% csrf_token %}<input type="hidden" name="family" value="{{ e.family }}"><input type="hidden" name="level" value="{{ e.level }}"><input type="hidden" name="scenario" value="{{ e.scenario }}"><input type="hidden" name="mode" value="independent"><button class="btn" type="submit">Start exercise {{ forloop.counter }}</button></form></li>{% endfor %}</ul>
+  {% else %}<p>No graded exercise covers this skill yet.</p>{% endif %}
+  <p><a href="{% url 'exercises:catalogue' %}">All exercises</a></p></section>{% endif %}
 <div class="grid">
   {% for key, title, levels in families %}
   <section class="card span-4" aria-labelledby="family-{{ key }}">

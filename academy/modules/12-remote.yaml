@@ -1,0 +1,179 @@
+id: remote
+title: SSH and network file systems
+summary: Keys, NFS and autofs.
+lessons:
+- id: ssh-keys
+  title: SSH keys, clients and servers
+  minutes: 40
+  skills:
+  - ssh.client
+  - ssh.keys
+  - ssh.server
+  - ssh.transfer
+  requires: []
+  goals:
+  - Log in with a key
+  - Set client defaults
+  - Change server settings
+  - Copy files over SSH
+  explain: '**SSH** gives an encrypted login. A **key pair** replaces the password: the **private** key stays with
+    you, the **public** key is added to `~/.ssh/authorized_keys` of the account you want to reach.
+
+
+    The server refuses keys if others can write the files. Client defaults go in `~/.ssh/config`; server settings
+    in `/etc/ssh/sshd_config` and `sshd_config.d/`.'
+  why: Scripts and administrators rely on key logins.
+  scene: A backup job must log in at night with nobody there to type a password.
+  commands:
+  - ssh
+  - ssh-keygen
+  - scp
+  files:
+  - - ~/.ssh/authorized_keys
+    - Public keys allowed to log in.
+  - - ~/.ssh/config
+    - Client settings.
+  - - /etc/ssh/sshd_config.d/
+    - Server settings.
+  syntax:
+    command: ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
+    parts:
+    - - ssh-keygen
+      - Make a key pair.
+      - ssh-copy-id installs it.
+    - - -t ed25519
+      - Key type.
+      - rsa is older and longer.
+    - - -f ~/.ssh/id_ed25519
+      - Where to save.
+      - The public half gets .pub.
+  examples:
+  - say: Check the server's effective settings.
+    run: $ sudo sshd -T | grep -E '^(port|passwordauthentication) '
+    output: 'port 22
+
+      passwordauthentication no'
+    read: -T shows what is in force, including drop-in files.
+  mistakes:
+  - - Copying the private key to the server
+    - Only the .pub file goes there.
+  - - Writable authorized_keys
+    - The server ignores it.
+  - - Editing sshd_config and not reloading
+    - Nothing changes until reload.
+  trouble:
+  - - Still asked for a password
+    - '`ssh -v` on the client, `journalctl -u sshd` on the server, then file modes and SELinux labels.'
+  verify:
+  - - ssh -o BatchMode=yes user@host true
+    - Succeeds only with a key.
+  - - sshd -t
+    - Syntax check before reload.
+  undo:
+  - - Withdraw a key
+    - Delete its line from authorized_keys.
+  docs:
+  - - ssh_config(5)
+    - Host blocks.
+  - - sshd_config(5)
+    - Every server option.
+  recall:
+  - - Which file lists the keys allowed to log in?
+    - '`~/.ssh/authorized_keys` of the target account.'
+  explain_it: Explain why a private key never needs to leave your machine.
+  points:
+  - the server only needs the public key
+  - the client proves it holds the private one
+  practice:
+    guided: remote/key-login
+    solo: remote/client-alias
+    transfer: remote/two-way-keys
+  advanced: '`ssh-agent` remembers an unlocked key. `Match` blocks apply server settings to some users only.'
+- id: nfs-and-autofs
+  title: NFS mounts and autofs
+  minutes: 45
+  skills:
+  - nfs.mount
+  - autofs.direct
+  - autofs.indirect
+  requires: []
+  goals:
+  - Mount a share now and at boot
+  - Write direct and indirect maps
+  - Use a wildcard map
+  explain: '**NFS** makes a directory of a server appear in your tree. Mount it by hand with `mount -t nfs server:/path
+    /point`, or at boot with an fstab line.
+
+
+    **autofs** mounts only when somebody looks. A **master map** says where; a **map file** says what. A **direct**
+    map lists full paths; an **indirect** map lists names below one directory; `*` and `&` cover every name at once.'
+  why: Home directories and shared data often live on a file server.
+  scene: Each user's directory must appear when they log in.
+  commands:
+  - showmount
+  - mount
+  - automount
+  files:
+  - - /etc/auto.master.d/
+    - Master map entries (*.autofs).
+  - - /etc/fstab
+    - Permanent mounts.
+  syntax:
+    command: '* -rw storage.lab.example:/srv/exports/homes/&'
+    parts:
+    - - '*'
+      - Any name asked for.
+      - A fixed name maps one directory.
+    - - -rw
+      - Mount options.
+      - -ro for read only.
+    - - storage.lab.example:/srv/exports/homes/&
+      - Server path; & is the name.
+      - Without & every name gets the same directory.
+  examples:
+  - say: See what a server offers.
+    run: $ showmount -e storage.lab.example
+    output: 'Export list for storage.lab.example:
+
+      /srv/exports/projects 127.0.0.1'
+    read: The path before the host list is what you mount.
+  mistakes:
+  - - Forgetting to restart autofs after editing maps
+    - Restart it.
+  - - ls of an indirect base shows nothing
+    - Names appear only when accessed.
+  - - No _netdev on an NFS fstab line
+    - Boot may try before the network is up.
+  trouble:
+  - - mount hangs
+    - Check the name resolves, the server is reachable and NFS is allowed by its firewall.
+  - - 'autofs: directory does not exist'
+    - Check the master map and the key in the map file.
+  verify:
+  - - findmnt -t nfs4
+    - NFS mounts now.
+  - - ls /point/name
+    - Triggers the automount.
+  undo:
+  - - Remove
+    - umount and delete the fstab line, or delete the map and restart autofs.
+  docs:
+  - - nfs(5)
+    - Mount options.
+  - - auto.master(5)
+    - Master map.
+  - - autofs(5)
+    - Map entries.
+  recall:
+  - - What does & stand for in a map?
+    - The key that was looked up.
+  explain_it: Explain the difference between a direct and an indirect map.
+  points:
+  - 'direct: full paths, master entry /-'
+  - 'indirect: names below one mount point'
+  practice:
+    guided: remote/nfs-mount
+    solo: remote/indirect-map
+    transfer: remote/wildcard-map
+  advanced: '`--timeout=` in the master map sets how long an idle mount stays. In this lab the server is the same
+    machine, which is not two-host evidence.'

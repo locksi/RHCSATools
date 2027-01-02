@@ -1,0 +1,261 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "unit lab-tally.timer": [
+    "ActiveState=inactive",
+    "LoadState=bad-setting",
+    "UnitFileState=disabled"
+   ],
+   "unitfile lab-tally.timer": [
+    "[Timer]",
+    "OnCalendar=whenever",
+    "[Install]",
+    "WantedBy=timers.target"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "software",
+ "level": 3,
+ "scenario": "broken-timer",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-tally.timer": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ],
+      "unitfile lab-tally.timer": [
+       "[Timer]",
+       "OnCalendar=daily",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "39368dcb-3bc9-4c5f-8364-04f95ea3cf40",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-tally.timer": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ],
+      "unitfile lab-tally.timer": [
+       "[Timer]",
+       "OnCalendar=daily",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "active:lab-tally.timer": "pass",
+    "calendar:tally": "pass",
+    "enabled:lab-tally.timer": "pass",
+    "enabled:lab-tally.timer:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-tally.timer": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ],
+      "unitfile lab-tally.timer": [
+       "[Timer]",
+       "OnCalendar=daily",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-tally.timer": "fail",
+    "calendar:tally": "pass",
+    "enabled:lab-tally.timer": "fail",
+    "enabled:lab-tally.timer:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "6a7cf32f-5061-472a-9846-aa3bfaddde64",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "unit lab-tally.timer": [
+       "ActiveState=inactive",
+       "LoadState=bad-setting",
+       "UnitFileState=disabled"
+      ],
+      "unitfile lab-tally.timer": [
+       "[Timer]",
+       "OnCalendar=whenever",
+       "[Install]",
+       "WantedBy=timers.target"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-tally.timer": "fail",
+    "calendar:tally": "fail",
+    "enabled:lab-tally.timer": "fail",
+    "enabled:lab-tally.timer:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

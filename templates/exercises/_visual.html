@@ -4,11 +4,11 @@
 {% if refusal %}<p class="muted small">{{ refusal }}</p>
 {% elif consent %}
   <p class="small">This draws the state of your machine for you. Because that is help, an attempt where you open it does not count as independent.</p>
-  <form method="post" action="{% url 'exercises:help' attempt.pk 'visual' %}" hx-post="{% url 'exercises:help' attempt.pk 'visual' %}" hx-target="#visual" hx-swap="outerHTML">{% csrf_token %}<button class="btn" type="submit">Show the picture (counts as help)</button></form>
+  <form method="post" action="{% url 'exercises:help' attempt.pk 'visual' %}" hx-post="{% url 'exercises:help' attempt.pk 'visual' %}" hx-target="#visual" hx-swap="outerHTML">{% csrf_token %}<button class="btn" type="submit">Show the visualization (counts as help)</button></form>
 {% else %}
   <div class="vbar">
     <div class="vstates" role="group" aria-label="Which state">{% for key, label, has in states %}<button type="button" class="btn{% if key == state %} is-on{% endif %}" aria-pressed="{% if key == state %}true{% else %}false{% endif %}" hx-get="{% url 'exercises:visual' attempt.pk %}?state={{ key }}" hx-target="#visual" hx-swap="outerHTML"{% if not has %} data-empty="1"{% endif %}>{{ label }}</button>{% endfor %}</div>
-    {% if not observe_refusal %}<form method="post" action="{% url 'exercises:observe' attempt.pk %}" hx-post="{% url 'exercises:observe' attempt.pk %}" hx-target="#visual" hx-swap="outerHTML">{% csrf_token %}<button class="btn btn-primary" type="submit"{% if busy %} disabled{% endif %}>{% icon "refresh-cw" %}{% if observing %}Reading…{% else %}Look at the machine{% endif %}</button></form>{% endif %}
+    {% if not observe_refusal %}<form method="post" action="{% url 'exercises:observe' attempt.pk %}" hx-post="{% url 'exercises:observe' attempt.pk %}" hx-target="#visual" hx-swap="outerHTML">{% csrf_token %}<button class="btn btn-primary" type="submit"{% if busy %} disabled{% endif %}>{% icon "refresh-cw" %}{% if observing %}Reading…{% else %}Refresh system state{% endif %}</button></form>{% endif %}
   </div>
   {% if label %}<p class="small"><span class="badge badge-{{ tone }}" data-source>{{ label }}</span></p>{% endif %}
   {% if observe_refusal %}<p class="help">{{ observe_refusal }}</p>{% endif %}

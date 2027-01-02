@@ -1,0 +1,11 @@
+<section class="exam-bar" aria-label="Exam">
+  <p><strong>Time left: <span id="exam-clock" data-seconds="{{ exam_session.seconds_left }}" data-url="{% url 'exercises:exam_time' attempt.pk %}" role="timer">{{ exam_session.seconds_left }} s</span></strong></p>
+  <ol>{% for number, title in exam_tasks %}
+    <li><a href="#task-{{ number }}">{{ title }}</a>
+      <form method="post" action="{% url 'exercises:exam_mark' attempt.pk %}">{% csrf_token %}<input type="hidden" name="number" value="{{ number }}">
+        <button class="btn" type="submit" name="field" value="flags" aria-pressed="{% if number in exam_session.flags %}true{% else %}false{% endif %}">Flag{% if number in exam_session.flags %}ged{% endif %}</button>
+        <button class="btn" type="submit" name="field" value="done" aria-pressed="{% if number in exam_session.done %}true{% else %}false{% endif %}">Done{% if number in exam_session.done %} ✓{% endif %}</button></form>
+      <form method="post" action="{% url 'exercises:exam_rate' attempt.pk %}">{% csrf_token %}<input type="hidden" name="number" value="{{ number }}">
+        <span class="small muted">How sure?</span>{% for value in "12345" %}<button class="btn" type="submit" name="value" value="{{ value }}" aria-label="Confidence {{ value }} of 5 for task {{ number }}">{{ value }}</button>{% endfor %}</form></li>{% endfor %}
+  </ol>
+</section>

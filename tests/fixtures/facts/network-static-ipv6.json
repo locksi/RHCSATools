@@ -1,0 +1,275 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "addresses": [
+    "lo 127.0.0.1/8",
+    "lo ::1/128",
+    "eth0 10.66.0.11/24",
+    "eth0 fe80::5054:ff:fe30:c659/64"
+   ],
+   "nmcli cluster": [
+    "connection.autoconnect"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "network",
+ "level": 1,
+ "scenario": "static-ipv6",
+ "seed": 11,
+ "states": {
+  "address without profile": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "addresses": [
+       "lo 127.0.0.1/8",
+       "lo ::1/128",
+       "eth0 10.66.0.11/24",
+       "eth0 fe80::5054:ff:fe30:c659/64",
+       "dummy0 fd00:e0e::54/64",
+       "dummy0 fe80::b4a5:e1ff:fed4:feb8/64"
+      ],
+      "nmcli cluster": [
+       "connection.autoconnect"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "live:fd00:e0e::54/64": "pass",
+    "live:fd00:e0e::54/64:after-reboot": "not_run",
+    "profile:ipv6.addresses:fd00:e0e::54/64": "fail",
+    "profile:ipv6.method:manual": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "addresses": [
+       "lo 127.0.0.1/8",
+       "lo ::1/128",
+       "eth0 10.66.0.11/24",
+       "eth0 fe80::5054:ff:fe30:c659/64",
+       "dummy0 fd00:e0e::54/64",
+       "dummy0 fe80::889a:8bff:fecc:8bbb/64"
+      ],
+      "nmcli cluster": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method disabled",
+       "ipv4.addresses",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes",
+       "ipv6.method manual",
+       "ipv6.addresses fd00:e0e::54/64"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "b4f0ac83-84a5-45ce-b966-d75598748a3c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "addresses": [
+       "lo 127.0.0.1/8",
+       "lo ::1/128",
+       "eth0 10.66.0.11/24",
+       "eth0 fe80::5054:ff:fe30:c659/64",
+       "dummy0 fd00:e0e::54/64",
+       "dummy0 fe80::b84f:baff:fe4a:3a/64"
+      ],
+      "nmcli cluster": [
+       "connection.autoconnect yes",
+       "connection.interface-name dummy0",
+       "ipv4.method disabled",
+       "ipv4.addresses",
+       "ipv4.gateway",
+       "ipv4.dns",
+       "ipv4.dns-search",
+       "ipv4.routes",
+       "ipv6.method manual",
+       "ipv6.addresses fd00:e0e::54/64"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "live:fd00:e0e::54/64": "pass",
+    "live:fd00:e0e::54/64:after-reboot": "pass",
+    "profile:ipv6.addresses:fd00:e0e::54/64": "pass",
+    "profile:ipv6.method:manual": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "414f9c3f-0f0f-45b9-8bff-94ae5ee79d13",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "addresses": [
+       "lo 127.0.0.1/8",
+       "lo ::1/128",
+       "eth0 10.66.0.11/24",
+       "eth0 fe80::5054:ff:fe30:c659/64"
+      ],
+      "nmcli cluster": [
+       "connection.autoconnect"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "live:fd00:e0e::54/64": "fail",
+    "live:fd00:e0e::54/64:after-reboot": "not_run",
+    "profile:ipv6.addresses:fd00:e0e::54/64": "fail",
+    "profile:ipv6.method:manual": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

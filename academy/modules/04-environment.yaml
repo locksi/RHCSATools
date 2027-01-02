@@ -1,0 +1,213 @@
+id: environment
+title: Environment, documentation and special bits
+summary: Login files, local help and special permissions.
+lessons:
+- id: shell-environment
+  title: The login environment and switching users
+  minutes: 25
+  skills:
+  - shell.env
+  - users.switch
+  - files.edit
+  requires: []
+  goals:
+  - Set variables and umask for a user or for all
+  - Switch user properly
+  - Edit a configuration file safely
+  explain: 'A **variable** set in a shell exists only there; `export` passes it to programs started from it. To
+    have it in every login, put it in a login file: `~/.bash_profile` for one user, a `.sh` file in `/etc/profile.d/`
+    for all.
+
+
+    `su - name` starts a **login shell** as another user; without `-` you keep most of your own environment.'
+  why: Programs behave according to their environment.
+  scene: A job works for you and fails for the service account.
+  commands:
+  - sudo
+  files:
+  - - ~/.bash_profile
+    - Read at login.
+  - - /etc/profile.d/
+    - Snippets for everyone.
+  syntax:
+    command: sudo su - kim -c 'echo $HOME'
+    parts:
+    - - su -
+      - Login shell as another user.
+      - Without - your environment stays.
+    - - kim
+      - Which user.
+      - root if omitted.
+    - - -c 'echo $HOME'
+      - Run one command.
+      - Without -c you get a shell.
+  examples:
+  - say: Look at what a login gets.
+    run: $ sudo su - student -c 'echo $HOME $USER'
+    output: /home/student student
+    read: Both come from the target account.
+  mistakes:
+  - - Setting a variable only in the current shell
+    - Gone at the next login.
+  trouble:
+  - - Variable missing
+    - Is it in a file a login shell reads? Was it exported?
+  verify:
+  - - su - NAME -c env
+    - What a login has.
+  undo:
+  - - Undo
+    - Remove the line and log in again.
+  docs:
+  - - bash(1)
+    - INVOCATION.
+  - - su(1)
+    - The - option.
+  recall:
+  - - Where do you put a variable for all users?
+    - A .sh file in /etc/profile.d.
+  explain_it: Explain what `su -` does that `su` does not.
+  points:
+  - it starts a login shell with the target's environment
+  practice:
+    guided: basics/env-variable
+    solo: basics/env-umask
+    transfer: basics/env-system
+  advanced: '`sudo -i` is the sudo form of a login shell. `/etc/bashrc` is for interactive shells.'
+- id: local-documentation
+  title: Finding documentation on the machine
+  minutes: 20
+  skills:
+  - docs.share
+  - docs.man
+  requires: []
+  goals:
+  - Use man, rpm -qd and /usr/share/doc
+  explain: 'The exam has no internet. Every package brings documentation: **man pages** for commands and files,
+    and extra files such as examples in `/usr/share/doc/PACKAGE`. `rpm -qd PACKAGE` lists them; `man -k word` searches
+    page summaries.'
+  why: Being able to find the answer matters more than remembering it.
+  scene: You need the format of a file you have never edited.
+  commands:
+  - man
+  - rpm
+  files:
+  - - /usr/share/doc/
+    - Package documentation and examples.
+  syntax:
+    command: rpm -qd chrony
+    parts:
+    - - rpm
+      - Package tool.
+      - dnf queries repositories.
+    - - -qd
+      - Query, documentation files only.
+      - -ql lists all files.
+    - - chrony
+      - Package.
+      - -qf PATH finds the owner of a file.
+  examples:
+  - say: See what chrony ships.
+    run: $ rpm -qd chrony | head -3
+    output: '/usr/share/doc/chrony/FAQ
+
+      /usr/share/doc/chrony/NEWS
+
+      /usr/share/doc/chrony/README'
+    read: Examples are listed too.
+  mistakes:
+  - - Searching the web in your head
+    - 'Ask the system: man -k, apropos.'
+  trouble:
+  - - 'man: No manual entry'
+    - Try another section, or install the -doc package.
+  verify:
+  - - man -k TOPIC
+    - Find pages.
+  undo:
+  - - Nothing to undo
+    - Reading changes nothing.
+  docs:
+  - - man(1)
+    - Sections.
+  - - rpm(8)
+    - Query options.
+  recall:
+  - - Which section documents configuration files?
+    - Section 5.
+  explain_it: Explain how you would find the format of an unfamiliar configuration file.
+  points:
+  - rpm -qf to find the package
+  - man 5 NAME or rpm -qd
+  practice:
+    guided: basics/doc-path
+    solo: basics/doc-example
+    transfer: basics/doc-manpage
+  advanced: '`info` pages and `--help` output complement man.'
+- id: special-bits
+  title: SetGID and the sticky bit
+  minutes: 20
+  skills:
+  - perms.special
+  requires: []
+  goals:
+  - Make new files inherit a group
+  - Protect other people's files in a shared directory
+  explain: Beside read, write and execute there are three **special bits**. On a directory, **SetGID** (2) makes
+    new files get the directory's group, and the **sticky bit** (1) lets only a file's owner remove it. SetUID (4)
+    makes a program run as its owner.
+  why: Shared directories depend on them.
+  scene: A team folder where files keep getting the wrong group.
+  commands:
+  - chmod
+  - stat
+  files:
+  - - /tmp
+    - The classic sticky directory.
+  syntax:
+    command: chmod 2770 /srv/team
+    parts:
+    - - chmod
+      - Change mode.
+      - chmod g+s sets only SetGID.
+    - - '2'
+      - SetGID.
+      - 1 sticky, 3 both.
+    - - '770'
+      - Owner, group, others.
+      - As usual.
+    - - /srv/team
+      - The directory.
+      - Must exist.
+  examples:
+  - say: Read the bits.
+    run: $ stat -c '%A %a' /tmp
+    output: drwxrwxrwt 1777
+    read: The t is the sticky bit.
+  mistakes:
+  - - chmod 770 after setting the bit
+    - On directories a numeric mode may keep SetGID; check with stat.
+  trouble:
+  - - New files have the wrong group
+    - Is SetGID set on the directory?
+  verify:
+  - - stat -c '%a' DIR
+    - Four digits.
+  undo:
+  - - chmod g-s or -t
+    - Removes a bit.
+  docs:
+  - - chmod(1)
+    - SETUID AND SETGID BITS.
+  recall:
+  - - Which digit is the sticky bit?
+    - '1.'
+  explain_it: Explain why /tmp has the sticky bit.
+  points:
+  - everyone can write there
+  - but must not delete others' files
+  practice:
+    guided: basics/setgid-dir
+    solo: basics/sticky-dir
+    transfer: basics/shared-spool
+  advanced: A capital S or T in ls means the execute bit underneath is missing.

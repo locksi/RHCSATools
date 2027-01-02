@@ -1,0 +1,156 @@
+id: software
+title: Software and scheduling
+summary: Packages, repositories, Flatpak, scheduled work and time.
+lessons:
+  - id: packages
+    title: Packages and repositories
+    minutes: 35
+    skills: [repo.rpm, rpm.manage, rpm.update, rpm.local]
+    requires: []
+    goals: ["Configure a repository", "Install, update and remove packages", "Install from a file"]
+    explain: |
+      Software comes as **packages**. A **repository** is a folder of packages with an index, described by a `.repo` file in `/etc/yum.repos.d/`.
+
+      `dnf` installs from repositories and brings the dependencies. `rpm` handles single files and only reports what is missing. Signatures are checked when `gpgcheck=1`.
+    why: "Almost every task starts by installing something, and the exam machines have only the repositories you are given."
+    scene: "A new server has no repository and needs a web tool installed."
+    commands: [dnf, rpm]
+    files:
+      - [/etc/yum.repos.d, "Repository definitions."]
+    syntax:
+      command: "dnf install stockroom-reports"
+      parts:
+        - ["dnf", "Package manager.", "`rpm -i` works on files only."]
+        - ["install", "Install with dependencies.", "`remove`, `update`, `downgrade`."]
+        - ["stockroom-reports", "The package name.", "A path to an .rpm file also works."]
+    examples:
+      - say: A repository file.
+        run: "$ cat /etc/yum.repos.d/lab.repo"
+        output: "[lab]\nname=lab\nbaseurl=file:///opt/repos/stockroom\nenabled=1\ngpgcheck=1\ngpgkey=file:///opt/repos/RPM-GPG-KEY-lab"
+        read: "One section per repository."
+      - say: Install with a dependency.
+        run: "$ sudo dnf -y install stockroom-reports\n$ rpm -q --qf '%{VERSION}\\n' stockroom"
+        output: "Installed:\n  stockroom-1.2-1.noarch             stockroom-reports-1.2-1.noarch\n\n1.2"
+        read: "stockroom was pulled in automatically."
+    mistakes:
+      - ["`baseurl=/opt/repos/base`", "A URL is needed: `file:///opt/repos/base`."]
+      - ["Turning off gpgcheck to get past an error", "Configure the right key instead."]
+    trouble:
+      - ["Failed to download metadata", "Check the baseurl path; the folder must contain repodata."]
+      - ["Nothing to do", "`dnf repolist` shows whether the repository is enabled."]
+    verify:
+      - ["dnf repolist", "Enabled repositories."]
+      - ["rpm -q NAME", "Installed version."]
+    undo:
+      - ["Undo a transaction", "`dnf history undo N`."]
+    docs:
+      - ["dnf(8)", "install, remove, history."]
+      - ["dnf.conf(5)", "Repository options."]
+      - ["rpm(8)", "-q, -ql, -i, -U."]
+    recall:
+      - ["Which command lists a package's files?", "`rpm -ql NAME`."]
+      - ["Which option makes dnf check signatures in a repo file?", "`gpgcheck=1`."]
+    explain_it: Explain why dnf is preferred over rpm for installing a downloaded file.
+    points: ["dnf resolves dependencies from repositories", "rpm refuses when one is missing"]
+    practice: {guided: software/install, solo: software/with-dependency, transfer: software/broken-repo}
+    advanced: |
+      `dnf provides */stockroom-report` finds which package holds a file. `dnf list --showduplicates NAME` shows versions.
+
+  - id: flatpak
+    title: Flatpak applications
+    minutes: 15
+    skills: [flatpak.remote, flatpak.manage]
+    requires: []
+    goals: ["Add a remote", "Install and remove applications"]
+    explain: |
+      **Flatpak** ships applications with their own runtime, separate from the system's packages. A **remote** is where they come from. `--system` installs for everyone; `--user` for you only.
+    why: "Desktop software is often delivered this way."
+    scene: "A workstation needs an application published on an internal remote."
+    commands: [flatpak]
+    files: []
+    syntax:
+      command: "flatpak install --system lab org.rhcsalab.Almanac"
+      parts:
+        - ["flatpak", "The tool.", "dnf does not manage these."]
+        - ["install", "Add an application.", "`uninstall` removes."]
+        - ["--system", "For all users.", "`--user` only for you."]
+        - ["lab", "The remote.", "Must be configured."]
+        - ["org.rhcsalab.Almanac", "The application ID.", "IDs look like reverse domain names."]
+    examples:
+      - say: Add and list.
+        run: "$ sudo flatpak remote-add --system lab-local /opt/repos/lab-local.flatpakrepo\n$ sudo flatpak install --system -y lab-local org.rhcsalab.Almanac\n$ flatpak list --system --app --columns=application"
+        output: "org.rhcsalab.Almanac"
+        read: "The list shows the ID."
+    mistakes:
+      - ["Installing with --user when everyone needs it", "Use --system."]
+    trouble:
+      - ["No remote refs found", "`flatpak remotes` and `flatpak remote-ls NAME`."]
+    verify:
+      - ["flatpak list --system", "Installed applications."]
+    undo:
+      - ["Remove a remote", "`flatpak remote-delete NAME`."]
+    docs:
+      - ["flatpak(1)", "The commands."]
+      - ["flatpak-remote-add(1)", "Adding remotes."]
+    recall:
+      - ["Which option installs for all users?", "`--system`."]
+    explain_it: Explain the difference between a repository and a remote.
+    points: ["One serves dnf packages", "The other serves Flatpak applications"]
+    practice: {guided: software/add-remote, solo: software/install-app, transfer: software/app-setup}
+    advanced: |
+      `flatpak run ID` starts an application inside its sandbox.
+
+  - id: scheduling
+    title: Scheduled jobs and time
+    minutes: 30
+    skills: [sched.cron, sched.at, sched.timers, time.client]
+    requires: []
+    goals: ["Use cron, at and timers", "Point chrony at a time server"]
+    explain: |
+      **cron** repeats commands. A line has five time fields (minute, hour, day of month, month, weekday) and a command; files in `/etc/cron.d` add a user name.
+
+      **at** runs a command once. A **systemd timer** starts a service on a calendar.
+
+      **chrony** keeps the clock right, using the `server` or `pool` lines in `/etc/chrony.conf`.
+    why: "Backups, reports and clock accuracy all depend on this."
+    scene: "A report must run at 02:30 every night and logs must have the right time."
+    commands: [crontab, at, chronyc]
+    files:
+      - [/etc/cron.d, "System cron files."]
+      - [/etc/chrony.conf, "Time sources."]
+    syntax:
+      command: "30 2 * * * /usr/bin/logger report"
+      parts:
+        - ["30", "Minute.", "`*` would mean every minute."]
+        - ["2", "Hour.", "`*/2` every second hour."]
+        - ["* * *", "Any day, month and weekday.", "Weekday 0 is Sunday."]
+        - ["/usr/bin/logger report", "The command.", "Use full paths."]
+    examples:
+      - say: One-off job.
+        run: "$ echo 'logger hi' | sudo at 04:00 2030-01-01\n$ sudo atq"
+        output: "warning: commands will be executed using /bin/sh\njob 1 at Tue Jan  1 04:00:00 2030\n1\tTue Jan  1 04:00:00 2030 a root"
+        read: "atrm 1 would remove it."
+    mistakes:
+      - ["`* 2 * * *` for 'at two o'clock'", "Runs every minute from 02:00 to 02:59."]
+      - ["Enabling the .service instead of the .timer", "Nothing runs on schedule."]
+    trouble:
+      - ["A job does not run", "Check `crond`, `atd` and the journal."]
+    verify:
+      - ["crontab -l", "Your table."]
+      - ["systemctl list-timers", "Next run of each timer."]
+      - ["chronyc sources", "Which server is used."]
+    undo:
+      - ["Remove jobs", "`crontab -e`, `atrm N`, `systemctl disable --now NAME.timer`."]
+    docs:
+      - ["crontab(5)", "The fields."]
+      - ["at(1)", "Time formats."]
+      - ["systemd.timer(5)", "OnCalendar."]
+      - ["chrony.conf(5)", "server and pool."]
+    recall:
+      - ["Which field comes first in a crontab line?", "The minute."]
+      - ["Which command lists pending at jobs?", "`atq`."]
+    explain_it: Explain when a timer is a better choice than cron.
+    points: ["The job is a service with its own logs", "It can depend on other units"]
+    practice: {guided: software/user-cron, solo: software/new-timer, transfer: software/broken-cron}
+    advanced: |
+      `Persistent=true` in a timer runs a missed job after boot. `systemd-analyze calendar EXPR` checks an expression.

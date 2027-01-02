@@ -1,0 +1,319 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "ports http_port_t": [
+    "80/tcp",
+    "81/tcp",
+    "443/tcp",
+    "488/tcp",
+    "8008/tcp",
+    "8009/tcp",
+    "8443/tcp",
+    "9000/tcp",
+    "80/udp",
+    "443/udp"
+   ],
+   "zone public": [
+    "runtime interface eth0",
+    "runtime service cockpit",
+    "runtime service dhcpv6-client",
+    "runtime service ssh",
+    "permanent service cockpit",
+    "permanent service dhcpv6-client",
+    "permanent service ssh"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "security",
+ "level": 3,
+ "scenario": "web-and-firewall",
+ "seed": 11,
+ "states": {
+  "firewall only": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "ports http_port_t": [
+       "80/tcp",
+       "81/tcp",
+       "443/tcp",
+       "488/tcp",
+       "8008/tcp",
+       "8009/tcp",
+       "8443/tcp",
+       "9000/tcp",
+       "80/udp",
+       "443/udp"
+      ],
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "runtime port 8383/tcp",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh",
+       "permanent port 8383/tcp"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "fw:public:permanent:8383/tcp": "pass",
+    "fw:public:runtime:8383/tcp": "pass",
+    "port:8383": "fail",
+    "port:8383:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "ports http_port_t": [
+       "8383/tcp",
+       "80/tcp",
+       "81/tcp",
+       "443/tcp",
+       "488/tcp",
+       "8008/tcp",
+       "8009/tcp",
+       "8443/tcp",
+       "9000/tcp",
+       "80/udp",
+       "443/udp"
+      ],
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "runtime port 8383/tcp",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh",
+       "permanent port 8383/tcp"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "292407e0-1c4d-4de0-b009-6e94a4561183",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "ports http_port_t": [
+       "8383/tcp",
+       "80/tcp",
+       "81/tcp",
+       "443/tcp",
+       "488/tcp",
+       "8008/tcp",
+       "8009/tcp",
+       "8443/tcp",
+       "9000/tcp",
+       "80/udp",
+       "443/udp"
+      ],
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "runtime port 8383/tcp",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh",
+       "permanent port 8383/tcp"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "fw:public:permanent:8383/tcp": "pass",
+    "fw:public:runtime:8383/tcp": "pass",
+    "port:8383": "pass",
+    "port:8383:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d9be78cb-6b46-4513-b0cb-5ec7ee898842",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "ports http_port_t": [
+       "80/tcp",
+       "81/tcp",
+       "443/tcp",
+       "488/tcp",
+       "8008/tcp",
+       "8009/tcp",
+       "8443/tcp",
+       "9000/tcp",
+       "80/udp",
+       "443/udp"
+      ],
+      "zone public": [
+       "runtime interface eth0",
+       "runtime service cockpit",
+       "runtime service dhcpv6-client",
+       "runtime service ssh",
+       "permanent service cockpit",
+       "permanent service dhcpv6-client",
+       "permanent service ssh"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "fw:public:permanent:8383/tcp": "fail",
+    "fw:public:runtime:8383/tcp": "fail",
+    "port:8383": "fail",
+    "port:8383:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

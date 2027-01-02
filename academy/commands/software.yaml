@@ -1,0 +1,315 @@
+- name: dnf
+  topic: Packages
+  summary: Install and manage packages.
+  purpose: Installs from repositories with dependencies.
+  syntax: dnf COMMAND [PACKAGE]
+  args:
+  - - COMMAND
+    - required
+    - install, remove, update ...
+  - - PACKAGE
+    - optional
+    - Name or file.
+  flags:
+  - - -y
+    - Answer yes.
+  - - repolist
+    - Show repositories.
+  - - history
+    - Past transactions.
+  examples:
+  - run: $ dnf repolist
+    output: '-'
+    read: Lists enabled repositories.
+  breakdown:
+    command: dnf -y install tree
+    parts:
+    - - dnf
+      - Package manager.
+      - rpm handles single files.
+    - - -y
+      - No question.
+      - Otherwise you confirm.
+    - - install
+      - Action.
+      - remove undoes.
+    - - tree
+      - Package.
+      - A file path also works.
+  errors:
+  - - No match for argument
+    - Check the name and repolist.
+  related:
+  - rpm
+  man:
+  - dnf(8)
+  - dnf.conf(5)
+  verify: rpm -q NAME
+  undo: dnf remove NAME
+  danger: changes
+  skills:
+  - rpm.manage
+  - repo.rpm
+  drills:
+  - kind: recall
+    ask: Update only the package bash.
+    why: '`update`.'
+    accept:
+    - sudo dnf update bash
+    - sudo dnf -y update bash
+    - sudo dnf upgrade bash
+- name: rpm
+  topic: Packages
+  summary: Query and install package files.
+  purpose: Works with the package database and .rpm files.
+  syntax: rpm OPTIONS [PACKAGE]
+  args:
+  - - PACKAGE
+    - optional
+    - Name or file.
+  flags:
+  - - -q
+    - Query.
+  - - -ql
+    - List files.
+  - - -qi
+    - Information.
+  - - -U
+    - Upgrade or install.
+  - - -e
+    - Erase.
+  examples:
+  - run: $ rpm -q --qf '%{VERSION}\n' stockroom
+    output: '1.2'
+    read: The version.
+  breakdown:
+    command: rpm -ql stockroom
+    parts:
+    - - rpm
+      - Package tool.
+      - dnf resolves dependencies.
+    - - -ql
+      - List the files.
+      - -qi shows information.
+    - - stockroom
+      - Installed package.
+      - -qlp for a file.
+  errors:
+  - - Failed dependencies
+    - Use dnf instead.
+  related:
+  - dnf
+  man:
+  - rpm(8)
+  verify: rpm -q NAME
+  undo: rpm -e NAME
+  danger: changes
+  skills:
+  - rpm.local
+  drills:
+  - kind: recall
+    ask: Which package owns /usr/bin/ls?
+    why: '`-qf`.'
+    accept:
+    - rpm -qf /usr/bin/ls
+- name: flatpak
+  topic: Packages
+  summary: Manage Flatpak applications.
+  purpose: Adds remotes and installs sandboxed applications.
+  syntax: flatpak COMMAND
+  args:
+  - - COMMAND
+    - required
+    - remote-add, install, list, uninstall.
+  flags:
+  - - --system
+    - For all users.
+  - - --user
+    - For you.
+  - - -y
+    - Yes.
+  examples:
+  - run: $ flatpak list --system --app --columns=application
+    output: org.rhcsalab.Almanac
+    read: Installed.
+  breakdown:
+    command: flatpak remotes --system
+    parts:
+    - - flatpak
+      - The tool.
+      - dnf for RPMs.
+    - - remotes
+      - List sources.
+      - list shows applications.
+    - - --system
+      - System-wide.
+      - --user for yours.
+  errors:
+  - - No remote refs found
+    - Check the remote.
+  related:
+  - dnf
+  man:
+  - flatpak(1)
+  verify: flatpak list
+  undo: flatpak uninstall APP
+  danger: changes
+  skills:
+  - flatpak.manage
+  - flatpak.remote
+  drills:
+  - kind: recall
+    ask: Remove the remote lab.
+    why: '`remote-delete`.'
+    accept:
+    - sudo flatpak remote-delete lab
+    - flatpak remote-delete lab
+- name: crontab
+  topic: Scheduling
+  summary: Edit a user's cron table.
+  purpose: Lists, edits and removes scheduled commands.
+  syntax: crontab [-u USER] (-l | -e | -r | FILE)
+  args:
+  - - FILE
+    - optional
+    - Replace the table.
+  flags:
+  - - -l
+    - List.
+  - - -e
+    - Edit.
+  - - -r
+    - Remove all.
+  - - -u
+    - Another user.
+  examples:
+  - run: $ crontab -l
+    output: 30 2 * * * /usr/bin/logger report
+    read: One job.
+  breakdown:
+    command: crontab -u student -l
+    parts:
+    - - crontab
+      - Cron tables.
+      - /etc/cron.d for system jobs.
+    - - -u student
+      - Whose.
+      - Yourself without it.
+    - - -l
+      - List.
+      - -r deletes everything.
+  errors:
+  - - bad minute
+    - Check the five fields.
+  related:
+  - at
+  man:
+  - crontab(1)
+  - crontab(5)
+  verify: crontab -l
+  undo: crontab -e
+  danger: destructive
+  skills:
+  - sched.cron
+  drills:
+  - kind: recall
+    ask: Edit your own table.
+    why: '`-e`.'
+    accept:
+    - crontab -e
+- name: at
+  topic: Scheduling
+  summary: Run a command once.
+  purpose: Queues commands for a time.
+  syntax: at TIME [DATE]
+  args:
+  - - TIME
+    - required
+    - 04:00, now + 1 hour.
+  flags:
+  - - -c N
+    - Show job N.
+  - - -l
+    - List (atq).
+  examples:
+  - run: $ sudo atq
+    output: "1\tTue Jan  1 04:00:00 2030 a root"
+    read: One queued job.
+  breakdown:
+    command: at 04:00 2030-01-01
+    parts:
+    - - at
+      - Once.
+      - cron repeats.
+    - - 04:00
+      - Time.
+      - '''now + 5 min'' works too.'
+    - - '2030-01-01'
+      - Date.
+      - Today or tomorrow if omitted.
+  errors:
+  - - Garbled time
+    - Check the format.
+  related:
+  - crontab
+  man:
+  - at(1)
+  verify: atq
+  undo: atrm N
+  danger: changes
+  skills:
+  - sched.at
+  drills:
+  - kind: recall
+    ask: Remove job 3.
+    why: '`atrm`.'
+    accept:
+    - atrm 3
+    - sudo atrm 3
+- name: chronyc
+  topic: Time
+  summary: Talk to chronyd.
+  purpose: Shows time sources and synchronisation.
+  syntax: chronyc COMMAND
+  args:
+  - - COMMAND
+    - required
+    - sources, tracking.
+  flags:
+  - - -v
+    - Explain columns.
+  examples:
+  - run: $ chronyc sources
+    output: '-'
+    read: Lists time sources.
+  breakdown:
+    command: chronyc sources -v
+    parts:
+    - - chronyc
+      - Client of chronyd.
+      - timedatectl shows time settings.
+    - - sources
+      - Time servers.
+      - tracking shows offset.
+    - - -v
+      - Verbose.
+      - Optional.
+  errors:
+  - - 506 Cannot talk to daemon
+    - Start chronyd.
+  related:
+  - systemctl
+  man:
+  - chronyc(1)
+  - chrony.conf(5)
+  verify: chronyc tracking
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - time.client
+  drills:
+  - kind: recall
+    ask: List time sources.
+    why: '`sources`.'
+    accept:
+    - chronyc sources

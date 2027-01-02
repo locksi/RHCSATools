@@ -7,15 +7,18 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_POST
 
+from apps.academy import content
 from apps.core.middleware import policy_with_style_nonce
+from apps.curriculum.models import Skill
+from apps.curriculum.services import active_version
 from apps.grading import observe, presenter
 from apps.labs import services as labs
 from apps.labs.models import LabEnvironment
 from labd.guest import PORTS
 
-from . import services, study, visual_panel
-from .families import FAMILIES, LEVELS
-from .models import Attempt, Note, Reflection
+from . import coverage, exam, exams, services, study, study_plan, visual_panel
+from .families import FAMILIES, LEVELS, generate
+from .models import Attempt, ExamSession, Note, Reflection
 
 PORT_LABELS = {"serial": "Console", "tab1": "Terminal 2", "tab2": "Terminal 3"}
 
@@ -26,7 +29,13 @@ def _attempt(request, attempt_id):
 
 @require_GET
 def catalogue(request):
+    wanted = request.GET.get("skill", "")
+    matching = [e for e in coverage.catalogue() if wanted in e["skills"]] if wanted else []
+    skill = Skill.objects.filter(version=active_version(), slug=wanted).first() if wanted else None
     return render(request, "exercises/catalogue.html", {
+        "wanted": skill, "matching": [{**e, "title": generate(e["family"], e["level"], e["scenario"], 1).title,
+                                       "area": FAMILIES[e["family"]].TITLE, "level_name": LEVELS[e["level"]]}
+                                      for e in matching],
         "active": "exercises", "families": [(key, module.TITLE, LEVELS) for key, module in FAMILIES.items()],
         "current": services.open_attempt(request.user), "lab": labs.current_lab(request.user),
         "attempts": Attempt.objects.filter(user=request.user)[:12],
@@ -49,6 +58,24 @@ def start(request):
         if attempt is None:
             return redirect("exercises:catalogue")
     return redirect("exercises:workspace", attempt.pk)
+
+
+def _examples_context(attempt, name):
+    """Command reference examples to type into a free practice machine. Never into an exercise."""
+    command = content.commands().get(name) if not attempt.family else None
+    if command is None:
+        return {}
+    lines = [line[2:] for example in command["examples"] for line in str(example["run"]).splitlines()
+             if line.startswith("$ ")]
+    return {"typed_command": command, "typed_examples": lines}
+
+
+def _exam_context(attempt, exercise):
+    if attempt.family != exam.FAMILY or exercise is None:
+        return {}
+    titles = [(number, part.title) for number, part in enumerate(exercise.parts, 1)]
+    return {"exam_session": ExamSession.objects.filter(attempt=attempt).first(), "exam_tasks": titles,
+            "exam_parts": list(enumerate(exercise.parts, 1))}
 
 
 def _help_context(attempt, exercise):
@@ -90,6 +117,8 @@ def workspace(request, attempt_id):
         "terminal_available": bool(lab) and not lab.is_simulated,
         "graded": attempt.submissions.filter(kind="final", status="graded").exists(),
         **_help_context(attempt, exercise),
+        **_exam_context(attempt, exercise),
+        **_examples_context(attempt, request.GET.get("command", "")),
         **panel,
     })
     # The terminal library creates style elements; this page alone may run them, by nonce.
@@ -135,6 +164,8 @@ def study_report(request):
 @require_POST
 def help_action(request, attempt_id, action):
     attempt = services.sync(_attempt(request, attempt_id))
+    if attempt.mode == Attempt.Mode.EXAM:
+        raise Http404
     error = ""
     try:
         if action == "hint":
@@ -192,7 +223,7 @@ def observe_machine(request, attempt_id):
     attempt = services.sync(_attempt(request, attempt_id))
     error = ""
     if visual_panel.needs_consent(attempt):
-        error = "Open the picture first."
+        error = "Open the visualization first."
     else:
         try:
             observe.request(request.user, attempt)
@@ -244,3 +275,76 @@ def control(request, attempt_id, action):
         messages.error(request, str(exc))
         target = services.open_attempt(request.user) or attempt
     return redirect("exercises:workspace", target.pk)
+
+
+@require_GET
+def exam_home(request):
+    current = exams.running(request.user)
+    return render(request, "exercises/exam.html", {
+        "active": "exam", "current": current, "pass_percent": exam.PASS_PERCENT,
+        "sizes": [(level, title, minutes, len(slots)) for level, (title, minutes, slots) in exam.SIZES.items()],
+        "busy": bool(services.open_attempt(request.user) or labs.current_lab(request.user)),
+        "past": Attempt.objects.filter(user=request.user, family=exam.FAMILY).order_by("-started_at")[:20]})
+
+
+@require_POST
+def exam_start(request):
+    try:
+        attempt = exams.start(request.user, int(request.POST.get("level") or 0),
+                              int(request.POST.get("minutes") or 0) or None)
+    except (ValueError, services.ExerciseError) as exc:
+        messages.error(request, str(exc))
+        return redirect("exercises:exam")
+    return redirect("exercises:workspace", attempt.pk)
+
+
+def _exam_attempt(request, attempt_id):
+    attempt = _attempt(request, attempt_id)
+    if attempt.family != exam.FAMILY:
+        raise Http404
+    return attempt
+
+
+@require_GET
+def exam_time(request, attempt_id):
+    attempt = services.sync(_exam_attempt(request, attempt_id))
+    session = get_object_or_404(ExamSession, attempt=attempt)
+    return JsonResponse({"seconds_left": session.seconds_left(), "expired": session.expired})
+
+
+@require_POST
+def exam_mark(request, attempt_id):
+    attempt = _exam_attempt(request, attempt_id)
+    try:
+        exams.mark(attempt, request.POST.get("field", ""), int(request.POST.get("number") or 0))
+    except (ValueError, services.ExerciseError) as exc:
+        messages.error(request, str(exc))
+    return redirect("exercises:workspace", attempt.pk)
+
+
+@require_POST
+def exam_rate(request, attempt_id):
+    attempt = _exam_attempt(request, attempt_id)
+    try:
+        exams.rate(attempt, int(request.POST.get("number") or 0), int(request.POST.get("value") or 0))
+    except (ValueError, services.ExerciseError) as exc:
+        messages.error(request, str(exc))
+    return redirect("exercises:workspace", attempt.pk)
+
+
+@require_GET
+def exam_result(request, attempt_id):
+    attempt = services.sync(_exam_attempt(request, attempt_id))
+    exercise = services.exercise_for(attempt)
+    submission = attempt.submissions.filter(kind="final", status="graded").order_by("-number").first()
+    context = {"active": "exam", "attempt": attempt, "submission": submission, "pass_percent": exam.PASS_PERCENT,
+               "session": ExamSession.objects.filter(attempt=attempt).first()}
+    if submission and exercise:
+        session = context["session"]
+        plan = study_plan.build(exercise, submission.results, session.confidence if session else {})
+        tasks = plan["tasks"]
+        context["plan"] = plan
+        percent = round(100 * submission.earned / submission.possible) if submission.possible else 0
+        context.update(tasks=tasks, met=sum(t["met"] for t in tasks), percent=percent,
+                       reached=percent >= exam.PASS_PERCENT and not submission.critical)
+    return render(request, "exercises/exam_result.html", context)

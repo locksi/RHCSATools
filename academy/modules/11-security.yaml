@@ -1,0 +1,105 @@
+id: security
+title: SELinux and firewall
+summary: Labels, booleans, ports, zones and rules.
+lessons:
+  - id: selinux
+    title: SELinux modes, labels and booleans
+    minutes: 40
+    skills: [selinux.modes, selinux.contexts, selinux.restore, selinux.booleans, selinux.ports, selinux.diagnose]
+    requires: []
+    goals: ["Read and set the mode", "Label files permanently", "Use booleans and port labels"]
+    explain: |
+      **SELinux** adds a second check after file permissions. Every file, process and port has a **label**, and policy says which may touch which.
+
+      The **mode** is enforcing (refuse and log), permissive (only log) or disabled. A label's important part is the **type**, such as `httpd_sys_content_t`.
+
+      `restorecon` puts back the default label. To change what is default, record a rule with `semanage fcontext`. **Booleans** switch optional permissions, and `semanage port` labels ports.
+    why: "The exam expects SELinux to stay enforcing, so you must be able to make things work with it."
+    scene: "A web server refuses files whose permissions look perfectly fine."
+    visual: {kind: selinux, title: "Which check refuses?", value: ""}
+    commands: [getenforce, semanage, restorecon, setsebool]
+    files:
+      - [/etc/selinux/config, "Mode at boot."]
+    syntax:
+      command: 'semanage fcontext -a -t httpd_sys_content_t "/srv/site(/.*)?"'
+      parts:
+        - ["semanage fcontext", "Manage label rules.", "`chcon` changes a label only for now."]
+        - ["-a -t httpd_sys_content_t", "Add a rule giving this type.", "`-d` deletes a rule."]
+        - ['"/srv/site(/.*)?"', "The directory and everything below.", "Without `(/.*)?` only the directory."]
+    examples:
+      - say: Record the rule, then apply it.
+        run: "$ sudo semanage fcontext -a -t httpd_sys_content_t '/srv/www2(/.*)?'\n$ sudo restorecon -Rv /srv/www2\n$ sudo semanage fcontext -l -C"
+        output: "SELinux fcontext                                   type               Context\n\n/srv/www2(/.*)?                                    all files          system_u:object_r:httpd_sys_content_t:s0"
+        read: "-C lists only your own rules."
+    mistakes:
+      - ["Using only `chcon`", "The label is lost at the next relabel."]
+      - ["Disabling SELinux", "It hides the problem and loses the marks."]
+      - ["`setsebool` without `-P`", "Gone after reboot."]
+    trouble:
+      - ["Access refused with correct permissions", "`ls -Z`, then `ausearch -m AVC -ts recent`."]
+      - ["ValueError: port already defined", "Use `semanage port -m` to change it."]
+    verify:
+      - ["getenforce", "The running mode."]
+      - ["ls -Zd PATH", "The label."]
+      - ["getsebool NAME", "A boolean."]
+    undo:
+      - ["Remove a rule", "`semanage fcontext -d` with the same path, then restorecon."]
+    docs:
+      - ["semanage-fcontext(8)", "Examples at the end."]
+      - ["restorecon(8)", "-R and -v."]
+      - ["semanage-port(8)", "-a, -m, -l."]
+    recall:
+      - ["Which option keeps a boolean after reboot?", "`-P`."]
+      - ["Which command applies the file context rules?", "`restorecon`."]
+    explain_it: Explain why a file moved from your home directory may be refused by the web server.
+    points: ["mv keeps the old label", "restorecon gives it the label for its new place"]
+    practice: {guided: security/restore-file, solo: security/label-dir, transfer: security/web-403}
+    advanced: |
+      `sepolicy booleans -b NAME` and `semanage boolean -l` explain booleans. `ausearch ... | audit2why` explains denials.
+
+  - id: firewalld
+    title: The firewall
+    minutes: 30
+    skills: [firewall.zones, firewall.rules, firewall.restrict]
+    requires: []
+    goals: ["Open and close services and ports", "Keep rules after reload", "Restrict by source"]
+    explain: |
+      **firewalld** sorts traffic into **zones**. A zone lists what is allowed. Traffic is matched to a zone by its source address or by the interface it arrives on; otherwise the **default zone** applies.
+
+      There are two layers: **runtime** (in effect now) and **permanent** (loaded at reload and boot).
+    why: "A rule that disappears at reboot is a failed task."
+    scene: "Only the office network may reach an internal application."
+    commands: [firewall-cmd]
+    files:
+      - [/etc/firewalld, "Permanent configuration."]
+    syntax:
+      command: "firewall-cmd --permanent --zone=public --add-service=http"
+      parts:
+        - ["firewall-cmd", "Talk to firewalld.", "`nft` shows the underlying rules."]
+        - ["--permanent", "Change the saved configuration.", "Without it only the running one."]
+        - ["--zone=public", "Which zone.", "The default zone if omitted."]
+        - ["--add-service=http", "What to allow.", "`--add-port=8080/tcp` for a port."]
+    examples:
+      - say: Look at a zone.
+        run: "$ sudo firewall-cmd --get-default-zone\n$ sudo firewall-cmd --zone=public --list-services"
+        output: "public\ncockpit dhcpv6-client ssh"
+        read: "Compare with --permanent."
+    mistakes:
+      - ["Adding only at runtime", "Lost at reload."]
+      - ["Adding only with --permanent", "Not active until `--reload`."]
+    trouble:
+      - ["Still unreachable", "Check the service is listening, SELinux port label, then the zone in use."]
+    verify:
+      - ["firewall-cmd --list-all [--permanent]", "Both layers."]
+    undo:
+      - ["Remove a rule", "`--remove-service` or `--remove-port`, in both layers."]
+    docs:
+      - ["firewall-cmd(1)", "Options."]
+      - ["firewalld.zone(5)", "What a zone holds."]
+    recall:
+      - ["Which command loads the permanent rules now?", "`firewall-cmd --reload`."]
+    explain_it: Explain how traffic is assigned to a zone.
+    points: ["Source address first", "then the interface", "else the default zone"]
+    practice: {guided: security/open-service, solo: security/open-port, transfer: security/source-zone}
+    advanced: |
+      Rich rules express finer conditions. `--runtime-to-permanent` saves the running configuration.

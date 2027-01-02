@@ -12,7 +12,7 @@ satisfies it, but breaking it still fails a mandatory or critical requirement.
 
 import json
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 GIB = 1024**3
 MIB = 1024**2
@@ -1363,3 +1363,8 @@ def script_does(path, args, lines, rc=0, key="", stage=CURRENT, **meta):
                  test=test, needs={"scripts": [item]}, stage=stage,
                  concept=meta.pop("concept", "shell scripts"),
                  explanation=meta.pop("explanation", "The script is run, not read: only what it does counts."), **meta)
+
+
+def guard(check):
+    """A condition that already holds at the start: breaking it fails the work, keeping it earns nothing."""
+    return replace(check, weight=0)

@@ -1,0 +1,427 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {
+   "/home/hana/.ssh/id_deploy": [
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 128,
+     "mode": 365,
+     "nlink": 18,
+     "owner": "root",
+     "path": "/",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "root",
+     "group_obj": "r-x",
+     "inode": 25192201,
+     "mode": 493,
+     "nlink": 6,
+     "owner": "root",
+     "path": "/home",
+     "type": "dir"
+    },
+    {
+     "acl": [],
+     "default_acl": [],
+     "exists": true,
+     "group": "hana",
+     "group_obj": "---",
+     "inode": 17101235,
+     "mode": 448,
+     "nlink": 2,
+     "owner": "hana",
+     "path": "/home/hana",
+     "type": "dir"
+    }
+   ]
+  },
+  "passwords": {},
+  "paths": {
+   "/home/hana/.ssh/id_deploy": {
+    "exists": false
+   }
+  },
+  "queries": {
+   "ssh-alias hana:sync": [
+    "user hana",
+    "hostname sync",
+    "port 22",
+    "identityfile ~/.ssh/id_rsa",
+    "identityfile ~/.ssh/id_ecdsa",
+    "identityfile ~/.ssh/id_ecdsa_sk",
+    "identityfile ~/.ssh/id_ed25519",
+    "identityfile ~/.ssh/id_ed25519_sk",
+    "identityfile ~/.ssh/id_xmss"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "remote",
+ "level": 3,
+ "scenario": "alias-key",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/home/hana/.ssh/id_deploy": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192201,
+        "mode": 493,
+        "nlink": 6,
+        "owner": "root",
+        "path": "/home",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "hana",
+        "group_obj": "---",
+        "inode": 16910685,
+        "mode": 448,
+        "nlink": 3,
+        "owner": "hana",
+        "path": "/home/hana",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "hana",
+        "group_obj": "---",
+        "inode": 291168,
+        "mode": 448,
+        "nlink": 2,
+        "owner": "hana",
+        "path": "/home/hana/.ssh",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/home/hana/.ssh/id_deploy": {
+       "acl": [],
+       "default_acl": [],
+       "exists": true,
+       "group": "hana",
+       "group_obj": "---",
+       "inode": 291170,
+       "mode": 384,
+       "nlink": 1,
+       "owner": "hana",
+       "sha256": "51491794f226ca058277e340e38b09bae8095d2413c69acafac40fd249e36207",
+       "type": "file"
+      }
+     },
+     "queries": {
+      "ssh-alias hana:sync": [
+       "user farah",
+       "hostname localhost",
+       "port 22",
+       "identityfile ~/.ssh/id_deploy"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "alias:identityfile": "pass",
+    "alias:user": "pass",
+    "type:/home/hana/.ssh/id_deploy": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/home/hana/.ssh/id_deploy": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192201,
+        "mode": 493,
+        "nlink": 6,
+        "owner": "root",
+        "path": "/home",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "hana",
+        "group_obj": "---",
+        "inode": 17101235,
+        "mode": 448,
+        "nlink": 3,
+        "owner": "hana",
+        "path": "/home/hana",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "hana",
+        "group_obj": "---",
+        "inode": 291168,
+        "mode": 448,
+        "nlink": 2,
+        "owner": "hana",
+        "path": "/home/hana/.ssh",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/home/hana/.ssh/id_deploy": {
+       "exists": false
+      }
+     },
+     "queries": {
+      "ssh-alias hana:sync": [
+       "user farah",
+       "hostname localhost",
+       "port 22",
+       "identityfile ~/.ssh/id_deploy"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "alias:identityfile": "pass",
+    "alias:user": "pass",
+    "type:/home/hana/.ssh/id_deploy": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "3993dab3-cf5d-4848-8f48-f8df8078445e",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {
+      "/home/hana/.ssh/id_deploy": [
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 128,
+        "mode": 365,
+        "nlink": 18,
+        "owner": "root",
+        "path": "/",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "root",
+        "group_obj": "r-x",
+        "inode": 25192201,
+        "mode": 493,
+        "nlink": 6,
+        "owner": "root",
+        "path": "/home",
+        "type": "dir"
+       },
+       {
+        "acl": [],
+        "default_acl": [],
+        "exists": true,
+        "group": "hana",
+        "group_obj": "---",
+        "inode": 17101235,
+        "mode": 448,
+        "nlink": 2,
+        "owner": "hana",
+        "path": "/home/hana",
+        "type": "dir"
+       }
+      ]
+     },
+     "passwords": {},
+     "paths": {
+      "/home/hana/.ssh/id_deploy": {
+       "exists": false
+      }
+     },
+     "queries": {
+      "ssh-alias hana:sync": [
+       "user hana",
+       "hostname sync",
+       "port 22",
+       "identityfile ~/.ssh/id_rsa",
+       "identityfile ~/.ssh/id_ecdsa",
+       "identityfile ~/.ssh/id_ecdsa_sk",
+       "identityfile ~/.ssh/id_ed25519",
+       "identityfile ~/.ssh/id_ed25519_sk",
+       "identityfile ~/.ssh/id_xmss"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "alias:identityfile": "fail",
+    "alias:user": "fail",
+    "type:/home/hana/.ssh/id_deploy": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

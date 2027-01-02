@@ -83,7 +83,7 @@
 
   <section class="card span-7" aria-labelledby="path-h">
     <div class="card-head"><h2 id="path-h">{% icon "route" %}Current learning path</h2><a class="small" href="{% url 'curriculum:map' %}">Open knowledge map</a></div>
-    <ul class="rows">{% for skill, state in path %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a><div class="muted small mono">{{ skill.slug }}</div></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>
+    <ul class="rows">{% for skill, state in path %}<li><div class="grow"><a href="{% url 'curriculum:skill' skill.slug %}">{{ skill.title }}</a></div>{% include "partials/state.html" %}</li>{% endfor %}</ul>
     <p class="muted small">Prerequisite order. It guides, it does not lock.</p>
   </section>
 

@@ -2,6 +2,8 @@
 
 Only the grader (apps/grading) can mark an attempt passed.
 """
+import datetime as dt
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -166,3 +168,30 @@ class Note(models.Model):
     class Meta:
         ordering = ["-updated_at"]
         constraints = [models.UniqueConstraint(fields=["user", "kind", "key"], name="one_note_per_subject")]
+
+
+class ExamSession(models.Model):
+    """The clock and the learner's marks on the task list. The server's deadline is the only one that counts."""
+    attempt = models.OneToOneField(Attempt, on_delete=models.CASCADE, related_name="exam")
+    minutes = models.PositiveIntegerField()
+    deadline = models.DateTimeField(null=True, blank=True)  # set when the machine is ready
+    flags = models.JSONField(default=list)  # task numbers to come back to
+    done = models.JSONField(default=list)  # the learner's own ticks; never marks
+    confidence = models.JSONField(default=dict)  # {task number: 1..5}, said before the result is known
+    expired = models.BooleanField(default=False)
+
+    @classmethod
+    def start_clock(cls, attempt):
+        for session in cls.objects.filter(attempt=attempt, deadline__isnull=True):
+            session.deadline = timezone.now() + dt.timedelta(minutes=session.minutes)
+            session.save(update_fields=["deadline"])
+            # The machine must outlive the clock.
+            lab = attempt.lab
+            if lab and lab.expires_at < session.deadline + dt.timedelta(minutes=30):
+                lab.expires_at = session.deadline + dt.timedelta(minutes=30)
+                lab.save(update_fields=["expires_at"])
+
+    def seconds_left(self):
+        if self.deadline is None:
+            return self.minutes * 60
+        return max(0, int((self.deadline - timezone.now()).total_seconds()))

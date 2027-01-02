@@ -9,6 +9,8 @@ not proof.
 """
 
 import base64
+import configparser
+import glob
 import grp
 import hashlib
 import json
@@ -530,8 +532,22 @@ def script_run(item):
         return {"exists": False}
     result = {"exists": True, "executable": bool(found.st_mode & 0o111)}
     if result["executable"]:
-        done = run(["timeout", "5", "runuser", "-u", "nobody", "--", "env", "-i", "PATH=/usr/bin:/bin",
-                    "LANG=C", path, *item["args"]])
+        done = run(
+            [
+                "timeout",
+                "5",
+                "runuser",
+                "-u",
+                "nobody",
+                "--",
+                "env",
+                "-i",
+                "PATH=/usr/bin:/bin",
+                "LANG=C",
+                path,
+                *item["args"],
+            ]
+        )
         if done is not None:
             result["rc"], result["out"] = done.returncode, done.stdout[:2000]
     return result
@@ -540,6 +556,53 @@ def script_run(item):
 def output(argv, limit=2000):
     done = run(argv)
     return None if done is None else done.stdout.strip()[:limit]
+
+
+def cron_lines(text):
+    return [" ".join(x.split())[:300] for x in text.splitlines() if x.strip() and not x.lstrip().startswith("#")]
+
+
+def zone_rules(zone):
+    """What a zone allows, now and permanently, one word per rule."""
+    found = []
+    for label, extra in (("runtime", []), ("permanent", ["--permanent"])):
+        listed = output(["firewall-cmd", *extra, f"--zone={zone}", "--list-all"], 8000)
+        if listed is None:
+            return None
+        key = ""
+        for line in listed.splitlines()[1:]:
+            text = line.strip()
+            if key == "rich rules" and text.startswith("rule "):
+                found.append(f"{label} rich {text}"[:300])
+                continue
+            key, _, value = text.partition(":")
+            singular = {"services": "service", "ports": "port", "sources": "source", "interfaces": "interface"}
+            if key in singular:
+                found += [f"{label} {singular[key]} {v}" for v in value.split()]
+    return found[:80]
+
+
+def _label_on_disk(entry):
+    """Read from the device itself: udev's copy can be stale after a label is changed in place."""
+    found = output(["blkid", "-p", "-s", "LABEL", "-o", "value", "/dev/" + entry["name"]])
+    return found.strip() if found is not None else entry.get("label") or ""
+
+
+def repositories():
+    """Enabled repositories as "id baseurl gpgcheck"."""
+    found = []
+    for path in sorted(glob.glob("/etc/yum.repos.d/*.repo")):
+        parser = configparser.ConfigParser(interpolation=None, strict=False)
+        try:
+            parser.read(path)
+        except (configparser.Error, UnicodeDecodeError):
+            continue
+        for section in parser.sections():
+            value = parser[section]
+            if value.get("enabled", "1").strip() in ("1", "true", "True", "yes"):
+                url = value.get("baseurl", "").strip()
+                found.append(f"{section} {url} {value.get('gpgcheck', '').strip()}"[:300])
+    return found[:30]
 
 
 def query(kind, arg):
@@ -578,6 +641,202 @@ def query(kind, arg):
             return None
         args = [line for line in found.splitlines() if line.startswith("args=")]
         return args[0][6:-1].split() if args else []
+    if kind == "unitfile":
+        found = output(["systemctl", "cat", arg], 4000)
+        return None if found is None else [x[:400] for x in found.splitlines() if x and not x.startswith("#")][:40]
+    if kind == "rpm":
+        done = run(["rpm", "-q", "--qf", "%{VERSION}", arg])
+        return None if done is None else done.stdout.strip() if done.returncode == 0 else ""
+    if kind == "repos":
+        return repositories()
+    if kind == "flatpak-remotes":
+        found = output(["flatpak", "remotes", "--system", "--columns=name,url"])
+        return None if found is None else [" ".join(x.split()) for x in found.splitlines() if x]
+    if kind == "flatpaks":
+        found = output(["flatpak", "list", "--system", "--app", "--columns=application"])
+        return None if found is None else found.split()
+    if kind == "crontab":
+        found = output(["crontab", "-l", "-u", arg])
+        return None if found is None else cron_lines(found)
+    if kind == "cron-d":
+        lines = []
+        for name in sorted(os.listdir("/etc/cron.d")):
+            try:
+                with open(os.path.join("/etc/cron.d", name)) as handle:
+                    lines += cron_lines(handle.read(4000))
+            except OSError:
+                continue
+        return lines[:60]
+    if kind == "atq":
+        jobs = []
+        for row in (output(["atq"]) or "").splitlines()[:10]:
+            fields = row.split()
+            body = (output(["at", "-c", fields[0]], 20_000) or "").split("\n")
+            marks = [n for n, x in enumerate(body) if "DELIMITER" in x]
+            command = body[marks[0] + 1 : marks[-1]] if len(marks) > 1 else [x for x in body if x.strip()][-1:]
+            jobs.append(" ".join(fields[1:]) + " :: " + "; ".join(x for x in command if x.strip())[:300])
+        return jobs
+    if kind == "chrony":
+        lines = []
+        for path in ["/etc/chrony.conf"] + sorted(
+            glob.glob("/etc/chrony.d/*.conf") + glob.glob("/etc/chrony.d/*.sources")
+        ):
+            try:
+                with open(path) as handle:
+                    lines += [
+                        " ".join(x.split())
+                        for x in handle.read(8000).splitlines()
+                        if x.split()[:1] in (["server"], ["pool"])
+                    ]
+            except OSError:
+                continue
+        # Has the daemon been started since the configuration last changed?
+        since = (output(["systemctl", "show", "chronyd", "-p", "ActiveEnterTimestamp", "--timestamp=unix",
+                         "--value"]) or "").strip()  # fmt: skip
+        try:
+            changed = int(os.stat("/etc/chrony.conf").st_mtime)
+            applied = since.startswith("@") and int(float(since[1:])) >= changed
+        except (OSError, ValueError):
+            applied = False
+        return [*lines[:20], f"- applied {'yes' if applied else 'no'}"]
+    if kind == "selinux":
+        found = []
+        try:
+            with open("/etc/selinux/config") as handle:
+                found = [x.split("=", 1)[1].strip() for x in handle if x.startswith("SELINUX=")]
+        except OSError:
+            return None
+        now = (output(["getenforce"]) or "").strip()
+        return [f"now {now.lower()}", f"boot {found[-1].lower() if found else ''}"]
+    if kind == "context":
+        found = output(["ls", "-Zd", arg])
+        if found is None:
+            return None
+        parts = found.split()
+        return parts[0].split(":")[2] if parts and parts[0].count(":") >= 2 else ""
+    if kind == "fcontext":
+        found = output(["semanage", "fcontext", "-l", "-C", "-n"], 8000)
+        if found is None:
+            return None
+        rows = [x.split() for x in found.splitlines()]
+        return [f"{r[0]} {r[-1].split(':')[2]}" for r in rows if len(r) > 2 and r[-1].count(":") >= 2][:60]
+    if kind == "boolean":
+        now = output(["getsebool", arg])
+        listed = output(["semanage", "boolean", "-l", "-n"], 100_000)
+        if now is None or listed is None:
+            return None
+        saved = [x for x in listed.splitlines() if x.split()[:1] == [arg]]
+        boot = saved[0].split("(", 1)[1].split(")")[0].split(",")[1].strip() if saved else ""
+        return [f"now {now.split()[-1]}", f"boot {boot}"]
+    if kind == "ports":
+        found = output(["semanage", "port", "-l", "-n"], 100_000)
+        if found is None:
+            return None
+        ports = []
+        for row in found.splitlines():
+            fields = row.split(None, 2)
+            if len(fields) == 3 and fields[0] == arg:
+                ports += [f"{p.strip()}/{fields[1]}" for p in fields[2].split(",")]
+        return ports[:200]
+    if kind == "default-zone":
+        return output(["firewall-cmd", "--get-default-zone"])
+    if kind == "zone":
+        return zone_rules(arg)
+    if kind == "fstab":
+        try:
+            with open("/etc/fstab") as handle:
+                rows = [x.split() for x in handle.read(8000).splitlines() if x.strip() and not x.startswith("#")]
+        except OSError:
+            return None
+        return [" ".join(r[:4])[:300] for r in rows if len(r) >= 3][:40]
+    if kind == "mounts":
+        found = output(["findmnt", "-rn", "-o", "TARGET,FSTYPE,SOURCE,OPTIONS"], 20_000)
+        if found is None:
+            return None
+        return [x[:300] for x in found.splitlines() if x.startswith(("/mnt", "/srv", "/data", "/home"))][:40]
+    if kind == "filesystems":
+        tree = tool_json(["lsblk", "--json", "--list", "-o", "NAME,SERIAL,FSTYPE,LABEL,PKNAME"])
+        if tree is None:
+            return None
+        serial = {d["name"]: d.get("serial") or "" for d in tree["blockdevices"]}
+        return [
+            f"{serial.get(d.get('pkname') or d['name']) or d['name']} {d['fstype']} {_label_on_disk(d)}".strip()
+            for d in tree["blockdevices"]
+            if d.get("fstype")
+        ][:40]
+    if kind == "swaps":
+        found = output(["swapon", "--show=NAME,SIZE", "--noheadings", "--bytes"])
+        if found is None:
+            return None
+        return [f"{x.split()[0]} {round(int(x.split()[1]) / 1048576)}" for x in found.splitlines() if x.split()]
+    if kind == "nmcli":
+        keys = (
+            "connection.autoconnect",
+            "connection.interface-name",
+            "ipv4.method",
+            "ipv4.addresses",
+            "ipv4.gateway",
+            "ipv4.dns",
+            "ipv4.dns-search",
+            "ipv4.routes",
+            "ipv6.method",
+            "ipv6.addresses",
+            "ipv6.gateway",
+            "ipv6.dns",
+        )
+        found = output(["nmcli", "-e", "no", "-g", ",".join(keys), "connection", "show", arg], 4000)
+        if found is None:
+            return None
+        values = found.split("\n")
+        return [f"{key} {value}".strip()[:300] for key, value in zip(keys, values, strict=False)]
+    if kind == "addresses":
+        found = output(["ip", "-o", "addr", "show"], 8000)
+        if found is None:
+            return None
+        return [f"{x.split()[1]} {x.split()[3]}" for x in found.splitlines() if len(x.split()) > 3][:60]
+    if kind == "routes":
+        found = output(["ip", "route", "show"], 8000)
+        return None if found is None else [" ".join(x.split())[:200] for x in found.splitlines()][:60]
+    if kind == "hostname":
+        return (output(["hostnamectl", "--static"]) or "").strip()
+    if kind == "hosts":
+        try:
+            with open("/etc/hosts") as handle:
+                rows = [x.split("#")[0].split() for x in handle.read(8000).splitlines()]
+        except OSError:
+            return None
+        return [" ".join(r)[:200] for r in rows if r][:40]
+    if kind == "automount":
+        output(["ls", arg + "/."])  # looking inside is what mounts it
+        # autofs bind-mounts a server that turns out to be this machine, so the type may not be nfs.
+        found = output(["findmnt", "-rn", "-M", arg, "-o", "TARGET,SOURCE,FSTYPE"], 8000) or ""
+        units = output(["findmnt", "-rn", "-t", "autofs", "-o", "TARGET"], 8000) or ""
+        named = (output(["automount", "-m"], 20_000) or "").split()
+        mounted = []
+        for row in found.splitlines():
+            fields = row.split()
+            if len(fields) == 3 and fields[2] != "autofs":
+                source = fields[1]
+                mounted.append(f"mounted {source.split('[')[1].rstrip(']') if '[' in source else source.split(':')[-1]}")  # noqa: E501
+        return (mounted + [f"map {x}"[:200] for x in named if x.startswith("storage.lab.example:")]
+                + [f"autofs {x}" for x in units.splitlines()])
+    if kind == "sshd":
+        found = output(["sshd", "-T"], 20_000)
+        wanted = ("port", "permitrootlogin", "passwordauthentication", "maxauthtries", "x11forwarding",
+                  "pubkeyauthentication", "allowusers")  # fmt: skip
+        return None if found is None else [x.lower()[:200] for x in found.splitlines() if x.split(" ")[0] in wanted]
+    if kind == "ssh-login":
+        source, target = arg.split(":")
+        return (output(["runuser", "-u", source, "--", "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20",
+                        "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null", "-o",
+                        "LogLevel=ERROR", f"{target}@localhost", "id", "-un"]) or "").strip()
+    if kind == "ssh-alias":
+        user, alias = arg.split(":")
+        found = output(["runuser", "-l", user, "-c", f"ssh -G {alias}"], 20_000) or ""
+        return [x[:200] for x in found.splitlines() if x.split()[:1][0] in ("hostname", "user", "port", "identityfile")]
+    if kind == "login-env":
+        found = output(["runuser", "-l", arg, "-c", "env; echo UMASK=$(umask)"], 20_000) or ""
+        return [x[:200] for x in found.splitlines() if x.startswith(("LAB_", "EDITOR=", "PATH=", "UMASK="))][:30]
     if kind == "syslog":
         marker = "rhcsa-probe-" + os.urandom(6).hex()
         run(["logger", "-p", arg + ".info", marker])

@@ -1,0 +1,229 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "login-env amira": [
+    "PATH=/home/amira/.local/bin:/home/amira/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+    "UMASK=0022"
+   ],
+   "login-env emre": [
+    "PATH=/home/emre/.local/bin:/home/emre/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+    "UMASK=0022"
+   ]
+  },
+  "sandbox": {},
+  "scripts": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {
+   "/etc/profile.d/lab-region.sh": {
+    "exists": false
+   }
+  },
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "basics",
+ "level": 3,
+ "scenario": "env-system",
+ "seed": 11,
+ "states": {
+  "one user only": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "login-env amira": [
+       "PATH=/home/amira/.local/bin:/home/amira/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "LAB_REGION=ap",
+       "UMASK=0022"
+      ],
+      "login-env emre": [
+       "PATH=/home/emre/.local/bin:/home/emre/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "UMASK=0022"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/etc/profile.d/lab-region.sh": {
+       "exists": false
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "a:LAB_REGION=ap": "pass",
+    "b:LAB_REGION=ap": "fail",
+    "has:export LAB_REGION=ap": "fail"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "login-env amira": [
+       "PATH=/home/amira/.local/bin:/home/amira/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "LAB_REGION=ap",
+       "UMASK=0022"
+      ],
+      "login-env emre": [
+       "PATH=/home/emre/.local/bin:/home/emre/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "LAB_REGION=ap",
+       "UMASK=0022"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/etc/profile.d/lab-region.sh": {
+       "exists": true,
+       "lines": [
+        "export LAB_REGION=ap",
+        ""
+       ],
+       "whole": true
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "a:LAB_REGION=ap": "pass",
+    "b:LAB_REGION=ap": "pass",
+    "has:export LAB_REGION=ap": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "8b92bbbe-3dbb-4385-9daa-2bdd7c8b1817",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "login-env amira": [
+       "PATH=/home/amira/.local/bin:/home/amira/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "UMASK=0022"
+      ],
+      "login-env emre": [
+       "PATH=/home/emre/.local/bin:/home/emre/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin",
+       "UMASK=0022"
+      ]
+     },
+     "sandbox": {},
+     "scripts": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {
+      "/etc/profile.d/lab-region.sh": {
+       "exists": false
+      }
+     },
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "a:LAB_REGION=ap": "fail",
+    "b:LAB_REGION=ap": "fail",
+    "has:export LAB_REGION=ap": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

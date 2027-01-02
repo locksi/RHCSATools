@@ -42,14 +42,14 @@ def start(page, user, family, level, scenario):
     page.reload()
     connected(page)
     page.click("#rtab-visual")
-    page.get_by_role("button", name="Show the picture (counts as help)").click()
+    page.get_by_role("button", name="Show the visualization (counts as help)").click()
     return attempt
 
 
 def look(page, attempt):
     before = attempt.observations.count()
     page.wait_for_timeout(6000)  # the machine may not be looked at more often
-    page.get_by_role("button", name="Look at the machine").click()
+    page.get_by_role("button", name="Refresh system state").click()
     import time
 
     deadline = time.monotonic() + 300
