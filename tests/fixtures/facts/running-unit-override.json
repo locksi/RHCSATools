@@ -1,0 +1,213 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "exec lab-web.service": [
+    "Description=Lab service lab-web.service",
+    "Environment=",
+    "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+    "Restart=no"
+   ],
+   "unit lab-web.service": [
+    "ActiveState=inactive",
+    "LoadState=loaded",
+    "UnitFileState=disabled"
+   ]
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "running",
+ "level": 3,
+ "scenario": "unit-override",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-web.service": [
+       "Description=Lab service lab-web.service",
+       "Environment=",
+       "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[Sat 2027-01-02 08:39:34 UTC] ; stop_time=[n/a] ; pid=1579 ; code=(null) ; status=0/0 }",
+       "Restart=always"
+      ],
+      "unit lab-web.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "active:lab-web.service": "pass",
+    "exec:lab-web.service": "pass",
+    "original": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-web.service": [
+       "Description=Lab service lab-web.service",
+       "Environment=",
+       "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+       "Restart=always"
+      ],
+      "unit lab-web.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "active:lab-web.service": "fail",
+    "exec:lab-web.service": "pass",
+    "original": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-web.service": [
+       "Description=Lab service lab-web.service",
+       "Environment=",
+       "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+       "Restart=no"
+      ],
+      "unit lab-web.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "active:lab-web.service": "fail",
+    "exec:lab-web.service": "fail",
+    "original": "pass"
+   },
+   "status": "graded"
+  }
+ }
+}

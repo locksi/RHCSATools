@@ -1,0 +1,212 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "syslog local4": [
+    "/var/log/messages"
+   ]
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "running",
+ "level": 2,
+ "scenario": "syslog-errors",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 3,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "syslog local4": [
+       "/var/log/lab-local4-errors.log",
+       "/var/log/messages"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d135cbba-7547-44ac-aef7-12270f0d691a",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "syslog local4": [
+       "/var/log/lab-local4-errors.log",
+       "/var/log/messages"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 3,
+   "results": {
+    "syslog:local4": "pass",
+    "syslog:local4:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "syslog local4": [
+       "/var/log/messages"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "syslog:local4": "fail",
+    "syslog:local4:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "syslog local4": [
+       "/var/log/messages"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "syslog:local4": "fail",
+    "syslog:local4:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

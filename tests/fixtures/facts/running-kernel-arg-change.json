@@ -1,0 +1,245 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "kargs": [
+    "ro",
+    "console=tty0",
+    "console=ttyS0,115200n8",
+    "no_timer_check",
+    "biosdevname=0",
+    "net.ifnames=0",
+    "$tuned_params",
+    "lab_mode=1"
+   ]
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "running",
+ "level": 2,
+ "scenario": "kernel-arg-change",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 3,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "kargs": [
+       "ro",
+       "console=tty0",
+       "console=ttyS0,115200n8",
+       "no_timer_check",
+       "biosdevname=0",
+       "net.ifnames=0",
+       "$tuned_params",
+       "lab_mode=4"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "026a4898-ccb7-4446-87b5-0fa634910b80",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "kargs": [
+       "ro",
+       "console=tty0",
+       "console=ttyS0,115200n8",
+       "no_timer_check",
+       "biosdevname=0",
+       "net.ifnames=0",
+       "$tuned_params",
+       "lab_mode=4"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 3,
+   "results": {
+    "kargs": "pass",
+    "kargs:after-reboot": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "kargs": [
+       "ro",
+       "console=tty0",
+       "console=ttyS0,115200n8",
+       "no_timer_check",
+       "biosdevname=0",
+       "net.ifnames=0",
+       "$tuned_params",
+       "lab_mode=1"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "kargs": "fail",
+    "kargs:after-reboot": "not_run"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "kargs": [
+       "ro",
+       "console=tty0",
+       "console=ttyS0,115200n8",
+       "no_timer_check",
+       "biosdevname=0",
+       "net.ifnames=0",
+       "$tuned_params",
+       "lab_mode=1"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 2,
+   "results": {
+    "kargs": "fail",
+    "kargs:after-reboot": "not_run"
+   },
+   "status": "graded"
+  }
+ }
+}

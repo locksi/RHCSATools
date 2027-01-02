@@ -1,0 +1,229 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "deps lab-report.service": [
+    "After=basic.target systemd-journald.socket system.slice sysinit.target",
+    "Requires=sysinit.target system.slice",
+    "Wants="
+   ],
+   "unit lab-db.service": [
+    "ActiveState=inactive",
+    "LoadState=loaded",
+    "UnitFileState=disabled"
+   ],
+   "unit lab-report.service": [
+    "ActiveState=inactive",
+    "LoadState=loaded",
+    "UnitFileState=disabled"
+   ]
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "running",
+ "level": 2,
+ "scenario": "timer-requires",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "deps lab-report.service": [
+       "After=systemd-journald.socket lab-db.service basic.target sysinit.target system.slice",
+       "Requires=system.slice sysinit.target",
+       "Wants=lab-db.service"
+      ],
+      "unit lab-db.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ],
+      "unit lab-report.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-db.service": "pass",
+    "active:lab-report.service": "pass",
+    "deps:lab-report.service": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "deps lab-report.service": [
+       "After=systemd-journald.socket lab-db.service sysinit.target system.slice basic.target",
+       "Requires=sysinit.target system.slice",
+       "Wants=lab-db.service"
+      ],
+      "unit lab-db.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ],
+      "unit lab-report.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-db.service": "fail",
+    "active:lab-report.service": "fail",
+    "deps:lab-report.service": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "deps lab-report.service": [
+       "After=basic.target systemd-journald.socket system.slice sysinit.target",
+       "Requires=sysinit.target system.slice",
+       "Wants="
+      ],
+      "unit lab-db.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ],
+      "unit lab-report.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-db.service": "fail",
+    "active:lab-report.service": "fail",
+    "deps:lab-report.service": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Added (Milestone 2)
+- 30 running-systems and 15 shell-scripting exercises with lessons. Grading asks the guest fixed
+  read-only questions and runs learner scripts inside the guest as `nobody` with a time limit.
+- Kernel-argument exercises exist, but `boot.loader` mastery stays unavailable until there is a
+  boot-console exercise; the coverage test names this one exception.
 - 18 users and groups exercises (accounts, memberships, password ageing, locking, sudo, umask,
   skeleton files) with lessons. The collector reports password state, never the hash.
 - 18 essential tools exercises (files, redirection, text, regular expressions, find, links, archives,

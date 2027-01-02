@@ -1,0 +1,221 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {},
+  "sandbox": {},
+  "scripts": {
+   "[\"/srv/scripts/sum.sh\", \"10\"]": {
+    "exists": false
+   },
+   "[\"/srv/scripts/sum.sh\", \"2\", \"3\", \"4\"]": {
+    "exists": false
+   },
+   "[\"/srv/scripts/sum.sh\"]": {
+    "exists": false
+   }
+  },
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "scripting",
+ "level": 2,
+ "scenario": "sum-args",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/sum.sh\", \"10\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "value=10\n",
+       "rc": 0
+      },
+      "[\"/srv/scripts/sum.sh\", \"2\", \"3\", \"4\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "value=9\n",
+       "rc": 0
+      },
+      "[\"/srv/scripts/sum.sh\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "value=0\n",
+       "rc": 0
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:sum.sh": "pass",
+    "run:sum.sh 10": "pass",
+    "run:sum.sh 2 3 4": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/sum.sh\", \"10\"]": {
+       "executable": false,
+       "exists": true
+      },
+      "[\"/srv/scripts/sum.sh\", \"2\", \"3\", \"4\"]": {
+       "executable": false,
+       "exists": true
+      },
+      "[\"/srv/scripts/sum.sh\"]": {
+       "executable": false,
+       "exists": true
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:sum.sh": "fail",
+    "run:sum.sh 10": "fail",
+    "run:sum.sh 2 3 4": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/sum.sh\", \"10\"]": {
+       "exists": false
+      },
+      "[\"/srv/scripts/sum.sh\", \"2\", \"3\", \"4\"]": {
+       "exists": false
+      },
+      "[\"/srv/scripts/sum.sh\"]": {
+       "exists": false
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:sum.sh": "fail",
+    "run:sum.sh 10": "fail",
+    "run:sum.sh 2 3 4": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {},
+  "sandbox": {},
+  "scripts": {
+   "[\"/srv/scripts/audit.sh\", \"/etc/hostname\"]": {
+    "exists": false
+   },
+   "[\"/srv/scripts/audit.sh\", \"/srv/logs/app.log\"]": {
+    "exists": false
+   }
+  },
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "scripting",
+ "level": 3,
+ "scenario": "matching-lines",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/audit.sh\", \"/etc/hostname\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "clean\n",
+       "rc": 0
+      },
+      "[\"/srv/scripts/audit.sh\", \"/srv/logs/app.log\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "4 problems\n",
+       "rc": 1
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "run:audit.sh /etc/hostname": "pass",
+    "run:audit.sh /srv/logs/app.log": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/audit.sh\", \"/etc/hostname\"]": {
+       "executable": false,
+       "exists": true
+      },
+      "[\"/srv/scripts/audit.sh\", \"/srv/logs/app.log\"]": {
+       "executable": false,
+       "exists": true
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "run:audit.sh /etc/hostname": "fail",
+    "run:audit.sh /srv/logs/app.log": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/audit.sh\", \"/etc/hostname\"]": {
+       "exists": false
+      },
+      "[\"/srv/scripts/audit.sh\", \"/srv/logs/app.log\"]": {
+       "exists": false
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 4,
+   "results": {
+    "run:audit.sh /etc/hostname": "fail",
+    "run:audit.sh /srv/logs/app.log": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

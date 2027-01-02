@@ -1,0 +1,221 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {},
+  "sandbox": {},
+  "scripts": {
+   "[\"/srv/scripts/exists.sh\", \"/etc\"]": {
+    "exists": false
+   },
+   "[\"/srv/scripts/exists.sh\", \"/etc/hosts\"]": {
+    "exists": false
+   },
+   "[\"/srv/scripts/exists.sh\", \"/srv/nothing-here\"]": {
+    "exists": false
+   }
+  },
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "scripting",
+ "level": 1,
+ "scenario": "file-exists",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/exists.sh\", \"/etc\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "present\n",
+       "rc": 0
+      },
+      "[\"/srv/scripts/exists.sh\", \"/etc/hosts\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "present\n",
+       "rc": 0
+      },
+      "[\"/srv/scripts/exists.sh\", \"/srv/nothing-here\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "absent\n",
+       "rc": 1
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:exists.sh /etc": "pass",
+    "run:exists.sh /etc/hosts": "pass",
+    "run:exists.sh /srv/nothing-here": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/exists.sh\", \"/etc\"]": {
+       "executable": false,
+       "exists": true
+      },
+      "[\"/srv/scripts/exists.sh\", \"/etc/hosts\"]": {
+       "executable": false,
+       "exists": true
+      },
+      "[\"/srv/scripts/exists.sh\", \"/srv/nothing-here\"]": {
+       "executable": false,
+       "exists": true
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:exists.sh /etc": "fail",
+    "run:exists.sh /etc/hosts": "fail",
+    "run:exists.sh /srv/nothing-here": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/exists.sh\", \"/etc\"]": {
+       "exists": false
+      },
+      "[\"/srv/scripts/exists.sh\", \"/etc/hosts\"]": {
+       "exists": false
+      },
+      "[\"/srv/scripts/exists.sh\", \"/srv/nothing-here\"]": {
+       "exists": false
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:exists.sh /etc": "fail",
+    "run:exists.sh /etc/hosts": "fail",
+    "run:exists.sh /srv/nothing-here": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

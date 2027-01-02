@@ -5,6 +5,7 @@ files, volumes) which is validated here field by field and rendered into a fixed
 script. No value can add a command: names and paths match strict patterns and file
 contents travel base64-encoded.
 """
+
 import base64
 import gzip
 import json
@@ -22,11 +23,37 @@ ACL = re.compile(r"(d:)?(([ug]:[a-z][a-z0-9_-]{0,30}:)|m::)[r-][w-][x-]\Z")
 MEMBER = re.compile(r"[a-z0-9][a-z0-9._-]{0,30}(/[a-z0-9][a-z0-9._-]{0,30}){0,3}\Z")
 MARKER = re.compile(r"[a-z0-9-]{1,30}\Z")
 #: Wider than PATH: grading may look at these, setup may not write there.
-SEEN = re.compile(r"/(srv|data|mnt|opt/lab|var/lab|etc/skel|etc/profile\.d|home)(/\.?[A-Za-z0-9][A-Za-z0-9._-]{0,40}){1,5}\Z")
+SEEN = re.compile(
+    r"/(srv|data|mnt|opt/lab|var/lab|etc/skel|etc/profile\.d|home)(/\.?[A-Za-z0-9][A-Za-z0-9._-]{0,40}){1,5}\Z"
+)
 COMMENT = re.compile(r"[A-Za-z0-9 ._-]{0,60}\Z")
 SECRET = re.compile(r"[A-Za-z0-9._-]{6,40}\Z")
 SHELLS = ("/bin/bash", "/sbin/nologin", "/bin/sh")
-SUDO_LINE = re.compile(r"%?[a-z][a-z0-9_-]{0,30} ALL=\(root\) (NOPASSWD: )?(/usr/(s)?bin/[a-z0-9_-]{1,30}( [a-z0-9_-]{1,30}){0,3})(, /usr/(s)?bin/[a-z0-9_-]{1,30}( [a-z0-9_-]{1,30}){0,3}){0,3}\Z")
+SUDO_LINE = re.compile(
+    r"%?[a-z][a-z0-9_-]{0,30} ALL=\(root\) (NOPASSWD: )?(/usr/(s)?bin/[a-z0-9_-]{1,30}( [a-z0-9_-]{1,30}){0,3})(, /usr/(s)?bin/[a-z0-9_-]{1,30}( [a-z0-9_-]{1,30}){0,3}){0,3}\Z"  # noqa: E501
+)
+UNIT_NAME = re.compile(
+    r"(lab-[a-z0-9-]{1,30}\.(service|timer|target)|(chronyd|crond|atd|firewalld|rsyslog|tuned|sshd)\.service)\Z"
+)
+WORD = re.compile(r"[a-z][a-z0-9_-]{0,30}\Z")
+LINE = re.compile(r"[A-Za-z0-9 ._:/=-]{1,80}\Z")
+ARGUMENT = re.compile(r"[A-Za-z0-9 ._/-]{0,60}\Z")
+NICE = re.compile(r"-?1?[0-9]\Z")
+#: Read-only questions the collector can answer, and what their one argument may look like.
+QUERIES = {
+    "unit": UNIT_NAME,
+    "target": None,
+    "tuned": None,
+    "tuned-recommend": None,
+    "proc": WORD,
+    "journal-disk": None,
+    "journal-conf": re.compile(r"(Storage|SystemMaxUse)\Z"),
+    "kargs": None,
+    "deps": UNIT_NAME,
+    "exec": UNIT_NAME,
+    "syslog": re.compile(r"local[0-7]\Z"),
+}
+
 ENTRIES = ("none", "uuid", "path", "wrong-fs", "read-only")
 RESERVED = {"root", "student", "wheel", "sudo", "bin", "daemon", "adm", "mail", "sshd", "nobody", "users"}
 MAX_CONTENT = 4000
@@ -110,9 +137,99 @@ def _number(value, low, high, what):
     return value
 
 
+def _unit_file(name, program, extra=""):
+    return (
+        f"printf '%s\\n' '[Unit]' 'Description=Lab service {name}' {extra}'[Service]' 'ExecStart={program}' "
+        f"'[Install]' 'WantedBy=multi-user.target' > /etc/systemd/system/{name}; systemctl daemon-reload"
+    )
+
+
+def _step(step) -> list[str]:
+    """One named preparation. The words are checked; the commands are fixed here."""
+    if not isinstance(step, list) or not step or not all(isinstance(w, str) for w in step):
+        _bad("step")
+    verb, args = step[0], step[1:]
+
+    def unit(v):
+        return _match(UNIT_NAME, v, "unit name")
+
+    def word(v):
+        return _match(WORD, v, "word")
+
+    if verb in ("enable", "disable", "start", "stop", "mask") and len(args) == 1:
+        return [f"systemctl {verb} {unit(args[0])}"]
+    if verb == "service" and len(args) == 2 and args[1] in ("good", "broken"):
+        name = unit(args[0])
+        program = "/usr/bin/sleep infinity" if args[1] == "good" else "/usr/local/bin/lab-missing"
+        return [_unit_file(name, program)]
+    if verb == "process" and len(args) == 2:
+        marker, nice = word(args[0]), _match(NICE, args[1], "nice value")
+        return [
+            f"systemd-run -q --unit=lab-proc-{marker} --nice={nice} /usr/bin/bash -c 'exec -a {marker} sleep infinity'"
+        ]
+    if verb == "target" and args in (["multi-user"], ["graphical"]):
+        return [f"systemctl set-default -q {args[0]}.target"]
+    if (
+        verb == "tuned"
+        and len(args) == 1
+        and args[0] in ("balanced", "powersave", "throughput-performance", "virtual-guest")
+    ):
+        return [f"tuned-adm profile {args[0]}"]
+    if verb == "logger" and len(args) == 2:
+        return [f"logger -t {word(args[0])} '{_match(LINE, args[1], 'message')}'"]
+    if verb == "journald" and len(args) == 2 and args[0] in ("Storage", "SystemMaxUse"):
+        value = _match(WORD, args[1].lower(), "value") and args[1]
+        return [
+            "mkdir -p /etc/systemd/journald.conf.d",
+            f"printf '[Journal]\\n{args[0]}={value}\\n' > /etc/systemd/journald.conf.d/50-lab.conf",
+            "systemctl restart systemd-journald",
+        ]
+    if verb == "karg" and len(args) == 1:
+        return [f"grubby --update-kernel=ALL --args={word(args[0])}=1"]
+    if verb == "rsyslog-broken" and len(args) == 2 and re.fullmatch(r"local[0-7]", args[0]):
+        return [
+            f"echo '{args[0]}.crit /var/log/lab-{word(args[1])}.log' > /etc/rsyslog.d/lab-{word(args[1])}.conf",
+            "systemctl restart rsyslog",
+        ]
+    _bad("step")
+
+
+def _query(item):
+    if not isinstance(item, list) or len(item) != 2 or item[0] not in QUERIES:
+        _bad("query")
+    shape = QUERIES[item[0]]
+    if shape is None:
+        if item[1] != "":
+            _bad("query")
+        return [item[0], ""]
+    return [item[0], _match(shape, item[1], "query argument")]
+
+
+def _script(item):
+    _keys(item, ("path", "args"))
+    args = item["args"]
+    if not isinstance(args, list) or len(args) > 5:
+        _bad("script arguments")
+    return {"path": _match(PATH, item["path"], "path"), "args": [_match(ARGUMENT, a, "argument") for a in args]}
+
+
 def setup_script(spec: dict, disks: list[str]) -> str:
     """Render a validated description into the script that prepares the machine."""
-    known = {"requires", "groups", "users", "dirs", "files", "volumes", "swaps", "archives", "hardlinks", "sudoers", "umask", "defaults"}
+    known = {
+        "requires",
+        "groups",
+        "users",
+        "dirs",
+        "files",
+        "volumes",
+        "swaps",
+        "archives",
+        "hardlinks",
+        "sudoers",
+        "umask",
+        "defaults",
+        "steps",
+    }
     if not isinstance(spec, dict) or not set(spec) <= known:
         _bad("unknown section")
     lines = []
@@ -200,9 +317,16 @@ def setup_script(spec: dict, disks: list[str]) -> str:
         _keys(item, ("key", "value"))
         if item["key"] not in ("PASS_MAX_DAYS", "PASS_MIN_DAYS", "PASS_WARN_AGE", "UMASK"):
             _bad("default")
-        value = _match(MODE, str(item["value"]), "default value") if item["key"] == "UMASK" else _number(
-            item["value"], 0, 99999, "default value")
-        lines.append(f"sed -i '/^{item['key']}[[:space:]]/d' /etc/login.defs; echo '{item['key']} {value}' >> /etc/login.defs")
+        value = (
+            _match(MODE, str(item["value"]), "default value")
+            if item["key"] == "UMASK"
+            else _number(item["value"], 0, 99999, "default value")
+        )
+        lines.append(
+            f"sed -i '/^{item['key']}[[:space:]]/d' /etc/login.defs; echo '{item['key']} {value}' >> /etc/login.defs"
+        )
+    for step in _list(spec, "steps", 16):
+        lines += _step(step)
     lines += _volumes(spec.get("volumes", {}), disks)
     for item in _list(spec, "swaps", 2):  # a swap volume that is made ready but not used
         _keys(item, ("group", "name", "size_mib"))
@@ -264,7 +388,7 @@ def _volumes(spec, disks):
             source = device if entry == "path" else f"UUID=$(blkid -s UUID -o value {device})"
             kind = {"xfs": "ext4", "ext4": "xfs"}[fs] if entry == "wrong-fs" else fs
             options = "ro" if entry == "read-only" else "defaults"
-            lines.append(f"echo \"{source} {mount} {kind} {options} 0 0\" >> /etc/fstab")
+            lines.append(f'echo "{source} {mount} {kind} {options} 0 0" >> /etc/fstab')
             lines.append("systemctl daemon-reload")
         lines.append(f"mount {device} {mount}")
         lines.append(f"echo 'Exercise data: keep me.' > {mount}/important.txt")
@@ -291,35 +415,67 @@ def _strings(spec, key, pattern, limit, what):
 def probe(spec) -> dict:
     """Validate what grading wants to look at. It names things; it cannot say what to run."""
     if not isinstance(spec, dict) or not set(spec) <= {
-            "users", "groups", "paths", "access", "sandbox", "mounts", "storage", "texts", "archives", "passwords", "sudo", "umasks", "defaults"}:
+        "users",
+        "groups",
+        "paths",
+        "access",
+        "sandbox",
+        "mounts",
+        "storage",
+        "texts",
+        "archives",
+        "passwords",
+        "sudo",
+        "umasks",
+        "defaults",
+        "queries",
+        "scripts",
+    }:
         _bad("unknown probe section")
-    clean = {"users": [_account(u, "user name") for u in _list(spec, "users")],
-             "groups": [_account(g, "group name") for g in _list(spec, "groups")],
-             "paths": _strings(spec, "paths", SEEN, 16, "path"),
-             "mounts": _strings(spec, "mounts", PATH, 4, "mount point"),
-             "texts": _strings(spec, "texts", SEEN, 12, "path"),
-             "sudo": [_account(u, "user name") for u in _list(spec, "sudo", 6)],
-             "umasks": [_account(u, "user name") for u in _list(spec, "umasks", 6)],
-             "defaults": bool(spec.get("defaults")),
-             "passwords": [{"user": _account(_keys(i, ("user", "password"))["user"], "user name"),
-                            "password": _match(SECRET, i["password"], "password")}
-                           for i in _list(spec, "passwords", 6)],
-             "archives": _strings(spec, "archives", PATH, 6, "path"),
-             "access": [], "sandbox": [], "storage": bool(spec.get("storage"))}
+    clean = {
+        "users": [_account(u, "user name") for u in _list(spec, "users")],
+        "groups": [_account(g, "group name") for g in _list(spec, "groups")],
+        "paths": _strings(spec, "paths", SEEN, 16, "path"),
+        "mounts": _strings(spec, "mounts", PATH, 4, "mount point"),
+        "texts": _strings(spec, "texts", SEEN, 12, "path"),
+        "sudo": [_account(u, "user name") for u in _list(spec, "sudo", 6)],
+        "umasks": [_account(u, "user name") for u in _list(spec, "umasks", 6)],
+        "defaults": bool(spec.get("defaults")),
+        "scripts": [_script(i) for i in _list(spec, "scripts", 10)],
+        "queries": [_query(i) for i in _list(spec, "queries", 16)],
+        "passwords": [
+            {
+                "user": _account(_keys(i, ("user", "password"))["user"], "user name"),
+                "password": _match(SECRET, i["password"], "password"),
+            }
+            for i in _list(spec, "passwords", 6)
+        ],
+        "archives": _strings(spec, "archives", PATH, 6, "path"),
+        "access": [],
+        "sandbox": [],
+        "storage": bool(spec.get("storage")),
+    }
     for item in _list(spec, "access", 30):
         _keys(item, ("user", "path", "op"), ("without",))
         if item["op"] not in ("r", "w", "x"):
             _bad("access operation")
-        entry = {"user": _account(item["user"], "user name"), "path": _match(PATH, item["path"], "path"),
-                 "op": item["op"]}
+        entry = {
+            "user": _account(item["user"], "user name"),
+            "path": _match(PATH, item["path"], "path"),
+            "op": item["op"],
+        }
         if item.get("without"):
             entry["without"] = _account(item["without"], "group name")
         clean["access"].append(entry)
     for item in _list(spec, "sandbox", 2):
         _keys(item, ("dir", "first", "second"))
-        clean["sandbox"].append({"dir": _match(PATH, item["dir"], "path"),
-                                 "first": _account(item["first"], "user name"),
-                                 "second": _account(item["second"], "user name")})
+        clean["sandbox"].append(
+            {
+                "dir": _match(PATH, item["dir"], "path"),
+                "first": _account(item["first"], "user name"),
+                "second": _account(item["second"], "user name"),
+            }
+        )
     return clean
 
 
@@ -342,8 +498,10 @@ def cloud_init_files(spec: dict, disks: list[str]) -> list[dict]:
     def entry(path, content, mode="0644"):
         return {"path": path, "permissions": mode, "content": content}
 
-    return [entry("/usr/local/lib/rhcsa-lab/agent.sh", AGENT, "0755"),
-            entry("/usr/local/lib/rhcsa-lab/setup.sh", setup_script(spec, disks), "0700"),
-            entry("/usr/local/lib/rhcsa-lab/boot.sh", BOOT, "0700"),
-            entry("/etc/systemd/system/rhcsa-lab-agent.service", UNIT),
-            entry("/etc/profile.d/rhcsa-terminal.sh", PROFILE)]
+    return [
+        entry("/usr/local/lib/rhcsa-lab/agent.sh", AGENT, "0755"),
+        entry("/usr/local/lib/rhcsa-lab/setup.sh", setup_script(spec, disks), "0700"),
+        entry("/usr/local/lib/rhcsa-lab/boot.sh", BOOT, "0700"),
+        entry("/etc/systemd/system/rhcsa-lab-agent.service", UNIT),
+        entry("/etc/profile.d/rhcsa-terminal.sh", PROFILE),
+    ]

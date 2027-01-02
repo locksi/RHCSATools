@@ -1,0 +1,410 @@
+- name: systemctl
+  topic: Services
+  summary: Control systemd units.
+  purpose: Starts, stops, enables and inspects services.
+  syntax: systemctl COMMAND [UNIT]
+  args:
+  - - COMMAND
+    - required
+    - status, start, enable ...
+  - - UNIT
+    - optional
+    - The unit.
+  flags:
+  - - --now
+    - Act now as well as at boot.
+  - - --failed
+    - List failed units.
+  - - daemon-reload
+    - Re-read unit files.
+  examples:
+  - run: $ systemctl is-enabled lab-beacon
+    output: enabled
+    read: Starts at boot.
+  breakdown:
+    command: systemctl enable --now sshd
+    parts:
+    - - systemctl
+      - Manage units.
+      - journalctl reads logs.
+    - - enable
+      - At boot.
+      - start is only now.
+    - - --now
+      - Also start.
+      - Otherwise wait for boot.
+    - - sshd
+      - Unit.
+      - .service assumed.
+  errors:
+  - - Unit not found
+    - Check the name or daemon-reload.
+  related:
+  - journalctl
+  man:
+  - systemctl(1)
+  verify: systemctl is-active UNIT
+  undo: systemctl disable --now UNIT
+  danger: changes
+  skills:
+  - services.control
+  - services.enable
+  drills:
+  - kind: recall
+    ask: Start httpd now and at every boot.
+    why: '`enable --now`.'
+    accept:
+    - sudo systemctl enable --now httpd
+- name: journalctl
+  topic: Logs
+  summary: Read the journal.
+  purpose: Shows and filters system messages.
+  syntax: journalctl [OPTION]...
+  args: []
+  flags:
+  - - -u UNIT
+    - One unit.
+  - - -t ID
+    - One identifier.
+  - - -b
+    - This boot.
+  - - -p err
+    - Errors and worse.
+  - - -f
+    - Follow.
+  examples:
+  - run: $ journalctl -t paygate -o cat
+    output: payment refused code 41
+    read: One message.
+  breakdown:
+    command: journalctl -u sshd -b
+    parts:
+    - - journalctl
+      - Read logs.
+      - Files in /var/log are text copies.
+    - - -u sshd
+      - One service.
+      - Without it everything.
+    - - -b
+      - This boot.
+      - -b -1 is the previous.
+  errors:
+  - - No entries
+    - The journal may not be persistent.
+  related:
+  - logger
+  - systemctl
+  man:
+  - journalctl(1)
+  verify: journalctl --list-boots
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - logs.journal
+  drills:
+  - kind: recall
+    ask: Show error messages from this boot.
+    why: '`-p err -b`.'
+    accept:
+    - journalctl -p err -b
+    - journalctl -b -p err
+- name: logger
+  topic: Logs
+  summary: Write a message to the log.
+  purpose: Sends a test message with a facility and priority.
+  syntax: logger [-p FAC.PRIO] [-t TAG] MESSAGE
+  args:
+  - - MESSAGE
+    - required
+    - The text.
+  flags:
+  - - -p
+    - Facility and priority.
+  - - -t
+    - Identifier.
+  examples:
+  - run: $ logger -p local3.info test
+    output: '-'
+    read: Sends a test.
+  breakdown:
+    command: logger -p local3.info hello
+    parts:
+    - - logger
+      - Send a message.
+      - journalctl reads.
+    - - -p local3.info
+      - Where rules route it.
+      - Default user.notice.
+    - - hello
+      - Text.
+      - Anything.
+  errors:
+  - - Nothing appears
+    - Check the rule and restart rsyslog.
+  related:
+  - journalctl
+  man:
+  - logger(1)
+  verify: journalctl -t TAG
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - logs.rsyslog
+  drills:
+  - kind: recall
+    ask: Send 'ok' with facility local2, priority err.
+    why: '`-p`.'
+    accept:
+    - logger -p local2.err ok
+- name: ps
+  topic: Processes
+  summary: List processes.
+  purpose: Shows what is running.
+  syntax: ps [OPTION]...
+  args: []
+  flags:
+  - - -e
+    - All processes.
+  - - -f
+    - Full format.
+  - - -o LIST
+    - Choose columns.
+  - - --sort
+    - Order.
+  examples:
+  - run: $ ps -eo pid,ni,args | grep '[w]orker'
+    output: '   3630   5 worker 600'
+    read: PID, nice, command.
+  breakdown:
+    command: ps -eo pid,ni,args
+    parts:
+    - - ps
+      - List.
+      - top updates live.
+    - - -eo
+      - Every process, with columns of your choice.
+      - -ef gives a fixed set.
+    - - pid,ni,args
+      - The columns.
+      - Add pcpu or user as needed.
+  errors:
+  - - Too much output
+    - Filter with grep or pgrep.
+  related:
+  - kill
+  - renice
+  man:
+  - ps(1)
+  verify: pgrep -af
+  undo: Nothing to undo.
+  danger: none
+  skills:
+  - proc.inspect
+  drills:
+  - kind: recall
+    ask: List all processes with full detail.
+    why: '`-ef`.'
+    accept:
+    - ps -ef
+- name: kill
+  topic: Processes
+  summary: Send a signal to a process.
+  purpose: Asks or forces a process to act.
+  syntax: kill [-SIGNAL] PID
+  args:
+  - - PID
+    - required
+    - Process number.
+  flags:
+  - - -TERM
+    - Polite end (default).
+  - - -KILL
+    - Force.
+  - - -HUP
+    - Often reload.
+  examples:
+  - run: $ kill -TERM 3630
+    output: '-'
+    read: Asks it to finish.
+  breakdown:
+    command: kill -TERM 3630
+    parts:
+    - - kill
+      - Signal.
+      - pkill selects by name.
+    - - -TERM
+      - Which signal.
+      - -KILL cannot be caught.
+    - - '3630'
+      - PID.
+      - Find with pgrep.
+  errors:
+  - - Operation not permitted
+    - Not your process; use sudo.
+  related:
+  - ps
+  man:
+  - kill(1)
+  - signal(7)
+  verify: ps -p PID
+  undo: Start the program again.
+  danger: destructive
+  skills:
+  - proc.signals
+  drills:
+  - kind: recall
+    ask: Force-stop process 200.
+    why: '`-KILL` or `-9`.'
+    accept:
+    - kill -9 200
+    - kill -KILL 200
+- name: renice
+  topic: Processes
+  summary: Change priority of a running process.
+  purpose: Sets a new nice value.
+  syntax: renice -n VALUE -p PID
+  args:
+  - - PID
+    - required
+    - Process.
+  flags:
+  - - -n
+    - Nice value.
+  - - -u USER
+    - All of a user's.
+  examples:
+  - run: $ sudo renice -n 10 -p 3630
+    output: 3630 (process ID) old priority 5, new priority 10
+    read: Changed.
+  breakdown:
+    command: renice -n 10 -p 3630
+    parts:
+    - - renice
+      - Change.
+      - nice starts a program.
+    - - -n 10
+      - Value.
+      - -20 to 19.
+    - - -p 3630
+      - PID.
+      - -u for a user.
+  errors:
+  - - Permission denied
+    - Lowering needs root.
+  related:
+  - ps
+  man:
+  - renice(1)
+  verify: ps -o ni= -p PID
+  undo: renice to the old value
+  danger: changes
+  skills:
+  - proc.priority
+  drills:
+  - kind: recall
+    ask: Give process 321 nice value 5.
+    why: '`-n 5 -p`.'
+    accept:
+    - renice -n 5 -p 321
+    - sudo renice -n 5 -p 321
+- name: tuned-adm
+  topic: Tuning
+  summary: Choose a tuning profile.
+  purpose: Lists and activates tuned profiles.
+  syntax: tuned-adm COMMAND
+  args:
+  - - COMMAND
+    - required
+    - list, active, profile NAME, recommend.
+  flags:
+  - - profile NAME
+    - Switch.
+  - - active
+    - Show.
+  - - recommend
+    - Suggest.
+  examples:
+  - run: $ tuned-adm recommend
+    output: virtual-guest
+    read: Suited to this machine.
+  breakdown:
+    command: tuned-adm profile virtual-guest
+    parts:
+    - - tuned-adm
+      - Manage tuned.
+      - Needs the tuned service.
+    - - profile
+      - Switch.
+      - active only shows.
+    - - virtual-guest
+      - Profile.
+      - See list.
+  errors:
+  - - Cannot talk to tuned
+    - Start tuned.service.
+  related:
+  - systemctl
+  man:
+  - tuned-adm(8)
+  verify: tuned-adm active
+  undo: switch back
+  danger: changes
+  skills:
+  - tuned.profiles
+  drills:
+  - kind: recall
+    ask: Show the active profile.
+    why: '`active`.'
+    accept:
+    - tuned-adm active
+- name: grubby
+  topic: Boot
+  summary: Edit boot entries.
+  purpose: Changes kernel arguments persistently.
+  syntax: grubby --update-kernel=WHICH --args=...
+  args:
+  - - WHICH
+    - required
+    - DEFAULT, ALL or a path.
+  flags:
+  - - --info=DEFAULT
+    - Show.
+  - - --args
+    - Add or change.
+  - - --remove-args
+    - Remove.
+  examples:
+  - run: $ sudo grubby --info=DEFAULT
+    output: '-'
+    read: Shows the args line.
+  breakdown:
+    command: grubby --update-kernel=ALL --args=quiet
+    parts:
+    - - grubby
+      - Boot entries.
+      - Editing grub.cfg by hand is overwritten.
+    - - --update-kernel=ALL
+      - Every entry.
+      - DEFAULT only one.
+    - - --args=quiet
+      - Argument.
+      - --remove-args removes.
+  errors:
+  - - Change not visible
+    - It applies after reboot; check --info.
+  related:
+  - systemctl
+  man:
+  - grubby(8)
+  verify: grubby --info=DEFAULT
+  undo: --remove-args
+  danger: destructive
+  skills:
+  - boot.loader
+  drills:
+  - kind: recall
+    ask: Remove rhgb from all entries.
+    why: '`--remove-args`.'
+    accept:
+    - sudo grubby --update-kernel=ALL --remove-args=rhgb
+    - grubby --update-kernel=ALL --remove-args=rhgb

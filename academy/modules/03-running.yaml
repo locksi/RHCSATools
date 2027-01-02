@@ -1,0 +1,162 @@
+id: running
+title: Running systems
+summary: Services, processes, logs, tuning and boot settings.
+lessons:
+  - id: services
+    title: Managing services with systemd
+    minutes: 30
+    skills: [services.status, services.control, services.enable, services.units, services.network, services.deps]
+    requires: []
+    goals: ["Start, stop and enable services", "Write a small unit file", "Find out why a service failed"]
+    explain: |
+      **systemd** starts the system and supervises services. Each service is described by a **unit**.
+
+      Two questions are separate. Is it running **now**? (`start`, `stop`, `is-active`.) Will it run **at boot**? (`enable`, `disable`, `is-enabled`.) `enable --now` answers both.
+
+      Your own units go in `/etc/systemd/system/`. After editing one, run `systemctl daemon-reload`.
+    why: "A service that works today but not after a reboot is a common fault."
+    scene: "After a power cut the web application did not come back: it had been started but never enabled."
+    commands: [systemctl, journalctl]
+    files:
+      - [/etc/systemd/system, "Your units and drop-ins."]
+      - [/usr/lib/systemd/system, "Units from packages. Do not edit."]
+    syntax:
+      command: "systemctl enable --now lab-beacon.service"
+      parts:
+        - ["systemctl", "Control systemd.", "`service` is the old name."]
+        - ["enable", "Start at boot.", "`disable` reverses it; `mask` forbids starting."]
+        - ["--now", "Also start it immediately.", "Without it nothing runs until the next boot."]
+        - ["lab-beacon.service", "The unit.", "`.service` may be left out."]
+    examples:
+      - say: Enable and check.
+        run: "$ sudo systemctl enable --now lab-beacon.service\n$ systemctl is-active lab-beacon\n$ systemctl is-enabled lab-beacon"
+        output: "Created symlink '/etc/systemd/system/multi-user.target.wants/lab-beacon.service' → '/etc/systemd/system/lab-beacon.service'.\nactive\nenabled"
+        read: "Enabling creates a link from the target that wants the service."
+    mistakes:
+      - ["Starting but not enabling", "It is gone after the next boot."]
+      - ["Editing a unit without `daemon-reload`", "systemd still uses the old text."]
+    trouble:
+      - ["A unit fails", "`systemctl status UNIT`, then `journalctl -u UNIT`. Look at ExecStart."]
+      - ["Unit cannot be enabled", "It needs an `[Install]` section."]
+    verify:
+      - ["systemctl is-active UNIT; systemctl is-enabled UNIT", "Both answers."]
+    undo:
+      - ["Return to the old state", "`disable --now`; remove your unit or drop-in and `daemon-reload`."]
+    docs:
+      - ["systemctl(1)", "enable, mask, status."]
+      - ["systemd.service(5)", "ExecStart, Restart."]
+      - ["systemd.unit(5)", "Wants, After, drop-ins."]
+    recall:
+      - ["Which option starts and enables together?", "`--now`."]
+      - ["What must follow editing a unit file?", "`systemctl daemon-reload`."]
+    explain_it: Explain why Wants= alone does not decide the start order.
+    points: ["Wants= pulls a unit in", "After= orders it", "Use both when one needs the other first"]
+    practice: {guided: running/start-service, solo: running/write-unit, transfer: running/broken-service}
+    advanced: |
+      `systemctl edit UNIT` creates a drop-in. `systemctl list-dependencies` shows the tree. `--failed` lists failed units.
+
+  - id: processes-and-tuning
+    title: Processes, priorities and tuning
+    minutes: 25
+    skills: [proc.inspect, proc.signals, proc.priority, tuned.profiles]
+    requires: []
+    goals: ["Find processes and signal them", "Change priority with nice and renice", "Choose a tuning profile"]
+    explain: |
+      Every program that runs is a **process** with a number (PID). `ps` lists them, `top` shows the busy ones.
+
+      `kill PID` sends **TERM**, asking it to finish. `kill -KILL` stops it at once. The **nice** value, from -20 to 19, weights CPU time: higher is more polite.
+
+      **tuned** applies a ready-made set of performance settings.
+    why: "One runaway process can slow a whole server."
+    scene: "A report job hogs the CPU during office hours. Slow it down without stopping it."
+    commands: [ps, kill, renice, tuned-adm]
+    files: []
+    syntax:
+      command: "renice -n 10 -p 3630"
+      parts:
+        - ["renice", "Change a running process.", "`nice` sets it at start."]
+        - ["-n 10", "New nice value.", "Only root may lower it."]
+        - ["-p 3630", "The process ID.", "`-u USER` changes all of a user's."]
+    examples:
+      - say: Find it, then change it.
+        run: "$ ps -eo pid,ni,args | grep '[w]orker'\n$ sudo renice -n 10 -p 3630"
+        output: "   3630   5 worker 600\n3630 (process ID) old priority 5, new priority 10"
+        read: "The second column is the nice value."
+    mistakes:
+      - ["`kill -9` first", "The program cannot save its work."]
+      - ["A broad `pkill` pattern", "Check with `pgrep -af` first."]
+    trouble:
+      - ["The process returns", "A service restarts it; stop the unit instead."]
+    verify:
+      - ["pgrep -af PATTERN", "What still matches."]
+      - ["tuned-adm active", "The current profile."]
+    undo:
+      - ["A wrong priority", "renice again."]
+    docs:
+      - ["ps(1)", "Output columns."]
+      - ["signal(7)", "Signal names."]
+      - ["tuned-adm(8)", "list, profile, recommend."]
+    recall:
+      - ["Which signal does kill send by default?", "TERM (15)."]
+      - ["Which nice value is more polite, -5 or 10?", "10."]
+    explain_it: Explain the difference between TERM and KILL.
+    points: ["TERM can be handled", "KILL cannot", "Try TERM first"]
+    practice: {guided: running/kill-process, solo: running/renice, transfer: running/runaway}
+    advanced: |
+      `ps -eo pid,ni,pcpu,pmem,args --sort=-pcpu` ranks by CPU. `tuned-adm recommend` suggests a profile for the machine.
+
+  - id: logs-and-boot
+    title: Logs and boot settings
+    minutes: 30
+    skills: [logs.files, logs.rsyslog, logs.journal, logs.persist, boot.target_default, boot.loader]
+    requires: [services]
+    goals: ["Read the journal", "Keep it across reboots", "Write an rsyslog rule", "Set the default target and kernel arguments"]
+    explain: |
+      **journald** collects messages from services and the kernel; `journalctl` reads them. By default here the journal is kept in memory and lost at reboot. With `Storage=persistent` it is written to `/var/log/journal`.
+
+      **rsyslog** writes the classic files, by rules such as `local3.info /var/log/app.log`.
+
+      The **default target** decides what is started at boot. `grubby` edits kernel arguments.
+    why: "After a crash, the logs are the evidence."
+    scene: "A server rebooted in the night and nothing from before it can be read."
+    commands: [journalctl, logger, grubby]
+    files:
+      - [/etc/systemd/journald.conf.d, "Journal settings."]
+      - [/etc/rsyslog.d, "Your rsyslog rules."]
+    syntax:
+      command: "journalctl -t paygate -o cat"
+      parts:
+        - ["journalctl", "Read the journal.", "`/var/log/messages` holds a text copy."]
+        - ["-t paygate", "Only this identifier.", "`-u UNIT` selects a service."]
+        - ["-o cat", "Message text only.", "Without it time and host are shown."]
+    examples:
+      - say: Send a message and read it back.
+        run: "$ logger -t paygate 'payment refused code 41'\n$ journalctl -t paygate -o cat"
+        output: "payment refused code 41"
+        read: "logger is also the way to test an rsyslog rule."
+      - say: See the default target.
+        run: "$ systemctl get-default"
+        output: "multi-user.target"
+        read: "set-default changes it for the next boot."
+    mistakes:
+      - ["Forgetting to restart rsyslog or journald", "The new setting is not read."]
+    trouble:
+      - ["A rule writes nothing", "Check the priority: `crit` drops `info` messages."]
+    verify:
+      - ["journalctl --list-boots", "More than one boot means the journal persists."]
+    undo:
+      - ["Remove a rule", "Delete the drop-in and restart the service."]
+      - ["Remove a kernel argument", "`grubby --update-kernel=ALL --remove-args=NAME`."]
+    docs:
+      - ["journalctl(1)", "Filtering options."]
+      - ["journald.conf(5)", "Storage, SystemMaxUse."]
+      - ["rsyslog.conf(5)", "Selectors."]
+      - ["grubby(8)", "--update-kernel and --args."]
+    recall:
+      - ["Which setting keeps the journal on disk?", "`Storage=persistent`."]
+      - ["Which command sets the boot target?", "`systemctl set-default`."]
+    explain_it: Explain what a selector like local3.info matches.
+    points: ["The facility local3", "Priority info and everything more serious"]
+    practice: {guided: running/keep-journal, solo: running/syslog-rule, transfer: running/journal-volatile}
+    advanced: |
+      `journalctl -b -1` reads the previous boot. `-p err` shows errors and worse.

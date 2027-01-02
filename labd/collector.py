@@ -7,6 +7,7 @@ can see: behavioural tests run on a copy inside a private mount namespace.
 Everything it reports comes from a machine the learner controls. It is evidence,
 not proof.
 """
+
 import base64
 import grp
 import hashlib
@@ -16,6 +17,7 @@ import pwd
 import stat
 import subprocess
 import sys
+import time
 
 PROBE = json.loads(base64.b64decode("__PROBE__"))
 MAX_HASHED = 65536
@@ -41,9 +43,16 @@ def user(name):
     except KeyError:
         return {"exists": False}
     groups = [name_of(grp.getgrgid, g) for g in os.getgrouplist(name, entry.pw_gid)]
-    return {"exists": True, "uid": entry.pw_uid, "primary": name_of(grp.getgrgid, entry.pw_gid),
-            "groups": sorted(set(groups)), "home": entry.pw_dir, "shell": entry.pw_shell,
-            "comment": entry.pw_gecos[:100], **ageing(name)}
+    return {
+        "exists": True,
+        "uid": entry.pw_uid,
+        "primary": name_of(grp.getgrgid, entry.pw_gid),
+        "groups": sorted(set(groups)),
+        "home": entry.pw_dir,
+        "shell": entry.pw_shell,
+        "comment": entry.pw_gecos[:100],
+        **ageing(name),
+    }
 
 
 def shadow(name):
@@ -64,12 +73,28 @@ def ageing(name):
     if fields is None:
         return {}
     secret = fields[1]
-    state = ("locked" if secret.startswith("!") and len(secret) > 2 else "empty" if secret == ""
-             else "none" if secret.startswith(("!", "*")) else "set")
-    number = lambda v: int(v) if v.isdigit() else -1
-    return {"password": state, "changed": number(fields[2]), "min_days": number(fields[3]),
-            "max_days": number(fields[4]), "warn_days": number(fields[5]), "inactive": number(fields[6]),
-            "expires": number(fields[7])}
+    state = (
+        "locked"
+        if secret.startswith("!") and len(secret) > 2
+        else "empty"
+        if secret == ""
+        else "none"
+        if secret.startswith(("!", "*"))
+        else "set"
+    )
+
+    def number(v):
+        return int(v) if v.isdigit() else -1
+
+    return {
+        "password": state,
+        "changed": number(fields[2]),
+        "min_days": number(fields[3]),
+        "max_days": number(fields[4]),
+        "warn_days": number(fields[5]),
+        "inactive": number(fields[6]),
+        "expires": number(fields[7]),
+    }
 
 
 def password_matches(item):
@@ -142,11 +167,24 @@ def path(target):
         info = os.lstat(target)
     except OSError:
         return {"exists": False}
-    kind = ("dir" if stat.S_ISDIR(info.st_mode) else "file" if stat.S_ISREG(info.st_mode)
-            else "symlink" if stat.S_ISLNK(info.st_mode) else "other")
-    found = {"exists": True, "type": kind, "owner": name_of(pwd.getpwuid, info.st_uid),
-             "group": name_of(grp.getgrgid, info.st_gid), "mode": stat.S_IMODE(info.st_mode),
-             "inode": info.st_ino, "nlink": info.st_nlink}
+    kind = (
+        "dir"
+        if stat.S_ISDIR(info.st_mode)
+        else "file"
+        if stat.S_ISREG(info.st_mode)
+        else "symlink"
+        if stat.S_ISLNK(info.st_mode)
+        else "other"
+    )
+    found = {
+        "exists": True,
+        "type": kind,
+        "owner": name_of(pwd.getpwuid, info.st_uid),
+        "group": name_of(grp.getgrgid, info.st_gid),
+        "mode": stat.S_IMODE(info.st_mode),
+        "inode": info.st_ino,
+        "nlink": info.st_nlink,
+    }
     if kind == "symlink":
         found["target"] = os.readlink(target)[:250]
     if kind in ("dir", "file"):
@@ -169,8 +207,11 @@ def text(target):
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
             return {"exists": False}
         data = stream.read(4001)
-    return {"exists": True, "whole": len(data) <= 4000, "lines": [
-        line[:200] for line in data[:4000].decode(errors="replace").split("\n")[:60]]}
+    return {
+        "exists": True,
+        "whole": len(data) <= 4000,
+        "lines": [line[:200] for line in data[:4000].decode(errors="replace").split("\n")[:60]],
+    }
 
 
 def archive(target):
@@ -180,8 +221,15 @@ def archive(target):
             head = handle.read(6)
     except OSError:
         return {"exists": False}
-    kind = ("gzip" if head[:2] == b"\x1f\x8b" else "bzip2" if head[:3] == b"BZh"
-            else "xz" if head == b"\xfd7zXZ\x00" else "none")
+    kind = (
+        "gzip"
+        if head[:2] == b"\x1f\x8b"
+        else "bzip2"
+        if head[:3] == b"BZh"
+        else "xz"
+        if head == b"\xfd7zXZ\x00"
+        else "none"
+    )
     done = run(["tar", "-tf", target])
     ok = done is not None and done.returncode == 0
     members = [line[:200] for line in done.stdout.splitlines()[:60]] if ok else []
@@ -222,9 +270,17 @@ def access(item):
         groups = [g for g in groups if g != removed]
         if primary == removed:
             primary = 65534
-    done = run(["setpriv", f"--reuid={entry.pw_uid}", f"--regid={primary}",
-                "--groups=" + ",".join(str(g) for g in groups or [primary]),
-                "test", "-" + item["op"], item["path"]])
+    done = run(
+        [
+            "setpriv",
+            f"--reuid={entry.pw_uid}",
+            f"--regid={primary}",
+            "--groups=" + ",".join(str(g) for g in groups or [primary]),
+            "test",
+            "-" + item["op"],
+            item["path"],
+        ]
+    )
     return None if done is None or done.returncode > 1 else done.returncode == 0
 
 
@@ -262,15 +318,35 @@ def dropbox(item):
             size += os.lstat(os.path.join(root, name)).st_size
         if count > 200 or size > 4 * 1024 * 1024:
             return {"ran": False, "why": "the directory is too large to copy"}
-    done = run(["unshare", "--mount", "--propagation", "private", "bash", "-c", DROPBOX, "probe",
-                directory, item["first"], item["second"]], timeout=40)
+    done = run(
+        [
+            "unshare",
+            "--mount",
+            "--propagation",
+            "private",
+            "bash",
+            "-c",
+            DROPBOX,
+            "probe",
+            directory,
+            item["first"],
+            item["second"],
+        ],
+        timeout=40,
+    )
     run(["bash", "-c", "rmdir /run/rhcsa-probe.?????? 2>/dev/null"])
     if done is None or "done=1" not in done.stdout:
         return {"ran": False, "why": "the test copy could not be made"}
     seen = dict(line.split("=", 1) for line in done.stdout.split() if "=" in line)
-    return {"ran": True, "created": "created" in seen, "group": seen.get("group", ""),
-            "second_created": "second" in seen, "other_deleted": "deleted" in seen,
-            "other_renamed": "renamed" in seen, "other_writable": "editable" in seen}
+    return {
+        "ran": True,
+        "created": "created" in seen,
+        "group": seen.get("group", ""),
+        "second_created": "second" in seen,
+        "other_deleted": "deleted" in seen,
+        "other_renamed": "renamed" in seen,
+        "other_writable": "editable" in seen,
+    }
 
 
 def tool_json(argv):
@@ -339,8 +415,15 @@ def table(*selector):
         device = resolve(source.split("[")[0])
         if not device.startswith("/dev/") and not source.startswith(("/dev/", "UUID=", "LABEL=")):
             continue
-        row = {"dev": device, "source": source[:200], "target": target[:200], "fstype": entry.get("fstype") or "",
-               "options": (entry.get("options") or "")[:200], "size": 0, "used": 0}
+        row = {
+            "dev": device,
+            "source": source[:200],
+            "target": target[:200],
+            "fstype": entry.get("fstype") or "",
+            "options": (entry.get("options") or "")[:200],
+            "size": 0,
+            "used": 0,
+        }
         if not selector and os.path.isdir(target):
             info = os.statvfs(target)
             row["size"] = info.f_blocks * info.f_frsize
@@ -353,22 +436,52 @@ def storage():
     lvs = report("lvs", "vg_name,lv_name,lv_size,lv_uuid,lv_dm_path")
     vgs = report("vgs", "vg_name,vg_extent_size,vg_free,vg_uuid")
     pvs = report("pvs", "pv_name,vg_name")
-    tree = tool_json(["lsblk", "--json", "--list", "--bytes", "-o",
-                      "NAME,TYPE,SIZE,SERIAL,FSTYPE,PTTYPE,PKNAME"])
+    tree = tool_json(["lsblk", "--json", "--list", "--bytes", "-o", "NAME,TYPE,SIZE,SERIAL,FSTYPE,PTTYPE,PKNAME"])
     return {
-        "swaps": swaps(), "fstab_swaps": fstab_swaps(), "mounts": table(), "fstab": table("--fstab"),
-        "lvs": None if lvs is None else [
-            {"vg": r["vg_name"], "lv": r["lv_name"], "size": number(r["lv_size"]), "uuid": r["lv_uuid"],
-             "dm": os.path.realpath(r["lv_dm_path"])} for r in lvs],
-        "vgs": None if vgs is None else [
-            {"vg": r["vg_name"], "extent": number(r["vg_extent_size"]), "free": number(r["vg_free"]),
-             "uuid": r["vg_uuid"]} for r in vgs],
-        "pvs": None if pvs is None else [
-            {"pv": os.path.basename(os.path.realpath(r["pv_name"])), "vg": r["vg_name"]} for r in pvs],
-        "disks": None if tree is None else [
-            {"name": d.get("name") or "", "type": d.get("type") or "", "size": number(d.get("size")),
-             "serial": d.get("serial") or "", "fstype": d.get("fstype") or "", "pttype": d.get("pttype") or "",
-             "parent": d.get("pkname") or ""} for d in tree.get("blockdevices", [])[:60]],
+        "swaps": swaps(),
+        "fstab_swaps": fstab_swaps(),
+        "mounts": table(),
+        "fstab": table("--fstab"),
+        "lvs": None
+        if lvs is None
+        else [
+            {
+                "vg": r["vg_name"],
+                "lv": r["lv_name"],
+                "size": number(r["lv_size"]),
+                "uuid": r["lv_uuid"],
+                "dm": os.path.realpath(r["lv_dm_path"]),
+            }
+            for r in lvs
+        ],
+        "vgs": None
+        if vgs is None
+        else [
+            {
+                "vg": r["vg_name"],
+                "extent": number(r["vg_extent_size"]),
+                "free": number(r["vg_free"]),
+                "uuid": r["vg_uuid"],
+            }
+            for r in vgs
+        ],
+        "pvs": None
+        if pvs is None
+        else [{"pv": os.path.basename(os.path.realpath(r["pv_name"])), "vg": r["vg_name"]} for r in pvs],
+        "disks": None
+        if tree is None
+        else [
+            {
+                "name": d.get("name") or "",
+                "type": d.get("type") or "",
+                "size": number(d.get("size")),
+                "serial": d.get("serial") or "",
+                "fstype": d.get("fstype") or "",
+                "pttype": d.get("pttype") or "",
+                "parent": d.get("pkname") or "",
+            }
+            for d in tree.get("blockdevices", [])[:60]
+        ],
     }
 
 
@@ -379,9 +492,15 @@ def mount(point):
         entry = now["filesystems"][-1]
         source = entry.get("source") or ""
         sizes = os.statvfs(point)
-        found.update(mounted=True, source=source, device=os.path.realpath(source.split("[")[0]),
-                     fstype=entry.get("fstype") or "", options=(entry.get("options") or "")[:200],
-                     uuid=entry.get("uuid") or "", size=sizes.f_blocks * sizes.f_frsize)
+        found.update(
+            mounted=True,
+            source=source,
+            device=os.path.realpath(source.split("[")[0]),
+            fstype=entry.get("fstype") or "",
+            options=(entry.get("options") or "")[:200],
+            uuid=entry.get("uuid") or "",
+            size=sizes.f_blocks * sizes.f_frsize,
+        )
     listed = run(["findmnt", "--fstab", "--noheadings", "-o", "SOURCE,OPTIONS", "--mountpoint", point])
     lines = listed.stdout.strip().splitlines() if listed and listed.returncode == 0 else []
     found["fstab"] = bool(lines)
@@ -396,21 +515,108 @@ def boot_id():
         return handle.read().strip()
 
 
+def script_key(item):
+    return json.dumps([item["path"], *item["args"]])
+
+
+def script_run(item):
+    """The learner's script, run as nobody with an empty environment and a time limit."""
+    path = item["path"]
+    try:
+        found = os.stat(path)
+    except OSError:
+        return {"exists": False}
+    if not stat.S_ISREG(found.st_mode):
+        return {"exists": False}
+    result = {"exists": True, "executable": bool(found.st_mode & 0o111)}
+    if result["executable"]:
+        done = run(["timeout", "5", "runuser", "-u", "nobody", "--", "env", "-i", "PATH=/usr/bin:/bin",
+                    "LANG=C", path, *item["args"]])
+        if done is not None:
+            result["rc"], result["out"] = done.returncode, done.stdout[:2000]
+    return result
+
+
+def output(argv, limit=2000):
+    done = run(argv)
+    return None if done is None else done.stdout.strip()[:limit]
+
+
+def query(kind, arg):
+    """One of a fixed set of read-only questions. The answer is text or a list of lines."""
+    if kind == "unit":
+        found = output(["systemctl", "show", arg, "-p", "LoadState,ActiveState,UnitFileState"])
+        return None if found is None else sorted(found.splitlines())
+    if kind == "deps":
+        found = output(["systemctl", "show", arg, "-p", "Wants,Requires,After"])
+        return None if found is None else sorted(found.splitlines())
+    if kind == "exec":
+        found = output(["systemctl", "show", arg, "-p", "ExecStart,Restart,Environment,Description"])
+        return None if found is None else sorted(line[:400] for line in found.splitlines())
+    if kind == "target":
+        return output(["systemctl", "get-default"])
+    if kind == "tuned":
+        found = output(["tuned-adm", "active"])
+        return None if found is None else found.rsplit(": ", 1)[-1]
+    if kind == "tuned-recommend":
+        return output(["tuned-adm", "recommend"])
+    if kind == "proc":
+        found = output(["ps", "-eo", "ni=,args="], 200_000) or ""
+        return [" ".join(line.split()[:1]) for line in found.splitlines() if line.split()[1:2] == [arg]]
+    if kind == "journal-disk":
+        try:
+            return "yes" if any(f for _, _, files in os.walk("/var/log/journal") for f in files) else "no"
+        except OSError:
+            return None
+    if kind == "journal-conf":
+        found = output(["systemd-analyze", "cat-config", "systemd/journald.conf"], 20_000) or ""
+        values = [line.split("=", 1)[1] for line in found.splitlines() if line.startswith(arg + "=")]
+        return values[-1] if values else ""
+    if kind == "kargs":
+        found = output(["grubby", "--info=DEFAULT"], 8_000)
+        if found is None:
+            return None
+        args = [line for line in found.splitlines() if line.startswith("args=")]
+        return args[0][6:-1].split() if args else []
+    if kind == "syslog":
+        marker = "rhcsa-probe-" + os.urandom(6).hex()
+        run(["logger", "-p", arg + ".info", marker])
+        time.sleep(3)
+        hits = []
+        for name in sorted(os.listdir("/var/log")):
+            path = os.path.join("/var/log", name)
+            try:
+                if os.path.isfile(path) and not name.startswith("journal"):
+                    with open(path, "rb") as handle:
+                        handle.seek(max(0, os.path.getsize(path) - 65536))
+                        if marker.encode() in handle.read():
+                            hits.append(path)
+            except OSError:
+                continue
+        return hits
+    return None
+
+
 def collect():
-    facts = {"v": 1, "boot_id": boot_id(),
-             "users": {n: user(n) for n in PROBE.get("users", [])},
-             "groups": {n: group(n) for n in PROBE.get("groups", [])},
-             "paths": {p: path(p) for p in PROBE.get("paths", [])},
-             "parents": {p: parents(p) for p in PROBE.get("paths", [])},
-             "access": {access_key(i): access(i) for i in PROBE.get("access", [])},
-             "sandbox": {i["dir"]: dropbox(i) for i in PROBE.get("sandbox", [])},
-             "sudo": {n: sudo_rules(n) for n in PROBE.get("sudo", [])},
-             "umasks": {n: umask_of(n) for n in PROBE.get("umasks", [])},
-             "passwords": {i["user"]: password_matches(i) for i in PROBE.get("passwords", [])},
-             "defaults": defaults() if PROBE.get("defaults") else None,
-             "texts": {p: text(p) for p in PROBE.get("texts", [])},
-             "archives": {p: archive(p) for p in PROBE.get("archives", [])},
-             "mounts": {m: mount(m) for m in PROBE.get("mounts", [])}}
+    facts = {
+        "v": 1,
+        "boot_id": boot_id(),
+        "users": {n: user(n) for n in PROBE.get("users", [])},
+        "groups": {n: group(n) for n in PROBE.get("groups", [])},
+        "paths": {p: path(p) for p in PROBE.get("paths", [])},
+        "parents": {p: parents(p) for p in PROBE.get("paths", [])},
+        "access": {access_key(i): access(i) for i in PROBE.get("access", [])},
+        "sandbox": {i["dir"]: dropbox(i) for i in PROBE.get("sandbox", [])},
+        "sudo": {n: sudo_rules(n) for n in PROBE.get("sudo", [])},
+        "umasks": {n: umask_of(n) for n in PROBE.get("umasks", [])},
+        "passwords": {i["user"]: password_matches(i) for i in PROBE.get("passwords", [])},
+        "scripts": {script_key(i): script_run(i) for i in PROBE.get("scripts", [])},
+        "queries": {" ".join(q).strip(): query(*q) for q in PROBE.get("queries", [])},
+        "defaults": defaults() if PROBE.get("defaults") else None,
+        "texts": {p: text(p) for p in PROBE.get("texts", [])},
+        "archives": {p: archive(p) for p in PROBE.get("archives", [])},
+        "mounts": {m: mount(m) for m in PROBE.get("mounts", [])},
+    }
     if PROBE.get("storage"):
         facts["storage"] = storage()
     return facts

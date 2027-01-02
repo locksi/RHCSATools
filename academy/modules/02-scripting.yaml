@@ -1,0 +1,97 @@
+id: scripting
+title: Shell scripting
+summary: Small scripts with arguments, tests, loops and exit statuses.
+lessons:
+  - id: script-basics
+    title: Your first scripts and their arguments
+    minutes: 25
+    skills: [script.basic, script.args, shell.env]
+    requires: []
+    goals: ["Write and run a script", "Use arguments safely"]
+    explain: |
+      A **script** is a text file of commands. The first line, `#!/bin/bash`, names the program that reads it. `chmod +x` allows running it by its path.
+
+      Inside, `$1` is the first argument, `$2` the second, `$@` all of them and `$#` how many. Put them in double quotes, so a value with a space stays one value.
+    why: "A task you did twice by hand is a task to script."
+    scene: "A colleague needs the same three commands run with different names."
+    commands: [chmod]
+    files: []
+    syntax:
+      command: "./greet.sh 'Lin Wu'"
+      parts:
+        - ["./greet.sh", "Run the script in this directory.", "Without `./` the shell searches PATH and does not find it."]
+        - ["'Lin Wu'", "One argument with a space.", "Unquoted it would be two."]
+    examples:
+      - say: Write, allow, run.
+        run: "$ cat greet.sh\n#!/bin/bash\necho \"Hello, $1\"\n$ chmod +x greet.sh\n$ ./greet.sh 'Lin Wu'"
+        output: "Hello, Lin Wu"
+        read: "The quotes around $1 keep the name whole."
+    mistakes:
+      - ["`bash: ./x.sh: Permission denied`", "The execute bit is missing."]
+      - ["Spaces around `=`", "`name = x` runs a command called name."]
+    trouble:
+      - ["It does something odd", "Run `bash -x script.sh ...` to see each line as it runs."]
+    verify:
+      - ["bash -n script.sh", "Checks the syntax without running."]
+      - ["echo $?", "The exit status."]
+    undo:
+      - ["A script changed files", "Test in a scratch directory first."]
+    docs:
+      - ["bash(1)", "Search for Positional Parameters."]
+    recall:
+      - ["Which variable holds the number of arguments?", "`$#`."]
+      - ["What does chmod +x do?", "Adds permission to execute."]
+    explain_it: Explain why "$1" is quoted.
+    points: ["Unquoted values are split at spaces", "Patterns would be expanded"]
+    practice: {guided: scripting/first-script, solo: scripting/greet, transfer: scripting/quoting}
+    advanced: |
+      `set -euo pipefail` stops on errors and unset variables. `shift` removes the first argument.
+
+  - id: tests-and-loops
+    title: Tests, loops and exit statuses
+    minutes: 35
+    skills: [script.conditionals, script.loops, script.substitution]
+    requires: [script-basics]
+    goals: ["Branch with if", "Repeat with for and while", "Capture command output"]
+    explain: |
+      `if [ test ]; then ... fi` runs commands when the test succeeds. `-e` a file exists, `-d` is a directory, `-gt` greater than, `=` equal text.
+
+      `for name in list; do ... done` repeats. `while read -r line; do ... done < file` reads a file line by line. `$(command)` is replaced by the command's output.
+
+      `exit 0` means success; any other number means failure.
+    why: "Scheduled jobs and checks rely on the exit status."
+    scene: "A nightly check must say what it found and fail when there are errors."
+    commands: [grep, sort]
+    files: []
+    syntax:
+      command: "n=$(grep -c ERROR app.log)"
+      parts:
+        - ["n=$(grep", "Store the output of a command in n.", "No spaces around `=`."]
+        - ["-c", "Count matching lines.", "Without it the lines themselves are stored."]
+        - ["ERROR app.log)", "What to look for, and where; the bracket ends the substitution.", "Backquotes are the older form."]
+    examples:
+      - say: Loop over arguments.
+        run: "$ for a in 'red wine' bread; do echo \"got: $a\"; done"
+        output: "got: red wine\ngot: bread"
+        read: "Each quoted word is one turn of the loop."
+    mistakes:
+      - ["`[ $# > 3 ]`", "`>` redirects. Use `-gt`."]
+      - ["Missing spaces inside `[ ]`", "`[` is a command and needs them."]
+    trouble:
+      - ["unexpected end of file", "An `if` or a loop is not closed."]
+    verify:
+      - ["bash -n script.sh", "Syntax check."]
+      - ["./script.sh; echo $?", "Result and status."]
+    undo:
+      - ["Nothing to undo", "Reading and testing change nothing."]
+    docs:
+      - ["test(1)", "All the tests."]
+      - ["bash(1)", "Compound Commands."]
+    recall:
+      - ["Which test means 'is a directory'?", "`-d`."]
+      - ["How do you capture a command's output?", "`$(command)`."]
+    explain_it: Explain what an exit status of 1 tells the caller.
+    points: ["The command did not succeed", "Callers can react with if or &&"]
+    practice: {guided: scripting/file-exists, solo: scripting/two-args, transfer: scripting/matching-lines}
+    advanced: |
+      `[[ ]]` is bash's safer test. `case` matches patterns.

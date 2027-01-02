@@ -1,0 +1,254 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "a6d891cf-acc7-4f2a-9227-7a853804ed7d",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "exec lab-beacon.service": [
+    "Description=lab-beacon.service",
+    "Environment=",
+    "Restart=no"
+   ],
+   "unit lab-beacon.service": [
+    "ActiveState=inactive",
+    "LoadState=not-found",
+    "UnitFileState="
+   ]
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "running",
+ "level": 2,
+ "scenario": "write-unit",
+ "seed": 11,
+ "states": {
+  "no install section": {
+   "earned": 4,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "a6d891cf-acc7-4f2a-9227-7a853804ed7d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-beacon.service": [
+       "Description=lab-beacon.service",
+       "Environment=",
+       "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[Sat 2027-01-02 07:48:10 UTC] ; stop_time=[n/a] ; pid=1535 ; code=(null) ; status=0/0 }",
+       "Restart=no"
+      ],
+      "unit lab-beacon.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=static"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-beacon.service": "pass",
+    "active:lab-beacon.service:after-reboot": "not_run",
+    "enabled:lab-beacon.service": "fail",
+    "exec:lab-beacon.service": "pass"
+   },
+   "status": "graded"
+  },
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "a6d891cf-acc7-4f2a-9227-7a853804ed7d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-beacon.service": [
+       "Description=Beacon",
+       "Environment=",
+       "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[Sat 2027-01-02 07:46:13 UTC] ; stop_time=[n/a] ; pid=1589 ; code=(null) ; status=0/0 }",
+       "Restart=no"
+      ],
+      "unit lab-beacon.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "44ce25c1-e16a-49b3-b141-e18539bb49f9",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-beacon.service": [
+       "Description=Beacon",
+       "Environment=",
+       "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[Sat 2027-01-02 07:47:42 UTC] ; stop_time=[n/a] ; pid=705 ; code=(null) ; status=0/0 }",
+       "Restart=no"
+      ],
+      "unit lab-beacon.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "active:lab-beacon.service": "pass",
+    "active:lab-beacon.service:after-reboot": "pass",
+    "enabled:lab-beacon.service": "pass",
+    "exec:lab-beacon.service": "pass"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "a6d891cf-acc7-4f2a-9227-7a853804ed7d",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-beacon.service": [
+       "Description=lab-beacon.service",
+       "Environment=",
+       "Restart=no"
+      ],
+      "unit lab-beacon.service": [
+       "ActiveState=inactive",
+       "LoadState=not-found",
+       "UnitFileState="
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-beacon.service": "fail",
+    "active:lab-beacon.service:after-reboot": "not_run",
+    "enabled:lab-beacon.service": "fail",
+    "exec:lab-beacon.service": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

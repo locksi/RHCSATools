@@ -1,0 +1,256 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {
+   "exec lab-collector.service": [
+    "Description=Lab service lab-collector.service",
+    "Environment=",
+    "ExecStart={ path=/usr/local/bin/lab-missing ; argv[]=/usr/local/bin/lab-missing ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+    "Restart=no"
+   ],
+   "unit lab-collector.service": [
+    "ActiveState=inactive",
+    "LoadState=loaded",
+    "UnitFileState=disabled"
+   ]
+  },
+  "sandbox": {},
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "running",
+ "level": 3,
+ "scenario": "broken-service",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 7,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-collector.service": [
+       "Description=Lab service lab-collector.service",
+       "Environment=",
+       "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[Sat 2027-01-02 08:22:29 UTC] ; stop_time=[n/a] ; pid=1628 ; code=(null) ; status=0/0 }",
+       "Restart=no"
+      ],
+      "unit lab-collector.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    },
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "14565b1f-7f81-4374-a7c5-c1a233ae1347",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-collector.service": [
+       "Description=Lab service lab-collector.service",
+       "Environment=",
+       "ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep infinity ; ignore_errors=no ; start_time=[Sat 2027-01-02 08:24:07 UTC] ; stop_time=[n/a] ; pid=705 ; code=(null) ; status=0/0 }",
+       "Restart=no"
+      ],
+      "unit lab-collector.service": [
+       "ActiveState=active",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "persisted",
+   "possible": 7,
+   "results": {
+    "active:lab-collector.service": "pass",
+    "active:lab-collector.service:after-reboot": "pass",
+    "enabled:lab-collector.service": "pass",
+    "exec:lab-collector.service": "pass"
+   },
+   "status": "graded"
+  },
+  "started without fixing": {
+   "earned": 2,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-collector.service": [
+       "Description=Lab service lab-collector.service",
+       "Environment=",
+       "ExecStart={ path=/usr/local/bin/lab-missing ; argv[]=/usr/local/bin/lab-missing ; ignore_errors=no ; start_time=[Sat 2027-01-02 08:24:38 UTC] ; stop_time=[Sat 2027-01-02 08:24:38 UTC] ; pid=1563 ; code=exited ; status=203 }",
+       "Restart=no"
+      ],
+      "unit lab-collector.service": [
+       "ActiveState=failed",
+       "LoadState=loaded",
+       "UnitFileState=enabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-collector.service": "fail",
+    "active:lab-collector.service:after-reboot": "not_run",
+    "enabled:lab-collector.service": "pass",
+    "exec:lab-collector.service": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "d99ade01-fada-4050-a1b7-5d17925d91a3",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {
+      "exec lab-collector.service": [
+       "Description=Lab service lab-collector.service",
+       "Environment=",
+       "ExecStart={ path=/usr/local/bin/lab-missing ; argv[]=/usr/local/bin/lab-missing ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+       "Restart=no"
+      ],
+      "unit lab-collector.service": [
+       "ActiveState=inactive",
+       "LoadState=loaded",
+       "UnitFileState=disabled"
+      ]
+     },
+     "sandbox": {},
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "active:lab-collector.service": "fail",
+    "active:lab-collector.service:after-reboot": "not_run",
+    "enabled:lab-collector.service": "fail",
+    "exec:lab-collector.service": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

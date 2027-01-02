@@ -11,11 +11,11 @@ Resume from the first row that is not done. Numbers come from `python manage.py 
 | Part | State | What exists |
 |---|---|---|
 | 2A Curriculum audit | Done | Objectives retrieved again on 2027-01-01 and unchanged; 62 objectives mapped to 86 official and 19 supporting skills, plus 6 beyond the exam; environment and verification method for each objective; `curriculum_audit` and the generated [coverage matrix](curriculum-coverage.md) |
-| 2B Academy | In progress | Framework complete; lessons for permissions and storage (17 of about 55) |
-| 2C Commands | In progress | Library, breakdown, recall drills; 37 commands |
-| 2D Essential tools and scripting | In progress | 18 tools exercises, all verified on an emulated AlmaLinux guest; scripting exercises not started |
+| 2B Academy | In progress | Framework complete; 22 lessons in six modules (about 55 planned) |
+| 2C Commands | In progress | Library, breakdown, recall drills; 45 commands |
+| 2D Essential tools and scripting | In progress | 18 tools and 15 scripting exercises, all verified on an emulated AlmaLinux guest; shell visualizer not yet used in the tools lessons beyond pipes |
 | 2E Users, groups and access | In progress | 18 account exercises verified on an emulated AlmaLinux guest, 3 lessons, 8 commands; SSH keys and identity visualizer not done |
-| 2F Running systems | Not started | |
+| 2F Running systems | In progress | 30 exercises verified on an emulated AlmaLinux guest, 3 lessons; no boot-console exercises (recovery, emergency, manual targets) and no visualizers yet |
 | 2G Storage and file systems | Not started | |
 | 2H Networking and security | Not started | |
 | 2I Packages and automation | Not started | |

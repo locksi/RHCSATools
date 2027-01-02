@@ -1,0 +1,221 @@
+{
+ "baseline": {
+  "access": {},
+  "archives": {},
+  "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+  "defaults": null,
+  "groups": {},
+  "mounts": {},
+  "parents": {},
+  "passwords": {},
+  "paths": {},
+  "queries": {},
+  "sandbox": {},
+  "scripts": {
+   "[\"/srv/scripts/join.sh\", \"a\", \"b\", \"c\"]": {
+    "exists": false
+   },
+   "[\"/srv/scripts/join.sh\", \"one\", \"two\"]": {
+    "exists": false
+   },
+   "[\"/srv/scripts/join.sh\", \"one\"]": {
+    "exists": false
+   }
+  },
+  "storage": {
+   "disks": null,
+   "fstab": null,
+   "fstab_swaps": null,
+   "lvs": null,
+   "mounts": null,
+   "pvs": null,
+   "swaps": null,
+   "vgs": null
+  },
+  "sudo": {},
+  "texts": {},
+  "umasks": {},
+  "users": {},
+  "v": 1
+ },
+ "family": "scripting",
+ "level": 2,
+ "scenario": "two-args",
+ "seed": 11,
+ "states": {
+  "reference": {
+   "earned": 6,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/join.sh\", \"a\", \"b\", \"c\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "usage: join.sh A B\n",
+       "rc": 2
+      },
+      "[\"/srv/scripts/join.sh\", \"one\", \"two\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "one-two\n",
+       "rc": 0
+      },
+      "[\"/srv/scripts/join.sh\", \"one\"]": {
+       "executable": true,
+       "exists": true,
+       "out": "usage: join.sh A B\n",
+       "rc": 2
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": true,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:join.sh a b c": "pass",
+    "run:join.sh one": "pass",
+    "run:join.sh one two": "pass"
+   },
+   "status": "graded"
+  },
+  "stopped before the last step": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/join.sh\", \"a\", \"b\", \"c\"]": {
+       "executable": false,
+       "exists": true
+      },
+      "[\"/srv/scripts/join.sh\", \"one\", \"two\"]": {
+       "executable": false,
+       "exists": true
+      },
+      "[\"/srv/scripts/join.sh\", \"one\"]": {
+       "executable": false,
+       "exists": true
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:join.sh a b c": "fail",
+    "run:join.sh one": "fail",
+    "run:join.sh one two": "fail"
+   },
+   "status": "graded"
+  },
+  "untouched": {
+   "earned": 0,
+   "facts": [
+    {
+     "access": {},
+     "archives": {},
+     "boot_id": "62f6bb53-94b9-4be7-a853-0dde136e967c",
+     "defaults": null,
+     "groups": {},
+     "mounts": {},
+     "parents": {},
+     "passwords": {},
+     "paths": {},
+     "queries": {},
+     "sandbox": {},
+     "scripts": {
+      "[\"/srv/scripts/join.sh\", \"a\", \"b\", \"c\"]": {
+       "exists": false
+      },
+      "[\"/srv/scripts/join.sh\", \"one\", \"two\"]": {
+       "exists": false
+      },
+      "[\"/srv/scripts/join.sh\", \"one\"]": {
+       "exists": false
+      }
+     },
+     "storage": {
+      "disks": null,
+      "fstab": null,
+      "fstab_swaps": null,
+      "lvs": null,
+      "mounts": null,
+      "pvs": null,
+      "swaps": null,
+      "vgs": null
+     },
+     "sudo": {},
+     "texts": {},
+     "umasks": {},
+     "users": {},
+     "v": 1
+    }
+   ],
+   "kind": "final",
+   "passed": false,
+   "persistence": "not_required",
+   "possible": 6,
+   "results": {
+    "run:join.sh a b c": "fail",
+    "run:join.sh one": "fail",
+    "run:join.sh one two": "fail"
+   },
+   "status": "graded"
+  }
+ }
+}

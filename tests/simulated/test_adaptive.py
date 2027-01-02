@@ -23,8 +23,12 @@ HX = {"HX-Request": "true"}
 def test_every_covered_skill_has_enough_distinct_scenarios(curriculum):
     data = coverage.report(curriculum)
     covered = [row for row in data["rows"] if row["graded"]]
-    assert covered and all(row["achievable"] and len(row["scenarios"]) >= 3 for row in covered), [
-        (row["slug"], row["missing"]) for row in covered if not row["achievable"]]
+    # Kernel arguments can be practised, but mastery also asks for a boot-console exercise, which does not
+    # exist yet. It must be reported as incomplete, and it is the only skill allowed to be.
+    awaiting_console = {"boot.loader"}
+    assert {row["slug"]: row["missing"] for row in covered if not row["achievable"]} == {
+        slug: ["An exercise with the boot console"] for slug in awaiting_console}
+    assert covered and all(len(row["scenarios"]) >= 3 for row in covered)
     assert data["totals"]["achievable"] < data["totals"]["skills"]  # the rest is future work, and says so
 
 

@@ -18,6 +18,10 @@ def _bool(value):
     return isinstance(value, bool)
 
 
+def _output(value):
+    return isinstance(value, str) and len(value) <= 2000
+
+
 def _signed(value):
     return isinstance(value, int) and not isinstance(value, bool) and -2 <= value < 2 ** 31
 
@@ -110,6 +114,8 @@ _SECTIONS = {
     "users": _user, "groups": lambda v: _shape(v, {"exists": _bool}), "paths": _path, "mounts": _mount,
     "access": lambda v: v is None or _bool(v), "sandbox": _sandbox, "parents": _parents,
     "texts": _file_text, "archives": _archive,
+    "scripts": lambda v: _shape(v, {"exists": _bool}, (("executable", _bool), ("rc", _int), ("out", _output))),
+    "queries": lambda v: v is None or _text(v) or _texts(v),
     "sudo": lambda v: v is None or _texts(v), "umasks": lambda v: v is None or _text(v),
     "passwords": lambda v: v is None or _bool(v),
 }
